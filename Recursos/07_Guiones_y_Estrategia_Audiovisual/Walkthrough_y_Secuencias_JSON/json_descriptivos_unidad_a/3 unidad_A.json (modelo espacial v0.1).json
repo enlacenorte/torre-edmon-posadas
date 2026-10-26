@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "proyecto": "Torre Edmon",
+    "ubicacion": "Barrio Aguacates, costanera de Posadas; vista al río Paraná y Encarnación",
+    "unidad": "A (izquierda del plano; B = espejo)",
+    "version": "0.1",
+    "altura_libre_m": 2.6,
+    "orientacion": {"terraza": "SO (río, atardecer)", "fondo": "NE (acceso/servicio)"},
+    "superficies": {"cubierta_util_m2": 213, "terraza_m2": 34, "total_m2": 247}
+  },
+  "ambientes": [
+    {"id":"asc_privado","nombre":"Ascensor privado","largo":2.07,"ancho":1.38,"area_m2":2.86,"volumen_m3":7.4,"conexiones":["hall_ingreso"],"nota":"Abre directo en la unidad, sin hall"},
+    {"id":"hall_ingreso","nombre":"Ingreso / hall familiar","largo":2.46,"ancho":2.30,"area_m2":5.66,"volumen_m3":14.7,"conexiones":["asc_privado","cocina","pasillo_dorm"],"validar":"dims exactas"},
+    {"id":"cocina","nombre":"Cocina","largo":4.09,"ancho":3.39,"area_m2":13.87,"volumen_m3":36.1,"mobiliario":["isla con 3 banquetas","mesada en L","columna de hornos"],"conexiones":["hall_ingreso","estar_comedor","lavadero"]},
+    {"id":"lavadero","nombre":"Lavadero","largo":2.64,"ancho":1.80,"area_m2":4.75,"volumen_m3":12.4,"conexiones":["cocina","wc_servicio"]},
+    {"id":"wc_servicio","nombre":"WC de servicio","largo":1.80,"ancho":1.10,"area_m2":1.98,"volumen_m3":5.1,"conexiones":["lavadero"]},
+    {"id":"estar_comedor","nombre":"Estar + Comedor","largo":13.60,"ancho":6.18,"area_m2":84.05,"volumen_m3":218.5,"zonas":["estar (sofás hacia el río)","comedor (mesa 8 pax)"],"aberturas":"frente vidriado corredizo ~12 m a terraza","conexiones":["cocina","terraza"]},
+    {"id":"terraza","nombre":"Terraza con parrilla","largo":12.24,"ancho":2.78,"area_m2":34.03,"mobiliario":["parrilla en extremo lateral","mesa exterior 6 pax","lounges"],"vista":"barranca arbolada, costanera, río Paraná, Encarnación","conexiones":["estar_comedor"]},
+    {"id":"pasillo_dorm","nombre":"Pasillo sector privado","largo":7.75,"ancho":1.10,"area_m2":8.53,"volumen_m3":22.2,"conexiones":["hall_ingreso","dorm2","dorm3","bano_gral","suite"]},
+    {"id":"dorm2","nombre":"Dormitorio 2","largo":5.99,"ancho":3.21,"area_m2":19.23,"volumen_m3":50.0,"mobiliario":["2 camas individuales","placard"],"conexiones":["pasillo_dorm"]},
+    {"id":"dorm3","nombre":"Dormitorio 3","largo":4.10,"ancho":3.97,"area_m2":16.28,"volumen_m3":42.3,"mobiliario":["cama doble","escritorio"],"conexiones":["pasillo_dorm"],"validar":"ancho/largo"},
+    {"id":"bano_gral","nombre":"Baño general","largo":2.17,"ancho":1.50,"area_m2":3.26,"volumen_m3":8.5,"conexiones":["pasillo_dorm"],"validar":"dims"},
+    {"id":"suite","nombre":"Suite principal","largo":6.24,"ancho":5.13,"area_m2":32.01,"volumen_m3":83.2,"mobiliario":["cama king","cabeceral tapizado"],"conexiones":["pasillo_dorm","vestidor"]},
+    {"id":"vestidor","nombre":"Vestidor","largo":2.40,"ancho":2.20,"area_m2":5.28,"volumen_m3":13.7,"conexiones":["suite","bano_suite"],"validar":"dims"},
+    {"id":"bano_suite","nombre":"Baño en suite","largo":4.40,"ancho":2.20,"area_m2":9.68,"volumen_m3":25.2,"mobiliario":["doble vanitory","bañera exenta","ducha"],"conexiones":["vestidor"],"validar":"profundidad"},
+    {"id":"dorm_servicio","nombre":"Dormitorio de servicio","largo":3.00,"ancho":2.00,"area_m2":6.00,"volumen_m3":15.6,"conexiones":["pasillo_dorm"],"validar":"confirmar existencia en Unidad A (en plano se lee en B)"}
+  ]
+}

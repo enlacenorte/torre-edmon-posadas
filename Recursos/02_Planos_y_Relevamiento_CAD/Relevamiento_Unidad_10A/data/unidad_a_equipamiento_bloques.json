@@ -1,0 +1,1003 @@
+{
+  "total_bloques_unidad_a": 93,
+  "resumen_por_tipo": [
+    {
+      "bloque": "CAÑO 1_25",
+      "capa": "INSTAL VENTILACION",
+      "cantidad": 5
+    },
+    {
+      "bloque": "*U44",
+      "capa": "A_Mampostería",
+      "cantidad": 4
+    },
+    {
+      "bloque": "*U45",
+      "capa": "A_Mampostería",
+      "cantidad": 4
+    },
+    {
+      "bloque": "CAÑO 1_25",
+      "capa": "INSTAL PRIMARIA",
+      "cantidad": 4
+    },
+    {
+      "bloque": "CAÑO 1_25",
+      "capa": "INSTAL AGUA FRIA",
+      "cantidad": 4
+    },
+    {
+      "bloque": "sillon",
+      "capa": "A_Equipamiento",
+      "cantidad": 3
+    },
+    {
+      "bloque": "*U49",
+      "capa": "A-CARPINTERIAS",
+      "cantidad": 2
+    },
+    {
+      "bloque": "*U55",
+      "capa": "A_Mampostería",
+      "cantidad": 2
+    },
+    {
+      "bloque": "*U8",
+      "capa": "A-CARPINTERIAS",
+      "cantidad": 2
+    },
+    {
+      "bloque": "*U80",
+      "capa": "A_Mampostería",
+      "cantidad": 2
+    },
+    {
+      "bloque": "CAÑO 1_25",
+      "capa": "INSTAL PLUVIAL",
+      "cantidad": 2
+    },
+    {
+      "bloque": "canilla libby",
+      "capa": "A_Sanitarios",
+      "cantidad": 2
+    },
+    {
+      "bloque": "*U",
+      "capa": "A_Aberturas",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U1",
+      "capa": "A_Aberturas",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U101",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U108",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U11",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U110",
+      "capa": "A_Aberturas",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U113",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U115",
+      "capa": "A-CARPINTERIAS",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U14",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U16",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U17",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U18",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U20",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U21",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U22",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U23",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U24",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U25",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U26",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U27",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U28",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U29",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U31",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U32",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U33",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U34",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U35",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U36",
+      "capa": "A-CARPINTERIAS",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U37",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U38",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U39",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U4",
+      "capa": "A_Aberturas",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U40",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U41",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U43",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U46",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U47",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U5",
+      "capa": "A-CARPINTERIAS",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U50",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U51",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U52",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U53",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U54",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U6",
+      "capa": "A-CARPINTERIAS",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U7",
+      "capa": "A-CARPINTERIAS",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U82",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U83",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U84",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U85",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U86",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U88",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U94",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U95",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U96",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U97",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "*U99",
+      "capa": "A_Mampostería",
+      "cantidad": 1
+    },
+    {
+      "bloque": "MHPLS012",
+      "capa": "A_Equipamiento",
+      "cantidad": 1
+    }
+  ],
+  "instancias": [
+    {
+      "name": "*U54",
+      "layer": "A_Mampostería",
+      "x": 3921.03,
+      "y": 342.78,
+      "rot": 0.0
+    },
+    {
+      "name": "*U52",
+      "layer": "A_Mampostería",
+      "x": 3920.31,
+      "y": 342.3,
+      "rot": 90.0
+    },
+    {
+      "name": "sillon",
+      "layer": "A_Equipamiento",
+      "x": 3909.13,
+      "y": 346.96,
+      "rot": 90.0
+    },
+    {
+      "name": "*U4",
+      "layer": "A_Aberturas",
+      "x": 3908.36,
+      "y": 356.68,
+      "rot": 0.0
+    },
+    {
+      "name": "sillon",
+      "layer": "A_Equipamiento",
+      "x": 3910.02,
+      "y": 343.72,
+      "rot": 0.0
+    },
+    {
+      "name": "*U110",
+      "layer": "A_Aberturas",
+      "x": 3921.1,
+      "y": 344.16,
+      "rot": 270.0
+    },
+    {
+      "name": "*U1",
+      "layer": "A_Aberturas",
+      "x": 3908.38,
+      "y": 351.75,
+      "rot": 0.0
+    },
+    {
+      "name": "sillon",
+      "layer": "A_Equipamiento",
+      "x": 3912.45,
+      "y": 346.96,
+      "rot": 270.0
+    },
+    {
+      "name": "MHPLS012",
+      "layer": "A_Equipamiento",
+      "x": 3910.52,
+      "y": 356.57,
+      "rot": 90.0
+    },
+    {
+      "name": "*U",
+      "layer": "A_Aberturas",
+      "x": 3919.42,
+      "y": 355.81,
+      "rot": 0.0
+    },
+    {
+      "name": "*U5",
+      "layer": "A-CARPINTERIAS",
+      "x": 3908.08,
+      "y": 353.37,
+      "rot": 0.0
+    },
+    {
+      "name": "*U6",
+      "layer": "A-CARPINTERIAS",
+      "x": 3908.09,
+      "y": 349.13,
+      "rot": 0.0
+    },
+    {
+      "name": "*U36",
+      "layer": "A-CARPINTERIAS",
+      "x": 3908.1,
+      "y": 344.37,
+      "rot": 0.0
+    },
+    {
+      "name": "*U7",
+      "layer": "A-CARPINTERIAS",
+      "x": 3908.52,
+      "y": 344.29,
+      "rot": 270.0
+    },
+    {
+      "name": "*U8",
+      "layer": "A-CARPINTERIAS",
+      "x": 3913.57,
+      "y": 344.33,
+      "rot": 270.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL PRIMARIA",
+      "x": 3911.03,
+      "y": 358.11,
+      "rot": 0.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL VENTILACION",
+      "x": 3911.03,
+      "y": 357.97,
+      "rot": 0.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL AGUA FRIA",
+      "x": 3911.03,
+      "y": 357.85,
+      "rot": 180.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL PRIMARIA",
+      "x": 3911.1,
+      "y": 353.03,
+      "rot": 90.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL VENTILACION",
+      "x": 3911.22,
+      "y": 353.03,
+      "rot": 90.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL AGUA FRIA",
+      "x": 3910.99,
+      "y": 353.03,
+      "rot": 270.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL PRIMARIA",
+      "x": 3918.98,
+      "y": 354.24,
+      "rot": 90.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL VENTILACION",
+      "x": 3919.1,
+      "y": 354.24,
+      "rot": 90.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL AGUA FRIA",
+      "x": 3918.87,
+      "y": 354.24,
+      "rot": 270.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL PRIMARIA",
+      "x": 3921.88,
+      "y": 348.69,
+      "rot": 90.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL VENTILACION",
+      "x": 3922.0,
+      "y": 348.68,
+      "rot": 90.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL AGUA FRIA",
+      "x": 3921.77,
+      "y": 348.68,
+      "rot": 270.0
+    },
+    {
+      "name": "*U11",
+      "layer": "A_Mampostería",
+      "x": 3915.28,
+      "y": 357.54,
+      "rot": 180.0
+    },
+    {
+      "name": "*U83",
+      "layer": "A_Mampostería",
+      "x": 3908.39,
+      "y": 358.32,
+      "rot": 270.0
+    },
+    {
+      "name": "*U82",
+      "layer": "A_Mampostería",
+      "x": 3913.97,
+      "y": 358.32,
+      "rot": 270.0
+    },
+    {
+      "name": "*U14",
+      "layer": "A_Mampostería",
+      "x": 3914.76,
+      "y": 355.44,
+      "rot": 90.0
+    },
+    {
+      "name": "*U94",
+      "layer": "A_Mampostería",
+      "x": 3914.61,
+      "y": 354.76,
+      "rot": 180.0
+    },
+    {
+      "name": "*U16",
+      "layer": "A_Mampostería",
+      "x": 3914.83,
+      "y": 353.02,
+      "rot": 90.0
+    },
+    {
+      "name": "*U18",
+      "layer": "A_Mampostería",
+      "x": 3913.01,
+      "y": 353.02,
+      "rot": 90.0
+    },
+    {
+      "name": "*U17",
+      "layer": "A_Mampostería",
+      "x": 3916.1,
+      "y": 353.02,
+      "rot": 90.0
+    },
+    {
+      "name": "*U97",
+      "layer": "A_Mampostería",
+      "x": 3916.78,
+      "y": 354.76,
+      "rot": 0.0
+    },
+    {
+      "name": "*U95",
+      "layer": "A_Mampostería",
+      "x": 3918.78,
+      "y": 355.51,
+      "rot": 90.0
+    },
+    {
+      "name": "*U20",
+      "layer": "A_Mampostería",
+      "x": 3919.37,
+      "y": 357.44,
+      "rot": 0.0
+    },
+    {
+      "name": "*U21",
+      "layer": "A_Mampostería",
+      "x": 3919.38,
+      "y": 355.81,
+      "rot": 180.0
+    },
+    {
+      "name": "*U22",
+      "layer": "A_Mampostería",
+      "x": 3919.56,
+      "y": 355.54,
+      "rot": 180.0
+    },
+    {
+      "name": "*U23",
+      "layer": "A_Mampostería",
+      "x": 3912.26,
+      "y": 353.21,
+      "rot": 90.0
+    },
+    {
+      "name": "*U24",
+      "layer": "A_Mampostería",
+      "x": 3911.08,
+      "y": 351.66,
+      "rot": 90.0
+    },
+    {
+      "name": "*U25",
+      "layer": "A_Mampostería",
+      "x": 3908.36,
+      "y": 357.87,
+      "rot": 180.0
+    },
+    {
+      "name": "*U29",
+      "layer": "A_Mampostería",
+      "x": 3908.37,
+      "y": 356.66,
+      "rot": 180.0
+    },
+    {
+      "name": "*U28",
+      "layer": "A_Mampostería",
+      "x": 3908.36,
+      "y": 353.42,
+      "rot": 180.0
+    },
+    {
+      "name": "*U27",
+      "layer": "A_Mampostería",
+      "x": 3908.36,
+      "y": 352.77,
+      "rot": 180.0
+    },
+    {
+      "name": "*U26",
+      "layer": "A_Mampostería",
+      "x": 3908.36,
+      "y": 351.75,
+      "rot": 180.0
+    },
+    {
+      "name": "*U31",
+      "layer": "A_Mampostería",
+      "x": 3908.36,
+      "y": 349.17,
+      "rot": 180.0
+    },
+    {
+      "name": "*U32",
+      "layer": "A_Mampostería",
+      "x": 3908.36,
+      "y": 348.25,
+      "rot": 180.0
+    },
+    {
+      "name": "*U101",
+      "layer": "A_Mampostería",
+      "x": 3912.36,
+      "y": 356.66,
+      "rot": 90.0
+    },
+    {
+      "name": "*U33",
+      "layer": "A_Mampostería",
+      "x": 3912.54,
+      "y": 348.33,
+      "rot": 90.0
+    },
+    {
+      "name": "*U34",
+      "layer": "A_Mampostería",
+      "x": 3913.45,
+      "y": 349.18,
+      "rot": 0.0
+    },
+    {
+      "name": "*U35",
+      "layer": "A_Mampostería",
+      "x": 3912.77,
+      "y": 350.51,
+      "rot": 90.0
+    },
+    {
+      "name": "*U37",
+      "layer": "A_Mampostería",
+      "x": 3912.77,
+      "y": 351.66,
+      "rot": 90.0
+    },
+    {
+      "name": "*U38",
+      "layer": "A_Mampostería",
+      "x": 3913.45,
+      "y": 352.1,
+      "rot": 0.0
+    },
+    {
+      "name": "*U39",
+      "layer": "A_Mampostería",
+      "x": 3912.64,
+      "y": 352.26,
+      "rot": 0.0
+    },
+    {
+      "name": "*U40",
+      "layer": "A_Mampostería",
+      "x": 3914.78,
+      "y": 350.45,
+      "rot": 90.0
+    },
+    {
+      "name": "*U41",
+      "layer": "A_Mampostería",
+      "x": 3918.81,
+      "y": 350.45,
+      "rot": 90.0
+    },
+    {
+      "name": "*U43",
+      "layer": "A_Mampostería",
+      "x": 3919.36,
+      "y": 348.87,
+      "rot": 0.0
+    },
+    {
+      "name": "*U44",
+      "layer": "A_Mampostería",
+      "x": 3922.2,
+      "y": 350.33,
+      "rot": 180.0
+    },
+    {
+      "name": "*U45",
+      "layer": "A_Mampostería",
+      "x": 3922.2,
+      "y": 348.25,
+      "rot": 180.0
+    },
+    {
+      "name": "*U47",
+      "layer": "A_Mampostería",
+      "x": 3918.64,
+      "y": 349.24,
+      "rot": 90.0
+    },
+    {
+      "name": "*U46",
+      "layer": "A_Mampostería",
+      "x": 3918.64,
+      "y": 348.35,
+      "rot": 90.0
+    },
+    {
+      "name": "*U108",
+      "layer": "A_Mampostería",
+      "x": 3913.1,
+      "y": 350.45,
+      "rot": 90.0
+    },
+    {
+      "name": "*U49",
+      "layer": "A-CARPINTERIAS",
+      "x": 3918.79,
+      "y": 344.31,
+      "rot": 270.0
+    },
+    {
+      "name": "*U50",
+      "layer": "A_Mampostería",
+      "x": 3920.2,
+      "y": 344.16,
+      "rot": 270.0
+    },
+    {
+      "name": "*U53",
+      "layer": "A_Mampostería",
+      "x": 3920.31,
+      "y": 343.58,
+      "rot": 90.0
+    },
+    {
+      "name": "*U55",
+      "layer": "A_Mampostería",
+      "x": 3921.32,
+      "y": 351.06,
+      "rot": 0.0
+    },
+    {
+      "name": "*U55",
+      "layer": "A_Mampostería",
+      "x": 3921.32,
+      "y": 350.95,
+      "rot": 180.0
+    },
+    {
+      "name": "*U44",
+      "layer": "A_Mampostería",
+      "x": 3922.02,
+      "y": 350.33,
+      "rot": 180.0
+    },
+    {
+      "name": "*U45",
+      "layer": "A_Mampostería",
+      "x": 3922.02,
+      "y": 348.25,
+      "rot": 180.0
+    },
+    {
+      "name": "*U80",
+      "layer": "A_Mampostería",
+      "x": 3907.43,
+      "y": 358.32,
+      "rot": 270.0
+    },
+    {
+      "name": "*U80",
+      "layer": "A_Mampostería",
+      "x": 3907.43,
+      "y": 358.25,
+      "rot": 270.0
+    },
+    {
+      "name": "*U84",
+      "layer": "A_Mampostería",
+      "x": 3912.94,
+      "y": 357.26,
+      "rot": 0.0
+    },
+    {
+      "name": "*U88",
+      "layer": "A_Mampostería",
+      "x": 3912.96,
+      "y": 358.14,
+      "rot": 0.0
+    },
+    {
+      "name": "*U85",
+      "layer": "A_Mampostería",
+      "x": 3911.09,
+      "y": 357.26,
+      "rot": 0.0
+    },
+    {
+      "name": "*U86",
+      "layer": "A_Mampostería",
+      "x": 3911.09,
+      "y": 358.13,
+      "rot": 0.0
+    },
+    {
+      "name": "canilla libby",
+      "layer": "A_Sanitarios",
+      "x": 3911.4,
+      "y": 357.22,
+      "rot": 270.0
+    },
+    {
+      "name": "canilla libby",
+      "layer": "A_Sanitarios",
+      "x": 3912.13,
+      "y": 357.2,
+      "rot": 270.0
+    },
+    {
+      "name": "*U44",
+      "layer": "A_Mampostería",
+      "x": 3922.02,
+      "y": 350.33,
+      "rot": 180.0
+    },
+    {
+      "name": "*U45",
+      "layer": "A_Mampostería",
+      "x": 3922.02,
+      "y": 348.25,
+      "rot": 180.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL VENTILACION",
+      "x": 3922.0,
+      "y": 348.68,
+      "rot": 90.0
+    },
+    {
+      "name": "*U44",
+      "layer": "A_Mampostería",
+      "x": 3922.2,
+      "y": 350.33,
+      "rot": 180.0
+    },
+    {
+      "name": "*U45",
+      "layer": "A_Mampostería",
+      "x": 3922.2,
+      "y": 348.25,
+      "rot": 180.0
+    },
+    {
+      "name": "*U96",
+      "layer": "A_Mampostería",
+      "x": 3916.78,
+      "y": 356.0,
+      "rot": 0.0
+    },
+    {
+      "name": "*U99",
+      "layer": "A_Mampostería",
+      "x": 3922.17,
+      "y": 354.16,
+      "rot": 90.0
+    },
+    {
+      "name": "*U115",
+      "layer": "A-CARPINTERIAS",
+      "x": 3908.68,
+      "y": 344.29,
+      "rot": 270.0
+    },
+    {
+      "name": "*U8",
+      "layer": "A-CARPINTERIAS",
+      "x": 3913.57,
+      "y": 344.33,
+      "rot": 270.0
+    },
+    {
+      "name": "*U49",
+      "layer": "A-CARPINTERIAS",
+      "x": 3918.79,
+      "y": 344.31,
+      "rot": 270.0
+    },
+    {
+      "name": "*U51",
+      "layer": "A_Mampostería",
+      "x": 3917.66,
+      "y": 344.16,
+      "rot": 270.0
+    },
+    {
+      "name": "*U113",
+      "layer": "A_Mampostería",
+      "x": 3908.73,
+      "y": 344.16,
+      "rot": 90.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL PLUVIAL",
+      "x": 3918.56,
+      "y": 343.91,
+      "rot": 180.0
+    },
+    {
+      "name": "CAÑO 1_25",
+      "layer": "INSTAL PLUVIAL",
+      "x": 3908.65,
+      "y": 343.91,
+      "rot": 180.0
+    }
+  ]
+}

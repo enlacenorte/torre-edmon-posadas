@@ -1,0 +1,2180 @@
+{
+ "dims": [
+  {
+   "m": 29.305,
+   "x": 3912.66,
+   "y": 359.46,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.802,
+   "x": 3942.08,
+   "y": 351.99,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.684,
+   "x": 3920.57,
+   "y": 342.66,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.683,
+   "x": 3923.65,
+   "y": 342.66,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.039,
+   "x": 3912.65,
+   "y": 357.4,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.039,
+   "x": 3909.15,
+   "y": 352.37,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 3.254,
+   "x": 3915.08,
+   "y": 352.37,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.03,
+   "x": 3919.61,
+   "y": 351.0,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.989,
+   "x": 3919.67,
+   "y": 349.4,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 2.093,
+   "x": 3920.36,
+   "y": 345.84,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.691,
+   "x": 3918.96,
+   "y": 345.83,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 10.142,
+   "x": 3913.46,
+   "y": 347.57,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.6,
+   "x": 3921.7,
+   "y": 346.78,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.03,
+   "x": 3927.49,
+   "y": 351.0,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.411,
+   "x": 3921.9,
+   "y": 354.77,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.003,
+   "x": 3921.65,
+   "y": 354.19,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 1.835,
+   "x": 3922.67,
+   "y": 352.04,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 1.344,
+   "x": 3926.53,
+   "y": 352.43,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.989,
+   "x": 3928.37,
+   "y": 353.83,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 2.636,
+   "x": 3920.68,
+   "y": 348.84,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 1.201,
+   "x": 3924.61,
+   "y": 353.54,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.06,
+   "x": 3924.27,
+   "y": 352.85,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 4.087,
+   "x": 3917.35,
+   "y": 356.84,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.021,
+   "x": 3916.48,
+   "y": 355.04,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.082,
+   "x": 3918.66,
+   "y": 356.82,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 0.345,
+   "x": 3918.95,
+   "y": 354.78,
+   "layer": "DIM",
+   "unidad": "A"
+  },
+  {
+   "m": 1.0,
+   "x": 3908.89,
+   "y": 357.98,
+   "layer": "--03",
+   "unidad": "A"
+  },
+  {
+   "m": 1.5,
+   "x": 3910.18,
+   "y": 358.6,
+   "layer": "--03",
+   "unidad": "A"
+  },
+  {
+   "m": 2.018,
+   "x": 3920.75,
+   "y": 355.02,
+   "layer": "--03",
+   "unidad": "A"
+  },
+  {
+   "m": 0.041,
+   "x": 3931.35,
+   "y": 357.4,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.039,
+   "x": 3934.84,
+   "y": 352.37,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.088,
+   "x": 3931.81,
+   "y": 349.95,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 1.104,
+   "x": 3924.33,
+   "y": 349.4,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 2.09,
+   "x": 3923.86,
+   "y": 345.84,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.682,
+   "x": 3925.25,
+   "y": 346.78,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 10.128,
+   "x": 3930.75,
+   "y": 347.57,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.599,
+   "x": 3922.51,
+   "y": 346.78,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 2.632,
+   "x": 3923.53,
+   "y": 348.84,
+   "layer": "DIM",
+   "unidad": "B/común"
+  },
+  {
+   "m": 0.999,
+   "x": 3935.32,
+   "y": 357.98,
+   "layer": "--03",
+   "unidad": "B/común"
+  },
+  {
+   "m": 1.5,
+   "x": 3934.04,
+   "y": 358.6,
+   "layer": "--03",
+   "unidad": "B/común"
+  },
+  {
+   "m": 1.263,
+   "x": 3919.5,
+   "y": 344.49,
+   "layer": "--03",
+   "unidad": "A"
+  },
+  {
+   "m": 0.113,
+   "x": 3912.42,
+   "y": 346.17,
+   "layer": "Cotas",
+   "unidad": "A"
+  },
+  {
+   "m": 0.086,
+   "x": 3912.15,
+   "y": 349.96,
+   "layer": "Cotas",
+   "unidad": "A"
+  },
+  {
+   "m": 4.113,
+   "x": 3910.65,
+   "y": 349.93,
+   "layer": "Cotas",
+   "unidad": "A"
+  },
+  {
+   "m": 0.255,
+   "x": 3911.6,
+   "y": 354.9,
+   "layer": "Cotas",
+   "unidad": "A"
+  },
+  {
+   "m": 4.007,
+   "x": 3910.39,
+   "y": 355.49,
+   "layer": "Cotas",
+   "unidad": "A"
+  },
+  {
+   "m": 1.649,
+   "x": 3913.78,
+   "y": 355.45,
+   "layer": "Cotas",
+   "unidad": "A"
+  },
+  {
+   "m": 0.568,
+   "x": 3912.82,
+   "y": 355.02,
+   "layer": "Cotas",
+   "unidad": "A"
+  },
+  {
+   "m": 0.076,
+   "x": 3912.42,
+   "y": 342.59,
+   "layer": "Cotas",
+   "unidad": "A"
+  }
+ ],
+ "polys": [
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.84,
+   "cx": 3918.17,
+   "cy": 343.12,
+   "w": 0.39,
+   "h": 2.16,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.16,
+   "cx": 3917.75,
+   "cy": 342.48,
+   "w": 0.4,
+   "h": 0.4,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.16,
+   "cx": 3917.73,
+   "cy": 343.11,
+   "w": 0.4,
+   "h": 0.4,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.65,
+   "cx": 3926.09,
+   "cy": 342.87,
+   "w": 0.29,
+   "h": 2.21,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.16,
+   "cx": 3926.46,
+   "cy": 342.26,
+   "w": 0.4,
+   "h": 0.4,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.16,
+   "cx": 3926.49,
+   "cy": 342.88,
+   "w": 0.4,
+   "h": 0.4,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.88,
+   "cx": 3910.55,
+   "cy": 353.43,
+   "w": 2.11,
+   "h": 0.42,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 6.56,
+   "cx": 3910.84,
+   "cy": 346.21,
+   "w": 2.63,
+   "h": 2.49,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 6.56,
+   "cx": 3910.83,
+   "cy": 346.21,
+   "w": 2.63,
+   "h": 2.49,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 1.0,
+   "cx": 3910.7,
+   "cy": 346.19,
+   "w": 1.0,
+   "h": 1.0,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.84,
+   "cx": 3918.81,
+   "cy": 346.56,
+   "w": 0.39,
+   "h": 2.15,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.67,
+   "cx": 3924.51,
+   "cy": 354.84,
+   "w": 1.1,
+   "h": 0.61,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.67,
+   "cx": 3920.17,
+   "cy": 354.49,
+   "w": 1.1,
+   "h": 0.61,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Sanitarios",
+   "area": 0.09,
+   "cx": 3918.06,
+   "cy": 350.17,
+   "w": 0.43,
+   "h": 0.21,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.12,
+   "cx": 3910.89,
+   "cy": 348.12,
+   "w": 1.9,
+   "h": 0.06,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.73,
+   "cx": 3913.03,
+   "cy": 346.14,
+   "w": 0.38,
+   "h": 1.91,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.0,
+   "cx": 3922.22,
+   "cy": 355.21,
+   "w": 0.05,
+   "h": 0.05,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.0,
+   "cx": 3923.53,
+   "cy": 355.21,
+   "w": 0.05,
+   "h": 0.05,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "--03",
+   "area": 0.31,
+   "cx": 3922.7,
+   "cy": 355.42,
+   "w": 5.9,
+   "h": 0.05,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.27,
+   "cx": 3921.25,
+   "cy": 354.42,
+   "w": 0.9,
+   "h": 0.3,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.27,
+   "cx": 3920.16,
+   "cy": 354.42,
+   "w": 0.9,
+   "h": 0.3,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.27,
+   "cx": 3923.54,
+   "cy": 354.42,
+   "w": 0.9,
+   "h": 0.3,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.27,
+   "cx": 3924.6,
+   "cy": 354.42,
+   "w": 0.9,
+   "h": 0.3,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.13,
+   "cx": 3911.55,
+   "cy": 356.42,
+   "w": 0.53,
+   "h": 0.25,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.12,
+   "cx": 3910.35,
+   "cy": 351.48,
+   "w": 1.9,
+   "h": 0.06,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.03,
+   "cx": 3910.21,
+   "cy": 351.53,
+   "w": 0.9,
+   "h": 0.03,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Sanitarios",
+   "area": 0.45,
+   "cx": 3926.11,
+   "cy": 354.29,
+   "w": 0.5,
+   "h": 0.89,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "--03",
+   "area": 0.01,
+   "cx": 3918.71,
+   "cy": 354.66,
+   "w": 0.03,
+   "h": 0.44,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.03,
+   "cx": 3911.54,
+   "cy": 356.53,
+   "w": 0.9,
+   "h": 0.03,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.3,
+   "cx": 3913.62,
+   "cy": 349.41,
+   "w": 0.23,
+   "h": 1.33,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Mampostería",
+   "area": 0.02,
+   "cx": 3920.67,
+   "cy": 343.75,
+   "w": 0.41,
+   "h": 0.04,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Mampostería",
+   "area": 0.02,
+   "cx": 3920.45,
+   "cy": 343.78,
+   "w": 0.04,
+   "h": 0.41,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "0.2",
+   "area": 0.09,
+   "cx": 3920.31,
+   "cy": 343.78,
+   "w": 0.23,
+   "h": 0.41,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Sanitarios",
+   "area": 0.17,
+   "cx": 3921.73,
+   "cy": 348.84,
+   "w": 0.39,
+   "h": 0.43,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Sanitarios",
+   "area": 0.23,
+   "cx": 3921.72,
+   "cy": 349.41,
+   "w": 0.56,
+   "h": 0.41,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "area": 13.37,
+   "cx": 3917.13,
+   "cy": 351.71,
+   "w": 7.75,
+   "h": 2.65,
+   "n": 6,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 57.58,
+   "cx": 3915.61,
+   "cy": 346.42,
+   "w": 13.41,
+   "h": 6.15,
+   "n": 24,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 12.75,
+   "cx": 3911.16,
+   "cy": 346.11,
+   "w": 4.58,
+   "h": 2.78,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 9.85,
+   "cx": 3916.27,
+   "cy": 346.11,
+   "w": 3.54,
+   "h": 2.78,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 4.77,
+   "cx": 3920.44,
+   "cy": 346.11,
+   "w": 1.71,
+   "h": 2.78,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 13.37,
+   "cx": 3917.13,
+   "cy": 351.71,
+   "w": 7.75,
+   "h": 2.65,
+   "n": 6,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 15.19,
+   "cx": 3911.36,
+   "cy": 349.68,
+   "w": 4.97,
+   "h": 3.22,
+   "n": 13,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 5.7,
+   "cx": 3910.19,
+   "cy": 352.73,
+   "w": 4.17,
+   "h": 1.4,
+   "n": 11,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 22.63,
+   "cx": 3912.23,
+   "cy": 356.01,
+   "w": 6.17,
+   "h": 4.89,
+   "n": 17,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 13.23,
+   "cx": 3917.65,
+   "cy": 356.22,
+   "w": 3.96,
+   "h": 4.89,
+   "n": 8,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 3.13,
+   "cx": 3918.09,
+   "cy": 354.63,
+   "w": 2.67,
+   "h": 1.24,
+   "n": 7,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 5.1,
+   "cx": 3920.61,
+   "cy": 349.15,
+   "w": 2.63,
+   "h": 1.95,
+   "n": 5,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 1.76,
+   "cx": 3918.26,
+   "cy": 349.69,
+   "w": 1.6,
+   "h": 1.1,
+   "n": 5,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 47.93,
+   "cx": 3914.97,
+   "cy": 346.38,
+   "w": 10.49,
+   "h": 6.25,
+   "n": 25,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 1.86,
+   "cx": 3918.43,
+   "cy": 349.58,
+   "w": 1.6,
+   "h": 1.2,
+   "n": 6,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 15.52,
+   "cx": 3920.54,
+   "cy": 347.3,
+   "w": 3.14,
+   "h": 6.21,
+   "n": 14,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 13.86,
+   "cx": 3916.01,
+   "cy": 351.83,
+   "w": 7.85,
+   "h": 2.92,
+   "n": 28,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 7.57,
+   "cx": 3922.67,
+   "cy": 351.85,
+   "w": 2.53,
+   "h": 3.68,
+   "n": 22,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 13.27,
+   "cx": 3917.55,
+   "cy": 356.15,
+   "w": 3.98,
+   "h": 4.88,
+   "n": 9,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 22.29,
+   "cx": 3912.1,
+   "cy": 356.18,
+   "w": 6.02,
+   "h": 4.88,
+   "n": 13,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 14.52,
+   "cx": 3911.4,
+   "cy": 350.43,
+   "w": 4.98,
+   "h": 3.31,
+   "n": 14,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 7.12,
+   "cx": 3922.7,
+   "cy": 354.78,
+   "w": 5.89,
+   "h": 1.21,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "--03",
+   "area": 0.06,
+   "cx": 3911.19,
+   "cy": 352.73,
+   "w": 0.18,
+   "h": 0.33,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "0.3",
+   "area": 0.16,
+   "cx": 3913.68,
+   "cy": 358.18,
+   "w": 0.59,
+   "h": 0.28,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "0.3",
+   "area": 0.02,
+   "cx": 3908.23,
+   "cy": 357.96,
+   "w": 0.09,
+   "h": 0.17,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "0.3",
+   "area": 0.02,
+   "cx": 3908.34,
+   "cy": 357.96,
+   "w": 0.09,
+   "h": 0.17,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 1.77,
+   "cx": 3918.42,
+   "cy": 349.8,
+   "w": 1.6,
+   "h": 1.1,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 6.34,
+   "cx": 3911.51,
+   "cy": 357.48,
+   "w": 4.49,
+   "h": 1.44,
+   "n": 12,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.02,
+   "cx": 3912.45,
+   "cy": 354.9,
+   "w": 0.02,
+   "h": 1.09,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.02,
+   "cx": 3912.42,
+   "cy": 354.27,
+   "w": 0.02,
+   "h": 1.15,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 5.71,
+   "cx": 3909.95,
+   "cy": 352.71,
+   "w": 4.17,
+   "h": 1.4,
+   "n": 11,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 3.32,
+   "cx": 3917.93,
+   "cy": 354.62,
+   "w": 2.82,
+   "h": 1.26,
+   "n": 8,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 8.59,
+   "cx": 3910.5,
+   "cy": 355.0,
+   "w": 3.27,
+   "h": 2.63,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.88,
+   "cx": 3933.67,
+   "cy": 353.43,
+   "w": 2.11,
+   "h": 0.42,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 6.56,
+   "cx": 3933.38,
+   "cy": 346.21,
+   "w": 2.63,
+   "h": 2.49,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 6.56,
+   "cx": 3933.38,
+   "cy": 346.21,
+   "w": 2.63,
+   "h": 2.49,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 1.0,
+   "cx": 3933.51,
+   "cy": 346.19,
+   "w": 1.0,
+   "h": 1.0,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.73,
+   "cx": 3925.4,
+   "cy": 346.41,
+   "w": 0.39,
+   "h": 1.87,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Sanitarios",
+   "area": 0.09,
+   "cx": 3926.16,
+   "cy": 350.17,
+   "w": 0.43,
+   "h": 0.21,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.12,
+   "cx": 3933.33,
+   "cy": 348.12,
+   "w": 1.9,
+   "h": 0.06,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.73,
+   "cx": 3931.18,
+   "cy": 346.14,
+   "w": 0.38,
+   "h": 1.91,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.13,
+   "cx": 3932.66,
+   "cy": 356.42,
+   "w": 0.53,
+   "h": 0.25,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.12,
+   "cx": 3933.86,
+   "cy": 351.48,
+   "w": 1.9,
+   "h": 0.06,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.03,
+   "cx": 3934.0,
+   "cy": 351.53,
+   "w": 0.9,
+   "h": 0.03,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.3,
+   "cx": 3935.84,
+   "cy": 344.02,
+   "w": 0.37,
+   "h": 0.81,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.03,
+   "cx": 3932.67,
+   "cy": 356.53,
+   "w": 0.9,
+   "h": 0.03,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.3,
+   "cx": 3930.6,
+   "cy": 349.41,
+   "w": 0.23,
+   "h": 1.33,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Mampostería",
+   "area": 0.02,
+   "cx": 3923.54,
+   "cy": 343.75,
+   "w": 0.41,
+   "h": 0.04,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Mampostería",
+   "area": 0.02,
+   "cx": 3923.77,
+   "cy": 343.78,
+   "w": 0.04,
+   "h": 0.41,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "0.2",
+   "area": 0.09,
+   "cx": 3923.9,
+   "cy": 343.78,
+   "w": 0.23,
+   "h": 0.41,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Sanitarios",
+   "area": 0.17,
+   "cx": 3922.48,
+   "cy": 348.84,
+   "w": 0.39,
+   "h": 0.43,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Sanitarios",
+   "area": 0.23,
+   "cx": 3922.49,
+   "cy": 349.41,
+   "w": 0.56,
+   "h": 0.41,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 57.93,
+   "cx": 3928.61,
+   "cy": 346.43,
+   "w": 13.5,
+   "h": 6.06,
+   "n": 24,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 12.71,
+   "cx": 3933.05,
+   "cy": 346.11,
+   "w": 4.56,
+   "h": 2.78,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 9.85,
+   "cx": 3927.94,
+   "cy": 346.11,
+   "w": 3.54,
+   "h": 2.78,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 4.77,
+   "cx": 3923.78,
+   "cy": 346.11,
+   "w": 1.71,
+   "h": 2.78,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 15.28,
+   "cx": 3932.84,
+   "cy": 349.68,
+   "w": 4.8,
+   "h": 3.22,
+   "n": 13,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 5.7,
+   "cx": 3934.03,
+   "cy": 352.73,
+   "w": 4.17,
+   "h": 1.4,
+   "n": 11,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 23.65,
+   "cx": 3931.81,
+   "cy": 355.65,
+   "w": 6.17,
+   "h": 5.53,
+   "n": 19,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 5.1,
+   "cx": 3923.61,
+   "cy": 349.15,
+   "w": 2.63,
+   "h": 1.95,
+   "n": 5,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 1.76,
+   "cx": 3925.96,
+   "cy": 349.69,
+   "w": 1.6,
+   "h": 1.1,
+   "n": 5,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 47.93,
+   "cx": 3929.25,
+   "cy": 346.38,
+   "w": 10.49,
+   "h": 6.25,
+   "n": 25,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 1.86,
+   "cx": 3925.79,
+   "cy": 349.58,
+   "w": 1.6,
+   "h": 1.2,
+   "n": 6,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 15.14,
+   "cx": 3923.81,
+   "cy": 347.3,
+   "w": 3.14,
+   "h": 6.21,
+   "n": 14,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 23.01,
+   "cx": 3931.53,
+   "cy": 355.7,
+   "w": 6.02,
+   "h": 5.51,
+   "n": 15,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 14.52,
+   "cx": 3932.82,
+   "cy": 350.43,
+   "w": 4.98,
+   "h": 3.31,
+   "n": 14,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "--03",
+   "area": 0.06,
+   "cx": 3933.03,
+   "cy": 352.73,
+   "w": 0.18,
+   "h": 0.33,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "0.3",
+   "area": 0.02,
+   "cx": 3935.99,
+   "cy": 357.96,
+   "w": 0.09,
+   "h": 0.17,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "0.3",
+   "area": 0.02,
+   "cx": 3935.88,
+   "cy": 357.96,
+   "w": 0.09,
+   "h": 0.17,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 1.77,
+   "cx": 3925.8,
+   "cy": 349.8,
+   "w": 1.6,
+   "h": 1.1,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 6.34,
+   "cx": 3932.7,
+   "cy": 357.48,
+   "w": 4.49,
+   "h": 1.44,
+   "n": 12,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.02,
+   "cx": 3931.76,
+   "cy": 354.9,
+   "w": 0.02,
+   "h": 1.09,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Equipamiento",
+   "area": 0.02,
+   "cx": 3931.8,
+   "cy": 354.27,
+   "w": 0.02,
+   "h": 1.15,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 5.71,
+   "cx": 3934.26,
+   "cy": 352.71,
+   "w": 4.17,
+   "h": 1.4,
+   "n": 11,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 8.59,
+   "cx": 3933.71,
+   "cy": 355.0,
+   "w": 3.27,
+   "h": 2.63,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 10.48,
+   "cx": 3928.47,
+   "cy": 351.41,
+   "w": 7.09,
+   "h": 2.19,
+   "n": 26,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 11.79,
+   "cx": 3927.66,
+   "cy": 354.65,
+   "w": 3.03,
+   "h": 5.56,
+   "n": 13,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 4.91,
+   "cx": 3926.89,
+   "cy": 353.65,
+   "w": 2.05,
+   "h": 3.17,
+   "n": 14,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 7.53,
+   "cx": 3910.55,
+   "cy": 355.16,
+   "w": 3.27,
+   "h": 2.31,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 4.84,
+   "cx": 3926.58,
+   "cy": 353.37,
+   "w": 1.93,
+   "h": 3.15,
+   "n": 9,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 11.94,
+   "cx": 3927.42,
+   "cy": 355.9,
+   "w": 3.06,
+   "h": 5.52,
+   "n": 12,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 10.2,
+   "cx": 3927.93,
+   "cy": 351.5,
+   "w": 7.0,
+   "h": 2.02,
+   "n": 7,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 7.53,
+   "cx": 3933.67,
+   "cy": 355.16,
+   "w": 3.27,
+   "h": 2.31,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 6.75,
+   "cx": 3922.47,
+   "cy": 351.85,
+   "w": 2.31,
+   "h": 3.53,
+   "n": 9,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 1.0,
+   "cx": 3911.16,
+   "cy": 347.61,
+   "w": 4.57,
+   "h": 0.22,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 0.77,
+   "cx": 3916.27,
+   "cy": 347.61,
+   "w": 3.54,
+   "h": 0.22,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 0.37,
+   "cx": 3920.43,
+   "cy": 347.61,
+   "w": 1.71,
+   "h": 0.22,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 0.37,
+   "cx": 3923.78,
+   "cy": 347.61,
+   "w": 1.71,
+   "h": 0.22,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 1.0,
+   "cx": 3933.06,
+   "cy": 347.61,
+   "w": 4.57,
+   "h": 0.22,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO APLICADO",
+   "area": 0.77,
+   "cx": 3927.95,
+   "cy": 347.61,
+   "w": 3.54,
+   "h": 0.22,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.41,
+   "cx": 3925.78,
+   "cy": 344.04,
+   "w": 1.22,
+   "h": 0.82,
+   "n": 8,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.19,
+   "cx": 3930.73,
+   "cy": 344.1,
+   "w": 0.23,
+   "h": 0.81,
+   "n": 5,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.41,
+   "cx": 3918.44,
+   "cy": 344.04,
+   "w": 1.22,
+   "h": 0.82,
+   "n": 8,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.19,
+   "cx": 3913.49,
+   "cy": 344.1,
+   "w": 0.23,
+   "h": 0.81,
+   "n": 5,
+   "unidad": "A"
+  },
+  {
+   "layer": "A_Revoques",
+   "area": 0.04,
+   "cx": 3922.66,
+   "cy": 354.1,
+   "w": 0.25,
+   "h": 0.14,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 33.82,
+   "cx": 3914.51,
+   "cy": 342.72,
+   "w": 12.45,
+   "h": 2.78,
+   "n": 26,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "area": 33.82,
+   "cx": 3929.7,
+   "cy": 342.72,
+   "w": 12.45,
+   "h": 2.78,
+   "n": 26,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "0.3",
+   "area": 0.01,
+   "cx": 3923.54,
+   "cy": 343.65,
+   "w": 0.04,
+   "h": 0.16,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "--03",
+   "area": 0.11,
+   "cx": 3925.63,
+   "cy": 343.28,
+   "w": 0.3,
+   "h": 0.37,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "0.3",
+   "area": 0.0,
+   "cx": 3925.81,
+   "cy": 343.29,
+   "w": 0.19,
+   "h": 0.02,
+   "n": 4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "--03",
+   "area": 0.11,
+   "cx": 3918.58,
+   "cy": 343.28,
+   "w": 0.3,
+   "h": 0.37,
+   "n": 4,
+   "unidad": "A"
+  },
+  {
+   "layer": "--03",
+   "area": 0.0,
+   "cx": 3918.41,
+   "cy": 343.29,
+   "w": 0.19,
+   "h": 0.02,
+   "n": 4,
+   "unidad": "A"
+  }
+ ],
+ "hatches": [
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3927.37,
+   "cy": 355.36,
+   "w": 3.06,
+   "h": 5.52,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3927.33,
+   "cy": 355.35,
+   "w": 2.99,
+   "h": 5.56,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3910.87,
+   "cy": 350.0,
+   "w": 4.98,
+   "h": 3.31,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3915.28,
+   "cy": 347.28,
+   "w": 13.41,
+   "h": 6.15,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B88",
+   "cx": 3910.46,
+   "cy": 352.37,
+   "w": 4.17,
+   "h": 1.4,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3919.81,
+   "cy": 349.36,
+   "w": 4.39,
+   "h": 1.98,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3927.25,
+   "cy": 351.48,
+   "w": 7.0,
+   "h": 2.02,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3922.48,
+   "cy": 352.31,
+   "w": 2.53,
+   "h": 3.68,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3915.08,
+   "cy": 346.11,
+   "w": 12.42,
+   "h": 2.78,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3917.34,
+   "cy": 351.79,
+   "w": 7.75,
+   "h": 2.65,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3910.46,
+   "cy": 352.37,
+   "w": 4.17,
+   "h": 1.4,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3911.62,
+   "cy": 355.68,
+   "w": 6.06,
+   "h": 4.89,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3911.62,
+   "cy": 355.68,
+   "w": 6.07,
+   "h": 4.89,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3910.64,
+   "cy": 357.39,
+   "w": 4.5,
+   "h": 1.45,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3917.37,
+   "cy": 355.68,
+   "w": 3.96,
+   "h": 4.89,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3918.12,
+   "cy": 354.79,
+   "w": 2.67,
+   "h": 1.24,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "LINE",
+   "cx": 3913.62,
+   "cy": 347.23,
+   "w": 10.49,
+   "h": 6.25,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3920.43,
+   "cy": 347.21,
+   "w": 3.14,
+   "h": 6.21,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3917.29,
+   "cy": 351.78,
+   "w": 7.85,
+   "h": 2.92,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3917.37,
+   "cy": 355.67,
+   "w": 3.98,
+   "h": 4.88,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B88",
+   "cx": 3922.7,
+   "cy": 354.78,
+   "w": 5.89,
+   "h": 1.21,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B88",
+   "cx": 3918.42,
+   "cy": 349.8,
+   "w": 1.6,
+   "h": 1.1,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3910.64,
+   "cy": 357.4,
+   "w": 4.49,
+   "h": 1.44,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B88",
+   "cx": 3918.13,
+   "cy": 354.78,
+   "w": 2.82,
+   "h": 1.26,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3933.35,
+   "cy": 350.0,
+   "w": 4.98,
+   "h": 3.31,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3928.98,
+   "cy": 347.33,
+   "w": 13.5,
+   "h": 6.06,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B88",
+   "cx": 3933.75,
+   "cy": 352.37,
+   "w": 4.17,
+   "h": 1.4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3924.41,
+   "cy": 349.36,
+   "w": 4.39,
+   "h": 1.98,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3929.13,
+   "cy": 346.11,
+   "w": 12.41,
+   "h": 2.78,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3933.75,
+   "cy": 352.37,
+   "w": 4.17,
+   "h": 1.4,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3932.65,
+   "cy": 355.36,
+   "w": 6.17,
+   "h": 5.53,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3933.58,
+   "cy": 357.39,
+   "w": 4.5,
+   "h": 1.45,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "LINE",
+   "cx": 3930.59,
+   "cy": 347.23,
+   "w": 10.49,
+   "h": 6.25,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3923.78,
+   "cy": 347.21,
+   "w": 3.14,
+   "h": 6.21,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B88",
+   "cx": 3925.8,
+   "cy": 349.8,
+   "w": 1.6,
+   "h": 1.1,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3933.58,
+   "cy": 357.4,
+   "w": 4.49,
+   "h": 1.44,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3927.29,
+   "cy": 351.48,
+   "w": 7.09,
+   "h": 2.19,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B88",
+   "cx": 3926.86,
+   "cy": 353.23,
+   "w": 2.05,
+   "h": 3.17,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3910.55,
+   "cy": 353.87,
+   "w": 3.27,
+   "h": 0.26,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3910.55,
+   "cy": 355.16,
+   "w": 3.27,
+   "h": 2.31,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3926.78,
+   "cy": 353.23,
+   "w": 1.93,
+   "h": 3.15,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3932.59,
+   "cy": 355.36,
+   "w": 6.07,
+   "h": 5.52,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3933.67,
+   "cy": 353.87,
+   "w": 3.27,
+   "h": 0.26,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3933.67,
+   "cy": 355.16,
+   "w": 3.27,
+   "h": 2.31,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3933.2,
+   "cy": 350.64,
+   "w": 4.92,
+   "h": 4.57,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3922.48,
+   "cy": 352.24,
+   "w": 2.31,
+   "h": 3.53,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "CROSS",
+   "cx": 3911.03,
+   "cy": 350.64,
+   "w": 4.88,
+   "h": 4.57,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3914.03,
+   "cy": 342.59,
+   "w": 12.45,
+   "h": 2.78,
+   "unidad": "A"
+  },
+  {
+   "layer": "C-CIELORRASO SUSP YESO",
+   "pattern": "NET3",
+   "cx": 3930.19,
+   "cy": 342.59,
+   "w": 12.45,
+   "h": 2.78,
+   "unidad": "B/común"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3914.03,
+   "cy": 342.59,
+   "w": 12.45,
+   "h": 2.78,
+   "unidad": "A"
+  },
+  {
+   "layer": "c-PISOS",
+   "pattern": "AR-B816",
+   "cx": 3930.19,
+   "cy": 342.59,
+   "w": 12.45,
+   "h": 2.78,
+   "unidad": "B/común"
+  }
+ ]
+}

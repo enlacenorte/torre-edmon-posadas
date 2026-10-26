@@ -1,0 +1,858 @@
+{
+  "viewports": {
+    "CORTE": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.62,
+          0.01
+        ],
+        "view_height": 0.16,
+        "paper_w_h": [
+          0.3,
+          0.16
+        ],
+        "model_center_approx": [
+          -1.62,
+          0.01
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          -1078.15,
+          1873.14
+        ],
+        "view_height": 52.06,
+        "paper_w_h": [
+          0.4,
+          0.25
+        ],
+        "model_center_approx": [
+          1389.92,
+          948.15
+        ]
+      }
+    ],
+    "ENTREPISO": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.6,
+          -0.01
+        ],
+        "view_height": 0.22,
+        "paper_w_h": [
+          0.47,
+          0.22
+        ],
+        "model_center_approx": [
+          -1.6,
+          -0.01
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1449.06,
+          1177.46
+        ],
+        "view_height": 41.55,
+        "paper_w_h": [
+          0.4,
+          0.28
+        ],
+        "model_center_approx": [
+          3917.13,
+          252.47
+        ]
+      }
+    ],
+    "PLANTA BAJA": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.71,
+          0.23
+        ],
+        "view_height": 0.92,
+        "paper_w_h": [
+          1.99,
+          0.92
+        ],
+        "model_center_approx": [
+          -1.71,
+          0.23
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1449.06,
+          1125.15
+        ],
+        "view_height": 41.55,
+        "paper_w_h": [
+          0.4,
+          0.28
+        ],
+        "model_center_approx": [
+          3917.13,
+          200.16
+        ]
+      }
+    ],
+    "PLANTA TIPO": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.53,
+          0.02
+        ],
+        "view_height": 0.82,
+        "paper_w_h": [
+          1.86,
+          0.82
+        ],
+        "model_center_approx": [
+          -1.53,
+          0.02
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1451.88,
+          1273.61
+        ],
+        "view_height": 27.7,
+        "paper_w_h": [
+          0.4,
+          0.28
+        ],
+        "model_center_approx": [
+          3919.95,
+          348.62
+        ]
+      }
+    ],
+    "PRIMER PISO": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.59,
+          0.03
+        ],
+        "view_height": 0.11,
+        "paper_w_h": [
+          0.26,
+          0.11
+        ],
+        "model_center_approx": [
+          -1.59,
+          0.03
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1451.44,
+          1223.61
+        ],
+        "view_height": 41.55,
+        "paper_w_h": [
+          0.4,
+          0.28
+        ],
+        "model_center_approx": [
+          3919.51,
+          298.62
+        ]
+      }
+    ],
+    "SUBSUELO": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.47,
+          -0.5
+        ],
+        "view_height": 2.31,
+        "paper_w_h": [
+          5.22,
+          2.31
+        ],
+        "model_center_approx": [
+          -1.47,
+          -0.5
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1449.06,
+          1054.07
+        ],
+        "view_height": 41.55,
+        "paper_w_h": [
+          0.4,
+          0.28
+        ],
+        "model_center_approx": [
+          3917.13,
+          129.09
+        ]
+      }
+    ],
+    "TECHOS": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.62,
+          -0.02
+        ],
+        "view_height": 0.32,
+        "paper_w_h": [
+          0.74,
+          0.32
+        ],
+        "model_center_approx": [
+          -1.62,
+          -0.02
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1450.47,
+          1373.99
+        ],
+        "view_height": 41.55,
+        "paper_w_h": [
+          0.4,
+          0.28
+        ],
+        "model_center_approx": [
+          3918.54,
+          449.0
+        ]
+      }
+    ],
+    "TERRAZA": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.73,
+          0.04
+        ],
+        "view_height": 0.53,
+        "paper_w_h": [
+          1.2,
+          0.53
+        ],
+        "model_center_approx": [
+          -1.73,
+          0.04
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1452.76,
+          1325.03
+        ],
+        "view_height": 27.7,
+        "paper_w_h": [
+          0.4,
+          0.28
+        ],
+        "model_center_approx": [
+          3920.83,
+          400.04
+        ]
+      }
+    ],
+    "VISTAS": [
+      {
+        "id": 0,
+        "target": [
+          0.0,
+          0.0
+        ],
+        "center": [
+          -1.83,
+          -0.0
+        ],
+        "view_height": 1.05,
+        "paper_w_h": [
+          2.02,
+          1.05
+        ],
+        "model_center_approx": [
+          -1.83,
+          -0.0
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1663.3,
+          1077.24
+        ],
+        "view_height": 60.36,
+        "paper_w_h": [
+          0.23,
+          0.28
+        ],
+        "model_center_approx": [
+          4131.37,
+          152.25
+        ]
+      },
+      {
+        "id": 0,
+        "target": [
+          2468.07,
+          -924.99
+        ],
+        "center": [
+          1757.79,
+          1075.18
+        ],
+        "view_height": 60.36,
+        "paper_w_h": [
+          0.17,
+          0.28
+        ],
+        "model_center_approx": [
+          4225.86,
+          150.19
+        ]
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "grid": [
+        7800,
+        700
+      ],
+      "count": 719,
+      "bbox": [
+        7810.2,
+        7872.2,
+        657.1,
+        702.1
+      ],
+      "sample_texts": [
+        "B",
+        "D",
+        "C",
+        "A",
+        "E",
+        "F",
+        "\\pxqc; Árbol Patrimonial",
+        "HE",
+        "COMEDOR",
+        "ESTAR",
+        "COCINA",
+        "DORMITORIO",
+        "BAÑO",
+        "DORMITORIO\\PEN SUITE",
+        "BALCÓN TECNICO",
+        "PALIER",
+        "TOILET",
+        "LAVADERO",
+        "PARRILLA",
+        "int"
+      ]
+    },
+    {
+      "grid": [
+        3900,
+        400
+      ],
+      "count": 452,
+      "bbox": [
+        3898.0,
+        3942.3,
+        337.3,
+        367.3
+      ],
+      "sample_texts": [
+        "DORMITORIO",
+        "BAÑO",
+        "DORMITORIO\\PEN SUITE",
+        "BALCÓN TECNICO",
+        "PALIER",
+        "int"
+      ]
+    },
+    {
+      "grid": [
+        3900,
+        300
+      ],
+      "count": 383,
+      "bbox": [
+        3893.3,
+        3955.0,
+        323.6,
+        368.6
+      ],
+      "sample_texts": [
+        "B",
+        "D",
+        "C",
+        "A",
+        "E",
+        "F",
+        "COMEDOR",
+        "ESTAR",
+        "COCINA",
+        "TOILET",
+        "LAVADERO",
+        "int",
+        "25x25",
+        "20x20",
+        "30x25"
+      ]
+    },
+    {
+      "grid": [
+        7900,
+        700
+      ],
+      "count": 103,
+      "bbox": [
+        7844.5,
+        7863.0,
+        670.8,
+        700.7
+      ],
+      "sample_texts": [
+        "ESTAR",
+        "DORMITORIO",
+        "DORMITORIO\\PEN SUITE",
+        "BAÑO",
+        "int"
+      ]
+    },
+    {
+      "grid": [
+        8900,
+        400
+      ],
+      "count": 66,
+      "bbox": [
+        8897.8,
+        8926.4,
+        349.9,
+        353.6
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        7800,
+        400
+      ],
+      "count": 20,
+      "bbox": [
+        7799.6,
+        7834.0,
+        375.4,
+        409.6
+      ],
+      "sample_texts": [
+        "INGRESO VEHICULAR A NIVEL -2.50"
+      ]
+    },
+    {
+      "grid": [
+        8900,
+        300
+      ],
+      "count": 15,
+      "bbox": [
+        8887.0,
+        8926.1,
+        255.5,
+        350.2
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        8800,
+        400
+      ],
+      "count": 12,
+      "bbox": [
+        8749.9,
+        8817.5,
+        351.1,
+        369.6
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        4000,
+        300
+      ],
+      "count": 11,
+      "bbox": [
+        3898.7,
+        4037.8,
+        327.7,
+        349.4
+      ],
+      "sample_texts": [
+        "PLANTA TIPO 2do AL 13avo PISO"
+      ]
+    },
+    {
+      "grid": [
+        8500,
+        300
+      ],
+      "count": 6,
+      "bbox": [
+        8451.4,
+        8471.3,
+        253.9,
+        292.8
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        8600,
+        300
+      ],
+      "count": 6,
+      "bbox": [
+        8617.5,
+        8623.4,
+        308.1,
+        311.2
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        4300,
+        -200
+      ],
+      "count": 6,
+      "bbox": [
+        4297.0,
+        4309.9,
+        -227.3,
+        -222.2
+      ],
+      "sample_texts": [
+        "Expediente:",
+        "en tramite",
+        "SSN-2.70"
+      ]
+    },
+    {
+      "grid": [
+        7800,
+        800
+      ],
+      "count": 3,
+      "bbox": [
+        7847.6,
+        7847.7,
+        813.5,
+        816.1
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        4300,
+        0
+      ],
+      "count": 3,
+      "bbox": [
+        4294.0,
+        4310.0,
+        3.4,
+        8.7
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        8800,
+        200
+      ],
+      "count": 2,
+      "bbox": [
+        8794.9,
+        8795.9,
+        240.4,
+        250.4
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        7900,
+        500
+      ],
+      "count": 2,
+      "bbox": [
+        7854.8,
+        7857.9,
+        530.6,
+        533.0
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        4400,
+        1100
+      ],
+      "count": 1,
+      "bbox": [
+        4402.7,
+        4402.9,
+        1079.9,
+        1080.3
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        0,
+        300
+      ],
+      "count": 1,
+      "bbox": [
+        0.0,
+        1.1,
+        258.2,
+        261.0
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        0,
+        200
+      ],
+      "count": 1,
+      "bbox": [
+        -0.5,
+        0.0,
+        207.2,
+        210.3
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "count": 1,
+      "bbox": [
+        -0.5,
+        0.0,
+        12.9,
+        15.9
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        4700,
+        300
+      ],
+      "count": 1,
+      "bbox": [
+        4690.5,
+        4697.7,
+        264.2,
+        264.6
+      ],
+      "sample_texts": [
+        "\\pxqc; Árbol Patrimonial"
+      ]
+    },
+    {
+      "grid": [
+        8800,
+        300
+      ],
+      "count": 1,
+      "bbox": [
+        8794.4,
+        8796.4,
+        250.4,
+        251.4
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        8100,
+        -100
+      ],
+      "count": 1,
+      "bbox": [
+        8096.0,
+        8109.9,
+        -107.5,
+        -107.0
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        7900,
+        -100
+      ],
+      "count": 1,
+      "bbox": [
+        7845.1,
+        7888.0,
+        -100.0,
+        -100.0
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        7800,
+        600
+      ],
+      "count": 1,
+      "bbox": [
+        7833.1,
+        7833.2,
+        608.4,
+        608.8
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        4800,
+        0
+      ],
+      "count": 1,
+      "bbox": [
+        4848.6,
+        4849.7,
+        -0.5,
+        0.0
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        4000,
+        400
+      ],
+      "count": 1,
+      "bbox": [
+        3989.1,
+        3990.2,
+        350.3,
+        351.0
+      ],
+      "sample_texts": []
+    },
+    {
+      "grid": [
+        7600,
+        400
+      ],
+      "count": 1,
+      "bbox": [
+        7592.2,
+        7622.7,
+        352.0,
+        352.3
+      ],
+      "sample_texts": [
+        "33,61"
+      ]
+    }
+  ]
+}

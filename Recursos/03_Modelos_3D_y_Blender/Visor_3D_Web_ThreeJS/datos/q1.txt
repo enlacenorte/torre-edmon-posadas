@@ -1,0 +1,10 @@
+[out:json][timeout:120];
+(
+  way["building"](around:700,-27.35351,-55.8940528);
+  way["highway"](around:700,-27.35351,-55.8940528);
+  way["leisure"](around:700,-27.35351,-55.8940528);
+  way["landuse"](around:700,-27.35351,-55.8940528);
+  way["natural"](around:700,-27.35351,-55.8940528);
+  way["amenity"](around:700,-27.35351,-55.8940528);
+);
+out geom;

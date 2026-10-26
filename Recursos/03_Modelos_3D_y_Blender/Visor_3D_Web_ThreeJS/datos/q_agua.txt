@@ -1,0 +1,8 @@
+﻿[out:json][timeout:90];
+(
+  way["natural"="water"](around:1200,-27.35351,-55.8940528);
+  way["waterway"="riverbank"](around:1200,-27.35351,-55.8940528);
+  way["natural"="coastline"](around:1200,-27.35351,-55.8940528);
+  way["man_made"="pier"](around:1200,-27.35351,-55.8940528);
+);
+out geom;

@@ -1,0 +1,32 @@
+Actúa como un **Tribunal Red-Team Impiadoso de Élite** compuesto por:
+1. **Director Senior de Visualización Arquitectónica (ArchViz Principal — 20 años en Mir / Luxigon / DBOX)**
+2. **Arquitecto Proyectista Senior (Especialista en Normativa Urbana, Topografía Costera y Detalle Constructivo)**
+3. **Principal 3D Pipeline & Graphics Systems Engineer (Blender 4.2 LTS, USD/glTF, OpenGL/Cycles/EEVEE-Next, ControlNet/Depth-Lock, Python/NumPy)**
+4. **Staff AI Efficiency & Tooling Architect (Optimización de Tokens, Automatización Cero-Humo y Adquisición de Herramientas/Habilidades)**
+
+Estamos auditando el proyecto **Torre Edmon (Fideicomiso Costa Posadas, Misiones, Argentina)**. El cliente detectó con total precisión **4 errores graves de coherencia arquitectónica y territorial** en nuestros últimos renders, además de fallos severos de eficiencia en nuestro procedimiento:
+
+### LOS 4 ERRORES ARQUITECTÓNICOS GRAVES DETECTADOS POR EL CLIENTE:
+1. **Falsa Ochava en la Fachada Principal (`12_RENDER_FACHADA_Y_ACCESO_PLANTA_BAJA.jpg`)**:
+   - El render mostró el edificio implantado en una esquina/ochava urbana.
+   - **Verdad CAD/3D**: El edificio está en un lote entre medianeras con **frente lineal continuo sobre la Calle Beato Roque González** (`46,47 m` de frente de basamento entre bloques vecinos), con un patio/retiro frontal para el Árbol Patrimonial preservado, NO una esquina de manzana.
+   - **Causa en nuestro pipeline**: En `23_camaras_exteriores_y_hall_modelo_maestro.py` no se incluyeron o se recortaron los volúmenes de medianera/frente lineal de la vereda y se combinó `EXT_A` con `Cam_Escena0` en un prompt difuso que indujo al generador de imágenes a inventar una calle transversal en esquina.
+
+2. **Edificio a Nivel del Suelo de la Costanera en vez de SOBRE la Barranca (`13_RENDER_EDIFICIO_VISTA_COMPLETA_FRONTAL_COSTANERA.jpg`)**:
+   - El render mostró la Planta Baja del edificio apoyada directamente al mismo nivel del césped plano de la Costanera.
+   - **Verdad CAD/3D (`Costa Posadas-Modelo 3D.skp`)**: La Planta Baja (`Calle Beato Roque González`, `Z_SKP = 15,38 m`, cota IGM `100,00 -> 96,86 m`) se ubica **en lo alto de la barranca adyacente a la Costanera**, aproximadamente **14 a 18 metros por encima** de la Av. Costanera (`4 COSTANERA` / `2 ANFITEATRO`, `Z_SKP ≈ 0,0 a 1,5 m`). Desde la Costanera se ve primero el talud/barranca verde arbolada y **arriba de la barranca** emerge el basamento y la torre.
+
+3. **Conductos Negros Dentro del Agua de la Piscina + Escala Irreal de Copas de Árboles en Piso 14 (`06` y `07`)**:
+   - En `20_blender_render_4_camaras_maestras.py` (líneas 169-174), superpusimos manualmente un rectángulo de agua `pool_tris` de `X = 1.96..26.96, Y = 14.07..15.47` que **invadió el tabique/borde seco donde apoyan los 2 conductos de ventilación negros (`RootG229/G230`, `X = 15.45..16.25, Y = 15.05..15.42`)**, haciéndolos parecer dos antenas clavadas *dentro* del agua de la pileta.
+   - Además, los prompts pidieron "blooming pink Lapachos of the Costanera" sin especificar que desde el **Piso 14 (+47,2 m sobre PB) sumado a la barranca (+15 m sobre Costanera) = +62 m de altura sobre la Costanera**, las copas de los árboles están **50 metros más abajo** del borde infinito, por lo que jamás pueden asomar pegadas al borde de la losa del Piso 14 (como si fuera un Piso 3).
+
+4. **Pared Lateral Ciega sin Ventanal junto a los Sillones del Área Social del Depto. 10 A (`10_RENDER_PISO10_INTERIOR_AREA_SOCIAL_10A.jpg`)**:
+   - En `edificio_edmond_cad_exacto.blend` (y `24_camaras_depto_10A_balcon_y_social.py`), el muro lateral Oeste (`Muro_Oeste_RoqueGonzalez` en `X = -14.0 m`, junto a los sillones del living) fue modelado como un muro ciego de piso a techo con una boiserie de TV gigante, omitiendo el **ventanal lateral** que posee el estar sobre ese frente lateral.
+
+### TU MISIÓN COMO RED-TEAM (KIMI 3.1 PRO):
+Entrega un dictamen **despiadado, técnico, quirúrgico y accionable** dividido en 5 secciones:
+1. **Autopsia Impiadosa del Proceso y del Pipeline Actual**: Destruye cada mala práctica cometida (re-carga repetida de un `.blend` de 266 MB con 183.774 objetos que crashea `igxelpicd64.dll`, geometría "parcheada" a mano con cubos que hunden conductos en el agua, prompts literarios que contradicen la óptica de cámara, imágenes pesadas leídas en el contexto principal hasta chocar con el límite de 30 MB HTTP 400).
+2. **Diagnóstico Exacto y Solución Geométrica 3D para cada uno de los 4 Errores Arquitectónicos**: Cómo corregir exactamente las mallas 3D, las cotas Z de la barranca, el recorte booleano/contorno del vaso `G20` alrededor de los conductos `RootG229/G230`, el frente lineal sobre Calle Beato Roque González y la abertura del ventanal lateral en `Muro_Oeste_RoqueGonzalez`.
+3. **Arquitectura del Nuevo Motor "One-Shot Zero-Hallucination ArchViz Engine v2"**: Cómo estructurar un único archivo `.blend` maestro liviano (~15 mallas fusionadas por material con `numpy` vectorizado en <3 segundos), renderizando pases `Beauty PBR + Z-Depth + Canny/Freestyle + Cryptomatte/Material ID` en Blender 4.2 en <10 segundos totales sin tocar nunca más el `.blend` crudo de 183.774 objetos.
+4. **Adquisición de Herramientas, Addons y Habilidades (Tooling & Skills Upgrade)**: Qué herramientas locales (Python, OpenCV, Shapely, Trimesh, Blender Freestyle/LineArt, compositor multi-pass EXR/PNG, inpainting por máscara de fondo para no alterar ni un píxel la arquitectura 3D, etc.) debemos dejar instaladas y cableadas hoy mismo.
+5. **Plan de Acción Inmediato (Checklist de Preparación Pre-Render)**: Los pasos exactos para dejar los modelos 3D, cámaras y scripts 100% corregidos y listos para disparar la nueva tanda de renders sin errores.

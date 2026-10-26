@@ -1,0 +1,244 @@
+{
+  "proyecto": {
+    "denominacion_oficial": "Edificio Edmond",
+    "denominaciones_equivalentes": [
+      "Torre Edmond",
+      "Torre Costa Posadas",
+      "Edificio Kuri",
+      "Edificio Curi",
+      "Edificio Costanera",
+      "Planta de edificio en barranca de costanera"
+    ],
+    "vehiculo_fiduciario": "Fideicomiso Costa Posadas",
+    "fiduciario_administrador": "Ruben Mario Carreno (Mat. 141 / 144)",
+    "comercializacion_exclusiva": "Inmobiliaria Rio Parana (inmobiliariarp@gmail.com)",
+    "estado_obra": "En etapa activa de edificacion",
+    "altura_volumetria": "13 pisos residenciales + PB + entrepiso + subsuelo + rooftop",
+    "superficie_por_semipiso_aprox_m2": 220.0,
+    "altura_techo_libre_m": 2.6
+  },
+  "geolocalizacion_y_entorno": {
+    "coordenadas": {
+      "latitud": -27.35351,
+      "longitud": -55.8940528
+    },
+    "acceso_planta_baja": "Calle Roque Gonzalez en su remate sobre la barranca de la Costanera de Posadas, Misiones",
+    "entorno_inmediato": {
+      "noroeste_enfrente_acceso": "Anfiteatro Manuel Antonio Ramirez (sobre calle Roque Gonzalez)",
+      "este_noreste_frente": "Paseo de la Costanera de Posadas, Rio Parana y skyline de Encarnacion (Paraguay)",
+      "sureste_lateral": "Barranca natural parquizada con senderos peatonales"
+    },
+    "reglas_visibilidad_entorno": {
+      "anfiteatro_ramirez": "NUNCA es visible de frente desde el estar o balcon frontal. Solo visible lateralmente desde la Unidad A asomandose al borde extremo del balcon hacia la izquierda o por las ventanas laterales que dan a Roque Gonzalez.",
+      "rio_parana_y_encarnacion": "Visual frontal dominante y abierta 180 grados desde todos los balcones corridos y ventanales apaisados del gran ambiente social.",
+      "paseo_costanera_inferior": "Apenas visible desde el balcon, salvo asomandose expresamente a la baranda y mirando hacia abajo sobre la pendiente de la barranca."
+    }
+  },
+  "circulaciones_y_nucleos_verticales": {
+    "total_ascensores": 3,
+    "ascensores_principales_privados": {
+      "cantidad": 2,
+      "unidad_a": "Caja de ascensor privado con desembarque directo al interior de la Unidad A (cero palier comun)",
+      "unidad_b": "Caja de ascensor privado con desembarque directo al interior de la Unidad B (cero palier comun)"
+    },
+    "nucleo_servicios_posterior_comun": {
+      "ubicacion": "Sector posterior central entre ambas unidades",
+      "ascensor_servicio": 1,
+      "escalera_servicio": "Escalera de escape y servicio presurizada/tecnica",
+      "deposito_residuos_y_balcon_tecnico": {
+        "balcon_tecnico_dimensiones": "6.08 m x 2.69 m / 5.88 m x 1.10 m",
+        "palier_tecnico": "1.84 m x 3.33 m"
+      },
+      "acceso_secundario": "Puertas de servicio independientes que ingresan a cada unidad desde el palier tecnico posterior hacia el lavadero/cocina"
+    },
+    "regla_palieres_y_areas_comunes": "El edificio no posee palieres principales debido a que cada ascensor principal conduce directamente al interior de la unidad. Las areas comunes unicamente se comparten en el sector posterior de servicio (ascensor de servicio, escaleras de servicio y deposito de residuos/balcon tecnico)."
+  },
+  "geometria_planta_tipo": {
+    "tipologia": "Semipisos en espejo (simetria bilateral respecto al eje central Y)",
+    "eje_simetria": "Muro medianero central divisorio entre cocinas y parrillas (X=0)",
+    "unidad_a": {
+      "denominacion": "Unidad A (Semipiso Izquierdo / Noroeste)",
+      "orientacion_lateral": "Hacia Calle Roque Gonzalez y Anfiteatro Manuel Antonio Ramirez",
+      "ambientes": {
+        "area_social_frente": {
+          "estar_living": {
+            "ancho_frente_m": 5.40,
+            "profundidad_libre_m": 6.18,
+            "superficie_aprox_m2": 33.37,
+            "vano": "Vano 1 (Oeste) delimitado por mocheta estructural de hormigón visto de 0.25 x 0.80m",
+            "aberturas": "Ventanales corredizos de piso a techo hacia el balcón y pared oeste con panel acústico ranurado y TV",
+            "piso": "Porcelanato blanco pulido"
+          },
+          "comedor_central": {
+            "ancho_frente_m": 4.90,
+            "profundidad_libre_m": 5.40,
+            "superficie_aprox_m2": 26.46,
+            "vano": "Vano 2 (Centro) entre columnas estructurales de hormigón visto",
+            "equipamiento": "Mesa de comedor de roble macizo con 8 sillas de diseño tapizadas en lino",
+            "aberturas": "Ventanales apaisados directos al Río Paraná"
+          },
+          "cocina_abierta_integrada": {
+            "ancho_m": 3.70,
+            "profundidad_m": 4.20,
+            "superficie_aprox_m2": 15.54,
+            "vano": "Vano 3 (Este) junto a medianera y paso directo al balcón",
+            "equipamiento": "Isla desayunadora con cascada de mármol Calacatta y banquetas altas, muebles bajo mesada y alacenas en nogal",
+            "conexiones": "Paso directo al balcón junto a parrilla y barra exterior, comunicación con lavadero"
+          },
+          "columnas_estructurales_frente": [
+            {
+              "nombre": "Columna divisoria Living-Comedor",
+              "seccion_m": [0.25, 0.80],
+              "posicion_x_relativa_m": -8.725,
+              "acabado": "Hormigón visto arquitectónico encofrado liso"
+            },
+            {
+              "nombre": "Columna divisoria Comedor-Cocina",
+              "seccion_m": [0.25, 0.80],
+              "posicion_x_relativa_m": -3.825,
+              "acabado": "Hormigón visto arquitectónico encofrado liso"
+            }
+          ],
+          "desarrollo_frontal_social_total_m": 14.00,
+          "superficie_social_integrada_total_m2": 75.37
+        },
+        "balcon_aterrazado": {
+          "ancho_m": 14.00,
+          "profundidad_m": 2.80,
+          "superficie_m2": 39.20,
+          "baranda": "Vidrio templado continuo sin parantes ni estructuras metálicas intermedias con pasamanos slim",
+          "parrilla": {
+            "tipo": "Parrilla / asador individual integrado en nicho de hormigón con cerramiento de acero inoxidable y granito negro",
+            "dimensiones_nicho_m": [1.80, 2.15],
+            "ubicacion": "Muro medianero este (X=0), contiguo a la salida de cocina"
+          },
+          "barra_exterior": {
+            "dimensiones_m": [1.40, 0.60],
+            "ubicacion": "Proyectada sobre el balcón desde el muro de cocina, con banquetas altas exteriores hacia el río"
+          }
+        },
+        "servicios_unidad": {
+          "toilette_recepcion": {
+            "ancho_m": 1.6,
+            "profundidad_m": 1.16,
+            "superficie_m2": 1.86
+          },
+          "lavadero_independiente": {
+            "ancho_m": 2.64,
+            "profundidad_m": 1.9,
+            "superficie_m2": 5.02,
+            "conexiones": "Salida al palier tecnico de servicio"
+          }
+        },
+        "sector_dormitorios": {
+          "hall_distribuidor": {
+            "ancho_m": 3.24,
+            "profundidad_m": 2.45
+          },
+          "master_suite": {
+            "dormitorio_m": {
+              "ancho": 6.24,
+              "profundidad": 3.33,
+              "superficie_m2": 20.78
+            },
+            "vestidor": "Vestidor pasante con placards dobles",
+            "bano_en_suite": {
+              "ancho": 4.17,
+              "profundidad": 1.4,
+              "superficie_m2": 5.84
+            }
+          },
+          "dormitorio_2": {
+            "dimensiones_m": {
+              "ancho": 4.98,
+              "profundidad": 3.21,
+              "superficie_m2": 15.99
+            },
+            "placard": "Frente integral de placard empotrado"
+          },
+          "dormitorio_3": {
+            "dimensiones_m": {
+              "ancho": 3.97,
+              "profundidad": 2.48,
+              "superficie_m2": 9.85
+            },
+            "placard": "Placard empotrado"
+          },
+          "bano_secundario_completo": {
+            "dimensiones_m": {
+              "ancho": 4.17,
+              "profundidad": 1.4,
+              "superficie_m2": 5.84
+            }
+          }
+        }
+      }
+    },
+    "unidad_b": {
+      "denominacion": "Unidad B (Semipiso Derecho / Sureste)",
+      "orientacion_lateral": "Hacia pendiente de la barranca natural interna",
+      "simetria": "Espejo geometrico de Unidad A (cotas identicas con ligeras variaciones tecnicas en cocina 3.37x4.12 y dormitorio 3 de 3.00x2.48)",
+      "ambientes": {
+        "area_social_frente": {
+          "estar_comedor": {
+            "ancho_frente_m": 10.14,
+            "profundidad_libre_m": [
+              4.06,
+              6.18
+            ]
+          },
+          "cocina_abierta_integrada": {
+            "ancho_m": 3.37,
+            "profundidad_m": 4.12
+          },
+          "frente_social_total_m": 13.6
+        },
+        "balcon_aterrazado": {
+          "ancho_m": 12.24,
+          "profundidad_m": 2.78,
+          "parrilla": "Parrilla individual con tiro lindero a Unidad A"
+        },
+        "servicios_unidad": {
+          "toilette_recepcion": {
+            "ancho_m": 1.66,
+            "profundidad_m": 1.16
+          },
+          "lavadero_independiente": {
+            "ancho_m": 2.64,
+            "profundidad_m": 1.56
+          }
+        },
+        "sector_dormitorios": {
+          "master_suite": {
+            "dormitorio": "6.22 m x 3.32 m",
+            "bano_suite": "4.16 m x 1.40 m"
+          },
+          "dormitorio_2": "4.98 m x 3.21 m",
+          "dormitorio_3": "3.00 m x 2.48 m",
+          "bano_secundario_completo": "4.16 m x 1.40 m"
+        }
+      }
+    },
+    "altura_interior_libre_techo_m": 2.6
+  },
+  "reglas_renderizado_y_controlnet": {
+    "estilo_visual": "Hiperrealismo editorial de arquitectura de interiores / Pinterest / Architectural Digest",
+    "prohibiciones_estrictas": [
+      "Prohibido aspecto de modelo 3D crudo, wireframe o render basico de Blender/CAD",
+      "Prohibido alterar la posicion o cantidad de vanos hacia el exterior",
+      "Prohibido generar palier comun principal entre Unidades A y B (el edificio no posee palieres principales ya que el ascensor principal lleva adentro de la unidad; solo se comparten areas comunes en la zona posterior de ascensor y escaleras de servicio).",
+      "Prohibido mostrar el anfiteatro de frente desde los balcones"
+    ],
+    "ambientacion_obligatoria": [
+      "Pisos de porcelanato blanco pulido en area social",
+      "Revestimientos de madera en muros principales (boiserie contemporanea)",
+      "Mobiliario moderno sofisticado de alta gama totalmente amoblado",
+      "Alfombras de diseno, doble cortinado textil texturado",
+      "Vegetacion de interior, luminarias decorativas calidas, TV empotrado"
+    ],
+    "directiva_camaras_balcon": {
+      "vista_principal": "Frontal estricta al horizonte del Rio Parana y skyline de Encarnacion",
+      "vistas_laterales": "Solo reservadas para enfocar la parrilla o la extension del propio balcon"
+    }
+  }
+}

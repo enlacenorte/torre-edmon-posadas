@@ -1,0 +1,1684 @@
+{
+  "dxf_file": "ejecutivo_kuri.dxf",
+  "cad_version": "AC1032",
+  "total_modelspace_entities": 32650,
+  "unique_layers_with_entities": 154,
+  "unique_blocks_inserted": 366,
+  "spatial_bounds": {
+    "min_x": 3562.005,
+    "max_x": 8926.442,
+    "min_y": -153.743,
+    "max_y": 1080.34,
+    "width": 5364.437,
+    "height": 1234.083
+  },
+  "layers": {
+    "0": {
+      "total_entities": 2657,
+      "color": 7,
+      "entity_types": {
+        "LWPOLYLINE": 48,
+        "DIMENSION": 53,
+        "LINE": 2122,
+        "SPLINE": 12,
+        "ARC": 342,
+        "CIRCLE": 15,
+        "INSERT": 61,
+        "WIPEOUT": 4
+      }
+    },
+    "A_Carpinterias": {
+      "total_entities": 127,
+      "color": 252,
+      "entity_types": {
+        "LWPOLYLINE": 110,
+        "LINE": 17
+      }
+    },
+    "A_En corte": {
+      "total_entities": 112,
+      "color": 3,
+      "entity_types": {
+        "LWPOLYLINE": 93,
+        "LINE": 17,
+        "ARC": 2
+      }
+    },
+    "A_Equipamiento": {
+      "total_entities": 645,
+      "color": 1,
+      "entity_types": {
+        "INSERT": 145,
+        "LWPOLYLINE": 183,
+        "LINE": 315,
+        "DIMENSION": 2
+      }
+    },
+    "A_Escalera": {
+      "total_entities": 184,
+      "color": 1,
+      "entity_types": {
+        "LINE": 155,
+        "LWPOLYLINE": 27,
+        "ARC": 2
+      }
+    },
+    "A_Sanitarios": {
+      "total_entities": 223,
+      "color": 7,
+      "entity_types": {
+        "LWPOLYLINE": 30,
+        "INSERT": 109,
+        "LINE": 54,
+        "ARC": 30
+      }
+    },
+    "A_En vista": {
+      "total_entities": 870,
+      "color": 1,
+      "entity_types": {
+        "LINE": 604,
+        "LWPOLYLINE": 224,
+        "ARC": 22,
+        "HATCH": 3,
+        "SPLINE": 5,
+        "INSERT": 8,
+        "WIPEOUT": 4
+      }
+    },
+    "A_En vista III": {
+      "total_entities": 82,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 24,
+        "LINE": 54,
+        "HATCH": 4
+      }
+    },
+    "A_Proyecciones": {
+      "total_entities": 84,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 58,
+        "LINE": 12,
+        "ARC": 14
+      }
+    },
+    "A_Aberturas": {
+      "total_entities": 171,
+      "color": 7,
+      "entity_types": {
+        "LINE": 19,
+        "LWPOLYLINE": 60,
+        "INSERT": 82,
+        "ARC": 6,
+        "CIRCLE": 4
+      }
+    },
+    "A_En vista II": {
+      "total_entities": 396,
+      "color": 2,
+      "entity_types": {
+        "LWPOLYLINE": 84,
+        "LINE": 304,
+        "ARC": 8
+      }
+    },
+    "A_Texto General": {
+      "total_entities": 321,
+      "color": 1,
+      "entity_types": {
+        "INSERT": 57,
+        "MTEXT": 257,
+        "TEXT": 7
+      }
+    },
+    "A_Cotas de nivel": {
+      "total_entities": 38,
+      "color": 7,
+      "entity_types": {
+        "INSERT": 38
+      }
+    },
+    "02": {
+      "total_entities": 1,
+      "color": 251,
+      "entity_types": {
+        "INSERT": 1
+      }
+    },
+    "0.4": {
+      "total_entities": 143,
+      "color": 4,
+      "entity_types": {
+        "LINE": 101,
+        "LWPOLYLINE": 38,
+        "INSERT": 2,
+        "ARC": 2
+      }
+    },
+    "-- Vegetación": {
+      "total_entities": 121,
+      "color": 114,
+      "entity_types": {
+        "LWPOLYLINE": 93,
+        "CIRCLE": 28
+      }
+    },
+    "A_Cocheras": {
+      "total_entities": 54,
+      "color": 251,
+      "entity_types": {
+        "LINE": 29,
+        "LWPOLYLINE": 25
+      }
+    },
+    "A_Ejes Terreno": {
+      "total_entities": 16,
+      "color": 7,
+      "entity_types": {
+        "INSERT": 12,
+        "MTEXT": 2,
+        "LINE": 2
+      }
+    },
+    "0_RELEVAMIENTO": {
+      "total_entities": 52,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 25,
+        "LINE": 27
+      }
+    },
+    "0.2": {
+      "total_entities": 392,
+      "color": 2,
+      "entity_types": {
+        "LINE": 199,
+        "LWPOLYLINE": 180,
+        "INSERT": 11,
+        "CIRCLE": 1,
+        "HATCH": 1
+      }
+    },
+    "0_VISTA": {
+      "total_entities": 258,
+      "color": 1,
+      "entity_types": {
+        "LINE": 129,
+        "LWPOLYLINE": 129
+      }
+    },
+    "0_VISTA II": {
+      "total_entities": 12,
+      "color": 7,
+      "entity_types": {
+        "LWPOLYLINE": 4,
+        "LINE": 7,
+        "CIRCLE": 1
+      }
+    },
+    "0_CORTE": {
+      "total_entities": 21,
+      "color": 3,
+      "entity_types": {
+        "LINE": 19,
+        "LWPOLYLINE": 1,
+        "HATCH": 1
+      }
+    },
+    "0.1": {
+      "total_entities": 150,
+      "color": 1,
+      "entity_types": {
+        "HATCH": 3,
+        "LINE": 82,
+        "LWPOLYLINE": 52,
+        "DIMENSION": 1,
+        "ARC": 8,
+        "INSERT": 4
+      }
+    },
+    "..estr": {
+      "total_entities": 76,
+      "color": 4,
+      "entity_types": {
+        "LWPOLYLINE": 59,
+        "LINE": 17
+      }
+    },
+    "E_Hatch Hormigón": {
+      "total_entities": 244,
+      "color": 102,
+      "entity_types": {
+        "HATCH": 47,
+        "LINE": 196,
+        "LWPOLYLINE": 1
+      }
+    },
+    "E_Estructura": {
+      "total_entities": 180,
+      "color": 4,
+      "entity_types": {
+        "LWPOLYLINE": 158,
+        "LINE": 6,
+        "ARC": 16
+      }
+    },
+    "A_Hatch Mampostería": {
+      "total_entities": 10,
+      "color": 10,
+      "entity_types": {
+        "HATCH": 9,
+        "LINE": 1
+      }
+    },
+    "A_Mampostería": {
+      "total_entities": 806,
+      "color": 3,
+      "entity_types": {
+        "HATCH": 1,
+        "INSERT": 712,
+        "LWPOLYLINE": 37,
+        "LINE": 54,
+        "DIMENSION": 2
+      }
+    },
+    "A_Vegetación": {
+      "total_entities": 32,
+      "color": 55,
+      "entity_types": {
+        "INSERT": 32
+      }
+    },
+    "A_Personas": {
+      "total_entities": 49,
+      "color": 8,
+      "entity_types": {
+        "INSERT": 49
+      }
+    },
+    "0.3": {
+      "total_entities": 323,
+      "color": 3,
+      "entity_types": {
+        "LWPOLYLINE": 149,
+        "LINE": 131,
+        "HATCH": 23,
+        "CIRCLE": 1,
+        "INSERT": 8,
+        "DIMENSION": 11
+      }
+    },
+    "0.05": {
+      "total_entities": 221,
+      "color": 8,
+      "entity_types": {
+        "LWPOLYLINE": 151,
+        "HATCH": 34,
+        "LINE": 36
+      }
+    },
+    "Cota": {
+      "total_entities": 41,
+      "color": 1,
+      "entity_types": {
+        "HATCH": 1,
+        "LWPOLYLINE": 22,
+        "LINE": 18
+      }
+    },
+    "DIM": {
+      "total_entities": 344,
+      "color": 7,
+      "entity_types": {
+        "DIMENSION": 256,
+        "MTEXT": 1,
+        "CIRCLE": 1,
+        "INSERT": 7,
+        "LWPOLYLINE": 40,
+        "LINE": 29,
+        "HATCH": 10
+      }
+    },
+    "A_AREAS": {
+      "total_entities": 1,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 1
+      }
+    },
+    "0 2": {
+      "total_entities": 639,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 326,
+        "LINE": 309,
+        "ARC": 3,
+        "CIRCLE": 1
+      }
+    },
+    "-muros": {
+      "total_entities": 455,
+      "color": 3,
+      "entity_types": {
+        "LINE": 352,
+        "LWPOLYLINE": 56,
+        "INSERT": 37,
+        "DIMENSION": 3,
+        "HATCH": 7
+      }
+    },
+    "-FIGURAS": {
+      "total_entities": 1,
+      "color": 8,
+      "entity_types": {
+        "INSERT": 1
+      }
+    },
+    "0.5": {
+      "total_entities": 10,
+      "color": 8,
+      "entity_types": {
+        "LWPOLYLINE": 10
+      }
+    },
+    "LY-GENERAL": {
+      "total_entities": 24,
+      "color": 8,
+      "entity_types": {
+        "INSERT": 24
+      }
+    },
+    "--03": {
+      "total_entities": 1793,
+      "color": 2,
+      "entity_types": {
+        "LWPOLYLINE": 472,
+        "INSERT": 99,
+        "HATCH": 1,
+        "LINE": 1111,
+        "DIMENSION": 37,
+        "POINT": 12,
+        "ARC": 38,
+        "CIRCLE": 7,
+        "MTEXT": 16
+      }
+    },
+    "-PROYECCION": {
+      "total_entities": 23,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 13,
+        "LINE": 10
+      }
+    },
+    "A_Estructura": {
+      "total_entities": 791,
+      "color": 4,
+      "entity_types": {
+        "LINE": 273,
+        "LWPOLYLINE": 475,
+        "INSERT": 1,
+        "CIRCLE": 42
+      }
+    },
+    "--ladrillo": {
+      "total_entities": 119,
+      "color": 30,
+      "entity_types": {
+        "LINE": 70,
+        "INSERT": 26,
+        "LWPOLYLINE": 7,
+        "POINT": 16
+      }
+    },
+    "A_PLACARES": {
+      "total_entities": 29,
+      "color": 7,
+      "entity_types": {
+        "LINE": 12,
+        "LWPOLYLINE": 17
+      }
+    },
+    "SUPERFICIES": {
+      "total_entities": 12,
+      "color": 220,
+      "entity_types": {
+        "DIMENSION": 10,
+        "LINE": 2
+      }
+    },
+    "CYPE": {
+      "total_entities": 83,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 48,
+        "POLYLINE": 35
+      }
+    },
+    "COLUMNAS_EJES": {
+      "total_entities": 82,
+      "color": 1,
+      "entity_types": {
+        "INSERT": 82
+      }
+    },
+    "PILAR_HORMIGON": {
+      "total_entities": 205,
+      "color": 2,
+      "entity_types": {
+        "POLYLINE": 205
+      }
+    },
+    "COLUMNA_RAYA": {
+      "total_entities": 731,
+      "color": 4,
+      "entity_types": {
+        "LINE": 690,
+        "INSERT": 41
+      }
+    },
+    "COLUMNA_REF": {
+      "total_entities": 123,
+      "color": 3,
+      "entity_types": {
+        "TEXT": 123
+      }
+    },
+    "VIG_CARAS": {
+      "total_entities": 386,
+      "color": 5,
+      "entity_types": {
+        "LINE": 381,
+        "POLYLINE": 5
+      }
+    },
+    "VIG_INT_DESC": {
+      "total_entities": 110,
+      "color": 6,
+      "entity_types": {
+        "LINE": 110
+      }
+    },
+    "VIG_DIM_VIGAS": {
+      "total_entities": 224,
+      "color": 3,
+      "entity_types": {
+        "TEXT": 224
+      }
+    },
+    "VIG_REF_PORTICOS": {
+      "total_entities": 44,
+      "color": 3,
+      "entity_types": {
+        "TEXT": 44
+      }
+    },
+    "PA_NUM_ALTURA": {
+      "total_entities": 167,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 58,
+        "CIRCLE": 26,
+        "LINE": 82,
+        "ARC": 1
+      }
+    },
+    "PA_SIMB_HUEC": {
+      "total_entities": 12,
+      "color": 7,
+      "entity_types": {
+        "LINE": 12
+      }
+    },
+    "OT_SECC_LOS": {
+      "total_entities": 386,
+      "color": 7,
+      "entity_types": {
+        "LINE": 290,
+        "TEXT": 13,
+        "DIMENSION": 38,
+        "POLYLINE": 45
+      }
+    },
+    "MUR_REF_MUROS": {
+      "total_entities": 10,
+      "color": 3,
+      "entity_types": {
+        "TEXT": 10
+      }
+    },
+    "VIG_EJES": {
+      "total_entities": 97,
+      "color": 3,
+      "entity_types": {
+        "LINE": 97
+      }
+    },
+    "MUR_CARAS_HORMIGON": {
+      "total_entities": 130,
+      "color": 5,
+      "entity_types": {
+        "LINE": 129,
+        "POLYLINE": 1
+      }
+    },
+    "ZAP_CONTORNO": {
+      "total_entities": 82,
+      "color": 6,
+      "entity_types": {
+        "CIRCLE": 82
+      }
+    },
+    "ENC_CONTORNO": {
+      "total_entities": 204,
+      "color": 6,
+      "entity_types": {
+        "LINE": 62,
+        "POLYLINE": 142
+      }
+    },
+    "MUR_ARM_MUR": {
+      "total_entities": 2194,
+      "color": 1,
+      "entity_types": {
+        "LINE": 116,
+        "CIRCLE": 2078
+      }
+    },
+    "COLUMNA_DIM": {
+      "total_entities": 125,
+      "color": 4,
+      "entity_types": {
+        "TEXT": 125
+      }
+    },
+    "ZAP_DIMENSION_Y_ARM": {
+      "total_entities": 224,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 224
+      }
+    },
+    "ENC_BORDE_PILOTES": {
+      "total_entities": 246,
+      "color": 6,
+      "entity_types": {
+        "TEXT": 82,
+        "CIRCLE": 164
+      }
+    },
+    "COTAS_REPLANTEO": {
+      "total_entities": 4,
+      "color": 3,
+      "entity_types": {
+        "LINE": 4
+      }
+    },
+    "COTAS_REF_LINEAS": {
+      "total_entities": 8,
+      "color": 2,
+      "entity_types": {
+        "TEXT": 4,
+        "POLYLINE": 4
+      }
+    },
+    "COTAS_ACOTACION": {
+      "total_entities": 492,
+      "color": 2,
+      "entity_types": {
+        "LINE": 246,
+        "POLYLINE": 246
+      }
+    },
+    "COTAS_TEXTO": {
+      "total_entities": 246,
+      "color": 2,
+      "entity_types": {
+        "TEXT": 246
+      }
+    },
+    "HUECOS_EN_MUROS": {
+      "total_entities": 20,
+      "color": 7,
+      "entity_types": {
+        "LINE": 20
+      }
+    },
+    "0_VEGETACION": {
+      "total_entities": 1,
+      "color": 97,
+      "entity_types": {
+        "LWPOLYLINE": 1
+      }
+    },
+    "--b75": {
+      "total_entities": 8,
+      "color": 210,
+      "entity_types": {
+        "LINE": 8
+      }
+    },
+    "''brimaz12.5": {
+      "total_entities": 3,
+      "color": 31,
+      "entity_types": {
+        "LINE": 3
+      }
+    },
+    "A_Durlock": {
+      "total_entities": 235,
+      "color": 2,
+      "entity_types": {
+        "INSERT": 161,
+        "LWPOLYLINE": 68,
+        "LINE": 6
+      }
+    },
+    "A_Proyecciones cielorraso": {
+      "total_entities": 14,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 14
+      }
+    },
+    "INSTAL AGUA FRIA": {
+      "total_entities": 118,
+      "color": 170,
+      "entity_types": {
+        "INSERT": 117,
+        "LINE": 1
+      }
+    },
+    "INSTAL VENTILACION": {
+      "total_entities": 37,
+      "color": 92,
+      "entity_types": {
+        "INSERT": 37
+      }
+    },
+    "INSTAL PRIMARIA": {
+      "total_entities": 82,
+      "color": 10,
+      "entity_types": {
+        "INSERT": 35,
+        "LINE": 20,
+        "LWPOLYLINE": 17,
+        "CIRCLE": 2,
+        "ARC": 4,
+        "HATCH": 4
+      }
+    },
+    "A_Revoques": {
+      "total_entities": 448,
+      "color": 1,
+      "entity_types": {
+        "CIRCLE": 4,
+        "LWPOLYLINE": 278,
+        "LINE": 163,
+        "DIMENSION": 3
+      }
+    },
+    "A-CARPINTERIAS": {
+      "total_entities": 290,
+      "color": 1,
+      "entity_types": {
+        "INSERT": 62,
+        "LINE": 83,
+        "ARC": 5,
+        "LWPOLYLINE": 95,
+        "TEXT": 25,
+        "DIMENSION": 20
+      }
+    },
+    "IE-CENTROS": {
+      "total_entities": 3,
+      "color": 32,
+      "entity_types": {
+        "CIRCLE": 3
+      }
+    },
+    "C-CIELORRASO APLICADO": {
+      "total_entities": 172,
+      "color": 253,
+      "entity_types": {
+        "LWPOLYLINE": 161,
+        "LINE": 11
+      }
+    },
+    "INS-INCENDIO-NOMENCLATURA": {
+      "total_entities": 4,
+      "color": 10,
+      "entity_types": {
+        "INSERT": 4
+      }
+    },
+    "--revoqie": {
+      "total_entities": 54,
+      "color": 210,
+      "entity_types": {
+        "LWPOLYLINE": 53,
+        "LINE": 1
+      }
+    },
+    "--vigas y bri vista": {
+      "total_entities": 3,
+      "color": 254,
+      "entity_types": {
+        "LINE": 3
+      }
+    },
+    "A-01": {
+      "total_entities": 110,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 18,
+        "CIRCLE": 92
+      }
+    },
+    "IE-BOCAS": {
+      "total_entities": 466,
+      "color": 20,
+      "entity_types": {
+        "INSERT": 463,
+        "CIRCLE": 3
+      }
+    },
+    "A_Nomenclatura carpinterias": {
+      "total_entities": 49,
+      "color": 7,
+      "entity_types": {
+        "INSERT": 49
+      }
+    },
+    ".05": {
+      "total_entities": 32,
+      "color": 8,
+      "entity_types": {
+        "LINE": 23,
+        "LWPOLYLINE": 9
+      }
+    },
+    "INSTAL PLUVIAL": {
+      "total_entities": 12,
+      "color": 40,
+      "entity_types": {
+        "INSERT": 12
+      }
+    },
+    "C-CIELORRASO SUSP YESO": {
+      "total_entities": 117,
+      "color": 8,
+      "entity_types": {
+        "LINE": 3,
+        "LWPOLYLINE": 5,
+        "HATCH": 109
+      }
+    },
+    "texto blanco": {
+      "total_entities": 15,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 7,
+        "MTEXT": 2,
+        "LINE": 2,
+        "HATCH": 2,
+        "CIRCLE": 2
+      }
+    },
+    "pasadizo": {
+      "total_entities": 53,
+      "color": 7,
+      "entity_types": {
+        "LINE": 53
+      }
+    },
+    "cabina": {
+      "total_entities": 1476,
+      "color": 7,
+      "entity_types": {
+        "LINE": 1382,
+        "LWPOLYLINE": 4,
+        "ARC": 82,
+        "CIRCLE": 8
+      }
+    },
+    "maquina": {
+      "total_entities": 1231,
+      "color": 7,
+      "entity_types": {
+        "LINE": 1114,
+        "LWPOLYLINE": 3,
+        "CIRCLE": 88,
+        "ARC": 20,
+        "ELLIPSE": 6
+      }
+    },
+    "Ejes": {
+      "total_entities": 5,
+      "color": 7,
+      "entity_types": {
+        "LINE": 5
+      }
+    },
+    "Texto": {
+      "total_entities": 2,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 2
+      }
+    },
+    "Cotas": {
+      "total_entities": 123,
+      "color": 7,
+      "entity_types": {
+        "DIMENSION": 123
+      }
+    },
+    "Accesorios": {
+      "total_entities": 161,
+      "color": 30,
+      "entity_types": {
+        "LINE": 161
+      }
+    },
+    "GRAMPAS": {
+      "total_entities": 360,
+      "color": 3,
+      "entity_types": {
+        "LINE": 252,
+        "ARC": 108
+      }
+    },
+    "Bastidor y Guia": {
+      "total_entities": 2678,
+      "color": 97,
+      "entity_types": {
+        "LINE": 2630,
+        "ARC": 26,
+        "CIRCLE": 22
+      }
+    },
+    "hatch hormigon blanco": {
+      "total_entities": 2,
+      "color": 7,
+      "entity_types": {
+        "HATCH": 2
+      }
+    },
+    "VARIOS": {
+      "total_entities": 28,
+      "color": 30,
+      "entity_types": {
+        "LINE": 28
+      }
+    },
+    "PERFIL": {
+      "total_entities": 1,
+      "color": 3,
+      "entity_types": {
+        "LINE": 1
+      }
+    },
+    "china": {
+      "total_entities": 4,
+      "color": 7,
+      "entity_types": {
+        "INSERT": 4
+      }
+    },
+    "Cabina Corte": {
+      "total_entities": 137,
+      "color": 7,
+      "entity_types": {
+        "LINE": 137
+      }
+    },
+    "c-PISOS": {
+      "total_entities": 347,
+      "color": 41,
+      "entity_types": {
+        "HATCH": 136,
+        "LINE": 47,
+        "LWPOLYLINE": 162,
+        "INSERT": 2
+      }
+    },
+    "RECUAD_LIMITES": {
+      "total_entities": 3,
+      "color": 2,
+      "entity_types": {
+        "POLYLINE": 3
+      }
+    },
+    "RECUAD_MARCO": {
+      "total_entities": 3,
+      "color": 1,
+      "entity_types": {
+        "POLYLINE": 3
+      }
+    },
+    "ENC_TABLA_PILOTES": {
+      "total_entities": 88,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 40,
+        "HATCH": 12,
+        "LINE": 24,
+        "POLYLINE": 12
+      }
+    },
+    "TABLAS": {
+      "total_entities": 18,
+      "color": 1,
+      "entity_types": {
+        "TEXT": 10,
+        "LINE": 4,
+        "POLYLINE": 4
+      }
+    },
+    "TAB_CAR_LOSA": {
+      "total_entities": 27,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 12,
+        "LINE": 15
+      }
+    },
+    "POR_DEFECTO": {
+      "total_entities": 6,
+      "color": 40,
+      "entity_types": {
+        "DIMENSION": 2,
+        "LINE": 4
+      }
+    },
+    "c-muros": {
+      "total_entities": 4,
+      "color": 10,
+      "entity_types": {
+        "INSERT": 4
+      }
+    },
+    "T-ELECTRICIDAD": {
+      "total_entities": 3,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 3
+      }
+    },
+    "A-ABERTURAS": {
+      "total_entities": 338,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 118,
+        "LINE": 220
+      }
+    },
+    "P-PISO PORCELANATO": {
+      "total_entities": 431,
+      "color": 8,
+      "entity_types": {
+        "HATCH": 9,
+        "LWPOLYLINE": 11,
+        "LINE": 411
+      }
+    },
+    "IL - Aplique de pared": {
+      "total_entities": 2,
+      "color": 5,
+      "entity_types": {
+        "HATCH": 1,
+        "INSERT": 1
+      }
+    },
+    "Proy. Inst. Sanit. - Agua": {
+      "total_entities": 166,
+      "color": 170,
+      "entity_types": {
+        "LWPOLYLINE": 21,
+        "LINE": 77,
+        "CIRCLE": 12,
+        "INSERT": 34,
+        "ARC": 22
+      }
+    },
+    "Proy.Inst.Sanit. - Textos": {
+      "total_entities": 32,
+      "color": 7,
+      "entity_types": {
+        "TEXT": 25,
+        "LINE": 1,
+        "LWPOLYLINE": 4,
+        "MTEXT": 1,
+        "MULTILEADER": 1
+      }
+    },
+    "SANIT - Agua": {
+      "total_entities": 2,
+      "color": 5,
+      "entity_types": {
+        "CIRCLE": 2
+      }
+    },
+    "Proy. Inst. Sanit. - Textos - Cloacas - Secund.": {
+      "total_entities": 4,
+      "color": 32,
+      "entity_types": {
+        "TEXT": 2,
+        "CIRCLE": 2
+      }
+    },
+    "Proy. Inst. Sanit. - Cloacas secundario": {
+      "total_entities": 3,
+      "color": 32,
+      "entity_types": {
+        "LINE": 3
+      }
+    },
+    "Proy. Inst. Sanit.- Cloacas - Secund.": {
+      "total_entities": 23,
+      "color": 32,
+      "entity_types": {
+        "LINE": 14,
+        "ARC": 5,
+        "TEXT": 2,
+        "CIRCLE": 2
+      }
+    },
+    "Proy. Inst. Sanit. - Textos - Ventilacion": {
+      "total_entities": 1,
+      "color": 3,
+      "entity_types": {
+        "TEXT": 1
+      }
+    },
+    "Proy. Inst. Sanit. - Textos - Agua": {
+      "total_entities": 6,
+      "color": 5,
+      "entity_types": {
+        "TEXT": 6
+      }
+    },
+    "Proy. Inst. Sanit. - Agua Incendio": {
+      "total_entities": 13,
+      "color": 5,
+      "entity_types": {
+        "INSERT": 2,
+        "LINE": 7,
+        "LWPOLYLINE": 4
+      }
+    },
+    "Proy. Inst. Sanit. . Rociadores Incendio": {
+      "total_entities": 8,
+      "color": 5,
+      "entity_types": {
+        "LINE": 8
+      }
+    },
+    "Proy. Inst. Sanit. - Ventilaciones": {
+      "total_entities": 58,
+      "color": 3,
+      "entity_types": {
+        "LWPOLYLINE": 10,
+        "CIRCLE": 10,
+        "ARC": 19,
+        "LINE": 19
+      }
+    },
+    "ESCALERA": {
+      "total_entities": 107,
+      "color": 250,
+      "entity_types": {
+        "LINE": 89,
+        "HATCH": 5,
+        "LWPOLYLINE": 13
+      }
+    },
+    "IE_TABLEROS": {
+      "total_entities": 12,
+      "color": 1,
+      "entity_types": {
+        "MTEXT": 6,
+        "INSERT": 6
+      }
+    },
+    "IE-Cañerias": {
+      "total_entities": 892,
+      "color": 1,
+      "entity_types": {
+        "MTEXT": 21,
+        "LINE": 460,
+        "CIRCLE": 50,
+        "ARC": 340,
+        "LWPOLYLINE": 4,
+        "SPLINE": 12,
+        "INSERT": 5
+      }
+    },
+    "IE-COTAS": {
+      "total_entities": 204,
+      "color": 7,
+      "entity_types": {
+        "MULTILEADER": 204
+      }
+    },
+    "INSTAL ELECT_TXT": {
+      "total_entities": 760,
+      "color": 7,
+      "entity_types": {
+        "MTEXT": 509,
+        "MULTILEADER": 247,
+        "LINE": 1,
+        "LWPOLYLINE": 2,
+        "SOLID": 1
+      }
+    },
+    "IE-MONTANTE DEPTOS": {
+      "total_entities": 37,
+      "color": 6,
+      "entity_types": {
+        "LWPOLYLINE": 10,
+        "LINE": 24,
+        "ARC": 2,
+        "CIRCLE": 1
+      }
+    },
+    "IE-TEXTUNIFILAR": {
+      "total_entities": 3,
+      "color": 7,
+      "entity_types": {
+        "INSERT": 3
+      }
+    },
+    "INSTAL ELECT_UNIFILARES": {
+      "total_entities": 1,
+      "color": 7,
+      "entity_types": {
+        "MTEXT": 1
+      }
+    },
+    "--superficies": {
+      "total_entities": 25,
+      "color": 130,
+      "entity_types": {
+        "INSERT": 3,
+        "LINE": 11,
+        "LWPOLYLINE": 11
+      }
+    },
+    "CIM_TXT_ARRANQUES": {
+      "total_entities": 76,
+      "color": 2,
+      "entity_types": {
+        "TEXT": 76
+      }
+    },
+    "TEXTO_TABLAS": {
+      "total_entities": 31,
+      "color": 1,
+      "entity_types": {
+        "TEXT": 31
+      }
+    },
+    "LEY_TXT_ARRANQUES": {
+      "total_entities": 26,
+      "color": 2,
+      "entity_types": {
+        "TEXT": 5,
+        "LINE": 8,
+        "HATCH": 6,
+        "POLYLINE": 7
+      }
+    },
+    "CIM_CUAD_ZAPATA": {
+      "total_entities": 84,
+      "color": 1,
+      "entity_types": {
+        "TEXT": 64,
+        "LINE": 20
+      }
+    },
+    "CIM_CUAD_VIG_ATA": {
+      "total_entities": 6,
+      "color": 1,
+      "entity_types": {
+        "TEXT": 1,
+        "LINE": 5
+      }
+    },
+    "VGT_CONTORNO": {
+      "total_entities": 1,
+      "color": 3,
+      "entity_types": {
+        "POLYLINE": 1
+      }
+    },
+    "VGT_COTAS": {
+      "total_entities": 6,
+      "color": 2,
+      "entity_types": {
+        "LINE": 4,
+        "DIMENSION": 2
+      }
+    },
+    "VGT_BARRAS": {
+      "total_entities": 40,
+      "color": 1,
+      "entity_types": {
+        "CIRCLE": 16,
+        "LINE": 16,
+        "HATCH": 8
+      }
+    },
+    "VGT_ESTRIBOS": {
+      "total_entities": 10,
+      "color": 1,
+      "entity_types": {
+        "LINE": 6,
+        "ARC": 4
+      }
+    },
+    "VGT_TEXTOS": {
+      "total_entities": 5,
+      "color": 2,
+      "entity_types": {
+        "TEXT": 5
+      }
+    },
+    "CIM_CUADRO_ARRANQUE": {
+      "total_entities": 159,
+      "color": 1,
+      "entity_types": {
+        "TEXT": 122,
+        "LINE": 37
+      }
+    },
+    "--proy vigas": {
+      "total_entities": 6,
+      "color": 1,
+      "entity_types": {
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "INSERT": 3
+      }
+    },
+    "--sup": {
+      "total_entities": 51,
+      "color": 210,
+      "entity_types": {
+        "LWPOLYLINE": 50,
+        "MTEXT": 1
+      }
+    }
+  },
+  "blocks": {
+    "A$C0EB6752A": 12,
+    "AUPLS502": 55,
+    "NRO": 57,
+    "arb": 5,
+    "nivel en planta": 14,
+    "00 base planta baja": 1,
+    "en redadera": 16,
+    "dfgj": 7,
+    "agac gor": 2,
+    "*U93": 43,
+    "Arbol002-VL": 5,
+    "galant-lat": 24,
+    "agacgor2": 1,
+    "C - NPT": 24,
+    "e5rwe4er": 52,
+    "*U": 2,
+    "pi": 9,
+    "c1": 11,
+    "c2": 12,
+    "c4": 14,
+    "ar1": 6,
+    "tggggg": 1,
+    "niveles1": 8,
+    "*U4": 1,
+    "*U94": 7,
+    "nucleo": 2,
+    "A$C46BE4B26": 7,
+    "pgc": 161,
+    "*U11": 1,
+    "*U12": 1,
+    "*U115": 1,
+    "CAÑO 1_25": 201,
+    "*U8": 7,
+    "*U35": 11,
+    "*U117": 1,
+    "*U72": 4,
+    "*U116": 1,
+    "011bmw05": 12,
+    "D76TY": 15,
+    "*U80": 1,
+    "YUHJ": 13,
+    "fyiuhj": 13,
+    "*U81": 2,
+    "*U84": 1,
+    "*U83": 1,
+    "*U86": 3,
+    "吊钩": 4,
+    "sillon": 18,
+    "00 - CAMA 0.90": 24,
+    "2": 26,
+    "3": 15,
+    "00 - FV SMILE DUCHA 1": 18,
+    "*U6": 5,
+    "00 - BACHA INCEPA 85061 42x42x16": 14,
+    "*U3": 5,
+    "00 - PILETA JOHNSON QUADRA Q084 A": 6,
+    "mesa": 12,
+    "PARRILLA": 6,
+    "*U131": 2,
+    "*U2": 6,
+    "70": 6,
+    "MHPLS012": 6,
+    "HELADERA 70": 4,
+    "00 - ANAFE DOMEC 4 HORNALLAS": 6,
+    "*U0": 3,
+    "*U7": 6,
+    "*U40": 6,
+    "*U9": 5,
+    "*U10": 9,
+    "00 - TERMOTANQUE BAJO MESADA": 18,
+    "*U15": 10,
+    "*U124": 8,
+    "*U110": 6,
+    "*U18": 10,
+    "*U136": 4,
+    "*U20": 9,
+    "*U218": 1,
+    "*U219": 1,
+    "*U139": 4,
+    "*U137": 4,
+    "*U24": 5,
+    "*U25": 5,
+    "*U26": 5,
+    "*U27": 5,
+    "*U28": 10,
+    "*U29": 9,
+    "*U33": 10,
+    "*U32": 10,
+    "*U31": 10,
+    "*U30": 10,
+    "*U36": 10,
+    "*U143": 8,
+    "*U37": 10,
+    "*U220": 1,
+    "*U39": 10,
+    "*U221": 1,
+    "*U42": 10,
+    "*U43": 10,
+    "*U44": 10,
+    "*U45": 10,
+    "*U224": 1,
+    "*U47": 10,
+    "*U48": 18,
+    "*U49": 18,
+    "*U51": 10,
+    "*U50": 10,
+    "*U168": 2,
+    "*U53": 8,
+    "*U54": 10,
+    "*U55": 10,
+    "*U58": 10,
+    "*U56": 11,
+    "*U57": 10,
+    "PUNTOMAD 90 120 726": 33,
+    "*U59": 22,
+    "*U60": 5,
+    "*U63": 5,
+    "*U225": 1,
+    "*U62": 6,
+    "*U70": 5,
+    "*U227": 1,
+    "*U61": 5,
+    "*U132": 4,
+    "*U69": 5,
+    "*U109": 4,
+    "*U133": 4,
+    "PM 80 120 726": 33,
+    "*U71": 5,
+    "*U178": 1,
+    "CASA TAMBORES": 1,
+    "FLOR2": 1,
+    "CASA LADRILLO": 1,
+    "F2": 15,
+    "FLOR1": 1,
+    "*U85": 1,
+    "e-pt": 1,
+    "*U96": 1,
+    "*U5": 1,
+    "nom carp": 49,
+    "*U14": 1,
+    "*U13": 1,
+    "*U16": 1,
+    "*U17": 1,
+    "*U19": 1,
+    "*U22": 8,
+    "*U21": 5,
+    "*U23": 1,
+    "*U97": 1,
+    "*U34": 2,
+    "*U38": 8,
+    "*U41": 9,
+    "*U46": 1,
+    "*U87": 1,
+    "*U66": 1,
+    "*U64": 1,
+    "*U74": 1,
+    "*U52": 1,
+    "*U65": 1,
+    "*U67": 1,
+    "*U68": 1,
+    "*U98": 1,
+    "*U99": 1,
+    "*U100": 1,
+    "*U101": 1,
+    "*U104": 1,
+    "*U102": 1,
+    "*U95": 3,
+    "*U103": 2,
+    "*U107": 16,
+    "56TY": 2,
+    "*U167": 1,
+    "*U108": 1,
+    "sob ep": 2,
+    "*U111": 1,
+    "*U112": 1,
+    "*U113": 1,
+    "*U114": 1,
+    "*U236": 1,
+    "*U118": 1,
+    "*U119": 2,
+    "*U120": 1,
+    "*U121": 1,
+    "*U122": 1,
+    "*U123": 1,
+    "sobre pb": 2,
+    "qew": 2,
+    "incendio 1.10": 4,
+    "A$C5340114B": 4,
+    "app": 1,
+    "A$C01D84675": 4,
+    "57TY": 1,
+    "9uoi": 4,
+    "*U125": 8,
+    "*U129": 8,
+    "*U126": 8,
+    "*U127": 8,
+    "A$C2F9D44EA": 8,
+    "canilla libby": 8,
+    "*U226": 1,
+    "*U128": 4,
+    "*U222": 1,
+    "*U223": 1,
+    "*U135": 1,
+    "*U217": 1,
+    "*U141": 4,
+    "*U142": 2,
+    "*U140": 3,
+    "*U144": 5,
+    "*U130": 2,
+    "*U138": 3,
+    "*U145": 2,
+    "*U146": 2,
+    "*U148": 1,
+    "*U176": 1,
+    "*U149": 1,
+    "*U155": 1,
+    "*U151": 1,
+    "*U150": 1,
+    "*U177": 1,
+    "*U153": 2,
+    "*U175": 2,
+    "*U152": 1,
+    "*U147": 1,
+    "*U154": 2,
+    "*U156": 20,
+    "*U157": 5,
+    "*U160": 4,
+    "*U159": 2,
+    "*U158": 4,
+    "*U162": 3,
+    "*U161": 3,
+    "*U163": 2,
+    "*U164": 2,
+    "*U180": 1,
+    "*U181": 1,
+    "*U169": 1,
+    "*U170": 1,
+    "*U171": 1,
+    "*U172": 1,
+    "*U173": 1,
+    "*U174": 1,
+    "*U165": 1,
+    "*U166": 1,
+    "23w4erydthg": 1,
+    "*U179": 1,
+    "*U182": 1,
+    "*U188": 2,
+    "*U92": 5,
+    "*U213": 1,
+    "*U228": 1,
+    "*U202": 1,
+    "*U205": 1,
+    "*U189": 2,
+    "*U208": 1,
+    "*U207": 1,
+    "*U206": 1,
+    "dt6y": 1,
+    "fyu": 1,
+    "7ty": 1,
+    "*U214": 1,
+    "*U215": 1,
+    "PM 0.85": 15,
+    "SEPLN510": 43,
+    "TOMA 2P+T 10A": 68,
+    "LLAVE DOS PTOS": 9,
+    "1 DC": 3,
+    "*U216": 1,
+    "mad 75": 6,
+    "c.a.c.": 36,
+    "CENTRO": 235,
+    "PULSADOR TEMPORIZADO DE ESCALERA": 2,
+    "TOMA 2P+T-20A": 14,
+    "tablero1": 6,
+    "sensor de movimiento en cielorraso": 36,
+    "CAJA RL 20x20x10": 4,
+    "LLAVE COMBINACIÓN": 16,
+    "timbre depto": 2,
+    "toma encapsulado IP65 10A": 30,
+    "CARTEL DE SALIDA AUTONOMO": 2,
+    "CAJA RL 10X10X8": 4,
+    "CAMARA 0.8X0.8X1.5": 4,
+    "fotocelula": 1,
+    "baliza vehicular": 1,
+    "*U194": 15,
+    "*U187": 1,
+    "p03 .75": 2,
+    "inodoro corto": 2,
+    "*U183": 1,
+    "*U184": 1,
+    "*U185": 1,
+    "*U186": 1,
+    "A$C68B748AC": 1,
+    "*U190": 3,
+    "*U197": 1,
+    "*U134": 2,
+    "*U191": 1,
+    "*U88": 1,
+    "*U91": 1,
+    "*U90": 1,
+    "*U203": 1,
+    "*U209": 1,
+    "*U212": 2,
+    "*U192": 1,
+    "*U193": 1,
+    "*U211": 2,
+    "*U196": 2,
+    "*U195": 2,
+    "*U204": 1,
+    "*U210": 1,
+    "fund": 1,
+    "*U232": 1,
+    "*U231": 1,
+    "*U229": 1,
+    "*U230": 1,
+    "ç67yu": 4,
+    "RSTYJHG": 1,
+    "Ejes de la columna": 82,
+    "1107638515-RAYADO C1": 1,
+    "1107638515-RAYADO C2": 1,
+    "1107638515-RAYADO C3": 1,
+    "1107638515-RAYADO C4": 1,
+    "1107638515-RAYADO C5": 1,
+    "1107638515-RAYADO C6": 1,
+    "1107638515-RAYADO C7": 1,
+    "1107638515-RAYADO C10": 1,
+    "1107638515-RAYADO C11": 1,
+    "1107638515-RAYADO C12": 1,
+    "1107638515-RAYADO C13": 1,
+    "1107638515-RAYADO C14": 1,
+    "1107638515-RAYADO C15": 1,
+    "1107638515-RAYADO C16": 1,
+    "1107638515-RAYADO C17": 1,
+    "1107638515-RAYADO C18": 1,
+    "1107638515-RAYADO C19": 1,
+    "1107638515-RAYADO C21": 1,
+    "1107638515-RAYADO C22": 1,
+    "1107638515-RAYADO C23": 1,
+    "1107638515-RAYADO C24": 1,
+    "1107638515-RAYADO C25": 1,
+    "1107638515-RAYADO C26": 1,
+    "1107638515-RAYADO C27": 1,
+    "1107638515-RAYADO C28": 1,
+    "1107638515-RAYADO C29": 1,
+    "1107638515-RAYADO C20": 1,
+    "1107638515-RAYADO C30": 1,
+    "1107638515-RAYADO C39": 1,
+    "1107638515-RAYADO C40": 1,
+    "1107638515-RAYADO C41": 1,
+    "1107638515-RAYADO C42": 1,
+    "1107638515-RAYADO C43": 1,
+    "1107638515-RAYADO C44": 1,
+    "1107638515-RAYADO C45": 1,
+    "1107638531-RAYADO C46": 1,
+    "1107638531-RAYADO C47": 1,
+    "1107638531-RAYADO C31": 1,
+    "1107638531-RAYADO C32": 1,
+    "1107638531-RAYADO C35": 1,
+    "1107638531-RAYADO C36": 1,
+    "lf": 1,
+    "270 estr": 1,
+    "ess": 3,
+    "*U237": 2,
+    "*U238": 2,
+    "*U239": 2,
+    "*U240": 2,
+    "LOSA 000": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-10-16T20:08:23-03:00",
+  "blend_file": "D:\\Boveda Obsidian Inmobiliaria\\Inmobiliaria Rio Parana\\Edificio Edmond\\edificio_edmond_cad_exacto.blend",
+  "camera_name": "Cam_Living_Al_Rio",
+  "focal_length_mm": 22.0,
+  "clip_start": 0.10000000149011612,
+  "clip_end": 250.0,
+  "resolution": {
+    "x": 1280,
+    "y": 720
+  },
+  "elapsed_seconds": 3.08,
+  "passes": {
+    "base": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\test_suite_runpod\\pass_base.png",
+    "depth": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\test_suite_runpod\\pass_depth.png",
+    "lineart": "C:\\Users\\Administrator\\.gemini\\antigravity\\scratch\\test_suite_runpod\\pass_lineart.png"
+  },
+  "anti_alucinacion_conforme": true
+}

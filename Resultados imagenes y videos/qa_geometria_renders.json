@@ -1,0 +1,83 @@
+{
+  "06_RENDER_PISO14_TERRAZA_Y_PISCINA_EN_T_VISTA_NORTE.jpg": {
+    "n_segmentos_hough": 77,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.0,
+    "horizonte_inclinacion_deg": 0.64,
+    "anclaje_bordes_pase3d": 0.93,
+    "resolucion_px": "1376x768",
+    "veredicto": "WARN"
+  },
+  "07_RENDER_PISO14_TERRAZA_PISCINA_Y_PERGOLA_RECTA.jpg": {
+    "n_segmentos_hough": 39,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.0,
+    "horizonte_inclinacion_deg": 0.0,
+    "anclaje_bordes_pase3d": 0.559,
+    "resolucion_px": "1376x768",
+    "veredicto": "PASS"
+  },
+  "08_RENDER_PISO10_BALCON_ATERRAZADO_Y_PARRILLA.jpg": {
+    "n_segmentos_hough": 79,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.0,
+    "horizonte_inclinacion_deg": 0.0,
+    "anclaje_bordes_pase3d": 0.774,
+    "resolucion_px": "1376x768",
+    "veredicto": "PASS"
+  },
+  "09_RENDER_PISO10_VISTA_DESDE_BALCON_HACIA_EL_RIO.jpg": {
+    "n_segmentos_hough": 75,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.52,
+    "horizonte_inclinacion_deg": 0.33,
+    "anclaje_bordes_pase3d": 0.813,
+    "resolucion_px": "1376x768",
+    "veredicto": "PASS"
+  },
+  "10_RENDER_PISO10_INTERIOR_AREA_SOCIAL_10A.jpg": {
+    "n_segmentos_hough": 79,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.47,
+    "horizonte_inclinacion_deg": 3.95,
+    "anclaje_bordes_pase3d": 0.856,
+    "resolucion_px": "1376x768",
+    "veredicto": "WARN"
+  },
+  "11_RENDER_HALL_DE_ENTRADA_DOBLE_ALTURA_PB.jpg": {
+    "n_segmentos_hough": 237,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.0,
+    "horizonte_inclinacion_deg": 0.0,
+    "anclaje_bordes_pase3d": 0.864,
+    "resolucion_px": "1376x768",
+    "veredicto": "PASS"
+  },
+  "12_RENDER_FACHADA_Y_ACCESO_PLANTA_BAJA.jpg": {
+    "n_segmentos_hough": 166,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 2.08,
+    "horizonte_inclinacion_deg": 1.68,
+    "anclaje_bordes_pase3d": 0.867,
+    "resolucion_px": "1376x768",
+    "veredicto": "WARN"
+  },
+  "13_RENDER_EDIFICIO_VISTA_COMPLETA_FRONTAL_COSTANERA.jpg": {
+    "n_segmentos_hough": 139,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.0,
+    "horizonte_inclinacion_deg": 0.0,
+    "anclaje_bordes_pase3d": 0.971,
+    "resolucion_px": "1376x768",
+    "veredicto": "PASS"
+  },
+  "14_RENDER_EDIFICIO_VISTA_COMPLETA_FRONTAL_DESDE_EL_RIO.jpg": {
+    "n_segmentos_hough": 61,
+    "vertical_desvio_mediano_deg": 0.0,
+    "vertical_desvio_p90_deg": 0.0,
+    "horizonte_inclinacion_deg": 0.0,
+    "anclaje_bordes_pase3d": 0.986,
+    "resolucion_px": "1376x768",
+    "veredicto": "PASS"
+  }
+}

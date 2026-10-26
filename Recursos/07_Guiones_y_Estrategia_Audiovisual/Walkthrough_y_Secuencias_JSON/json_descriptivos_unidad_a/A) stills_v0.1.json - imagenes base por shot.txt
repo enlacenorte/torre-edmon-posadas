@@ -1,0 +1,2 @@
+STYLE_BASE = "Photorealistic architectural photography, luxury 10th-floor apartment of Torre Edmon, Posadas, Argentina. Warm minimalist interior: herringbone oak floors, white walls, walnut cabinetry, black-aluminum floor-to-ceiling glazing, white rounded parapet railing at terrace, linen upholstery, indirect warm LED coves. Golden hour sun from the west over the Paraná river."
+PARAMS = --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark

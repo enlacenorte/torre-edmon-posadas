@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0.0",
+  "project": "Torre Edmon — Fideicomiso Costa Posadas (Posadas, Misiones)",
+  "units": "meters",
+  "sources_of_truth": {
+    "skp_master": "Recursos/03_Modelos_3D_y_Blender/Modelo_Maestro_Blender/Costa Posadas-Modelo 3D.skp",
+    "cad_dxf_typical_floor": "Recursos/02_Planos_y_Relevamiento_CAD/Archivos_CAD_DWG_DXF/kury_clean.dxf",
+    "cad_ audit_4_errors": "Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/passes_maestros_3d/verdad_cad_skp_4_errores.json",
+    "cad_unit_10a_blocks": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/data/unidad_a_equipamiento_bloques.json"
+  },
+  "coordinate_systems": {
+    "T_world_from_bldg_uvz": {
+      "UX": 0.99053,
+      "UY": -0.13729,
+      "VX": 0.13729,
+      "VY": 0.99053,
+      "U0": -42.873,
+      "V0": -73.808,
+      "formula": "X_skp = (U + U0)*UX + (V + V0)*VX ; Y_skp = (U + U0)*UY + (V + V0)*VY ; Z_skp = Z",
+      "azimuth_V_to_river_deg": 47.1
+    },
+    "T_p14_local_from_skp": {
+      "origin_Z_skp_m": 62.23,
+      "finished_deck_Z_skp_m": 62.57,
+      "water_surface_Z_skp_m": 62.23,
+      "costanera_Z_local_m": -64.08,
+      "rio_parana_Z_local_m": -70.23,
+      "barranca_top_Z_local_m": -44.20
+    },
+    "T_p10_local_from_skp": {
+      "origin_Z_skp_m": 46.38,
+      "costanera_Z_local_m": -48.23,
+      "rio_parana_Z_local_m": -54.38,
+      "west_wall_X_local_m": -14.1,
+      "west_window_U36_dxf_bbox": {
+        "block": "*U36",
+        "layer": "A-CARPINTERIAS",
+        "x_dxf": [3908.28, 3908.39],
+        "y_dxf": [344.43, 347.68],
+        "width_m": 3.25,
+        "local_Y_range_m": [0.15, 3.40],
+        "local_Z_range_m": [0.00, 2.50]
+      }
+    }
+  },
+  "verified_elevations_Z_skp_m": {
+    "rio_parana_water": -8.00,
+    "av_costanera_promenade": -1.85,
+    "barranca_cliff_span": [-1.85, 18.03],
+    "planta_baja_torre_edmon": 15.38,
+    "planta_baja_height_above_costanera_m": 17.23,
+    "planta_baja_height_above_rio_m": 23.38,
+    "piso_10_npt": 46.38,
+    "piso_10_height_above_costanera_m": 48.23,
+    "piso_14_water": 62.23,
+    "piso_14_deck": 62.57,
+    "piso_14_height_above_costanera_m": 64.08,
+    "piso_14_height_above_rio_m": 70.23,
+    "coronamiento_top": 71.35
+  }
+}

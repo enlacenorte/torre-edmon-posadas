@@ -1,0 +1,4 @@
+{"paleta":"blanco roto, roble medio, nogal, negro mate, lino crudo","piso_interior":"roble en espiga",
+"piso_exterior":"deck + porcelanato","carpinteria":"aluminio negro piso-techo","techos":"2.60 m con cortinas de luz LED",
+"referencias":"--sref torre_edmon_v1 --seed 7741","herramientas_sugeridas":{"stills":"Midjourney v7 / Flux",
+"video":"Veo 3 / Runway Gen-4 (img2vid) / Sora","opcional_3d":"SketchUp/Blender desde el JSON para trayectorias exactas"}}

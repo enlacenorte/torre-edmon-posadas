@@ -1,0 +1,453 @@
+{
+  "capas_entorno": {
+    "1 TOPOGRAFIA": [
+      {
+        "idx": 0,
+        "layer": "1 TOPOGRAFIA",
+        "u_min": -218.21,
+        "u_max": 151.48,
+        "v_min": 75.25,
+        "v_max": 1221.72,
+        "z_min": -9.97,
+        "z_max": -8.0
+      },
+      {
+        "idx": 2,
+        "layer": "1 TOPOGRAFIA",
+        "u_min": -80.92,
+        "u_max": 174.1,
+        "v_min": -117.2,
+        "v_max": 201.98,
+        "z_min": -9.97,
+        "z_max": 18.03
+      },
+      {
+        "idx": 6,
+        "layer": "1 TOPOGRAFIA",
+        "u_min": -76.11,
+        "u_max": -7.38,
+        "v_min": 150.22,
+        "v_max": 175.88,
+        "z_min": -8.0,
+        "z_max": -8.0
+      },
+      {
+        "idx": 16,
+        "layer": "1 TOPOGRAFIA",
+        "u_min": -63.34,
+        "u_max": 152.83,
+        "v_min": -117.13,
+        "v_max": 73.85,
+        "z_min": 12.03,
+        "z_max": 12.03
+      },
+      {
+        "idx": 17,
+        "layer": "1 TOPOGRAFIA",
+        "u_min": -63.34,
+        "u_max": 147.09,
+        "v_min": -117.13,
+        "v_max": 73.85,
+        "z_min": 12.03,
+        "z_max": 17.83
+      }
+    ],
+    "4 COSTANERA": [
+      {
+        "idx": 1,
+        "layer": "4 COSTANERA",
+        "u_min": -79.21,
+        "u_max": 158.94,
+        "v_min": 21.39,
+        "v_max": 190.14,
+        "z_min": -1.85,
+        "z_max": -1.7
+      }
+    ],
+    "2 ANFITEATRO": [
+      {
+        "idx": 3,
+        "layer": "2 ANFITEATRO",
+        "u_min": 101.97,
+        "u_max": 141.82,
+        "v_min": 12.95,
+        "v_max": 47.16,
+        "z_min": -3.0,
+        "z_max": 13.03
+      }
+    ],
+    "ENTORNO GENERAL": [
+      {
+        "idx": 4,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 34.14,
+        "u_max": 55.1,
+        "v_min": 14.3,
+        "v_max": 31.83,
+        "z_min": 10.39,
+        "z_max": 14.91
+      },
+      {
+        "idx": 5,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 46.35,
+        "u_max": 54.47,
+        "v_min": 14.87,
+        "v_max": 15.07,
+        "z_min": 13.93,
+        "z_max": 14.93
+      },
+      {
+        "idx": 15,
+        "layer": "ENTORNO GENERAL",
+        "u_min": -4.99,
+        "u_max": 38.47,
+        "v_min": -8.33,
+        "v_max": 20.94,
+        "z_min": 12.1,
+        "z_max": 14.58
+      },
+      {
+        "idx": 18,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 41.31,
+        "u_max": 58.7,
+        "v_min": -60.15,
+        "v_max": 14.42,
+        "z_min": 11.83,
+        "z_max": 17.83
+      },
+      {
+        "idx": 19,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 61.05,
+        "u_max": 142.84,
+        "v_min": -61.01,
+        "v_max": -8.66,
+        "z_min": 15.03,
+        "z_max": 17.03
+      },
+      {
+        "idx": 20,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 57.93,
+        "u_max": 61.2,
+        "v_min": -8.99,
+        "v_max": 14.27,
+        "z_min": 14.03,
+        "z_max": 17.89
+      },
+      {
+        "idx": 21,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 60.0,
+        "u_max": 60.24,
+        "v_min": -1.58,
+        "v_max": -1.49,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 22,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 59.73,
+        "u_max": 59.97,
+        "v_min": 0.4,
+        "v_max": 0.49,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 23,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 60.28,
+        "u_max": 60.52,
+        "v_min": -3.56,
+        "v_max": -3.47,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 24,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 59.45,
+        "u_max": 59.69,
+        "v_min": 2.38,
+        "v_max": 2.48,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 25,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 57.81,
+        "u_max": 58.04,
+        "v_min": 14.27,
+        "v_max": 14.36,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 26,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 58.63,
+        "u_max": 58.87,
+        "v_min": 8.32,
+        "v_max": 8.42,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 27,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 58.36,
+        "u_max": 58.59,
+        "v_min": 10.3,
+        "v_max": 10.4,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 28,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 59.18,
+        "u_max": 59.42,
+        "v_min": 4.36,
+        "v_max": 4.46,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 29,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 58.9,
+        "u_max": 59.14,
+        "v_min": 6.34,
+        "v_max": 6.44,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 30,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 58.08,
+        "u_max": 58.32,
+        "v_min": 12.29,
+        "v_max": 12.38,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 31,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 60.55,
+        "u_max": 60.79,
+        "v_min": -5.54,
+        "v_max": -5.45,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 32,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 60.83,
+        "u_max": 61.06,
+        "v_min": -7.53,
+        "v_max": -7.43,
+        "z_min": 14.03,
+        "z_max": 18.09
+      },
+      {
+        "idx": 34,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 63.46,
+        "u_max": 142.84,
+        "v_min": -61.01,
+        "v_max": -8.66,
+        "z_min": 15.03,
+        "z_max": 17.03
+      },
+      {
+        "idx": 35,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 86.77,
+        "u_max": 106.28,
+        "v_min": -25.05,
+        "v_max": -18.41,
+        "z_min": 12.03,
+        "z_max": 16.03
+      },
+      {
+        "idx": 36,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 95.19,
+        "u_max": 97.83,
+        "v_min": -77.18,
+        "v_max": -74.54,
+        "z_min": 20.03,
+        "z_max": 25.62
+      },
+      {
+        "idx": 58,
+        "layer": "ENTORNO GENERAL",
+        "u_min": -60.26,
+        "u_max": 100.63,
+        "v_min": 85.7,
+        "v_max": 146.71,
+        "z_min": -1.85,
+        "z_max": -1.65
+      },
+      {
+        "idx": 236,
+        "layer": "ENTORNO GENERAL",
+        "u_min": 35.16,
+        "u_max": 54.99,
+        "v_min": 14.28,
+        "v_max": 21.83,
+        "z_min": 14.03,
+        "z_max": 14.14
+      }
+    ]
+  },
+  "bloques_vecinos": [
+    {
+      "idx": 7,
+      "layer": "BLOQUES ENTORNO",
+      "u_min": 18.48,
+      "u_max": 39.14,
+      "v_min": -62.7,
+      "v_max": -15.69,
+      "z_min": 16.86,
+      "z_max": 21.03
+    },
+    {
+      "idx": 8,
+      "layer": "BLOQUES ENTORNO",
+      "u_min": -11.61,
+      "u_max": 3.67,
+      "v_min": -63.04,
+      "v_max": -37.87,
+      "z_min": 18.03,
+      "z_max": 23.03
+    },
+    {
+      "idx": 9,
+      "layer": "BLOQUES ENTORNO",
+      "u_min": 24.28,
+      "u_max": 38.65,
+      "v_min": -15.91,
+      "v_max": 0.13,
+      "z_min": 16.72,
+      "z_max": 36.74
+    },
+    {
+      "idx": 10,
+      "layer": "BLOQUES ENTORNO",
+      "u_min": 23.47,
+      "u_max": 38.81,
+      "v_min": -30.79,
+      "v_max": 0.14,
+      "z_min": 13.73,
+      "z_max": 16.86
+    },
+    {
+      "idx": 11,
+      "layer": "BLOQUES ENTORNO",
+      "u_min": 24.21,
+      "u_max": 40.08,
+      "v_min": -50.77,
+      "v_max": -40.61,
+      "z_min": 18.03,
+      "z_max": 37.4
+    },
+    {
+      "idx": 12,
+      "layer": "BLOQUES ENTORNO",
+      "u_min": 24.09,
+      "u_max": 39.85,
+      "v_min": -43.26,
+      "v_max": -30.59,
+      "z_min": 18.03,
+      "z_max": 37.4
+    }
+  ],
+  "piscina_vs_conductos": {
+    "Conducto_G229": {
+      "idx": 229,
+      "layer": "Layer0",
+      "u_min": 12.55,
+      "u_max": 13.39,
+      "v_min": 14.47,
+      "v_max": 16.3,
+      "z_min": 21.23,
+      "z_max": 66.5
+    },
+    "Conducto_G230": {
+      "idx": 230,
+      "layer": "Layer0",
+      "u_min": 15.52,
+      "u_max": 16.36,
+      "v_min": 14.47,
+      "v_max": 16.3,
+      "z_min": 21.23,
+      "z_max": 66.5
+    },
+    "G234_sub4": {
+      "u_min": 0.48,
+      "u_max": 28.43,
+      "v_min": 0.11,
+      "v_max": 14.86,
+      "z_min": 60.97,
+      "z_max": 62.38
+    },
+    "G234_sub19": {
+      "u_min": 10.73,
+      "u_max": 20.11,
+      "v_min": 0.11,
+      "v_max": 6.93,
+      "z_min": 62.37,
+      "z_max": 64.68
+    },
+    "G234_sub20": {
+      "u_min": 1.96,
+      "u_max": 26.96,
+      "v_min": 11.36,
+      "v_max": 14.66,
+      "z_min": 62.23,
+      "z_max": 62.23
+    },
+    "G234_sub21": {
+      "u_min": 27.95,
+      "u_max": 28.14,
+      "v_min": 9.91,
+      "v_max": 10.1,
+      "z_min": 62.37,
+      "z_max": 65.55
+    },
+    "G234_sub33": {
+      "u_min": 0.48,
+      "u_max": 28.43,
+      "v_min": 0.3,
+      "v_max": 14.86,
+      "z_min": 62.37,
+      "z_max": 62.57
+    },
+    "G234_sub46": {
+      "u_min": -0.0,
+      "u_max": 28.91,
+      "v_min": 0.11,
+      "v_max": 17.41,
+      "z_min": 60.35,
+      "z_max": 60.97
+    },
+    "G234_sub54": {
+      "u_min": 0.51,
+      "u_max": 28.4,
+      "v_min": 0.3,
+      "v_max": 14.83,
+      "z_min": 61.87,
+      "z_max": 62.59
+    }
+  },
+  "piso_tipo_ventanas_oeste": []
+}

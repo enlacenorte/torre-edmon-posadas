@@ -1,0 +1,19 @@
+{
+  "project": "EDIFICIO KURI",
+  "unit": "A",
+  "floor": "PISO 10",
+  "shot": "SHOT_KITCHEN_ISLAND_TO_PARANA",
+  "qa_checks": {
+    "muros_perimetrales": "PASS",
+    "isla_cocina_3.00m": "PASS",
+    "ventanal_corredizo_10.14m": "PASS",
+    "terraza_voladizo_2.78m": "PASS",
+    "cielorraso_lapacho_2.60m": "PASS",
+    "rig_camara_24mm": "PASS"
+  },
+  "structural_overlap_iou": 0.0478,
+  "global_geometric_deviation": 0.9522,
+  "tolerance_threshold": 0.35,
+  "qa_verdict": "REJECT",
+  "publishable": false
+}

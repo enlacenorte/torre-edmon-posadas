@@ -1,0 +1,62 @@
+{
+  "schema_version": "3.3.0-CANONICAL-REDTEAM-KIMI31-PHOTOGRAMMETRY-AND-CLEARANCE",
+  "last_updated": "2026-10-26",
+  "project_identity": {
+    "commercial_name": "Torre Edmon",
+    "legal_trust_name": "Fideicomiso Costa Posadas",
+    "technical_cad_name": "Torre Edmon (Plano oficial vigente: PLANTA_TIPO_OFICIAL_A05.pdf / kury_clean.dxf)"
+  },
+  "urban_morphology_street_slope_and_exact_neighbors": {
+    "access_street_and_pronounced_slope": "La Calle Beato Roque González (N° 414) desciende con PENDIENTE PRONUNCIADA de Sur (cota alta junto al edificio lindero Sur) a Norte (cota baja donde termina la calle contra la barranca). El frente de 21,00 m de Torre Edmon se adapta a esa pendiente con rampa peatonal lateral izquierda en la parte alta (Sur), sistema de escaleras centrales al pórtico N° 414 y entrada de vehículos más abajo a la derecha (Norte).",
+    "1_left_neighbor_south_photogrammetric_specification": {
+      "source_photo": "Recursos/04_Fotografia_Dron_y_Renders/foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg",
+      "position_and_contact": "Ubicado a la izquierda (Sur) mirando de frente la entrada de Torre Edmon, en la cota más alta de la pendiente de la calle, apoyado directamente en la MEDIANERA SUR.",
+      "proportions": "Frente angosto de ~8,00 a 8,30 m de ancho × ~11,20 a 11,80 m de alto (proporción vertical esbelta ~1,38 : 1). Consta de Planta Baja + 3 Pisos Superiores de balcones corridos (4 niveles construidos en total) rematados por un alero/losa superior en voladizo.",
+      "facade_morphology_by_level": {
+        "planta_baja_basamento": "Revestido en ladrillo visto color terracota/rojizo, levemente retirado bajo el voladizo del 1° piso. A la izquierda (~60% del frente): portón de cochera de 4 hojas plegables en madera oscura barnizada con franja superior de varillas verticales de ventilación. A la derecha (~40%): puerta peatonal de entrada en madera oscura retirada en porche y pilar de ladrillo visto en la medianera Norte. Vereda/rampa de acceso en piedra laja negra irregular siguiendo la pendiente.",
+        "piso_1": "Balcón corrido en voladizo de punta a punta (~8,30 m) con frente de losa pintado en verde oliva/musgo claro envejecido y baranda metálica liviana de parantes finos. Muro de fondo blanco con 3 vanos simétricos (ventana izquierda, puerta-ventana central, ventana derecha) con postigones/persianas de abrir en madera barnizada color cedro/marrón.",
+        "piso_2": "Balcón corrido en voladizo de punta a punta con frente de losa en verde oliva claro envejecido y baranda metálica. Muro de fondo blanco con 3 vanos simétricos equipados con postigones/persianas pintados de color blanco.",
+        "piso_3_y_coronamiento": "Balcón corrido en voladizo de punta a punta con frente de losa verde oliva claro envejecido y baranda metálica de barrotes verticales más tupidos. Remate superior con losa/alero de hormigón en voladizo de punta a punta con friso verde oliva claro."
+      }
+    },
+    "2_torre_edmon_front_and_vehicular_buffer": {
+      "total_front_m": 21.00,
+      "tower_shaft_and_balconies_zone_m": "Ocupa los ~15,00 a 15,80 m del sector Sur y Central (sobre la rampa lateral izquierda, el Hall de Doble Altura y el pórtico N° 414). Los balcones de las 13 plantas iguales terminan a plomo con el borde Norte del pórtico central.",
+      "vehicular_entrance_buffer_zone_m": "Ocupa los ~5,20 a 6,00 m del sector Derecho (Norte), más abajo en la pendiente de la calle. Se desarrolla como un volumen bajo de Planta Baja que llega hasta la medianera Norte, generando una SEPARACIÓN HORIZONTAL (fuelle de ~5 a 6 m) entre el filo de los balcones de la torre y la vivienda del lindero Norte."
+    },
+    "3_right_neighbor_north_clearance_and_low_elevation": {
+      "contact_and_horizontal_separation": "La pequeña vivienda del lindero Norte (~6,0 a 7,0 m de frente) es lindante en medianera con la ENTRADA DE VEHÍCULOS de Torre Edmon, por lo que NO está pegada a los balcones de la torre sino separada horizontalmente unos 5 a 6 metros hacia el Norte.",
+      "vertical_clearance_below_first_floor_balconies": "Debido a que se ubica en la parte más baja de la pendiente de la calle y a que Torre Edmon posee una Planta Baja de Doble Altura sobreelevada por la escalinata de acceso, el techo de esta vivienda queda MUCHO MÁS ABAJO que la losa de los balcones de la 1° Planta (Piso 1°), a mitad de altura del basamento de PB. NO representa obstáculo visual alguno ni siquiera para los balcones del Piso 1°."
+    },
+    "4_pasaje_calle_rocha_and_5_zigzag_stairs": "Pasando esta última vivienda del lindero Norte, en el extremo final de la calle sobre el barranco, se abre el Pasaje / continuación de la Calle Rocha y nace la escalera peatonal pública en ZIG-ZAG que baja caminando por la barranca natural hasta la Av. Costanera."
+  },
+  "costanera_avenue_exact_cross_section_south_to_north": [
+    "1. Barranca natural vegetada con escalera peatonal en zig-zag.",
+    "2. Pequeña vereda interna (Sur) contra la barranca natural.",
+    "3. Espacio para estacionamiento + Doble vía automotor (mano Sur/Este).",
+    "4. Pequeño boulevard central con especies forestales (predominantemente palmeras) e iluminación en altura.",
+    "5. Segunda calzada automotor de doble vía (mano Norte/Oeste).",
+    "6. Vereda costera Norte mucho más amplia: senda de bicicletas marcada en verde + unos 3,00 m de vereda peatonal + barandas.",
+    "7. Talud de tierra y piedras que desciende al menos 1,50 m más abajo hasta el Río Paraná."
+  ],
+  "building_definitive_vertical_program": {
+    "summary": "Subsuelos de cocheras + Planta Baja de Doble Altura + 13 Plantas de Departamentos Iguales (Pisos 1° a 13°) + Terraza Superior en el Tope (Piso 14°) con S.U.M., Piscina Infinita y Gimnasio (Gym), todo proyectado con vista frontal al Río Paraná."
+  },
+  "unit_10A_exact_cad_dimensions_from_A05": {
+    "total_integrated_social_width_west_to_east_m": 13.60,
+    "estar_comedor_width_west_to_east_m": 10.14,
+    "cocina_width_west_to_east_m": 3.39,
+    "estar_depth_north_to_south_m": 4.05,
+    "comedor_foyer_max_depth_north_to_south_m": 6.18,
+    "cocina_depth_north_to_south_m": 4.09,
+    "balcon_terraza_dimensions_m": "12,24 × 2,78 (34,03 m²)",
+    "lavadero_dimensions_m": "2,64 × 1,99 (5,25 m²)",
+    "toilette_dimensions_m": "1,60 × 1,12"
+  },
+  "kitchen_and_social_area_mandatory_design_and_optical_rules": {
+    "1_wide_spatial_perception": "Lente Gran Angular Rectilíneo 24–28 mm Tilt-Shift mostrando el ancho real de 6,18 m del comedor/recepción + integración de 13,60 m + expansión de 2,78 m al balcón.",
+    "2_edge_to_edge_upper_cabinet": "El mueble de alacena sobre la cocina va DE PUNTA A PUNTA (4,09 m completos) sin dejar espacios libres visuales hasta la columna de hornos empotrados.",
+    "3_island_for_4_comfortable_stools": "Isla en cascada de mármol Calacatta de 2,55 × 0,95 m donde entran cómodamente 4 banquetas tipo desayunador (módulo de 0,60 m c/u).",
+    "4_ultra_luxury_styling": "Estándar Poliform / Boffi / Minotti / Dreamina Ultra-Luxury: Nogal Canaletto acanalado + vitrinas Fluted Glass retroiluminadas 2700K, mármol Calacatta con veta continua, luminarias lineales escultóricas en bronce y alabastro, boiserie de madera y piedra en muros."
+  }
+}

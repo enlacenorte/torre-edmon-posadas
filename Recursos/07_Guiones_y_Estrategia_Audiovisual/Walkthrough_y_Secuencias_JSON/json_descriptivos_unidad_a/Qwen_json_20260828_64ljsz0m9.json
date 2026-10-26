@@ -1,0 +1,19 @@
+{ "stills": [
+ { "id": "S00a", "prompt_en": "Cinematic aerial photograph at golden hour: green riverbank hill with tall tropical trees and wooden staircase down to a two-lane coastal avenue with yellow curbs; beyond, the wide Paraná river reflecting sunset and Encarnación on the horizon; a white 14-story tower with stacked rounded balcony bands, dark bronze central stripe and rooftop pergola rises over the tree canopy." },
+ { "id": "S00b", "prompt_en": "Street-level photograph from the coastal avenue: grassy hill with tall trees, wooden staircase on the right, low wall with colorful murals on the left, young palm in the median, yellow-painted curbs, soft overcast light." },
+ { "id": "S00c", "prompt_en": "Frontal architectural photograph of a 14-story residential tower over treetops, warm late-afternoon light: two columns of continuous white balconies with rounded slab edges and white parapet railings, dark bronze vertical band between them, side facade with white-framed green-gray window grid, rooftop pergola and gray machine-room box." },
+ { "id": "S01", "prompt_en": "Interior photograph: brushed stainless elevator doors sliding open into a warm entry hall, herringbone oak floor, indirect cove lighting, 24mm eye-level 1.5m." },
+ { "id": "S02", "prompt_en": "Hero interior photograph, one-point perspective 24mm, eye-level 1.5m: vast 84 sqm open living-dining, herringbone oak floor, linen sofa left, walnut dining table right, full-width glass wall revealing golden sunset over the Paraná river and Encarnación ten floors above the treetops." },
+ { "id": "S03", "prompt_en": "Interior photograph across the living area: linen sectional, oak coffee table, slatted walnut TV wall, warm cove light, low western sun raking the oak floor." },
+ { "id": "S04", "prompt_en": "Photograph from the covered terrace: porcelain tile floor, white slab ceiling above, rounded white parapet railing, outdoor dining table and lounge chairs, built-in parrilla at one end; view over treetops to the wide river at sunset." },
+ { "id": "S05", "prompt_en": "Interior photograph of walnut dining table for eight with black pendant lamps; glazed wall behind glowing with river sunset; kitchen island soft in background, 24mm." },
+ { "id": "S06", "prompt_en": "Interior photograph along kitchen island: black granite top, three oak stools, walnut fronts, integrated appliances, warm under-cabinet LED, soft western light." },
+ { "id": "S07", "prompt_en": "Compact laundry photograph: stacked washer-dryer, white cabinetry, small service bathroom glimpse, bright neutral light." },
+ { "id": "S08", "prompt_en": "Corridor photograph, one-point perspective: 1.1m wide hall, herringbone oak, white walls, concealed doors, warm cove lighting, dusk mood." },
+ { "id": "S09", "prompt_en": "Bedroom photograph: two single beds with linen headboards, oak floor, built-in wardrobe, warm bedside lamps, fading daylight from northeast window." },
+ { "id": "S10", "prompt_en": "Small elegant bathroom photograph: white porcelain tile, oak vanity, round backlit mirror, warm light." },
+ { "id": "S11", "prompt_en": "Bedroom photograph: double bed on walnut headboard, built-in desk, warm lamp light, blue-hour dusk from northeast window." },
+ { "id": "S12", "prompt_en": "Master suite photograph, 32 sqm: king bed with linen headboard on walnut panel, cove lighting, reading corner with armchair, soft dusk." },
+ { "id": "S13", "prompt_en": "Tracking-view photograph through walk-in closet with illuminated oak shelves into ensuite bathroom: freestanding bathtub, double vanity, black granite, spa-like warm light." },
+ { "id": "S14", "prompt_en": "Covered terrace at blue hour: apartment interior glowing warm behind glass, outdoor lounge with soft lamps; beyond the railing the dark river, lights of Encarnación on the horizon, treetops below; cinematic." }
+] }

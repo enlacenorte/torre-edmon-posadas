@@ -1,0 +1,3 @@
+{"ts": 1792861582.1241097, "session": "default", "gate": "breaker", "fn": "preflight", "in": [], "out": {"status": "CLOSED", "chosen_pipeline": null}, "caller": "<string>:<module>", "pytest": false, "pid": 31160}
+{"ts": 1792941686.0302, "session": "default", "gate": "breaker", "fn": "preflight", "in": [], "out": {"exception": "TypeError(\"preflight() missing 1 required positional argument: 'hard_types'\")"}, "caller": "<string>:<module>", "pytest": false, "pid": 30592}
+{"ts": 1792941784.4393294, "session": "default", "gate": "breaker", "fn": "preflight", "in": [["image"]], "out": {"status": "CLOSED", "chosen_pipeline": null}, "caller": "<string>:<module>", "pytest": false, "pid": 2884}

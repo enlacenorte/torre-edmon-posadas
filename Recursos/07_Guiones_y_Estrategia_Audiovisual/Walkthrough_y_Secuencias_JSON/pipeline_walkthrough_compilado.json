@@ -1,0 +1,244 @@
+{
+  "proyecto": "Torre Edmon - Unidad A",
+  "duracion_total_segundos": 99,
+  "guia_estilo": {
+    "paleta": "blanco roto, roble medio, nogal, negro mate, lino crudo",
+    "piso_interior": "roble en espiga",
+    "piso_exterior": "deck + porcelanato",
+    "carpinteria": "aluminio negro piso-techo",
+    "techos": "2.60 m con cortinas de luz LED",
+    "referencias": "--sref torre_edmon_v1 --seed 7741",
+    "herramientas_sugeridas": {
+      "stills": "Midjourney v7 / Flux",
+      "video": "Veo 3 / Runway Gen-4 (img2vid) / Sora",
+      "opcional_3d": "SketchUp/Blender desde el JSON para trayectorias exactas"
+    }
+  },
+  "datos_unidad": {
+    "proyecto": "Torre Edmon",
+    "unidad": "A (mitad izquierda del plano; B = espejo)",
+    "version": "0.2",
+    "coordenadas": {
+      "lat": -27.35356,
+      "lon": -55.89414
+    },
+    "contexto": "Barrio Aguacates, costanera de Posadas; junto al Anfiteatro Manuel Antonio Ramírez; barranca arbolada con escaleras entre el edificio y el paseo costero; vista franca al río Paraná y a Encarnación (Paraguay), orientación de vista ~Oeste-Oeste-Sudoeste (atardecer sobre el río).",
+    "piso_unidad": 10,
+    "altura_libre_m": 2.6,
+    "terraza": "cubierta (techo = losa de terraza del piso 11)",
+    "superficies_aprox_m2": {
+      "cubierta_util": 213,
+      "terraza_cubierta": 34,
+      "total": 247
+    }
+  },
+  "secuencias": [
+    {
+      "id": "S00a",
+      "titulo": "Entorno Aéreo Drone / Barranca y Río",
+      "ambientes": [
+        "exterior"
+      ],
+      "duracion_segundos": 6,
+      "camara": "drone ascendente",
+      "iluminacion": "golden hour",
+      "prompt_still_midjourney": "Cinematic aerial photograph at golden hour: green riverbank hill with tall tropical trees and wooden staircase down to a two-lane coastal avenue with yellow curbs; beyond, the wide Paraná river reflecting sunset and Encarnación on the horizon; a white 14-story tower with stacked rounded balcony bands, dark bronze central stripe and rooftop pergola rises over the tree canopy. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S00a: Cinematic aerial photograph at golden hour: green riverbank hill with tall tropical trees and wooden staircase down to a two-lane coastal avenue with yellow curbs; beyond, the wide Paraná river reflecting sunset and Encarnación on the horizon; a white 14-story tower with stacked rounded balcony bands, dark bronze central stripe and rooftop pergola rises over the tree canopy.. Camera movement: drone ascendente. Lighting: golden hour."
+    },
+    {
+      "id": "S00b",
+      "titulo": "Nivel Calle / Paseo Costero y Escaleras",
+      "ambientes": [
+        "exterior"
+      ],
+      "duracion_segundos": 5,
+      "camara": "handheld sutil",
+      "iluminacion": "soft overcast",
+      "prompt_still_midjourney": "Street-level photograph from the coastal avenue: grassy hill with tall trees, wooden staircase on the right, low wall with colorful murals on the left, young palm in the median, yellow-painted curbs, soft overcast light. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S00b: Street-level photograph from the coastal avenue: grassy hill with tall trees, wooden staircase on the right, low wall with colorful murals on the left, young palm in the median, yellow-painted curbs, soft overcast light.. Camera movement: handheld sutil. Lighting: soft overcast."
+    },
+    {
+      "id": "S00c",
+      "titulo": "Fachada Frontal Torre Edmon",
+      "ambientes": [
+        "exterior"
+      ],
+      "duracion_segundos": 5,
+      "camara": "fija frontal",
+      "iluminacion": "late afternoon",
+      "prompt_still_midjourney": "Frontal architectural photograph of a 14-story residential tower over treetops, warm late-afternoon light: two columns of continuous white balconies with rounded slab edges and white parapet railings, dark bronze vertical band between them, side facade with white-framed green-gray window grid, rooftop pergola and gray machine-room box. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S00c: Frontal architectural photograph of a 14-story residential tower over treetops, warm late-afternoon light: two columns of continuous white balconies with rounded slab edges and white parapet railings, dark bronze vertical band between them, side facade with white-framed green-gray window grid, rooftop pergola and gray machine-room box.. Camera movement: fija frontal. Lighting: late afternoon."
+    },
+    {
+      "id": "S01",
+      "titulo": "Ascensor privado",
+      "ambientes": [
+        "asc_privado"
+      ],
+      "duracion_segundos": 5,
+      "camara": "fijo, puertas abren",
+      "iluminacion": "interior cálida",
+      "prompt_still_midjourney": "Interior photograph: brushed stainless elevator doors sliding open into a warm entry hall, herringbone oak floor, indirect cove lighting, 24mm eye-level 1.5m. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S01: Inside a brushed-steel private elevator; doors slide open revealing a warm oak-and-linen apartment foyer.. Camera movement: fijo, puertas abren. Lighting: interior cálida."
+    },
+    {
+      "id": "S02",
+      "titulo": "Reveal social",
+      "ambientes": [
+        "hall_ingreso",
+        "estar_comedor"
+      ],
+      "duracion_segundos": 8,
+      "camara": "dolly forward 6 m",
+      "iluminacion": "golden hour entrando por terraza",
+      "prompt_still_midjourney": "Hero interior photograph, one-point perspective 24mm, eye-level 1.5m: vast 84 sqm open living-dining, herringbone oak floor, linen sofa left, walnut dining table right, full-width glass wall revealing golden sunset over the Paraná river and Encarnación ten floors above the treetops. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S02: Camera glides from the foyer into an 84 sqm open living-dining room, ending on a 12-meter glass wall with the Paraná river glowing at sunset.. Camera movement: dolly forward 6 m. Lighting: golden hour entrando por terraza."
+    },
+    {
+      "id": "S03",
+      "titulo": "Estar",
+      "ambientes": [
+        "estar_comedor"
+      ],
+      "duracion_segundos": 6,
+      "camara": "pan lento izq→der",
+      "iluminacion": "atardecer",
+      "prompt_still_midjourney": "Interior photograph across the living area: linen sectional, oak coffee table, slatted walnut TV wall, warm cove light, low western sun raking the oak floor. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S03: Slow pan across a linen sofa set, walnut TV wall and coffee table, warm cove lighting, river light through sheer curtains.. Camera movement: pan lento izq→der. Lighting: atardecer."
+    },
+    {
+      "id": "S04",
+      "titulo": "Terraza y vista",
+      "ambientes": [
+        "terraza"
+      ],
+      "duracion_segundos": 8,
+      "camara": "cruza corrediza + pan der→izq",
+      "iluminacion": "sunset",
+      "prompt_still_midjourney": "Photograph from the covered terrace: porcelain tile floor, white slab ceiling above, rounded white parapet railing, outdoor dining table and lounge chairs, built-in parrilla at one end; view over treetops to the wide river at sunset. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S04: Camera steps out to a 12.2 × 2.8 m terrace with built-in grill and outdoor table; treetops of the ravine, the coastal road and the wide Paraná river at sunset, Encarnación coast in haze.. Camera movement: cruza corrediza + pan der→izq. Lighting: sunset."
+    },
+    {
+      "id": "S05",
+      "titulo": "Comedor",
+      "ambientes": [
+        "estar_comedor"
+      ],
+      "duracion_segundos": 6,
+      "camara": "orbit 30° alrededor de mesa",
+      "iluminacion": "cálida + colgantes",
+      "prompt_still_midjourney": "Interior photograph of walnut dining table for eight with black pendant lamps; glazed wall behind glowing with river sunset; kitchen island soft in background, 24mm. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S05: Graceful partial orbit around a dining table for eight under brass pendant lights, river view beyond.. Camera movement: orbit 30° alrededor de mesa. Lighting: cálida + colgantes."
+    },
+    {
+      "id": "S06",
+      "titulo": "Cocina",
+      "ambientes": [
+        "cocina"
+      ],
+      "duracion_segundos": 6,
+      "camara": "dolly lateral junto a isla",
+      "iluminacion": "interior",
+      "prompt_still_midjourney": "Interior photograph along kitchen island: black granite top, three oak stools, walnut fronts, integrated appliances, warm under-cabinet LED, soft western light. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S06: Lateral dolly along a kitchen island with three stools, walnut fronts, black granite counters, integrated appliances.. Camera movement: dolly lateral junto a isla. Lighting: interior."
+    },
+    {
+      "id": "S07",
+      "titulo": "Servicio",
+      "ambientes": [
+        "lavadero",
+        "wc_servicio"
+      ],
+      "duracion_segundos": 4,
+      "camara": "push-in corto",
+      "iluminacion": "neutra",
+      "prompt_still_midjourney": "Compact laundry photograph: stacked washer-dryer, white cabinetry, small service bathroom glimpse, bright neutral light. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S07: Compact elegant laundry room with stacked washer-dryer and a small guest WC, porcelain tiles.. Camera movement: push-in corto. Lighting: neutra."
+    },
+    {
+      "id": "S08",
+      "titulo": "Pasillo privado",
+      "ambientes": [
+        "pasillo_dorm"
+      ],
+      "duracion_segundos": 6,
+      "camara": "dolly forward 7 m",
+      "iluminacion": "cove light",
+      "prompt_still_midjourney": "Corridor photograph, one-point perspective: 1.1m wide hall, herringbone oak, white walls, concealed doors, warm cove lighting, dusk mood. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S08: Camera advances down a 7.7 m corridor with oak doors and indirect ceiling light, herringbone floor leading the eye.. Camera movement: dolly forward 7 m. Lighting: cove light."
+    },
+    {
+      "id": "S09",
+      "titulo": "Dormitorio 2",
+      "ambientes": [
+        "dorm2"
+      ],
+      "duracion_segundos": 5,
+      "camara": "wide + push-in",
+      "iluminacion": "mañana NE",
+      "prompt_still_midjourney": "Bedroom photograph: two single beds with linen headboards, oak floor, built-in wardrobe, warm bedside lamps, fading daylight from northeast window. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S09: Bright bedroom with two single beds, linen headboards, built-in wardrobe, soft morning light.. Camera movement: wide + push-in. Lighting: mañana NE."
+    },
+    {
+      "id": "S10",
+      "titulo": "Baño general",
+      "ambientes": [
+        "bano_gral"
+      ],
+      "duracion_segundos": 4,
+      "camara": "push-in",
+      "iluminacion": "neutra cálida",
+      "prompt_still_midjourney": "Small elegant bathroom photograph: white porcelain tile, oak vanity, round backlit mirror, warm light. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S10: Small refined bathroom, large-format porcelain, backlit mirror.. Camera movement: push-in. Lighting: neutra cálida."
+    },
+    {
+      "id": "S11",
+      "titulo": "Dormitorio 3",
+      "ambientes": [
+        "dorm3"
+      ],
+      "duracion_segundos": 5,
+      "camara": "wide",
+      "iluminacion": "mañana",
+      "prompt_still_midjourney": "Bedroom photograph: double bed on walnut headboard, built-in desk, warm lamp light, blue-hour dusk from northeast window. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S11: Cozy bedroom with double bed and study desk by the window.. Camera movement: wide. Lighting: mañana."
+    },
+    {
+      "id": "S12",
+      "titulo": "Suite",
+      "ambientes": [
+        "suite"
+      ],
+      "duracion_segundos": 6,
+      "camara": "reveal dolly",
+      "iluminacion": "suave NE",
+      "prompt_still_midjourney": "Master suite photograph, 32 sqm: king bed with linen headboard on walnut panel, cove lighting, reading corner with armchair, soft dusk. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S12: Master suite with king bed, upholstered headboard to the ceiling, walnut panels, calm palette.. Camera movement: reveal dolly. Lighting: suave NE."
+    },
+    {
+      "id": "S13",
+      "titulo": "Vestidor + baño suite",
+      "ambientes": [
+        "vestidor",
+        "bano_suite"
+      ],
+      "duracion_segundos": 6,
+      "camara": "dolly continuo",
+      "iluminacion": "cálida",
+      "prompt_still_midjourney": "Tracking-view photograph through walk-in closet with illuminated oak shelves into ensuite bathroom: freestanding bathtub, double vanity, black granite, spa-like warm light. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S13: Walk-through of a lit walk-in closet into a 4.4 m ensuite with double vanity and freestanding tub.. Camera movement: dolly continuo. Lighting: cálida."
+    },
+    {
+      "id": "S14",
+      "titulo": "Cierre blue hour",
+      "ambientes": [
+        "terraza"
+      ],
+      "duracion_segundos": 8,
+      "camara": "pull-back lento",
+      "iluminacion": "blue hour",
+      "prompt_still_midjourney": "Covered terrace at blue hour: apartment interior glowing warm behind glass, outdoor lounge with soft lamps; beyond the railing the dark river, lights of Encarnación on the horizon, treetops below; cinematic. --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark",
+      "prompt_video_ia": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain. Shot S14: Slow pull-back on the terrace at blue hour; warm interior lights glow behind glass, the river darkens and city lights of Encarnación twinkle across the water.. Camera movement: pull-back lento. Lighting: blue hour."
+    }
+  ]
+}

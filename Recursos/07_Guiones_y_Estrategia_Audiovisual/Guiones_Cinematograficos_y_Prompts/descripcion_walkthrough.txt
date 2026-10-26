@@ -1,0 +1,165 @@
+# EDIFICIO EDMON (Torre Edmon) — MASTER BRIEF v0.3 · HANDOFF
+Proyecto: generación de video walkthrough IA de un departamento tipo.
+Convención de versiones: v0.1 plano ? v0.2 validado ? v0.2.1 fachada ? v0.3 handoff.
+
+## 0. CÓMO USAR ESTE DOCUMENTO
+- Todo dato nuevo se registra como delta de versión; no reescribir historia.
+- IDs de ambientes y de shots son la clave de unión entre JSONs, prompts y 3D.
+- Archivos sugeridos si el proyecto admite adjuntos: unidad_A.json, fachada.json,
+  walkthrough.json, stills.json, massing.py.
+
+## 1. IDENTIDAD Y CONTEXTO
+- Edificio: Torre Edmon, categoría alta. Unidad de trabajo: A (mitad izquierda del
+  plano; B = espejo). Piso 10, vista franca al río.
+- Ubicación: barrio Aguacates, costanera de Posadas, Misiones, Argentina; junto al
+  Anfiteatro Manuel Antonio Ramírez. Coordenadas: -27.35356, -55.894136
+  (27°21'12.81"S 55°53'38.89"O).
+- Entorno: barranca arbolada con escaleras de madera entre el edificio y el paseo
+  costero de doble mano (cordones amarillos, murales del anfiteatro, palmeras);
+  más allá, río Paraná y Encarnación (Paraguay). Vista orientada ~O/OSO
+  (atardecer sobre el río).
+
+## 2. LOG DE VALIDACIÓN
+? Lado del río = lado inferior del plano (terraza). ? Altura libre 2,60 m.
+? Ascensor privado = caja de 2,27 × 1,38 m, abre directo en la unidad sin hall.
+? Terraza cubierta (techo = losa de terraza del piso 11). ? Unidad A.
+? Piso 10, vista franca. ? Fotos de contexto y render frontal de fachada recibidos.
+? Pendientes: medidas reales baño suite/vestidor (asumido 4,40×2,20 / 2,40×2,20);
+  dormitorio de servicio en A (asumido 3,00×2,00); piso de terraza (asumido porcelanato);
+  dorm3: ¿5,40 incluye placard?
+
+## 3. MODELO ESPACIAL — unidad_A.json (v0.2)
+~~~json
+{ "meta": { "altura_libre_m": 2.6, "piso": 10,
+  "superficies_aprox_m2": { "cubierta_util": 213, "terraza_cubierta": 34, "total": 247 } },
+  "ambientes": [
+  { "id":"asc_privado","dims_m":[1.38,2.27],"area_m2":3.13,"conex":["hall_ingreso"] },
+  { "id":"hall_ingreso","dims_m":[2.30,2.46],"area_m2":5.66,"conex":["asc_privado","cocina","pasillo_dorm"] },
+  { "id":"cocina","dims_m":[3.39,4.09],"area_m2":13.87,"mob":["isla 3 banquetas","mesada L","columna hornos"],"conex":["hall_ingreso","estar_comedor","lavadero"] },
+  { "id":"lavadero","dims_m":[2.64,1.80],"area_m2":4.75,"conex":["cocina","wc_servicio"] },
+  { "id":"wc_servicio","dims_m":[1.80,1.10],"area_m2":1.98,"conex":["lavadero"] },
+  { "id":"estar_comedor","dims_m":[13.60,6.18],"area_m2":84.05,"mob":["sofá 3+2+1 a la vista","mesa para 8"],"aberturas":"frente vidriado corredizo pleno a terraza","conex":["cocina","terraza","pasillo_dorm"] },
+  { "id":"terraza","dims_m":[12.24,2.78],"area_m2":34.03,"volumen_m3":88.5,"mob":["mesa ext. 6","estar ext.","parrilla extremo lateral"],"nota":"cubierta; luz indirecta + sol rasante O","conex":["estar_comedor"] },
+  { "id":"pasillo_dorm","dims_m":[7.75,1.10],"area_m2":8.53,"conex":["hall_ingreso","dorm2","dorm3","bano_gral","suite","dorm_servicio"] },
+  { "id":"dorm2","dims_m":[5.99,3.21],"area_m2":19.23,"mob":["2 camas singles","placard"],"conex":["pasillo_dorm"] },
+  { "id":"dorm3","dims_m":[3.97,4.10],"area_m2":16.28,"mob":["cama doble","escritorio"],"conex":["pasillo_dorm"] },
+  { "id":"bano_gral","dims_m":[2.17,1.50],"area_m2":3.26,"conex":["pasillo_dorm"] },
+  { "id":"suite","dims_m":[6.24,5.13],"area_m2":32.01,"mob":["cama king"],"conex":["pasillo_dorm","vestidor"] },
+  { "id":"vestidor","dims_m":[2.40,2.20],"area_m2":5.28,"conex":["suite","bano_suite"] },
+  { "id":"bano_suite","dims_m":[4.40,2.20],"area_m2":9.68,"conex":["vestidor"] },
+  { "id":"dorm_servicio","dims_m":[3.00,2.00],"area_m2":6.00,"conex":["pasillo_dorm"] } ] }
+~~~
+
+## 4. FACHADA — fachada.json (v0.1, de render frontal)
+~~~json
+{ "composicion":"2 columnas de balcones corridos (1 por unidad) separadas por franja vertical bronce",
+  "losas":"bandas blanco roto de esquinas redondeadas; cada losa cubre la terraza inferior",
+  "barandas":"parapeto blanco lleno ~1.10 m; vidrio en último nivel",
+  "carpinterias":"aluminio blanco, vidrio verde-grisáceo, corredizas plenas al frente",
+  "lateral":"grilla regular de ventanas, montantes blancos (NE)",
+  "coronamiento":"losa + pérgola rooftop amenity; sala de máquinas gris; 2 conductos oscuros (asumido tiraje de parrillas)",
+  "paleta_hex": { "blanco":"#F4F1EA","roble":"#C89F73","nogal":"#6B4A2F","bronce":"#3E3A34","lino":"#E7E2D8","granito":"#1E1E1E","vidrio":"#7C8B86" },
+  "pisos_aprox": 14 }
+~~~
+
+## 5. REGLAS DE CONTINUIDAD
+- STYLE_BASE VIDEO: "Photorealistic cinematic architectural video, luxury 10th-floor
+  apartment of Torre Edmon, Posadas, Argentina. Warm minimalist interior: herringbone
+  oak floors, white walls, walnut cabinetry, black-aluminum floor-to-ceiling glazing,
+  linen upholstery, indirect warm LED coves. Golden hour, sun from the west over the
+  Paraná river. Smooth gimbal motion, 24mm wide angle, camera height 1.5 m, subtle
+  film grain, no people."
+- STYLE_BASE STILLS: mismo texto pero "architectural photography" y sin cláusula de movimiento.
+- PARAMS STILLS: --ar 16:9 --v 7 --seed 20260829 --sw 120 --no people,text,watermark.
+- Regla sref: aprobar S02 (hero) primero; luego --sref S02 en interiores y --sref S00c en exteriores.
+- Arco de luz del guion: golden hour ? blue hour (S14). Toda vista exterior desde piso 10:
+  parapeto blanco al borde, copa de árboles ~20 m abajo, río + Encarnación al fondo.
+
+## 6. GUION — walkthrough.json (v0.2.1)
+~~~json
+[ { "id":"S00a","cam":"drone ascendente","dur_s":6,"prompt_en":"Aerial drone shot at golden hour: green riverbank hill with tall tropical trees and wooden staircase down to a two-lane coastal avenue with yellow curbs; beyond, the wide Paraná river reflecting sunset and Encarnación on the horizon; a white 14-story tower with stacked rounded balcony bands, dark bronze central stripe and rooftop pergola rises over the tree canopy. Slow ascending reveal." },
+  { "id":"S00b","cam":"handheld sutil","dur_s":5,"prompt_en":"Street-level view from the coastal avenue: grassy hill with tall trees, wooden staircase on the right, low wall with colorful murals on the left, young palm in the median, yellow-painted curbs, soft overcast light." },
+  { "id":"S00c","cam":"fija frontal","dur_s":5,"prompt_en":"Frontal architectural view of the 14-story tower over treetops, warm late-afternoon light: two columns of continuous white balconies with rounded slab edges and white parapet railings, dark bronze vertical band, side facade with white-framed green-gray window grid, rooftop pergola and gray machine-room box." },
+  { "id":"S01","amb":["asc_privado","hall_ingreso"],"cam":"dolly de salida","dur_s":5,"prompt_en":"Interior of a private elevator cabin; brushed stainless doors slide open revealing a warm entry hall with herringbone oak floor and indirect cove lighting; camera slowly exits the cabin." },
+  { "id":"S02","amb":["hall_ingreso","estar_comedor"],"cam":"dolly forward","dur_s":7,"prompt_en":"Smooth dolly forward from the entry hall into a vast 84 sqm open living-dining with herringbone oak floor; camera ends facing a full-width glass wall revealing golden sunset over the Paraná river and Encarnación ten floors above the treetops; linen sofa left, walnut dining table right." },
+  { "id":"S03","amb":["estar_comedor"],"cam":"pan L-R","dur_s":6,"prompt_en":"Slow pan across the living area: linen sectional, oak coffee table, slatted walnut TV wall, warm cove light; low western sun raking the oak floor." },
+  { "id":"S04","amb":["estar_comedor","terraza"],"cam":"dolly salida + pan","dur_s":8,"prompt_en":"Camera glides through an open sliding door onto a covered 12 by 2.8 m terrace with porcelain tile floor, white slab ceiling above and rounded white parapet railing; outdoor dining table, lounge chairs, built-in parrilla at one end; view over treetops to the wide river at sunset; gentle pan." },
+  { "id":"S05","amb":["estar_comedor"],"cam":"orbita 180","dur_s":6,"prompt_en":"Slow orbit around a walnut dining table for eight with black pendant lamps; glazed wall behind glowing with river sunset; kitchen island soft in background." },
+  { "id":"S06","amb":["cocina"],"cam":"dolly lateral","dur_s":6,"prompt_en":"Lateral dolly along a kitchen island with black granite top and three oak stools; walnut fronts, integrated appliances, warm under-cabinet LED." },
+  { "id":"S07","amb":["lavadero","wc_servicio"],"cam":"fija breve","dur_s":4,"prompt_en":"Brief steady shot of a compact laundry with stacked washer-dryer and white cabinetry; glimpse of a small service bathroom; bright neutral light." },
+  { "id":"S08","amb":["pasillo_dorm"],"cam":"dolly forward","dur_s":5,"prompt_en":"Dolly down a 1.1 m wide corridor with herringbone oak, white walls, concealed doors, warm cove lighting, dusk mood." },
+  { "id":"S09","amb":["dorm2"],"cam":"wide","dur_s":5,"prompt_en":"Secondary bedroom with two single beds with linen headboards, oak floor, built-in wardrobe; warm bedside lamps, fading daylight from northeast window." },
+  { "id":"S10","amb":["bano_gral"],"cam":"fija breve","dur_s":4,"prompt_en":"Small elegant bathroom: white porcelain tile, oak vanity, round backlit mirror, warm light." },
+  { "id":"S11","amb":["dorm3"],"cam":"wide","dur_s":5,"prompt_en":"Bedroom with double bed on walnut headboard, built-in desk, warm lamp light, blue-hour dusk from northeast window." },
+  { "id":"S12","amb":["suite"],"cam":"dolly reveal","dur_s":6,"prompt_en":"Reveal of a 32 sqm master suite: king bed with linen headboard on walnut panel, cove lighting, reading corner with armchair; soft dusk." },
+  { "id":"S13","amb":["vestidor","bano_suite"],"cam":"tracking","dur_s":6,"prompt_en":"Tracking shot through a walk-in closet with illuminated oak shelves into an ensuite bathroom with freestanding bathtub, double vanity, black granite; spa-like warm light." },
+  { "id":"S14","amb":["terraza"],"cam":"pull-back lento","dur_s":8,"prompt_en":"Covered terrace at blue hour: apartment interior glowing warm behind glass, outdoor lounge with soft lamps; beyond the railing the dark river, lights of Encarnación on the horizon, treetops below; slow pull-back." } ]
+~~~
+
+## 7. STILLS — stills.json (v0.1)
+Mismos IDs S00a–S14; cada prompt = STYLE_BASE STILLS + descripción del shot en modo
+FOTOGRAFÍA (sin verbos de movimiento) + encuadre (24mm, 1.5 m, one-point donde aplique).
+Generar S02 primero y aprobar; luego sref según regla de §5.
+
+## 8. MASSING 3D — massing.py (v0.1, Blender 4.x)
+Origen = esquina izquierda del frente al río; -Y = río/vista; +Y = acceso.
+~~~python
+import bpy, math
+H = 2.6
+ROOMS = { "terraza":(0,0,12.24,2.78), "estar_comedor":(0,2.78,13.60,6.18),
+ "cocina":(10.21,8.96,3.39,4.09), "hall_ingreso":(8.0,8.96,2.2,2.04),
+ "asc_privado":(8.6,11.0,1.38,2.27), "lavadero":(10.21,13.05,2.64,1.80),
+ "wc_servicio":(10.21,14.85,1.80,1.10), "pasillo_dorm":(0.9,8.96,7.75,1.10),
+ "dorm2":(0,10.06,5.99,3.21), "bano_gral":(0,13.27,2.17,1.50),
+ "dorm3":(2.17,13.27,3.97,4.10), "suite":(0,17.37,6.24,5.13),
+ "vestidor":(6.24,18.0,2.40,2.20), "bano_suite":(6.24,15.8,4.40,2.20),
+ "dorm_servicio":(6.24,13.05,3.00,2.00)}
+WET = {"terraza","cocina","lavadero","wc_servicio","bano_gral","bano_suite"}
+SHOTS = { "S01":((9.3,12.1,1.5),(9.1,9.5,1.4)), "S02":((9.1,9.6,1.5),(4.0,1.0,1.2)),
+ "S03":((3.5,6.5,1.5),(9.0,5.0,1.3)), "S04":((6.0,4.5,1.5),(6.0,-20,1.0)),
+ "S05":((7.5,5.5,1.5),(9.5,4.0,1.2)), "S06":((10.5,9.5,1.5),(13.0,12.0,1.2)),
+ "S07":((10.5,13.2,1.5),(12.5,15.5,1.3)), "S08":((1.2,9.5,1.5),(8.5,9.5,1.4)),
+ "S09":((1.0,10.3,1.5),(5.0,12.5,1.2)), "S10":((0.4,13.4,1.5),(2.0,14.6,1.2)),
+ "S11":((2.4,13.5,1.5),(5.5,17.0,1.2)), "S12":((1.0,22.0,1.5),(5.0,17.6,1.2)),
+ "S13":((7.4,19.8,1.5),(7.4,16.0,1.2)), "S14":((6.0,1.4,1.5),(6.0,-40,4.0)),
+ "S00a":((20,-55,35),(7,8,25)), "S00c":((7,-45,28),(7,8,28))}
+def mat(n,c):
+    m=bpy.data.materials.get(n) or bpy.data.materials.new(n); m.use_nodes=True
+    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(*c,1); return m
+OAK=mat("OAK",(0.55,0.38,0.22)); TILE=mat("TILE",(0.8,0.8,0.78))
+WHITE=mat("WHITE",(0.92,0.9,0.86)); BRONZE=mat("BRONZE",(0.15,0.12,0.1))
+GLASS=mat("GLASS",(0.5,0.6,0.58))
+def box(name,x,y,dx,dy,z0=0,z1=H,m=None):
+    bpy.ops.mesh.primitive_cube_add(size=1)
+    o=bpy.context.object; o.name=name
+    o.scale=(dx,dy,z1-z0); o.location=(x+dx/2,y+dy/2,(z0+z1)/2)
+    if m: o.data.materials.append(m)
+    return o
+bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete()
+for n,(x,y,dx,dy) in ROOMS.items():
+    box(n,x,y,dx,dy,m=TILE if n in WET else OAK)
+box("losa_terraza",0,0,12.24,2.78,H,H+0.15,WHITE)
+box("parapeto",0,-0.12,12.24,0.12,0,1.1,WHITE)
+box("vidriada",0,2.72,13.60,0.06,0,H,GLASS)
+box("asc_caja",8.6,11.0,1.38,2.27,0,H+0.3,BRONZE)
+for sid,(p,t) in SHOTS.items():
+    e=bpy.data.objects.new("T_"+sid,None); e.location=t; bpy.context.collection.objects.link(e)
+    c=bpy.data.cameras.new("CAM_"+sid); c.lens=24
+    o=bpy.data.objects.new("CAM_"+sid,c); o.location=p; bpy.context.collection.objects.link(o)
+    o.constraints.new('TRACK_TO').target=e
+sun=bpy.data.objects.new("SUN",bpy.data.lights.new("SUN",'SUN'))
+sun.data.energy=3; sun.data.color=(1,0.75,0.5)
+sun.rotation_euler=(math.radians(75),0,0)
+bpy.context.collection.objects.link(sun)
+tc=bpy.data.cameras.new("TOP"); tc.type='ORTHO'; tc.ortho_scale=25
+top=bpy.data.objects.new("CAM_TOP",tc); top.location=(7,11,50)
+bpy.context.collection.objects.link(top)
+print("Massing TE listo")
+~~~
+
+## 9. PIPELINE Y PRÓXIMOS PASOS
+1. Render CAM_TOP en Blender ? comparar contra plano ? layout v0.2.
+2. Generar still S02 (hero) ? aprobar ? fijar sref ? batch de stills.
+3. Img2video por shot (Veo/Runway/Sora) con cam+dur del guion.
+4. Montaje S00a?S14 + audio ambiente (río/selva lejano, viento en terraza).
+5. Cerrar pendientes de §2 cuando haya datos.

@@ -1,0 +1,14 @@
+{
+  "fachada": {
+    "version": "0.1 (de render frontal)",
+    "composicion": "2 columnas de balcones corridos (1 por unidad) separadas por franja vertical bronce oscura",
+    "losas": "bandas horizontales blanco roto, esquinas redondeadas; cada losa cubre la terraza inferior",
+    "barandas": "parapeto blanco lleno ~1.10 m (pisos tipo); vidrio en último nivel",
+    "carpinterias": "aluminio blanco, vidrio verde-grisáceo; corredizas plenas al frente",
+    "lateral_dormitorios": "grilla regular de ventanas con montantes blancos (NE)",
+    "coronamiento": "losa de techo + pérgola de rooftop amenity; sala de máquinas gris; 2 conductos oscuros (asumido: tiraje de parrillas)",
+    "paleta": ["blanco roto", "beige cálido en balcones", "bronce oscuro", "vidrio verde"],
+    "pisos_totales_aprox": 14,
+    "unidad_trabajo": "piso 10 (~30 m de altura)"
+  }
+}

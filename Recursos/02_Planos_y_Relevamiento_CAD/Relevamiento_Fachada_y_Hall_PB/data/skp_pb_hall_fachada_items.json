@@ -1,0 +1,5092 @@
+[
+  {
+    "id": "RootG13",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "5-Marco",
+      "5-Paneles Vidrio"
+    ],
+    "materials": [
+      "[Color J07]",
+      "[Color M08]",
+      "[Concrete Form 4x8]",
+      "[Translucent Glass Blue]2",
+      "[Vegetation Grass]"
+    ],
+    "umin": 28.08,
+    "umax": 36.27,
+    "vmin": 3.22,
+    "vmax": 20.93,
+    "zmin": 12.26,
+    "zmax": 17.89,
+    "du": 8.19,
+    "dv": 17.71,
+    "dz": 5.62
+  },
+  {
+    "id": "RootG14",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[0056_Yellow]",
+      "[0130_Gainsboro]",
+      "[Blacktop Old 01]",
+      "[Color M00]1",
+      "[Color M03]",
+      "[Concrete Form 4x8]"
+    ],
+    "umin": 36.16,
+    "umax": 41.47,
+    "vmin": 0.24,
+    "vmax": 14.68,
+    "zmin": 12.7,
+    "zmax": 15.81,
+    "du": 5.31,
+    "dv": 14.44,
+    "dz": 3.11
+  },
+  {
+    "id": "RootG33",
+    "name": "",
+    "layer": "3-vegetacion",
+    "sub_layers": [
+      "3-vegetacion"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 18.5,
+    "umax": 28.5,
+    "vmin": 17.0,
+    "vmax": 17.3,
+    "zmin": 22.13,
+    "zmax": 22.43,
+    "du": 10.0,
+    "dv": 0.3,
+    "dz": 0.3
+  },
+  {
+    "id": "RootG37",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "Cor M1",
+      "[Color A07]1",
+      "[Color M00]1",
+      "[Color M00]2",
+      "[Color M05]",
+      "[Concrete Aggregate Smoke]"
+    ],
+    "umin": 36.29,
+    "umax": 41.47,
+    "vmin": 0.12,
+    "vmax": 14.43,
+    "zmin": 14.03,
+    "zmax": 15.31,
+    "du": 5.18,
+    "dv": 14.32,
+    "dz": 1.27
+  },
+  {
+    "id": "RootG38",
+    "name": "",
+    "layer": "5-Parantes",
+    "sub_layers": [
+      "5-Parantes"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 35.08,
+    "umax": 35.32,
+    "vmin": 20.64,
+    "vmax": 20.74,
+    "zmin": 14.11,
+    "zmax": 16.62,
+    "du": 0.24,
+    "dv": 0.1,
+    "dz": 2.51
+  },
+  {
+    "id": "RootG39",
+    "name": "",
+    "layer": "5-Parantes",
+    "sub_layers": [
+      "5-Parantes"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 36.02,
+    "umax": 36.26,
+    "vmin": 3.13,
+    "vmax": 3.22,
+    "zmin": 15.31,
+    "zmax": 17.78,
+    "du": 0.24,
+    "dv": 0.1,
+    "dz": 2.47
+  },
+  {
+    "id": "RootG40",
+    "name": "",
+    "layer": "5-Portones",
+    "sub_layers": [
+      "5-Portones"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 36.08,
+    "umax": 36.18,
+    "vmin": 0.24,
+    "vmax": 3.13,
+    "zmin": 15.31,
+    "zmax": 17.68,
+    "du": 0.1,
+    "dv": 2.88,
+    "dz": 2.38
+  },
+  {
+    "id": "RootG41",
+    "name": "",
+    "layer": "5-Portones",
+    "sub_layers": [
+      "5-Portones"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 35.14,
+    "umax": 35.24,
+    "vmin": 14.78,
+    "vmax": 17.66,
+    "zmin": 14.11,
+    "zmax": 16.48,
+    "du": 0.1,
+    "dv": 2.88,
+    "dz": 2.38
+  },
+  {
+    "id": "RootG42",
+    "name": "",
+    "layer": "5-Parantes",
+    "sub_layers": [
+      "5-Parantes"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 35.08,
+    "umax": 35.32,
+    "vmin": 14.68,
+    "vmax": 14.78,
+    "zmin": 14.11,
+    "zmax": 16.62,
+    "du": 0.24,
+    "dv": 0.1,
+    "dz": 2.51
+  },
+  {
+    "id": "RootG43",
+    "name": "",
+    "layer": "5-Portones",
+    "sub_layers": [
+      "5-Portones"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 35.14,
+    "umax": 35.24,
+    "vmin": 17.76,
+    "vmax": 20.64,
+    "zmin": 14.11,
+    "zmax": 16.48,
+    "du": 0.1,
+    "dv": 2.88,
+    "dz": 2.38
+  },
+  {
+    "id": "RootG44",
+    "name": "",
+    "layer": "5-Parantes",
+    "sub_layers": [
+      "5-Parantes"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 36.02,
+    "umax": 36.26,
+    "vmin": 0.15,
+    "vmax": 0.24,
+    "zmin": 15.31,
+    "zmax": 17.78,
+    "du": 0.24,
+    "dv": 0.1,
+    "dz": 2.47
+  },
+  {
+    "id": "RootG45",
+    "name": "",
+    "layer": "5-Parantes",
+    "sub_layers": [
+      "5-Parantes"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 35.08,
+    "umax": 35.32,
+    "vmin": 17.66,
+    "vmax": 17.76,
+    "zmin": 14.11,
+    "zmax": 16.62,
+    "du": 0.24,
+    "dv": 0.1,
+    "dz": 2.51
+  },
+  {
+    "id": "RootG46",
+    "name": "",
+    "layer": "5-Portones",
+    "sub_layers": [
+      "5-Portones"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 17.48,
+    "umax": 17.58,
+    "vmin": 14.83,
+    "vmax": 17.71,
+    "zmin": 15.38,
+    "zmax": 17.75,
+    "du": 0.1,
+    "dv": 2.88,
+    "dz": 2.38
+  },
+  {
+    "id": "RootG47",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Vegetation Grass]"
+    ],
+    "umin": -70.56,
+    "umax": 174.09,
+    "vmin": -90.86,
+    "vmax": 127.73,
+    "zmin": -1.7,
+    "zmax": 12.03,
+    "du": 244.65,
+    "dv": 218.59,
+    "dz": 13.73
+  },
+  {
+    "id": "RootG48",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 28.34,
+    "umax": 28.54,
+    "vmin": 9.94,
+    "vmax": 10.14,
+    "zmin": 22.29,
+    "zmax": 22.67,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG49",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 28.36,
+    "umax": 28.56,
+    "vmin": 2.31,
+    "vmax": 2.51,
+    "zmin": 22.22,
+    "zmax": 22.6,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG50",
+    "name": "",
+    "layer": "3-vegetacion",
+    "sub_layers": [
+      "3-vegetacion"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 16.5,
+    "umax": 28.5,
+    "vmin": 17.0,
+    "vmax": 17.3,
+    "zmin": 61.87,
+    "zmax": 62.17,
+    "du": 12.0,
+    "dv": 0.3,
+    "dz": 0.3
+  },
+  {
+    "id": "RootG51",
+    "name": "",
+    "layer": "3-vegetacion",
+    "sub_layers": [
+      "3-vegetacion"
+    ],
+    "materials": [
+      "[0135_DarkGray]"
+    ],
+    "umin": 0.32,
+    "umax": 12.32,
+    "vmin": 17.0,
+    "vmax": 17.3,
+    "zmin": 61.87,
+    "zmax": 62.17,
+    "du": 12.0,
+    "dv": 0.3,
+    "dz": 0.3
+  },
+  {
+    "id": "RootG52",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 28.0,
+    "umax": 28.19,
+    "vmin": 9.78,
+    "vmax": 9.97,
+    "zmin": 17.86,
+    "zmax": 18.24,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG53",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 28.01,
+    "umax": 28.2,
+    "vmin": 14.01,
+    "vmax": 14.21,
+    "zmin": 17.95,
+    "zmax": 18.33,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG54",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 25.88,
+    "umax": 26.08,
+    "vmin": 20.59,
+    "vmax": 20.78,
+    "zmin": 17.47,
+    "zmax": 17.85,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG55",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 23.86,
+    "umax": 24.06,
+    "vmin": 20.59,
+    "vmax": 20.78,
+    "zmin": 17.47,
+    "zmax": 17.85,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG56",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 21.84,
+    "umax": 22.04,
+    "vmin": 20.59,
+    "vmax": 20.78,
+    "zmin": 17.47,
+    "zmax": 17.85,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG57",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 19.82,
+    "umax": 20.02,
+    "vmin": 20.59,
+    "vmax": 20.78,
+    "zmin": 17.47,
+    "zmax": 17.85,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG59",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M08]"
+    ],
+    "umin": 37.5,
+    "umax": 37.7,
+    "vmin": 0.06,
+    "vmax": 0.26,
+    "zmin": 16.18,
+    "zmax": 16.56,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 0.38
+  },
+  {
+    "id": "RootG60",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 27.41,
+    "umax": 28.05,
+    "vmin": 6.51,
+    "vmax": 7.07,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.64,
+    "dv": 0.56,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG61",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 27.41,
+    "umax": 28.05,
+    "vmin": 9.09,
+    "vmax": 10.37,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.64,
+    "dv": 1.28,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG62",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 27.42,
+    "umax": 28.06,
+    "vmin": 13.37,
+    "vmax": 14.68,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.64,
+    "dv": 1.31,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG63",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 27.41,
+    "umax": 28.05,
+    "vmin": 3.15,
+    "vmax": 3.7,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.64,
+    "dv": 0.56,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG64",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 27.43,
+    "umax": 28.05,
+    "vmin": 4.84,
+    "vmax": 5.64,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.62,
+    "dv": 0.8,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG65",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": -0.21,
+    "umax": 0.55,
+    "vmin": -0.04,
+    "vmax": 0.24,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.77,
+    "dv": 0.28,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG66",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-MAMPOSTERIA",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90"
+    ],
+    "materials": [
+      "64_wood fine medium color texture-seamless",
+      "[0012_Bisque]",
+      "[Color H07]",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Translucent Glass Gray]"
+    ],
+    "umin": 0.54,
+    "umax": 28.39,
+    "vmin": 0.11,
+    "vmax": 14.86,
+    "zmin": 21.23,
+    "zmax": 23.67,
+    "du": 27.86,
+    "dv": 14.74,
+    "dz": 2.44
+  },
+  {
+    "id": "RootG67",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 22.6,
+    "umax": 22.81,
+    "vmin": 13.88,
+    "vmax": 14.66,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.21,
+    "dv": 0.78,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG68",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 5.31,
+    "umax": 5.87,
+    "vmin": -0.04,
+    "vmax": 0.25,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.56,
+    "dv": 0.28,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG69",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 5.28,
+    "umax": 5.45,
+    "vmin": 5.18,
+    "vmax": 5.78,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.18,
+    "dv": 0.6,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG70",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 0.19,
+    "umax": 0.58,
+    "vmin": 5.02,
+    "vmax": 5.52,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.39,
+    "dv": 0.5,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG71",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 5.28,
+    "umax": 5.46,
+    "vmin": 9.24,
+    "vmax": 10.03,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.18,
+    "dv": 0.79,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG72",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 3.25,
+    "vmax": 3.35,
+    "zmin": 15.38,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 2.4
+  },
+  {
+    "id": "RootG73",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 11.6,
+    "vmax": 11.7,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG74",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 8.0,
+    "vmax": 8.1,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG75",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 5.6,
+    "vmax": 5.7,
+    "zmin": 15.38,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 2.4
+  },
+  {
+    "id": "RootG76",
+    "name": "",
+    "layer": "0-Mamp. Bas",
+    "sub_layers": [
+      "0-Mamp. Bas"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 9.6,
+    "umax": 11.21,
+    "vmin": 9.95,
+    "vmax": 13.88,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 1.62,
+    "dv": 3.93,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG77",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 4.4,
+    "vmax": 4.5,
+    "zmin": 15.38,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 2.4
+  },
+  {
+    "id": "RootG78",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 0.19,
+    "umax": 0.55,
+    "vmin": -4.89,
+    "vmax": -4.45,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.37,
+    "dv": 0.45,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG79",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG80",
+    "name": "",
+    "layer": "3-Muros 0.15",
+    "sub_layers": [
+      "3-Muros 0.15"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 18.47,
+    "umax": 28.91,
+    "vmin": 10.77,
+    "vmax": 20.75,
+    "zmin": 21.23,
+    "zmax": 21.43,
+    "du": 10.45,
+    "dv": 9.99,
+    "dz": 0.2
+  },
+  {
+    "id": "RootG81",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 23.88,
+    "umax": 23.98,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG82",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 17.58,
+    "umax": 17.68,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG83",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 14.0,
+    "umax": 14.22,
+    "vmin": 9.25,
+    "vmax": 10.03,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.21,
+    "dv": 0.78,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG84",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 17.37,
+    "umax": 17.58,
+    "vmin": 13.88,
+    "vmax": 14.66,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.21,
+    "dv": 0.78,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG85",
+    "name": "",
+    "layer": "0-Mamp. Bas",
+    "sub_layers": [
+      "0-Mamp. Bas"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 10.4,
+    "umax": 25.25,
+    "vmin": 0.12,
+    "vmax": 3.25,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 14.85,
+    "dv": 3.13,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG86",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 22.5,
+    "umax": 22.6,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG87",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 20.04,
+    "umax": 20.14,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG88",
+    "name": "",
+    "layer": "0-Mamp. Bas",
+    "sub_layers": [
+      "0-Mamp. Bas"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 14.22,
+    "umax": 17.37,
+    "vmin": 13.88,
+    "vmax": 14.06,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 3.15,
+    "dv": 0.18,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG89",
+    "name": "",
+    "layer": "0-Mamp. Bas",
+    "sub_layers": [
+      "0-Mamp. Bas"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 10.85,
+    "umax": 14.0,
+    "vmin": 13.88,
+    "vmax": 14.06,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 3.15,
+    "dv": 0.18,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG90",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 22.81,
+    "umax": 22.91,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG91",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": -0.66,
+    "umax": 0.54,
+    "vmin": 15.23,
+    "vmax": 15.47,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 1.2,
+    "dv": 0.24,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG92",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": -0.51,
+    "umax": 0.59,
+    "vmin": 10.18,
+    "vmax": 10.41,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 1.1,
+    "dv": 0.23,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG93",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[0013_LightCoral]"
+    ],
+    "umin": 18.62,
+    "umax": 20.86,
+    "vmin": 7.81,
+    "vmax": 10.05,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 2.24,
+    "dv": 2.24,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG94",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 12.8,
+    "vmax": 12.9,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG95",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 9.2,
+    "vmax": 9.3,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG96",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[0013_LightCoral]"
+    ],
+    "umin": 10.4,
+    "umax": 12.64,
+    "vmin": 4.13,
+    "vmax": 6.73,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 2.24,
+    "dv": 2.61,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG97",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 21.27,
+    "umax": 21.37,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG98",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 22.76,
+    "umax": 23.08,
+    "vmin": 9.7,
+    "vmax": 10.03,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.32,
+    "dv": 0.33,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG99",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 14.0,
+    "umax": 14.22,
+    "vmin": 13.58,
+    "vmax": 14.3,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.21,
+    "dv": 0.72,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG100",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 14.46,
+    "umax": 19.51,
+    "vmin": 4.13,
+    "vmax": 6.73,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 5.05,
+    "dv": 2.61,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG101",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 5.41,
+    "umax": 5.62,
+    "vmin": 13.88,
+    "vmax": 14.66,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.21,
+    "dv": 0.78,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG102",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 6.8,
+    "vmax": 6.9,
+    "zmin": 15.38,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 2.4
+  },
+  {
+    "id": "RootG103",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 7.81,
+    "vmax": 7.91,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG104",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 10.4,
+    "vmax": 10.5,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.1,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG105",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 10.64,
+    "umax": 10.85,
+    "vmin": 13.88,
+    "vmax": 14.66,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.21,
+    "dv": 0.78,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG106",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 27.64,
+    "umax": 28.43,
+    "vmin": -0.04,
+    "vmax": 0.24,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.8,
+    "dv": 0.28,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG107",
+    "name": "",
+    "layer": "3-Parantes",
+    "sub_layers": [
+      "3-Parantes"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 24.34,
+    "umax": 24.39,
+    "vmin": 17.31,
+    "vmax": 17.36,
+    "zmin": 21.43,
+    "zmax": 22.33,
+    "du": 0.05,
+    "dv": 0.05,
+    "dz": 0.9
+  },
+  {
+    "id": "RootG108",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 18.81,
+    "umax": 18.91,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG109",
+    "name": "",
+    "layer": "0-COLUMNAS PB",
+    "sub_layers": [
+      "0-COLUMNAS PB"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": 22.76,
+    "umax": 23.35,
+    "vmin": 5.07,
+    "vmax": 5.34,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.59,
+    "dv": 0.28,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG110",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 10.5,
+    "vmax": 11.6,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG111",
+    "name": "",
+    "layer": "0-Mamp. Bas",
+    "sub_layers": [
+      "0-Mamp. Bas"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 14.34,
+    "umax": 14.58,
+    "vmin": 14.47,
+    "vmax": 20.75,
+    "zmin": 21.23,
+    "zmax": 23.23,
+    "du": 0.24,
+    "dv": 6.28,
+    "dz": 2.0
+  },
+  {
+    "id": "RootG112",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 3.35,
+    "vmax": 4.4,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.05,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG113",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 4.5,
+    "vmax": 5.6,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG114",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 3.35,
+    "vmax": 4.4,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.05,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG115",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 5.7,
+    "vmax": 6.8,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG116",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 6.9,
+    "vmax": 7.81,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 0.91,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG117",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 4.5,
+    "vmax": 5.6,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG118",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 4.5,
+    "vmax": 5.6,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG119",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 8.1,
+    "vmax": 9.2,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG120",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 10.5,
+    "vmax": 11.6,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG121",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 6.9,
+    "vmax": 7.81,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 0.91,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG122",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 11.7,
+    "vmax": 12.8,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG123",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 9.3,
+    "vmax": 10.4,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG124",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 3.35,
+    "vmax": 4.4,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.05,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG125",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 12.9,
+    "vmax": 14.0,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG126",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 11.7,
+    "vmax": 12.8,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG127",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 9.3,
+    "vmax": 10.4,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG128",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 12.9,
+    "vmax": 14.0,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG129",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 5.7,
+    "vmax": 6.8,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG130",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 10.5,
+    "vmax": 11.6,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG131",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 5.7,
+    "vmax": 6.8,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG132",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 8.1,
+    "vmax": 9.2,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG133",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 6.9,
+    "vmax": 7.81,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 0.91,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG134",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 8.1,
+    "vmax": 9.2,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG135",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 9.3,
+    "vmax": 10.4,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG136",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 9.3,
+    "vmax": 10.4,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG137",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 5.71,
+    "vmax": 6.44,
+    "zmin": 18.18,
+    "zmax": 18.25,
+    "du": 0.2,
+    "dv": 0.73,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG138",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 18.91,
+    "umax": 20.04,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG139",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 21.37,
+    "umax": 22.5,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG140",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 0.24,
+    "vmax": 0.31,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG141",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 12.9,
+    "vmax": 14.0,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG142",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 11.7,
+    "vmax": 12.8,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG143",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 11.7,
+    "vmax": 12.8,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG144",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 0.31,
+    "vmax": 0.79,
+    "zmin": 19.21,
+    "zmax": 19.28,
+    "du": 0.2,
+    "dv": 0.48,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG145",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 5.64,
+    "vmax": 5.71,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG146",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 3.08,
+    "vmax": 3.15,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG147",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 0.93,
+    "vmax": 1.94,
+    "zmin": 19.35,
+    "zmax": 20.47,
+    "du": 0.0,
+    "dv": 1.01,
+    "dz": 1.12
+  },
+  {
+    "id": "RootG148",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 0.86,
+    "vmax": 2.01,
+    "zmin": 18.25,
+    "zmax": 19.21,
+    "du": 0.0,
+    "dv": 1.15,
+    "dz": 0.96
+  },
+  {
+    "id": "RootG149",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 3.77,
+    "vmax": 4.77,
+    "zmin": 18.18,
+    "zmax": 18.25,
+    "du": 0.2,
+    "dv": 0.99,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG150",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 0.31,
+    "vmax": 3.08,
+    "zmin": 18.18,
+    "zmax": 18.25,
+    "du": 0.2,
+    "dv": 2.77,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG151",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 0.86,
+    "vmax": 2.01,
+    "zmin": 19.28,
+    "zmax": 20.54,
+    "du": 0.2,
+    "dv": 1.15,
+    "dz": 1.26
+  },
+  {
+    "id": "RootG152",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 0.86,
+    "vmax": 2.01,
+    "zmin": 19.21,
+    "zmax": 19.28,
+    "du": 0.2,
+    "dv": 1.15,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG153",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 11.7,
+    "vmax": 12.8,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG154",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 2.01,
+    "vmax": 2.08,
+    "zmin": 18.25,
+    "zmax": 20.54,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.29
+  },
+  {
+    "id": "RootG155",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 9.3,
+    "vmax": 10.4,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG156",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 2.08,
+    "vmax": 3.08,
+    "zmin": 19.28,
+    "zmax": 20.54,
+    "du": 0.0,
+    "dv": 1.0,
+    "dz": 1.26
+  },
+  {
+    "id": "RootG157",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 5.71,
+    "vmax": 6.44,
+    "zmin": 20.54,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.73,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG158",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 7.91,
+    "vmax": 8.0,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.09,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG159",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 8.1,
+    "vmax": 9.2,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG160",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 3.77,
+    "vmax": 4.77,
+    "zmin": 19.21,
+    "zmax": 19.28,
+    "du": 0.2,
+    "dv": 0.99,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG161",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 5.71,
+    "vmax": 6.44,
+    "zmin": 19.21,
+    "zmax": 19.28,
+    "du": 0.2,
+    "dv": 0.73,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG162",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 3.77,
+    "vmax": 4.77,
+    "zmin": 19.28,
+    "zmax": 20.54,
+    "du": 0.2,
+    "dv": 0.99,
+    "dz": 1.26
+  },
+  {
+    "id": "RootG163",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 8.1,
+    "vmax": 9.2,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG164",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 3.77,
+    "vmax": 4.77,
+    "zmin": 18.25,
+    "zmax": 19.21,
+    "du": 0.0,
+    "dv": 0.99,
+    "dz": 0.96
+  },
+  {
+    "id": "RootG165",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 0.31,
+    "vmax": 0.79,
+    "zmin": 19.28,
+    "zmax": 20.54,
+    "du": 0.0,
+    "dv": 0.48,
+    "dz": 1.26
+  },
+  {
+    "id": "RootG166",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 5.71,
+    "vmax": 6.44,
+    "zmin": 19.28,
+    "zmax": 20.54,
+    "du": 0.2,
+    "dv": 0.73,
+    "dz": 1.26
+  },
+  {
+    "id": "RootG167",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 5.71,
+    "vmax": 6.44,
+    "zmin": 18.25,
+    "zmax": 19.21,
+    "du": 0.0,
+    "dv": 0.73,
+    "dz": 0.96
+  },
+  {
+    "id": "RootG168",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 0.31,
+    "vmax": 3.08,
+    "zmin": 20.54,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 2.77,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG169",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 22.91,
+    "umax": 23.88,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 0.97,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG170",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 6.44,
+    "vmax": 6.51,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG171",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 20.14,
+    "umax": 21.27,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG172",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 3.77,
+    "vmax": 4.77,
+    "zmin": 20.54,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.99,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG173",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 18.91,
+    "umax": 20.04,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG174",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 17.68,
+    "umax": 18.81,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG175",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 21.37,
+    "umax": 22.5,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG176",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 5.78,
+    "vmax": 6.37,
+    "zmin": 19.35,
+    "zmax": 20.47,
+    "du": 0.0,
+    "dv": 0.59,
+    "dz": 1.12
+  },
+  {
+    "id": "RootG177",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 17.68,
+    "umax": 18.81,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG178",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 20.14,
+    "umax": 21.27,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG179",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 12.9,
+    "vmax": 14.0,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG180",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 23.98,
+    "umax": 25.05,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 1.07,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG181",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 21.37,
+    "umax": 22.5,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 17.68,
+    "zmax": 17.78,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG182",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 3.84,
+    "vmax": 4.7,
+    "zmin": 19.35,
+    "zmax": 20.47,
+    "du": 0.0,
+    "dv": 0.85,
+    "dz": 1.12
+  },
+  {
+    "id": "RootG183",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 0.79,
+    "vmax": 0.86,
+    "zmin": 18.25,
+    "zmax": 20.54,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.29
+  },
+  {
+    "id": "RootG184",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 23.98,
+    "umax": 25.05,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 1.07,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG185",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 10.5,
+    "vmax": 11.6,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 1.1,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG186",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 2.08,
+    "vmax": 3.08,
+    "zmin": 19.21,
+    "zmax": 19.28,
+    "du": 0.2,
+    "dv": 1.0,
+    "dz": 0.07
+  },
+  {
+    "id": "RootG187",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 20.14,
+    "umax": 21.27,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG188",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 2.08,
+    "vmax": 3.08,
+    "zmin": 18.25,
+    "zmax": 19.21,
+    "du": 0.0,
+    "dv": 1.0,
+    "dz": 0.96
+  },
+  {
+    "id": "RootG189",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 18.91,
+    "umax": 20.04,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG190",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 23.98,
+    "umax": 25.05,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 1.07,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG191",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 22.91,
+    "umax": 23.88,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.97,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG192",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 12.9,
+    "vmax": 14.0,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG193",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 27.93,
+    "umax": 27.93,
+    "vmin": 0.31,
+    "vmax": 0.79,
+    "zmin": 18.25,
+    "zmax": 19.21,
+    "du": 0.0,
+    "dv": 0.48,
+    "dz": 0.96
+  },
+  {
+    "id": "RootG194",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 3.7,
+    "vmax": 3.77,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG195",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 10.5,
+    "vmax": 11.6,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 0.0,
+    "dv": 1.1,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG196",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 22.91,
+    "umax": 23.88,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 15.38,
+    "zmax": 15.48,
+    "du": 0.97,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG197",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 17.68,
+    "umax": 18.81,
+    "vmin": 14.0,
+    "vmax": 14.2,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 1.13,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG198",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.83,
+    "umax": 28.03,
+    "vmin": 4.77,
+    "vmax": 4.84,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.07,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG199",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 23.98,
+    "umax": 25.05,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 1.07,
+    "dv": 0.0,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG200",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 18.91,
+    "umax": 20.04,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG201",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 21.37,
+    "umax": 22.5,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG202",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 20.14,
+    "umax": 21.27,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG203",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 23.98,
+    "umax": 25.05,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 1.07,
+    "dv": 0.0,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG204",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 7.06,
+    "vmax": 7.81,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.75,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG205",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 22.91,
+    "umax": 23.88,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 0.97,
+    "dv": 0.0,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG206",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 27.31,
+    "umax": 27.41,
+    "vmin": 6.86,
+    "vmax": 7.06,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG207",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 22.91,
+    "umax": 23.88,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 0.97,
+    "dv": 0.0,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG208",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 20.14,
+    "umax": 21.27,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG209",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 18.91,
+    "umax": 20.04,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG210",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 17.68,
+    "umax": 18.81,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 17.78,
+    "zmax": 20.51,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.73
+  },
+  {
+    "id": "RootG211",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 21.37,
+    "umax": 22.5,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG212",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 17.68,
+    "umax": 18.81,
+    "vmin": 14.1,
+    "vmax": 14.1,
+    "zmin": 15.48,
+    "zmax": 17.68,
+    "du": 1.13,
+    "dv": 0.0,
+    "dz": 2.2
+  },
+  {
+    "id": "RootG213",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 9.6,
+    "umax": 18.62,
+    "vmin": 7.83,
+    "vmax": 7.95,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 9.02,
+    "dv": 0.12,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG214",
+    "name": "",
+    "layer": "0-ASC",
+    "sub_layers": [
+      "0-ASC"
+    ],
+    "materials": [
+      "[0013_LightCoral]"
+    ],
+    "umin": 7.37,
+    "umax": 9.6,
+    "vmin": 7.82,
+    "vmax": 10.05,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 2.23,
+    "dv": 2.22,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG215",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 20.86,
+    "umax": 25.05,
+    "vmin": 7.83,
+    "vmax": 7.95,
+    "zmin": 15.38,
+    "zmax": 18.38,
+    "du": 4.19,
+    "dv": 0.12,
+    "dz": 3.0
+  },
+  {
+    "id": "RootG216",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 26.33,
+    "umax": 27.31,
+    "vmin": 6.86,
+    "vmax": 7.06,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.98,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG217",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 26.23,
+    "umax": 26.33,
+    "vmin": 6.86,
+    "vmax": 7.06,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.1,
+    "dv": 0.2,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG218",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.25,
+    "umax": 26.23,
+    "vmin": 6.96,
+    "vmax": 6.96,
+    "zmin": 18.28,
+    "zmax": 20.51,
+    "du": 0.98,
+    "dv": 0.0,
+    "dz": 2.23
+  },
+  {
+    "id": "RootG219",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 26.33,
+    "umax": 27.31,
+    "vmin": 6.86,
+    "vmax": 7.06,
+    "zmin": 18.18,
+    "zmax": 18.28,
+    "du": 0.98,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG220",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 25.15,
+    "umax": 25.15,
+    "vmin": 7.06,
+    "vmax": 7.81,
+    "zmin": 18.28,
+    "zmax": 20.51,
+    "du": 0.0,
+    "dv": 0.75,
+    "dz": 2.23
+  },
+  {
+    "id": "RootG221",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 7.06,
+    "vmax": 7.81,
+    "zmin": 18.18,
+    "zmax": 18.28,
+    "du": 0.2,
+    "dv": 0.75,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG222",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.25,
+    "umax": 26.23,
+    "vmin": 6.86,
+    "vmax": 7.06,
+    "zmin": 20.51,
+    "zmax": 20.61,
+    "du": 0.98,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG223",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.05,
+    "umax": 25.25,
+    "vmin": 6.86,
+    "vmax": 7.06,
+    "zmin": 18.18,
+    "zmax": 20.61,
+    "du": 0.2,
+    "dv": 0.2,
+    "dz": 2.43
+  },
+  {
+    "id": "RootG224",
+    "name": "",
+    "layer": "0-VIDRIOS",
+    "sub_layers": [
+      "0-VIDRIOS"
+    ],
+    "materials": [
+      "[Translucent Glass Dark Green]"
+    ],
+    "umin": 26.33,
+    "umax": 27.31,
+    "vmin": 6.96,
+    "vmax": 6.96,
+    "zmin": 18.28,
+    "zmax": 20.51,
+    "du": 0.98,
+    "dv": 0.0,
+    "dz": 2.23
+  },
+  {
+    "id": "RootG225",
+    "name": "",
+    "layer": "0-MARCOS",
+    "sub_layers": [
+      "0-MARCOS"
+    ],
+    "materials": [
+      "[Metal Seamed]"
+    ],
+    "umin": 25.25,
+    "umax": 26.23,
+    "vmin": 6.86,
+    "vmax": 7.06,
+    "zmin": 18.18,
+    "zmax": 18.28,
+    "du": 0.98,
+    "dv": 0.2,
+    "dz": 0.1
+  },
+  {
+    "id": "RootG226",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color M03]"
+    ],
+    "umin": 28.08,
+    "umax": 34.21,
+    "vmin": 17.71,
+    "vmax": 20.93,
+    "zmin": 12.1,
+    "zmax": 14.09,
+    "du": 6.13,
+    "dv": 3.22,
+    "dz": 1.99
+  },
+  {
+    "id": "RootG227",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Blacktop Old 02]",
+      "[Color M03]",
+      "[Grass Light Green]"
+    ],
+    "umin": 28.08,
+    "umax": 36.29,
+    "vmin": -0.06,
+    "vmax": 14.48,
+    "zmin": 14.58,
+    "zmax": 15.31,
+    "du": 8.21,
+    "dv": 14.55,
+    "dz": 0.73
+  },
+  {
+    "id": "RootG228",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Blacktop Old 02]"
+    ],
+    "umin": 28.08,
+    "umax": 34.21,
+    "vmin": 14.48,
+    "vmax": 17.71,
+    "zmin": 12.48,
+    "zmax": 15.38,
+    "du": 6.13,
+    "dv": 3.23,
+    "dz": 2.9
+  },
+  {
+    "id": "RootG229",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "4-Parrillas"
+    ],
+    "materials": [
+      "[0012_Bisque]",
+      "[Aluminum]"
+    ],
+    "umin": 12.55,
+    "umax": 13.39,
+    "vmin": 14.47,
+    "vmax": 16.3,
+    "zmin": 21.23,
+    "zmax": 66.5,
+    "du": 0.84,
+    "dv": 1.82,
+    "dz": 45.27
+  },
+  {
+    "id": "RootG230",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "4-Parrillas"
+    ],
+    "materials": [
+      "[0012_Bisque]",
+      "[Aluminum]"
+    ],
+    "umin": 15.52,
+    "umax": 16.36,
+    "vmin": 14.47,
+    "vmax": 16.3,
+    "zmin": 21.23,
+    "zmax": 66.5,
+    "du": 0.84,
+    "dv": 1.82,
+    "dz": 45.27
+  },
+  {
+    "id": "RootG231",
+    "name": "",
+    "layer": "0-Mamp. Bas",
+    "sub_layers": [
+      "0-Mamp. Bas"
+    ],
+    "materials": [
+      "[0012_Bisque]"
+    ],
+    "umin": 17.5,
+    "umax": 17.68,
+    "vmin": 14.66,
+    "vmax": 20.75,
+    "zmin": 15.38,
+    "zmax": 20.61,
+    "du": 0.18,
+    "dv": 6.09,
+    "dz": 5.23
+  },
+  {
+    "id": "RootG232",
+    "name": "",
+    "layer": "muebles balcon",
+    "sub_layers": [
+      "0-Muebles"
+    ],
+    "materials": [
+      "*4",
+      "*6",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Default",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": 20.18,
+    "umax": 27.41,
+    "vmin": 14.51,
+    "vmax": 16.95,
+    "zmin": 24.27,
+    "zmax": 25.58,
+    "du": 7.23,
+    "dv": 2.44,
+    "dz": 1.31
+  },
+  {
+    "id": "RootG233",
+    "name": "",
+    "layer": "muebles balcon",
+    "sub_layers": [
+      "0-Muebles"
+    ],
+    "materials": [
+      "*4",
+      "*6",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Default",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": 2.85,
+    "umax": 10.08,
+    "vmin": 14.51,
+    "vmax": 16.95,
+    "zmin": 24.27,
+    "zmax": 25.58,
+    "du": 7.23,
+    "dv": 2.44,
+    "dz": 1.31
+  },
+  {
+    "id": "RootG234",
+    "name": "",
+    "layer": "0-terraza",
+    "sub_layers": [
+      "0-LOSA",
+      "0-terraza",
+      "6-ASC",
+      "6-Carp. Terraza",
+      "6-Columnas",
+      "6-Reposeras",
+      "9-Agua"
+    ],
+    "materials": [
+      "0-BLANCO MATE",
+      "<auto>26",
+      "<auto>4",
+      "<auto>8",
+      "Default",
+      "Fabric_C01_20cmsadfasfdsadfw",
+      "Fabric_H01sadfsafdww_8cmsfsdfasdfasw",
+      "Material100k0k0k0sdw",
+      "Rectangle002",
+      "Vetro opaco bianco",
+      "[0005_LightPink]",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0032_Moccasin]",
+      "[0136_Charcoal]3",
+      "[Cladding Stucco White]",
+      "[Color E01]1",
+      "[Color J06]",
+      "[Color M07]",
+      "[Metal Seamed]",
+      "[Polished Concrete Old]",
+      "[Quartz Light Grey]",
+      "[Tile Large Brown]1",
+      "[Translucent Glass Dark Green]1",
+      "[Translucent Glass Gray]",
+      "[Water Dark Blue]",
+      "[Wood Floor Light]1",
+      "ew",
+      "grt1",
+      "vlps"
+    ],
+    "umin": 0.0,
+    "umax": 28.91,
+    "vmin": 0.0,
+    "vmax": 17.41,
+    "zmin": 60.35,
+    "zmax": 71.35,
+    "du": 28.91,
+    "dv": 17.41,
+    "dz": 11.0
+  },
+  {
+    "id": "RootG235",
+    "name": "",
+    "layer": "7-PIEL",
+    "sub_layers": [
+      "7-PIEL"
+    ],
+    "materials": [
+      "[0013_LightCoral]"
+    ],
+    "umin": 0.12,
+    "umax": 28.8,
+    "vmin": -0.07,
+    "vmax": 0.3,
+    "zmin": 12.48,
+    "zmax": 60.35,
+    "du": 28.68,
+    "dv": 0.37,
+    "dz": 47.88
+  },
+  {
+    "id": "RootG237",
+    "name": "",
+    "layer": "0-LOSA ENTREP",
+    "sub_layers": [
+      "0-LOSA ENTREP"
+    ],
+    "materials": [
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]"
+    ],
+    "umin": -5.0,
+    "umax": 28.03,
+    "vmin": -8.33,
+    "vmax": 20.75,
+    "zmin": 17.78,
+    "zmax": 18.18,
+    "du": 33.03,
+    "dv": 29.09,
+    "dz": 0.4
+  },
+  {
+    "id": "RootG238",
+    "name": "",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color D08]"
+    ],
+    "umin": -5.0,
+    "umax": 28.08,
+    "vmin": -8.33,
+    "vmax": 20.93,
+    "zmin": 14.58,
+    "zmax": 15.38,
+    "du": 33.08,
+    "dv": 29.27,
+    "dz": 0.8
+  },
+  {
+    "id": "RootG239",
+    "name": "",
+    "layer": "2-PLANTA TIPO",
+    "sub_layers": [
+      "0-LOSA",
+      "3-Vidrios"
+    ],
+    "materials": [
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[Color K04]",
+      "[Translucent Glass Gray]"
+    ],
+    "umin": -5.0,
+    "umax": 28.91,
+    "vmin": -8.33,
+    "vmax": 20.91,
+    "zmin": 20.59,
+    "zmax": 22.23,
+    "du": 33.91,
+    "dv": 29.24,
+    "dz": 1.64
+  },
+  {
+    "id": "RootG240",
+    "name": "",
+    "layer": "0-Mamp. Bas",
+    "sub_layers": [
+      "0-Mamp. Bas"
+    ],
+    "materials": [
+      "[Color H07]"
+    ],
+    "umin": -5.0,
+    "umax": 28.43,
+    "vmin": -8.33,
+    "vmax": 20.93,
+    "zmin": 15.38,
+    "zmax": 23.23,
+    "du": 33.43,
+    "dv": 29.27,
+    "dz": 7.85
+  },
+  {
+    "id": "RootI5",
+    "name": "414",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "[Color J07]"
+    ],
+    "umin": 35.67,
+    "umax": 36.22,
+    "vmin": 14.47,
+    "vmax": 14.5,
+    "zmin": 16.73,
+    "zmax": 16.97,
+    "du": 0.55,
+    "dv": 0.03,
+    "dz": 0.25
+  },
+  {
+    "id": "RootI9",
+    "name": "BASE 3D.dwg#2",
+    "layer": "1-CAD PB",
+    "sub_layers": [
+      "0-Lineas OF",
+      "1-CAD PB"
+    ],
+    "materials": [
+      "<auto>1",
+      "<auto>2"
+    ],
+    "umin": -9.33,
+    "umax": 42.13,
+    "vmin": -3.06,
+    "vmax": 25.21,
+    "zmin": 15.38,
+    "zmax": 15.38,
+    "du": 51.45,
+    "dv": 28.27,
+    "dz": 0.0
+  },
+  {
+    "id": "RootI10",
+    "name": "Puerta 1#1",
+    "layer": "Layer0",
+    "sub_layers": [
+      "Layer0"
+    ],
+    "materials": [
+      "64_wood fine medium color texture-seamless",
+      "[0012_Bisque]",
+      "[Metal Corrugated Shiny]"
+    ],
+    "umin": 17.59,
+    "umax": 18.49,
+    "vmin": 7.83,
+    "vmax": 8.0,
+    "zmin": 15.38,
+    "zmax": 17.38,
+    "du": 0.9,
+    "dv": 0.17,
+    "dz": 2.0
+  },
+  {
+    "id": "RootI11",
+    "name": "Componente#6",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "64_wood fine medium color texture-seamless",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 20.44,
+    "zmax": 26.72,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 6.28
+  },
+  {
+    "id": "RootI12",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 26.56,
+    "zmax": 29.78,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI13",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 26.56,
+    "zmax": 29.78,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI14",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 29.61,
+    "zmax": 32.84,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI15",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 32.67,
+    "zmax": 35.9,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI16",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 35.73,
+    "zmax": 38.95,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI17",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 38.79,
+    "zmax": 42.01,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI18",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 41.84,
+    "zmax": 45.07,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI19",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 44.9,
+    "zmax": 48.12,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI20",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 47.96,
+    "zmax": 51.18,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI21",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 51.02,
+    "zmax": 54.24,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI22",
+    "name": "Componente#2",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "0-Muebles",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "*4",
+      "*6",
+      "64_wood fine medium color texture-seamless",
+      "Cor_C23",
+      "Cor_F08",
+      "Cor_F09",
+      "Cor_F15",
+      "Cor_F17",
+      "Cor_F19",
+      "Cor_F24",
+      "Lassiter Mudcloth Geometric Outdoor Throw Pillow",
+      "Madeira Corona 3",
+      "Material__0_0_1",
+      "Material__1",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]",
+      "[Translucent_Glass_Gray]2",
+      "mat1",
+      "wire_2",
+      "wire_5"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 54.07,
+    "zmax": 57.3,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.22
+  },
+  {
+    "id": "RootI23",
+    "name": "Componente#4",
+    "layer": "Layer0",
+    "sub_layers": [
+      "0-CARPINTERIAS",
+      "0-ESTRUCTURAS",
+      "0-LOSA",
+      "0-MAMPOSTERIA",
+      "2-PUERTAS 80",
+      "2-PUERTAS 90",
+      "3-Muros 0.15",
+      "3-Vidrios",
+      "3-vegetacion",
+      "Layer0"
+    ],
+    "materials": [
+      "*15",
+      "*17",
+      "64_wood fine medium color texture-seamless",
+      "Screw",
+      "[0012_Bisque]",
+      "[0013_LightCoral]",
+      "[0056_Yellow]",
+      "[0066_Honeydew]",
+      "[0135_DarkGray]",
+      "[Color H07]",
+      "[Color K04]",
+      "[Color M00]",
+      "[Color M01]1",
+      "[Color M01]2",
+      "[Color M08]",
+      "[Color_000]1",
+      "[Metal Corrugated Shiny]",
+      "[Metal Seamed]",
+      "[Steel Brushed Stainless]",
+      "[Translucent Glass Gray]"
+    ],
+    "umin": -0.0,
+    "umax": 28.91,
+    "vmin": 0.11,
+    "vmax": 17.41,
+    "zmin": 57.13,
+    "zmax": 60.45,
+    "du": 28.91,
+    "dv": 17.29,
+    "dz": 3.31
+  }
+]

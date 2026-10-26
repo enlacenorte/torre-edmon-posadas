@@ -1,0 +1,2492 @@
+# ESTUDIO PROFUNDO RED-TEAM SENIOR (KIMI 3.1 PRO) Y SISTEMA ROBUSTO DE CONOCIMIENTO — PROYECTO TORRE EDMON (V3.4 DEFINITIVA)
+**Fecha de Emisión:** 26 de Octubre de 2026 | **Estado:** V3.4 — Fotogrametría del Edificio Lindero Sur (`PB Ladrillo + 3 Pisos Balcón Corrido`), Despeje Horizontal y Altimétrico de la Vivienda Lindera Norte (`0% obstáculo al Piso 1°`), Exactitud `A05` (`13,60 m`) y Estándar Ultra-Luxury
+**Órgano Auditor:** Red-Team Multidisciplinario Senior (Kimi 3.1 Pro + Motor Forense CAD/BIM/Geotécnico)
+**Base de Datos Estructurada Activa:** [`SISTEMA_CONOCIMIENTO_MAESTRO_TORRE_EDMON.json`](file:///c:/Proyecto%20Antigravity%20Edmon/SISTEMA_CONOCIMIENTO_MAESTRO_TORRE_EDMON.json)
+**Catálogo Visual Depurado (30 Archivos):** [`CATALOGO_RENDERS_REFERENCIA_FOLLETO.md`](file:///c:/Proyecto%20Antigravity%20Edmon/CATALOGO_RENDERS_REFERENCIA_FOLLETO.md)
+
+---
+
+## LÁMINAS TÉCNICAS DE EVIDENCIA PRIMARIA Y CONCILIACIÓN ARQUITECTÓNICA (V3.4)
+
+````carousel
+![Lámina 04 (V3.4 Corregida) — Fotogrametría y Morfología Real del Edificio Lindero Sur (PB Ladrillo Visto + Portón Madera + 3 Pisos de Balcones Corridos Verde Oliva y Persianas), Fuelle Horizontal del Acceso Vehicular (~5,5 m) y Vivienda Lindera Norte ubicada Más Abajo en la Pendiente sin Obstaculizar los Balcones del Piso 1°](C:/Users/enlac.DESKTOP-21V7ONG/.gemini/antigravity/brain/fe35263d-aa82-454e-a7eb-a80e7e6970bf/04_LAMINA_ESTUDIO_BARRIO_LINDEROS_BARRANCA_Y_SIGHTLINES.png)
+<!-- slide -->
+![Fotografía Real de Campo Subida por el Usuario — Edificio del Lindero Izquierdo Sur (Parcela 17) y Pendiente Descendente de Calle Beato Roque González hacia el Norte](C:/Users/enlac.DESKTOP-21V7ONG/.gemini/antigravity/brain/fe35263d-aa82-454e-a7eb-a80e7e6970bf/foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg)
+<!-- slide -->
+![Lámina 05 (V3.2 Corregida) — Exactitud de Medidas A05 (13,60 m frente social integrado, 6,18 m profundidad en comedor/recepción, 3,39 × 4,09 m en cocina), Alacena Superior de Punta a Punta sin espacios libres, Isla Calacatta de 2,55 m para 4 Banquetas Cómodas, Óptica Gran Angular 24–28 mm y Estándar Ultra-Luxury Poliform/Boffi/Dreamina](C:/Users/enlac.DESKTOP-21V7ONG/.gemini/antigravity/brain/fe35263d-aa82-454e-a7eb-a80e7e6970bf/05_LAMINA_ANATOMIA_FIEL_COCINA_10A_Y_ESTANDAR_DREAMINA_LUXURY.png)
+<!-- slide -->
+![Lámina 01 — Relevamiento Integral de Planta Tipo Oficial: Unidades A y B + Núcleo de Servicio](C:/Users/enlac.DESKTOP-21V7ONG/.gemini/antigravity/brain/fe35263d-aa82-454e-a7eb-a80e7e6970bf/01_LAMINA_PLANTA_TIPO_AMBAS_UNIDADES_Y_SERVICIO.png)
+<!-- slide -->
+![Lámina 02 — Relevamiento Integral de la Fachada de Acceso sobre Calle Beato Roque González N° 414: Escalinata, Hall y Cocheras](C:/Users/enlac.DESKTOP-21V7ONG/.gemini/antigravity/brain/fe35263d-aa82-454e-a7eb-a80e7e6970bf/02_LAMINA_FACHADA_ESCALINATA_Y_ACCESO_VEHICULAR.png)
+````
+
+---
+
+# Sección 9 — Relevamiento fotogramétrico del edificio lindero Sur y rectificación espacial/altimétrica del lindero Norte
+
+**Lámina afectada:** 04 — Alzado urbano y fachada de acceso sobre calle Beato Roque González.  
+**Versión normativa:** `V3.4`.  
+**Evidencia incorporada:** `foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg`, referencias `07_ref`, `09_ref`, `11_ref` y `17_ref`, y precisión espacial expresa del usuario.  
+**Dictamen:** **ambos ajustes quedan aprobados y son obligatorios**. Se sustituye cualquier representación anterior incompatible, especialmente la vivienda Norte excesivamente alta o próxima a los balcones.
+
+> **Alcance de la evidencia.** Las proporciones del edificio Sur constituyen una reconstrucción fotogramétrica estimada a partir de una fotografía y de una referencia de escala conocida. Son suficientes para fijar morfología, modulación, materiales y silueta en ArchViz, pero **no equivalen a un relevamiento topográfico ni a una mensura**. No deberán inventarse profundidad de lote, espesores estructurales, cotas absolutas o dimensiones no observables.
+
+---
+
+## 9.1. Relevamiento fotogramétrico y morfológico del edificio del lindero izquierdo Sur — Parcela 17 / Lote Yamaguchi Hnos.
+
+### 9.1.1. Identificación y referencia de escala
+
+El edificio debe quedar vinculado a la **Parcela 17**, en el lindero Sur de Torre Edmon. Las expresiones “izquierdo” y “derecho” son descriptivas de la fotografía o de una vista determinada: **no constituyen identificadores espaciales permanentes**. En modelado, recuperación RAG y control de versiones prevalecerán siempre las denominaciones **Sur** y **Norte**.
+
+Referencias visuales empleadas:
+
+- Camioneta SUV tipo Toyota SW4 estacionada frente al inmueble:
+  - largo real de referencia: **4,79 m**;
+  - altura real de referencia: **1,83 m**.
+- Frente comprendido entre medianeras, con una longitud visual equivalente a aproximadamente **1,70–1,75 largos del vehículo**.
+- Pilar de medianera del lote contiguo Sur con numeración domiciliaria **456**.
+- Vereda/dársena de piedra laja negra irregular, acompañando la pendiente de la calle.
+
+La concordancia entre la lectura por vehículo y el módulo parcelario de **8,30 m** refuerza la hipótesis dimensional, sin convertirla todavía en una medición certificada.
+
+### 9.1.2. Tabla de proporciones y configuración general
+
+| Parámetro | Valor adoptado para el estudio | Condición de uso |
+|---|---:|---|
+| Ancho de frente entre medianeras | **8,00–8,30 m** | Valor nominal de modelado: **8,30 m** |
+| Configuración vertical | **PB + 3 plantas superiores** | **4 niveles visibles en fachada**, sin contar el alero como piso |
+| Altura estimada de PB | **2,65–2,80 m** | Basamento de cochera, acceso y porche |
+| Altura estimada de plantas superiores | **≈ 2,80 m por planta** | Tres plantas de balcones corridos |
+| Altura total estimada | **11,20–11,80 m** | Incluye losas y coronamiento; valor nominal orientativo: **11,50 m** |
+| Relación nominal alto/ancho | **≈ 1,38 : 1** | Referencia: `11,50 / 8,30 ≈ 1,386` |
+| Frente de balcones | **Corrido, de medianera a medianera** | Presente en las tres plantas superiores |
+| Coronamiento | **Losa/alero en voladizo** | No agregar torre, terraza edificada, mansarda ni cuarto piso |
+| Profundidad del edificio | **No determinada** | No deducirla del ancho de frente |
+
+**Lectura morfológica principal:** se trata de un frente **angosto, esbelto y marcadamente vertical**, organizado por la repetición de tres bandas horizontales de balcones verdes sobre un basamento de ladrillo visto. No debe representarse como un bloque macizo de cuatro frentes ciegos, ni como una torre contemporánea de curtain wall.
+
+### 9.1.3. Descripción constructiva y cromática nivel por nivel
+
+| Nivel | Geometría y modulación | Materiales y color | Elementos que deben conservarse |
+|---|---|---|---|
+| **Planta Baja** | Basamento retirado respecto del filo de los balcones superiores. Sector izquierdo/central de cochera, aproximadamente **60 % del frente**; sector derecho de acceso peatonal y porche, aproximadamente **40 %**. | Muros de **ladrillo visto terracota/rojizo**. Carpinterías de madera oscura barnizada. | **Portón de cochera de cuatro hojas plegables**, con franja superior de ventilación mediante listones verticales; puerta peatonal retirada; pilar de ladrillo visto sobre la medianera Norte del inmueble vecino. |
+| **1.º piso** | **Balcón corrido en voladizo**, de punta a punta. Fachada interior modulada en **tres vanos**: ventana, puerta-ventana central y ventana. | Frente de losa/viga en **verde oliva o musgo claro envejecido**; paños interiores blancos; postigones de madera barnizada **cedro/marrón**. | Baranda metálica liviana, de parantes finos y pasamanos recto. El balcón no debe convertirse en una sucesión de balcones individuales. |
+| **2.º piso** | Repite el balcón corrido y la modulación interior de **tres vanos simétricos**. | Los verde oliva envejecido, fachada blanca y **postigones/persianas blancos**. | Mantener la diferencia cromática respecto del 1.º piso: no unificar todas las carpinterías en marrón. |
+| **3.º piso** | Último nivel edificado, con balcón corrido en voladizo. | Banda de losa verde oliva clara envejecida; cerramientos según evidencia visible. | **Baranda metálica de barrotes verticales más densos** que en los niveles inferiores. No agregar otro nivel por encima. |
+| **Cubierta/alero** | Losa plana de hormigón en voladizo, continua entre medianeras. | Frente verde oliva claro y cielorraso plano. | Debe coronar y proteger visualmente el último balcón; no interpretarse como una cuarta planta habitable. |
+
+#### Criterios cromáticos
+
+Los colores deberán calibrarse por relación visual y no mediante códigos RGB supuestamente exactos:
+
+- **Verde oliva:** desaturado, claro, con envejecimiento y pátina; evitar verde corporativo saturado.
+- **Blanco:** revoque pintado, con variaciones leves de suciedad y difuminación atmosférica; evitar blanco inmaculado de maqueta conceptual.
+- **Ladrillo visto:** terracota/rojizo, con modulación y mortero perceptibles en vistas cercanas.
+- **Madera:** oscura en PB y tono cedro/marrón en los postigones del 1.º piso.
+- **Barandas:** metal liviano y delgado; no sustituir por frentes opacos, mampostería o vidrio continuo.
+
+La piedra laja negra de la vereda y la pendiente de la calle forman parte del contexto documental cuando el encuadre las incluya.
+
+### 9.1.4. Instrucciones obligatorias de modelado 3D
+
+1. **Geometría base**
+   - Adoptar un frente nominal de **8,30 m** y una altura nominal inicial de **11,50 m**, ambos ajustables dentro de los intervalos documentados.
+   - Construir exactamente **PB + tres plantas de balcones**.
+   - Mantener las medianeras laterales y no ampliar el frente para “mejorar” su proporción.
+   - No inferir una profundidad edificada a partir de la fotografía.
+
+2. **Esquema vertical nominal para bloqueo**
+   - PB: aproximadamente **2,70 m**.
+   - Tres plantas tipo: aproximadamente **2,80 m** cada una.
+   - Reservar la diferencia restante para losas, remates y alero hasta la altura total adoptada.
+   - Las cotas nominales son una ayuda de modelado, no cotas topográficas certificadas.
+
+3. **Balcones**
+   - Modelar tres losas corridas y continuas, de aproximadamente **8,30 m** de longitud.
+   - Mantener el voladizo y su sombra sobre los paños interiores.
+   - La proyección del balcón deberá calibrarse visualmente; no inventar una galería profunda.
+   - Diferenciar las barandas livianas de los pisos inferiores de la baranda más densa del 3.º piso.
+
+4. **Planta Baja**
+   - Retraer el basamento respecto del filo de los balcones.
+   - Distribuir aproximadamente `60/40` cochera/acceso peatonal, sin convertir esa proporción estimada en un eje milimétrico.
+   - Representar el portón plegable de **cuatro hojas**, la ventilación superior de listones y la puerta peatonal bajo el porche.
+
+5. **Fachadas interiores de los balcones**
+   - Mantener los tres vanos del 1.º y 2.º piso.
+   - No sustituir los postigones de abrir por ventanales corredizos contemporáneos.
+   - No completar paños ocultos con aberturas o texturas que contradigan la evidencia.
+
+6. **Contexto**
+   - Apoyar el edificio sobre la geometría inclinada de la calle, sin horizontalizar artificialmente toda la vereda.
+   - La Toyota SW4 es una **referencia de escala de la fotografía**, no un objeto obligatorio en todos los renders.
+   - En vistas lejanas desde el Anfiteatro o la Costanera, simplificar herrajes y texturas, pero conservar silueta, número de niveles, bandas verdes, basamento rojizo y ritmo de balcones.
+
+### 9.1.5. Prompt documental normalizado
+
+```text
+Edificio vecino de la Parcela 17, lindero Sur de Torre Edmon, sobre la
+calle Beato Roque González. Frente urbano angosto y esbelto, ancho nominal
+8,30 m, altura aproximada 11,50 m, relación alto/ancho cercana a 1,38:1.
+Exactamente planta baja más tres plantas superiores, cuatro niveles visibles.
+
+Planta baja retirada respecto del voladizo superior, revestida en ladrillo
+visto terracota rojizo. Portón de cochera de madera oscura barnizada, cuatro
+hojas plegables y franja superior de ventilación con listones verticales,
+ocupando aproximadamente el 60 % izquierdo/central. A la derecha, puerta
+peatonal de madera oscura retirada bajo un porche y pilar de ladrillo visto.
+
+Tres balcones corridos en voladizo, continuos de medianera a medianera, con
+frentes de losa en verde oliva o musgo claro envejecido. En el primer piso,
+paños interiores blancos, tres vanos simétricos, puerta-ventana central y
+postigones de madera color cedro/marrón; baranda metálica liviana de parantes
+finos. En el segundo piso, misma modulación, postigones blancos y baranda
+metálica liviana. En el tercer piso, balcón corrido y baranda de barrotes
+verticales más densos. Coronamiento mediante losa/alero plano de hormigón en
+voladizo, con frente verde oliva claro.
+
+Racionalismo moderno regional de los años 1970–1980, envejecimiento realista
+y sobrio, proporciones verticales fieles, inserción en calle inclinada con
+vereda de piedra laja negra. Reconstrucción documental, sin rediseño.
+```
+
+**Restricciones negativas:**
+
+```text
+No agregar pisos, ático, mansarda, terraza edificada ni volumen de coronamiento.
+No ensanchar el lote. No usar fachada vidriada, balcones individuales,
+barandas opacas, barandas de vidrio, revestimiento contemporáneo liso ni
+colores verdes saturados. No unificar los postigones del primer y segundo
+piso en un mismo color. No convertir la planta baja en un frente comercial
+vidriado. No confundir este edificio Sur con la vivienda baja del lindero Norte.
+```
+
+---
+
+## 9.2. Rectificación geométrica y altimétrica del lindero derecho Norte
+
+### 9.2.1. Decisión espacial
+
+La representación anterior de la vivienda Norte queda **anulada** en dos aspectos:
+
+1. **Su cubierta estaba demasiado alta:** debe descender hasta quedar claramente por debajo de la losa y de la baranda de los balcones del Piso 1.º.
+2. **Estaba demasiado próxima a los balcones:** debe desplazarse conceptual y geométricamente hacia el Norte, reconociendo el fuelle ocupado por la entrada y rampa vehicular de Torre Edmon.
+
+La corrección no debe resolverse únicamente “bajando un techo” en el render. Deben corregirse conjuntamente **planta, alzado, envolvente 3D y reglas de generación**.
+
+### 9.2.2. Esquema dimensional en eje `V` — Sur → Norte
+
+Se adopta un eje longitudinal `V` sobre los **21,00 m** de frente de Torre Edmon:
+
+```text
+MEDIANERA SUR                                              MEDIANERA NORTE
+V = 0,00                                                    V = 21,00 m
+     │                                                         │
+     │  CUERPO DE TORRE EDMON                                  │
+     │  PB de doble altura + pisos de balcones                 │
+     │  rampa lateral Sur + escalinata central N.º 414          │
+     │                                                         │
+     ├───────────────────────────────────┬─────────────────────┤
+     │                                   │ ENTRADA DE VEHÍCULOS │
+     │  Sector Sur y Central             │ y rampa, volumen bajo│
+     │  V ≈ 15,00–15,80 m                │ Sector Norte         │
+     │                                   │ ≈ 5,20–6,00 m        │
+     │                                   │                     │
+     └──────── filo Norte de balcones ───┴─────────────────────┘
+                                           V = 15,00–15,80     V = 21,00
+                                                               │
+                                                               ▼
+                                                  Vivienda baja del lindero
+                                                  Norte, lindante con el
+                                                  acceso vehicular y más
+                                                  separada de los balcones.
+```
+
+**Configuración nominal recomendada para coordinación:** cuerpo de torre hasta `V ≈ 15,50 m` y acceso vehicular de `≈ 5,50 m`, sin perjuicio del ajuste final dentro de los intervalos documentados.
+
+#### Reglas geométricas
+
+- El filo Norte de los balcones **no debe prolongarse** hasta la medianera Norte.
+- El sector de aproximadamente **5,20–6,00 m** debe permanecer como volumen bajo de acceso y rampa vehicular en PB.
+- La vivienda vecina queda asociada a esa medianera Norte, **no adosada al filo de los balcones**.
+- La separación mínima de proyecto entre el filo Norte de los balcones y la medianera Norte será la franja del acceso vehicular.
+- Ninguna corrección podrá invadir la sección funcional de la entrada, la rampa, los giros o las alturas libres vehiculares.
+- No se permite desplazar la vivienda hacia la calle ni resolver el problema mediante vegetación que oculte una geometría incorrecta.
+
+### 9.2.3. Esquema altimétrico en eje `Z`
+
+La fotografía muestra la caída de la calle hacia el Norte y la cubierta baja de la vivienda vecina, por detrás del muro de ladrillo y en una posición topográficamente inferior. Esta condición se suma a la doble altura de la PB de Torre Edmon y a la sobre-elevación de su acceso central mediante la escalinata.
+
+```text
+Z
+↑
+│       Balcones superiores de Torre Edmon
+│       ───────────────────────────────────
+│
+│       Baranda Piso 1.º
+│       ───────────────────────────────────
+│       Losa / piso terminado Piso 1.º
+│       Z(P1) ≈ Z(vereda Norte) + 6,50 a 7,50 m
+│
+│       PB DE DOBLE ALTURA DE TORRE EDMON
+│       │                                  │
+│       │  acceso sobreelevado /           │
+│       │  escalinata central N.º 414      │
+│       │                                  │
+│       │                       ┌──────────┐
+│       │                       │ Vivienda │
+│       │                  techo│ baja     │
+│       │                  ─────┤ Norte    │
+│       │                       │          │
+├───────┴───────────────────────┴──────────┴──→ Norte y cota descendente
+│   Vereda/calle en pendiente; el extremo Norte se encuentra más bajo.
+```
+
+La relación normativa que debe cumplir el modelo es:
+
+\[
+Z_{\text{cumbrera vivienda Norte}}
+<
+Z_{\text{piso terminado Piso 1.º}}
+<
+Z_{\text{pasamanos Piso 1.º}}
+<
+Z_{\text{pisos superiores}}
+\]
+
+No se fija una cota absoluta inventada para la cumbrera. Su posición deberá obtenerse de la pendiente y de la evidencia disponible, verificando siempre la desigualdad anterior con un margen visual claro.
+
+### 9.2.4. Consecuencia sobre visuales y obstrucción
+
+Con la doble corrección —**separación horizontal de 5–6 m y cubierta situada por debajo del Piso 1.º**— la vivienda Norte deja de constituir un plano de obstrucción frente a los balcones.
+
+La aceptación se formula como:
+
+> **Obstrucción atribuible a la vivienda del lindero Norte: 0 % para el Piso 1.º y para todos los niveles superiores, incluido el rango de control solicitado hasta el Piso 14.º.**
+
+Esta conclusión se refiere específicamente a la vivienda. No elimina barandas, losas, muros propios de Torre Edmon ni otros elementos que formen parte legítima del encuadre.
+
+#### Controles obligatorios antes de aprobar una vista
+
+1. Colocar cámaras en el Piso 1.º, a altura de ojo aproximada de **1,60–1,70 m** sobre el piso terminado.
+2. Verificar posiciones próximas al cerramiento interior, centro del balcón y filo de baranda.
+3. Comprobar vistas frontales, oblicuas hacia el Norte y vistas rasantes a lo largo de la fachada.
+4. Confirmar que la envolvente de la vivienda no intersecta las líneas de visión por encima del borde del balcón.
+5. Repetir el control en, al menos, un nivel intermedio y el nivel superior del modelo.
+6. Comprobar en planta que el fuelle de acceso vehicular no haya sido reducido por mobiliario, muros o volúmenes auxiliares.
+7. Contrastar el alzado con la fotografía: la cubierta Norte debe percibirse **baja, descendente y distante**, nunca como un antepecho frente a los departamentos.
+
+---
+
+## 9.3. Reglas de bloqueo en el sistema de conocimiento `V3.4`
+
+### 9.3.1. Precedencia de evidencia
+
+Para cualquier conflicto geométrico o descriptivo se aplicará el siguiente orden:
+
+1. **Precisión espacial expresa del usuario** y evidencia fotográfica incorporada en esta sección.
+2. Referencias documentales concordantes: `07_ref`, `09_ref`, `11_ref` y `17_ref`.
+3. Restricciones canónicas de la Lámina 04.
+4. Geometría o descripciones producidas en versiones anteriores.
+5. Inferencias genéricas de estilo, tipologías vecinas o conocimiento arquitectónico no específico.
+
+Una inferencia genérica **nunca podrá reabrir** la altura de la vivienda Norte ni agregar pisos al edificio Sur.
+
+### 9.3.2. Registros canónicos que deben prevalecer
+
+| ID de bloqueo | Regla obligatoria | Tipo |
+|---|---|---|
+| `LAM04-S09-SUR-01` | Parcela 17: frente de `8,00–8,30 m`, altura estimada de `11,20–11,80 m`, configuración `PB + 3`. | Dimensional estimada / morfológica dura |
+| `LAM04-S09-SUR-02` | Tres balcones corridos en voladizo, con frentes verde oliva envejecido; alero plano continuo de coronamiento. | Dura |
+| `LAM04-S09-SUR-03` | PB de ladrillo visto, portón plegable de cuatro hojas y acceso peatonal retirado. | Dura |
+| `LAM04-S09-SUR-04` | Primer piso: tres vanos y postigones marrón/cedro. Segundo piso: tres vanos y postigones blancos. Tercer piso: baranda más densa. | Dura |
+| `LAM04-S09-NOR-01` | El cuerpo de balcones no llega a la medianera Norte. | Dura |
+| `LAM04-S09-NOR-02` | Entre balcones y medianera Norte existe una entrada/rampa vehicular baja de aproximadamente `5,20–6,00 m`. | Dura |
+| `LAM04-S09-NOR-03` | La vivienda Norte está más separada de los balcones y asentada en la cota descendente de la calle. | Dura |
+| `LAM04-S09-NOR-04` | Su cubierta queda por debajo del piso y baranda del Piso 1.º; obstrucción atribuible a la vivienda: `0 %`. | Dura, condicionada a QA geométrico |
+| `LAM04-S09-CTX-01` | Conservar pendiente de la calle y diferenciar siempre Sur/Norte, sin depender de “izquierda/derecha” en pantalla. | Dura |
+
+### 9.3.3. Invalidación de conocimiento anterior
+
+Deben marcarse como **obsoletos y no recuperables como instrucción positiva** los fragmentos que indiquen o sugieran:
+
+- una vivienda Norte alta, próxima o alineada con los balcones;
+- un techo vecino capaz de bloquear el Piso 1.º;
+- balcones de Torre Edmon extendidos hasta la medianera Norte;
+- un edificio Sur de tres niveles, cinco niveles o con ático;
+- balcones Sur individuales, barandas opacas o fachada contemporánea vidriada;
+- una calle horizontal que elimine el desnivel hacia el Norte.
+
+Esos fragmentos podrán conservarse únicamente en el historial de cambios, con la etiqueta:
+
+```text
+estado: superseded
+motivo: rectificación_fotográfica_y_espacial_sección_9
+no_usar_para_generación: true
+```
+
+### 9.3.4. Recuperación e inyección en prompts
+
+Toda consulta que contenga términos como **“Lámina 04”, “fachada de acceso”, “Beato Roque González”, “lindero Sur”, “Parcela 17”, “lindero Norte”, “vivienda vecina”, “entrada vehicular”, “balcones del primer piso”, “Anfiteatro” o “Costanera”** deberá recuperar conjuntamente:
+
+- el bloque morfológico del edificio Sur;
+- el esquema `V` de los 21,00 m de frente;
+- el esquema `Z` de desnivel y doble altura;
+- las restricciones negativas;
+- el estado `V3.4` y la invalidación de la geometría anterior.
+
+No bastará con recuperar una descripción aislada de materiales: **la recuperación de contexto urbano debe incluir siempre las relaciones espaciales**.
+
+### 9.3.5. Criterios de rechazo automático de una salida
+
+Una imagen, modelo o descripción quedará rechazada si presenta cualquiera de estas condiciones:
+
+- el edificio Sur no tiene exactamente `PB + 3` niveles visibles;
+- sus balcones dejan de ser corridos o cambia sustancialmente su silueta esbelta;
+- desaparecen las bandas verde oliva o el basamento de ladrillo visto;
+- se invierten sin justificación los postigones marrones del 1.º piso y blancos del 2.º;
+- la vivienda Norte aparece por encima de la losa del Piso 1.º;
+- su techo se interpone visualmente frente a algún balcón;
+- los balcones de la torre ocupan el sector del acceso vehicular;
+- se elimina o reduce el fuelle Norte de aproximadamente 5–6 m;
+- la pendiente de la calle se representa de manera incompatible con la fotografía.
+
+---
+
+### Dictamen final de la Sección 9
+
+1. **Lindero Sur:** queda fijada una reconstrucción documental de **frente angosto, PB de ladrillo visto y tres balcones corridos verdes**, con una altura estimada de **11,20–11,80 m** y una configuración estricta de **cuatro niveles visibles**.
+2. **Lindero Norte:** la vivienda deberá representarse **más baja y más separada**, reconociendo el acceso vehicular como fuelle horizontal y la caída topográfica de la calle.
+3. **Visuales:** la vivienda Norte **no obstaculiza el Piso 1.º ni los niveles superiores**. Toda versión que mantenga el techo alto o pegado a los balcones queda descartada.
+4. **Control de calidad:** las dimensiones estimadas del edificio Sur permanecen sujetas a una eventual medición in situ; las relaciones morfológicas y espaciales corregidas, en cambio, quedan **bloqueadas en `V3.4`** para modelado, prompting, recuperación RAG y aprobación de la Lámina 04.
+
+---
+
+# Sección 8 — Auditoría dimensional de `A05`, ingeniería óptica de amplitud y rediseño ultra-luxury del área social y cocina
+
+## Dictamen ejecutivo
+
+1. **Las cotas del anteproyecto `KURI_180220` deben quedar excluidas del modelo, los renders y los prompts.** Para esta auditoría, la fuente dimensional vigente es `PLANTA_TIPO_OFICIAL_A05.pdf`.
+2. El ambiente oficial **no es un tubo estrecho ni un rectángulo constante**: desarrolla un frente integrado de **13,60 m**, con profundidades transversales variables de **4,05 m, 6,18 m y 4,09 m**, además de la continuidad visual hacia un balcón de **2,78 m**.
+3. La sensación de estrechez de `Canon B / 20_ref` resulta de **dos errores acumulativos**: una geometría que elimina la expansión del comedor/foyer y una cámara de encuadre cerrado, longitudinal y excesivamente centrado.
+4. La cocina admite una isla longitudinal de **2,55 × 0,95 m con cuatro banquetas**, siempre que se respete el esquema dimensional indicado. No obstante, la comprobación aritmética **no equivale todavía a validación ergonómica o constructiva**: el paso residual de **0,84 m** y el espacio detrás de las banquetas requieren verificación en CAD.
+5. La alacena debe resolverse como una **composición integral de los 4,09 m del muro Este**, sin terminaciones prematuras ni paños ciegos residuales. “De punta a punta” significa continuidad visual y constructiva, no ausencia literal de juntas, tapajuntas o tolerancias de montaje.
+6. El salto de lujo no se obtiene agregando más objetos, sino mediante **geometría correcta, carpintería bespoke, piedra con continuidad de veta, iluminación en capas, mobiliario de autor y una cámara arquitectónica que no falsee el espacio**.
+
+---
+
+## 8.1. Auditoría de medidas y proporciones de `PLANTA_TIPO_OFICIAL_A05.pdf`
+
+### 8.1.1. Jerarquía documental y cotas vigentes
+
+Las medidas de 2017 se conservan únicamente como antecedente histórico. No deben mezclarse con las cotas oficiales ni utilizarse para inferir superficies actuales.
+
+| Elemento | Anteproyecto 2017 — en cuarentena | Plano oficial `A05` — criterio vigente |
+|---|---:|---:|
+| Frente social integrado Oeste–Este | No acreditado como conjunto | **13,60 m** |
+| Estar + Comedor, desarrollo longitudinal | Referencia antigua: **7,26 × 5,32 m** | **10,14 m** hasta el filo de barra/nicho `HE` |
+| Cocina | Referencia antigua: **4,40 × 2,75 m** | **3,39 m O–E × 4,09 m N–S** |
+| Separación/interposición constructiva | — | **0,07 m** |
+| Profundidad transversal del Estar | No comparable directamente | **4,05 m** |
+| Profundidad del Comedor/Recepción | Eliminada visualmente en `20_ref` | **6,18 m** |
+| Palier privado / receso de recepción | — | **1,91 m**, con receso espacial asociado de **2,13 m** |
+| Balcón terraza con parrilla | — | **12,24 × 2,78 m = 34,03 m²** |
+| Lavadero | — | **2,64 × 1,99 m = 5,25 m²** |
+| Toilet | — | **1,60 × 1,12 m = 1,79 m²** |
+| Dormitorio contiguo al Estar | — | **4,99 × 3,21 m** |
+
+### Comprobaciones aritméticas
+
+\[
+10,14 + 0,07 + 3,39 = \mathbf{13,60\ m}
+\]
+
+\[
+3,39 \times 4,09 = \mathbf{13,8651\ m^2}
+\]
+
+La cocina oficial tiene, por tanto, aproximadamente **13,87 m²**. La antigua referencia de `4,40 × 2,75 m` arrojaba `12,10 m²`, pero **no corresponde efectuar una comparación proporcional directa** sin confirmar que ambas cotas midan los mismos límites, espesores y terminaciones.
+
+### Advertencias de rigor geométrico
+
+- **No debe modelarse el área social como un rectángulo de `13,60 × 6,18 m`.** Los `6,18 m` sólo corresponden al sector expandido del comedor/recepción.
+- Tampoco es válido calcular `10,14 × 6,18` como superficie de Estar + Comedor: la profundidad cambia entre `4,05 m` y `6,18 m`.
+- Los **34,03 m² del balcón** son una superficie exterior independiente. Su profundidad contribuye a la amplitud visual, pero no se computa como superficie interior.
+- Las cotas impresas gobiernan sobre una medición tomada “a escala” desde un JPG. Antes de obra o fabricación deben comprobarse: cotas parciales y totales, espesores terminados, ejes, revestimientos, marcos de ventana y estado real de ejecución.
+
+**Criterio RAG/BIM:** toda cota debe conservar `documento`, `lámina`, `ambiente`, `eje`, `unidad`, `versión` y `estado documental`. Los valores de 2017 deben quedar marcados como `superseded`, para evitar que una búsqueda semántica los reintroduzca en el modelo.
+
+---
+
+### 8.1.2. Por qué `Canon B / 20_ref` parece tener menos de tres metros de ancho
+
+#### A. Error arquitectónico: supresión del desahogo de `6,18 m`
+
+El render adelanta el muro gris asociado al núcleo toilet/ascensor y convierte el frente del comedor en un plano ciego. Con ello:
+
+- elimina la expansión transversal real del foyer y comedor;
+- suprime visualmente el receso de aproximadamente **2,13 m** que diferencia el sector expandido del Estar;
+- transforma una planta de profundidad variable en una lectura de pasillo;
+- concentra mobiliario, circulación y fondo de cocina sobre un único eje;
+- impide entender la jerarquía **recepción → comedor → cocina → balcón**.
+
+No es un defecto subsanable únicamente con un gran angular: **primero debe corregirse el muro y la polilínea de la planta**.
+
+#### B. Error de cámara: encuadre longitudinal y pérdida de las expansiones laterales
+
+Una óptica de aproximadamente `45–50 mm`, colocada sobre el eje central y dirigida hacia el fondo de `3,39 m`, produce tres efectos:
+
+1. **Recorta el Estar y la expansión de `10,14 m`**, impidiendo percibir el desarrollo longitudinal completo.
+2. **Recorta el ventanal y el balcón**, perdiendo los `2,78 m` exteriores que prolongan visualmente la profundidad interior.
+3. Convierte la cocina en punto de fuga dominante, generando la lectura de “fondo de pasillo”.
+
+La llamada “compresión” no es producida mágicamente por la focal: **la perspectiva depende de la posición de la cámara**. La focal determina principalmente el campo encuadrado; al alejar la cámara para conservar un encuadre cerrado, se refuerza además esa apariencia aplastada.
+
+#### Comparación óptica en full-frame, formato horizontal
+
+| Focal | FOV horizontal aproximado | Ancho abarcado a 4 m de distancia |
+|---:|---:|---:|
+| 50 mm | 39,6° | 2,88 m |
+| 45 mm | 43,6° | 3,20 m |
+| 28 mm | 65,5° | 5,14 m |
+| 24 mm | 73,7° | 6,00 m |
+| 20 mm | 84,0° | 7,20 m |
+
+Esto explica por qué una toma a `45–50 mm` puede transmitir literalmente una franja visual cercana a tres metros, aunque el espacio real sea mucho mayor.
+
+**Corrección técnica necesaria:** el rango `24–28 mm` **no ofrece `74°–84°` en todo su recorrido**. En full-frame, `24 mm ≈ 74°`, `28 mm ≈ 65°`; para aproximarse a `84°` se requiere alrededor de `20 mm`. No debe incorporarse una especificación óptica incorrecta al prompt o al sistema RAG.
+
+---
+
+### 8.1.3. Solución espacial y óptica obligatoria
+
+#### Geometría previa
+
+- Restituir el comedor/foyer a su profundidad oficial de **6,18 m**.
+- Reponer el acceso privado y su receso, sin muro gris anticipado.
+- Mantener la continuidad visual de los ventanales de piso a techo.
+- Evitar muebles altos que interrumpan la relación interior–balcón.
+- Extender el mismo piso interior hasta el umbral y utilizar exteriormente un material coordinado, sin fingir que ambos ambientes son uno solo.
+
+#### Amplitud visual Norte–Sur
+
+Cuando la línea de visión y los paños vidriados efectivamente lo permitan:
+
+\[
+4,05 + 2,78 = \mathbf{6,83\ m}
+\]
+
+\[
+6,18 + 2,78 = \mathbf{8,96\ m}
+\]
+
+Estas cifras expresan **profundidad visual potencial**, no superficie interior ni una distancia visible desde cualquier punto de la planta.
+
+#### Cámara principal recomendada
+
+- **Óptica:** `24 mm` rectilínea con *shift*, full-frame equivalente.
+- **Alternativa:** `28 mm` si existe suficiente retroceso y se busca una perspectiva más quieta.
+- **FOV:** aproximadamente `73,7°` a 24 mm.
+- **Altura:** `1,38–1,45 m` sobre piso terminado.
+- **Pitch y roll:** `0°`.
+- **Tilt óptico:** `0°`; utilizar **shift vertical**, no inclinar la cámara.
+- **Verticales:** paralelas, sin convergencia ni corrección excesiva en postproducción.
+- **Posición:** sector Oeste/Suroeste del ambiente integrado, desplazada del eje central, mirando hacia la cocina con una oblicuidad suave de `15°–22°`.
+- **Contenido obligatorio:** expansión de `6,18 m`, ventanales y balcón, lectura parcial del Estar, isla con cuatro banquetas y muro de cocina completo.
+- **Perspectiva:** de dos puntos o casi frontal corregida; evitar el punto de fuga único centrado sobre la cocina.
+
+Para abarcar `6,18 m` con una óptica de `24 mm`, se requiere teóricamente una distancia perpendicular de aproximadamente:
+
+\[
+D = 6,18 \times \frac{24}{36} \approx \mathbf{4,12\ m}
+\]
+
+Por ello, la posición disponible debe comprobarse en el modelo; **ninguna focal compensa una cámara mal ubicada o empotrada contra un tabique**.
+
+Se recomienda generar una segunda vista desde el comedor para documentar la cocina a escala legible. Una única imagen que intente mostrar los `13,60 m` completos puede hacer que la cocina parezca pequeña aunque esté correctamente dimensionada.
+
+---
+
+## 8.2. Ingeniería milimétrica de la cocina `3,39 × 4,09 m`
+
+### 8.2.1. Muro Este: carpintería continua de punta a punta
+
+El muro de **4,09 m** debe resolverse como una única elevación coordinada, desde el encuentro Sur hasta la columna Norte de horno/microondas, sin repetir el final prematuro de `20_ref`.
+
+#### Composición recomendada
+
+- **Nivel inferior:** mesada y bajo-mesada de `0,60–0,65 m` de profundidad.
+- **Nivel superior:** alacenas de `0,35–0,40 m` de profundidad, con frentes alineados y modulación continua.
+- **Estrato superior:** continuación hasta cielorraso o cenefa técnica integrada, evitando la franja superior vacía que suele empobrecer las cocinas estándar.
+- **Extremo Norte:** columna de horno y microondas empotrados, a plomo con el resto del conjunto y sin invadir marcos, aperturas o ventanales.
+- **Extremo Sur:** cierre contra tabique o integración con despensa/heladera, según el levantamiento definitivo.
+
+La continuidad debe incluir:
+
+- veta de madera coordinada entre frentes;
+- alzada de piedra alineada con la mesada;
+- iluminación interior de vitrinas;
+- juntas verticales coordinadas con hornos, campana y mesada;
+- perfilería mínima en bronce/champagne;
+- ausencia de un último paño de pared “sobrante”.
+
+**Precisión constructiva:** deben existir tapajuntas o *scribes* de aproximadamente `15–30 mm`, juntas de apertura y tolerancias de montaje. Estos elementos quedan **dentro de los 4,09 m** y se diseñan como parte del mueble. No son los huecos antiestéticos que debe eliminar la directiva.
+
+Tampoco puede sacrificarse la ventilación de heladera y hornos, el tiro de campana, las aperturas de puertas, los enchufes o los registros técnicos para lograr una apariencia continua.
+
+---
+
+### 8.2.2. Isla canónica para cuatro banquetas
+
+#### Dimensiones de proyecto
+
+- **Largo:** `2,55 m`.
+- **Profundidad total:** `0,95 m`.
+- **Orientación del largo:** Norte–Sur.
+- **Ubicación de las banquetas:** lado Oeste, mirando hacia la cocina.
+- **Vuelo para rodillas:** `0,32 m`, incorporado dentro de la profundidad total de la isla.
+- **Espacio libre longitudinal para comensales:** `2,40–2,43 m`.
+- **Faldones:** dos cascadas laterales con lectura visual de `60 mm`.
+- **Altura recomendada:** aproximadamente `0,90–0,92 m`, coordinada con banquetas de asiento de `0,63–0,66 m`.
+- **Uso recomendado:** isla despejada, sin cocción ni lavabo, reservando ambos para el muro de trabajo.
+
+#### Verificación de las cuatro posiciones
+
+\[
+4 \times 0,60 = 2,40\ m
+\]
+
+\[
+2,40 + 2 \times 0,06 = 2,52\ m
+\]
+
+La isla de `2,55 m` deja `0,03 m` adicionales para absorber ajustes de modulación.
+
+Para seleccionar `2,60 m`, debe recalcularse el paso Norte: no pueden mantenerse simultáneamente todas las demás cifras sin modificar el cierre total.
+
+#### Cierre Norte–Sur
+
+\[
+2,55\ \text{(isla)}
++0,70\ \text{(nicho/columna HE)}
++0,84\ \text{(residual Norte)}
+=\mathbf{4,09\ m}
+\]
+
+#### Cierre Oeste–Este
+
+\[
+0,65\ \text{(mesada/columnas Este)}
++1,24\ \text{(pasillo de trabajo)}
++0,95\ \text{(isla)}
++0,55\ \text{(proyección de banquetas)}
+=\mathbf{3,39\ m}
+\]
+
+Ambas ecuaciones cierran exactamente.
+
+### 8.2.3. Validación ergonómica: qué está aprobado y qué no
+
+| Verificación | Dictamen |
+|---|---|
+| Cuatro módulos de `0,60 m` | **Válido como mínimo confortable**, no como holgura excepcional |
+| Pasillo de trabajo de `1,24 m` | **Muy adecuado** para cocina gourmet; comprobar apertura simultánea de horno/lavavajillas |
+| Vuelo de `0,32 m` | **Correcto** para desayunador; requiere soporte estructural según piedra y fabricante |
+| Profundidad de isla `0,95 m` | Coherente con el cierre O–E; deja aproximadamente `0,63 m` útiles bajo la parte no volada |
+| Residual Norte `0,84 m` | **Condicionado**: debe verificarse como paso libre real, descontando marcos, tiradores y antepechos |
+| Proyección de banquetas `0,55 m` | No incluye una circulación cómoda detrás de personas sentadas |
+| Anchos `0,95–1,00 m` | No son intercambiables: con `1,00 m`, la suma O–E pasa a `3,44 m` |
+
+#### Alerta de lujo real
+
+Un módulo de `0,60 m` por persona funciona si la banqueta tiene un ancho exterior contenido, preferiblemente no superior a `0,48–0,50 m`, dejando separación útil entre respaldos. Una banqueta envolvente de `0,55–0,60 m` puede quedar demasiado próxima a la siguiente.
+
+Para una experiencia más generosa, el ancho por comensal debería acercarse a `0,65 m`:
+
+\[
+4 \times 0,65 + 0,12 = \mathbf{2,72\ m}
+\]
+
+Esa isla **no cabe dentro del esquema actual manteniendo `HE = 0,70 m` y el residual Norte de `0,84 m`**. Para adoptarla habría que reubicar la heladera, modificar el acceso Norte o obtener longitud adicional. No debe ocultarse esta incompatibilidad en el render.
+
+Asimismo, los `0,84 m` son una **holgura geométrica**, no todavía un paso útil certificado. Para una salida independiente al balcón, el estándar señorial recomendable sería `0,90–1,00 m` libres, sujeto a normativa y al vano real de la corrediza.
+
+**Conclusión:** la opción de `2,55 × 0,95 m` cumple la directiva de cuatro banquetas dentro de la envolvente oficial, pero queda **aprobada condicionadamente** hasta superar una prueba CAD con banquetas reales, puertas abiertas y circulación al balcón.
+
+---
+
+## 8.3. Elevación del estándar: de folleto básico a ultra-luxury
+
+### 8.3.1. Diagnóstico de `19_ref` y `20_ref`
+
+Los renders se perciben básicos por una combinación de factores:
+
+- frentes lisos sin profundidad, textura ni modulación bespoke;
+- carpinterías que terminan antes del límite arquitectónico;
+- ausencia de piezas altas perfectamente integradas;
+- piedra sin continuidad de veta entre mesada, alzada e isla;
+- luminarias pequeñas o genéricas, sin escala escultórica;
+- muros grises extensos y sin tratamiento;
+- iluminación plana, con escasa separación entre luz ambiental, funcional y decorativa;
+- objetos de decoración pequeños, repetitivos y sin composición;
+- materiales con brillo plástico o texturas de escala incorrecta;
+- cámaras que reducen la arquitectura a una sucesión de frentes.
+
+El lujo no debe traducirse en dorado indiscriminado, exceso de mármol o saturación decorativa. Debe expresarse mediante **proporción, precisión de juntas, tactilidad, escala y control de la luz**.
+
+---
+
+### 8.3.2. Cocina bespoke — lenguaje Poliform/Boffi
+
+#### Carpintería
+
+- Nogal Canaletto o roble ahumado natural, con veta continua y seleccionada.
+- Frentes seleccionados con microrranurado vertical, evitando aplicarlo indiscriminadamente a todas las superficies.
+- Tiradores uñero integrados o perfiles ocultos en bronce oscuro/negro anodizado.
+- Interior de muebles terminado al mismo nivel que los frentes visibles.
+- Vitrinas superiores de vidrio ahumado acanalado, marco ultrafino champagne/bronce y LED interior cálido.
+- Juntas finas, repetitivas y alineadas con los equipos empotrados.
+
+#### Piedra e isla
+
+- Mármol Calacatta Oro o Calacatta Viola, acabado *honed*.
+- Selección previa de placas y *dry-lay* digital para continuidad de veta.
+- Tapa, cascadas, mesada y alzada coordinadas; *bookmatch* sólo donde la veta lo justifique.
+- Canto visual de `60 mm` a 45°, con espesor de piedra y subestructura definidos por el fabricante.
+- Frente Oeste de isla en listones de nogal.
+- Zócalo retranqueado con luz indirecta muy tenue, sin apariencia de tira LED expuesta.
+- Grifería gourmet en bronce cepillado o negro mate.
+- Hornos y cafetera empotrados de alta gama; campana integrada, sin artefactos domésticos visualmente dominantes.
+
+#### Banquetas
+
+**Cuatro, exactamente cuatro**, de respaldo envolvente bajo/medio, proporción esbelta y ancho compatible con el paso de `0,60 m`:
+
+- cuero cognac/suela o bouclé marfil;
+- costuras de talabartería;
+- base metálica fina;
+- apoyapiés en bronce cepillado;
+- asiento coordinado con la altura real de la tapa.
+
+---
+
+### 8.3.3. Comedor, foyer y Estar
+
+#### Comedor
+
+- Mesa escultórica de `2,60 × 1,15 m`, preferiblemente para **ocho comensales habituales**; diez sólo si la silla y la modulación lo permiten.
+- Tapa de travertino, piedra coordinada o nogal macizo, con borde biselado fino.
+- Base arquitectónica doble, visualmente ligera.
+- Ocho sillas orgánicas de nogal y tapizado texturado.
+- Luminaria suspendida dimensionada a la mesa, no un colgante pequeño perdido en el cielorraso.
+
+En el sector de `6,18 m` deben conservarse holguras reales alrededor de la mesa. La amplitud recuperada no debe rellenarse con consolas, aparadores y objetos sin función.
+
+#### Foyer y muros
+
+Sustituir el muro gris ciego por una composición de capas:
+
+- boiserie contemporánea o listones de nogal en paños seleccionados;
+- piedra travertino con luz rasante;
+- arte de gran formato, aproximadamente `1,50 × 2,00 m`, si el paño disponible lo admite;
+- iluminación de acento tipo galería;
+- una consola flotante o banco escultórico, sin bloquear el receso de acceso.
+
+#### Estar
+
+En sus `4,05 m` transversales debe priorizarse circulación y proporción:
+
+- sofá bajo de líneas generosas, sin profundidad excesiva;
+- mesa de centro escultórica y butacas ligeras;
+- alfombra de gran formato que unifique el conjunto;
+- ausencia de muebles altos frente al ventanal;
+- paleta marfil, arena, nogal, bronce oscuro y acentos cognac.
+
+---
+
+### 8.3.4. Iluminación en cuatro capas
+
+1. **Luz arquitectónica indirecta**  
+   Gargantas perimetrales continuas, interior de vitrinas, luz bajo alacena y zócalo de isla. LED `2700 K`, `CRI ≥ 90/95`, regulable y sin puntos visibles.
+
+2. **Luminarias esculturales**  
+   Pieza lineal o composición suspendida sobre isla y comedor, en latón/bronce con difusores de alabastro o cristal soplado. Su longitud y altura deben derivarse de la mesa, no copiarse de un catálogo sin escala.
+
+3. **Acento técnico**  
+   Downlights *trimless*, óptica *dark-light*, orientados a piedra, arte y texturas. Evitar una retícula uniforme de spots y controlar el deslumbramiento sobre mármol y vidrio.
+
+4. **Luz natural**  
+   Sol de mañana o *golden hour* desde Norte/Oeste, con sombras direccionales suaves. El balcón debe permanecer legible, sin quemar los ventanales ni convertir el exterior en una mancha blanca.
+
+La temperatura cálida artificial y la luz solar deben balancearse en cámara; no se recomienda aplicar un filtro naranja global para simular calidez.
+
+#### Estilismo final
+
+Pocos elementos y de escala suficiente: cerámica artesanal, travertino, ramas de olivo o eucalipto, cristalería ahumada, bandeja de piedra y libros de arquitectura. Nada de pequeños accesorios distribuidos uniformemente sobre todas las superficies.
+
+---
+
+## 8.4. Receta canónica de geometría, cámara y regeneración
+
+### 8.4.1. Flujo obligatorio
+
+1. **Bloquear la fuente:** `PLANTA_TIPO_OFICIAL_A05.pdf` como única refer
+
+---
+
+# 7. Adenda y Rectificación Normativa Completa  
+## Estudio Maestro — Proyecto definitivo **Torre Edmon**
+
+**Estado:** rectificación obligatoria y de aplicación inmediata.  
+**Alcance:** geometría urbana, alzado sobre calle Beato Roque González, volumetría de Torre Edmon, relación con la barranca, sección de la Costanera, fuentes documentales, cámaras ArchViz y compuertas de control pre-entrega.  
+**Prelación:** esta Sección 7 prevalece sobre toda lámina, croquis, prompt, descripción, cámara o inferencia anterior que contradiga sus disposiciones.
+
+> **Regla de no invención dimensional:** las cotas absolutas, pendientes porcentuales, anchos de calzada y demás magnitudes no suministradas se mantienen como parámetros. Las dimensiones aproximadas indicadas para los linderos son envolventes de representación, no sustituyen un relevamiento planialtimétrico. Queda terminantemente prohibido completar los datos faltantes mediante proporciones estimadas de una imagen.
+
+---
+
+## 7.1. Dictamen de auditoría, depuración documental y verdad volumétrica canónica
+
+### 7.1.1. Resultado de la auditoría
+
+Las siete observaciones del usuario quedan **aceptadas y elevadas a condición geométrica obligatoria**. No se tratan como preferencias estéticas ni como variantes opcionales de representación.
+
+El estudio previo presentó dos clases de error:
+
+1. **Errores de reconstrucción espacial del sitio:**  
+   sobredimensionamiento y separación incorrecta de los linderos, inversión o atenuación de la pendiente, distribución equivocada de los accesos, ubicación prematura de la calle Rocha, omisión de la escalera pública de la barranca y simplificación incorrecta de la sección costanera.
+
+2. **Contaminación documental del proyecto:**  
+   recuperación de información del anteproyecto de 2017 como si describiera el proyecto definitivo, introduciendo un SUM en planta baja y un fuste escalonado en los pisos 11 a 13.
+
+Ambos errores son materiales: modifican la morfología del edificio, su inserción urbana y la lectura de sus accesos. Ninguno puede corregirse únicamente mediante retoque visual.
+
+### 7.1.2. Mecanismo de contaminación por los archivos `KURI_180220`
+
+Los documentos:
+
+- `KURI_180220-Superficies.pdf`
+- `KURI_180220-p TIPO 11 13.pdf`
+
+correspondían, para los extremos aquí discutidos, a una **etapa preliminar de julio de 2017**. Su infiltración en el modelo de trabajo pudo producirse por cuatro mecanismos concurrentes:
+
+| Mecanismo | Efecto sobre la reconstrucción |
+|---|---|
+| Ausencia de segregación temporal y de estado de aprobación | Un plano preliminar compitió con documentación posterior sin una penalización suficiente. |
+| Recuperación RAG por similitud léxica | Términos como “SUM”, “superficies”, “piso 11”, “piso 13” y “planta tipo” elevaron fragmentos obsoletos aunque no describieran el proyecto definitivo. |
+| Transferencia indebida entre planta, alzado y render | Una distribución de anteproyecto se convirtió erróneamente en una instrucción volumétrica. |
+| Persistencia de hipótesis en prompts y láminas derivadas | El falso SUM de PB y los retiros superiores se replicaron como si fueran hechos independientemente verificados. |
+
+La similitud documental **no constituye vigencia**. Un plano antiguo puede seguir siendo útil como antecedente histórico, pero no puede definir la geometría actual sin una confirmación expresa de la fuente canónica.
+
+### 7.1.3. Cuarentena y jerarquía de fuentes
+
+Se dispone la siguiente clasificación:
+
+| Fuente o conjunto | Estado para la geometría definitiva | Uso autorizado |
+|---|---|---|
+| Siete correcciones del usuario incorporadas en esta adenda | **CANÓNICO / VALIDADO EN SITIO POR EL USUARIO** | Geometría de linderos, pendiente, accesos, Rocha, escalera, barranca, Costanera y volumetría general. |
+| `PLANTA_TIPO_OFICIAL_A05.pdf` | **CANÓNICO** para la planta tipo | Trece plantas residenciales iguales de semipisos A y B. |
+| `02_ref`, `03_ref`, `05_ref`, `06_ref` | **CANÓNICO VISUAL** para fuste y contexto general | Fuste uniforme; ausencia de escalonamientos en pisos 11–13. |
+| `09_ref`, `11_ref`, `16_ref` | **CANÓNICO VISUAL COMPLEMENTARIO** | Acceso, hall, relación del frente y lounge vidriado, según el encuadre disponible. |
+| `25_ref`–`29_ref` | **CANÓNICO VISUAL** para coronación y amenities | Terraza superior, SUM/quincho, piscina infinita, solárium, gym y orientación de vistas. |
+| `KURI_180220-Superficies.pdf` | **QUARANTINED / SUPERSEDED — Anteproyecto 2017**, para los extremos indicados | Solo historia del proyecto. Prohibido para afirmar “SUM en PB” o definir el programa definitivo. |
+| `KURI_180220-p TIPO 11 13.pdf` | **QUARANTINED / SUPERSEDED — Anteproyecto 2017**, para los extremos indicados | Solo historia del proyecto. Prohibido para generar retiros o cambios de planta en pisos 11–13. |
+| Figura 1 del informe de Leoni, cuando reproduzca el anteproyecto | **NO NORMATIVA para volumetría definitiva** | No puede prevalecer sobre las fuentes canónicas anteriores. |
+
+La cuarentena no exige destruir los archivos. Exige **retirarlos del conjunto recuperable para generación y validación del proyecto actual**, conservando trazabilidad histórica.
+
+**Metadatos mínimos de bloqueo RAG:**
+
+```json
+{
+  "document_set": "KURI_180220",
+  "stage": "anteproyecto_2017",
+  "status": "QUARANTINED_SUPERSEDED",
+  "current_geometry_allowed": false,
+  "blocked_claims": [
+    "SUM_en_planta_baja",
+    "pisos_11_a_13_escalonados",
+    "retiros_superiores_del_anteproyecto"
+  ],
+  "historical_reference_only": true
+}
+```
+
+El filtro debe aplicarse **antes de la recuperación y nuevamente antes de generar la respuesta**. No basta con añadir una advertencia al final del documento.
+
+### 7.1.4. Volumetría canónica de Torre Edmon
+
+La secuencia vertical obligatoria es:
+
+| Nivel | Programa y geometría obligatorios |
+|---|---|
+| Subsuelos | Cocheras y servicios, vinculados al acceso vehicular situado en el sector bajo del frente. |
+| Planta baja | **Hall de acceso de doble altura**, recepción y estar/lounge vidriado hacia el frente Este; explanada exterior, rampa peatonal lateral izquierda y escalinata central. **No existe SUM en el frente de PB.** |
+| Pisos 1.º a 13.º | **Trece plantas de departamentos iguales**, con semipisos A y B según `PLANTA_TIPO_OFICIAL_A05.pdf`. Fuste puro y uniforme, sin retiros escalonados en 11, 12 o 13. |
+| Nivel 14 / coronación | **Terraza de amenities en el tope del edificio:** SUM/quincho social climatizado, piscina infinita, solárium y gimnasio, con vistas frontales panorámicas al Río Paraná. |
+
+Quedan prohibidas las siguientes reconstrucciones:
+
+- SUM o quincho ocupando el frente de planta baja.
+- Corona formada por tres pisos residenciales retranqueados.
+- Terraza de amenities desplazada a un podio frontal.
+- Piscina infinita orientada hacia la calle o desvinculada de la vista al río.
+- Reducción del número de plantas tipo o introducción de variaciones volumétricas no documentadas.
+- Inferir una altura total en metros a partir de la cantidad de niveles: no se dispone aquí de alturas de piso verificadas.
+
+---
+
+## 7.2. Geometría exacta del alzado Este sobre calle Beato Roque González
+
+### 7.2.1. Sistema paramétrico y criterio de cotas
+
+Se adopta un eje longitudinal `x`, creciente de **Sur a Norte**, siguiendo el frente sobre calle Beato Roque González. El sentido Sur→Norte coincide con el descenso de la calle.
+
+Definiciones:
+
+- `L_S`: frente del edificio lindero Sur, aproximadamente **7,0–8,3 m**.
+- `L_E = 21,00 m`: frente de Torre Edmon.
+- `L_N`: frente de la vivienda lindero Norte, aproximadamente **6,0–7,5 m**.
+- `C_V(x)`: cota de referencia de vereda/calle en cada sección.
+- `C_H = ±0,000`: cota de referencia del hall, adoptada solo como datum gráfico local.
+- `i(x) > 0`: pendiente de descenso hacia el Norte.
+
+La relación obligatoria es:
+
+\[
+C_V(x_2)=C_V(x_1)-\int_{x_1}^{x_2} i(s)\,ds,
+\qquad x_2>x_1
+\]
+
+Por tanto:
+
+\[
+C_{V,S} > C_{V,1} > C_{V,2} > C_{V,N}
+\]
+
+para los puntos sucesivos del recorrido. No se autoriza representar la calle horizontal, suavizarla hasta hacerla imperceptible ni invertir la pendiente.
+
+**Las cotas absolutas y el porcentaje de pendiente deberán completarse con relevamiento.** Hasta entonces, los nombres `C_V0…C_V7` son variables controladas, no valores libres para el artista.
+
+### 7.2.2. Secuencia longitudinal obligatoria
+
+```text
+SUR / PARTE ALTA
+     │
+     │  Edificio 3 plantas, frente angosto, en medianera
+     │  L_S ≈ 7,0–8,3 m
+     │
+     ├─ Medianera Sur ─────────────────────────────────────┐
+     │ TORRE EDMON — 21,00 m                              │
+     │ [Rampa lateral Sur] [Escalinata central / N° 414]  │
+     │                         [Acceso vehicular más abajo]│
+     ├─ Medianera Norte / acceso vehicular ────────────────┤
+     │ Vivienda 2 plantas, frente angosto                 │
+     │ Parcela 9 / Casa N° 430 — L_N ≈ 6,0–7,5 m           │
+     │
+     │  PASANDO la vivienda:
+     │  embocadura Pasaje / continuación Calle Rocha
+     │  + inicio escalera pública zig-zag por la barranca
+     ▼
+NORTE / PARTE BAJA / BORDE DE BARRANCA
+```
+
+La calle Rocha **no puede dibujarse entre Torre Edmon y la vivienda Norte**, ni entre Torre Edmon y el edificio Sur. Los dos edificios linderos están apoyados en las respectivas medianeras del lote, sin franjas de separación inventadas.
+
+### 7.2.3. Tabla cota por cota y tramo por tramo
+
+| Estación / tramo | Posición paramétrica | Cota y pendiente | Geometría obligatoria | Representación prohibida |
+|---|---:|---|---|---|
+| **P0 — Comienzo del contexto Sur** | `x = 0` | `C_V0`; cota más alta del recorrido modelado | Inicio del edificio de departamentos de 3 plantas. | Vereda plana o edificio separado del conjunto. |
+| **T1 — Lindero izquierdo Sur** | `0 ≤ x ≤ L_S`; `L_S ≈ 7,0–8,3 m` | `C_V(x)` desciende hacia el Norte | Tres plantas; lote y frente angostos; aproximadamente un tercio del ancho antes dibujado; apoyado directamente en la medianera Sur de Torre Edmon. | Bloque ancho, edificio aislado, retiro lateral o jardín entre ambos. |
+| **P1 — Medianera Sur Torre Edmon** | `x = L_S` | `C_V1 < C_V0` | Contacto directo entre lindero Sur y Torre Edmon; comienzo del frente de 21 m. | Callejón, paso o separación ficticia. |
+| **T2A — Rampa peatonal lateral izquierda** | `L_S ≤ x ≤ L_S+a` | Parte alta del frente; `C_V2 < C_V1` | Rampa peatonal junto al sector Sur; baranda de vidrio templado; cantero con **árbol preservado**; conexión gradual con la explanada de acceso. | Rampa a la derecha, acceso exclusivamente por escaleras o eliminación del árbol. |
+| **T2B — Escalinata y pórtico N.º 414** | `L_S+a ≤ x ≤ L_S+b` | La vereda continúa descendiendo; el acceso peatonal resuelve el desnivel hasta `C_H` | Sistema central de escaleras con **7 alzadas**, pórtico N.º 414, explanada y Hall de Doble Altura. | PB de altura simple, SUM vidriado en el frente o escalinata sin relación con la pendiente. |
+| **T2C — Acceso vehicular** | `L_S+b ≤ x ≤ L_S+21` | Sector bajo del frente; cota inferior a la de los accesos peatonales altos | Portón y rampas a cocheras en el sector Norte/derecho, aprovechando la cota inferior de calzada. | Cochera en el extremo Sur alto, portón centrado o vehículos cruzando la escalinata. |
+| **P2 — Medianera Norte Torre Edmon** | `x = L_S+21` | `C_V5`, inferior a las cotas anteriores del frente | Contacto directo con la pequeña vivienda Norte, en la zona del acceso vehicular. | Pasaje Rocha intercalado en esta medianera. |
+| **T3 — Lindero derecho Norte** | `L_S+21 ≤ x ≤ L_S+21+L_N`; `L_N ≈ 6,0–7,5 m` | `C_V6 < C_V5` | Vivienda de 2 plantas, frente reducido, `Parcela 9 / Casa N.º 430`, apoyada en medianera contra el acceso vehicular. | Vivienda larga, aislada, de tres o más plantas o separada por una calle. |
+| **P3 — Límite Norte de la vivienda** | `x = L_S+21+L_N` | Próximo al extremo bajo de la calle | Final de la vivienda; recién después se abre el pasaje. | Rocha antes de la vivienda o frente a los 21 m de Torre Edmon. |
+| **T4 — Extremo de calle / barranco** | `x > L_S+21+L_N` | `C_V7`, sobre el borde superior de la barranca | Embocadura del Pasaje/continuación de Calle Rocha y arranque de la escalera pública en zig-zag. | Calle continuando en meseta hasta la Costanera o bajada vehicular por la barranca. |
+
+Los parámetros `a` y `b` delimitan los subtramos del frente, pero **no deben fijarse visualmente como tercios iguales**. Deben obtenerse del proyecto de accesos. La suma de los tres subtramos sí debe respetar:
+
+\[
+a + (b-a) + \bigl(21-(a+b)\bigr)
+\quad\text{según la convención de estaciones adoptada}
+\quad\Longrightarrow\quad
+\text{longitud total del frente}=21{,}00\ \text{m}
+\]
+
+En la documentación de ejecución gráfica se utilizarán directamente las estaciones `x_R`, `x_E` y `x_V` verificadas, con:
+
+\[
+0 \le x_R < x_E < x_V \le 21{,}00\ \text{m}
+\]
+
+evitando ambigüedades de cómputo.
+
+### 7.2.4. Adaptación del basamento
+
+El basamento no es un prisma horizontal apoyado sobre una calle inclinada. Debe modelarse como una **transición topográfica y arquitectónica**:
+
+- La explanada y el piso del hall mantienen su geometría arquitectónica.
+- La rampa Sur resuelve una llegada peatonal progresiva.
+- La escalera central concentra siete alzadas; sus descansos, barandas y dimensiones reglamentarias no se inventan ni se omiten.
+- El acceso vehicular se sitúa aguas abajo de la pendiente, en el sector Norte.
+- Los encuentros de muros, vereda, portón y rampas deben mostrar cotas compatibles, sin escalones accidentales ni rampas imposibles.
+- La rampa peatonal no se confunde con la rampa vehicular.
+- La altura de siete alzadas no puede extrapolarse a todo el desnivel entre los extremos de la calle.
+
+La accesibilidad, los pendientes máximos, los descansos y las secciones de cocheras deberán verificarse contra la documentación ejecutiva y la normativa aplicable. Un render no constituye validación técnica de esos sistemas.
+
+### 7.2.5. Vivienda Norte y servidumbre
+
+La vivienda de `Parcela 9 / Casa N.º 430` se representa con:
+
+- dos plantas;
+- frente corto de aproximadamente `6,0–7,5 m`;
+- apoyo directo en la medianera Norte;
+- contacto urbano inmediato con el sector de acceso vehicular de Torre Edmon;
+- altura subordinada a la Servidumbre Perpetua de Vista.
+
+Ante las referencias `≤ 8,50 m / 9,00 m`, se adopta para visualización conservadora el límite **máximo de 8,50 m**, salvo que el instrumento jurídico pertinente demuestre de manera unívoca cuál de ambos valores gobierna y desde qué datum se mide. No se permite elegir `9,00 m` solo para mejorar una proporción gráfica.
+
+### 7.2.6. Pasaje/Calle Rocha y escalera pública
+
+La secuencia peatonal obligatoria al descender por Beato Roque González es:
+
+1. edificio Sur de tres plantas;
+2. frente de 21 m de Torre Edmon;
+3. vivienda Norte de dos plantas;
+4. **recién después**, embocadura del Pasaje/continuación de Calle Rocha;
+5. extremo final de la calle, sobre el barranco;
+6. acceso a la escalera pública en zig-zag.
+
+El pasaje bordea el barranco hacia el Oeste, pasa por detrás de la vivienda de dos plantas y se relaciona con el frente de la fachada Norte de balcones de Torre Edmon. No debe sustituirse por un camino perimetral genérico.
+
+La escalera:
+
+- es peatonal y pública;
+- nace en el borde superior, al final de la calle;
+- desciende por el talud vegetado mediante tramos quebrados y descansos;
+- desemboca en la vereda interna/Sur de la Costanera;
+- debe ser visible en las vistas de barranca, no sugerida únicamente mediante una línea oculta;
+- no se representa como rampa, camino vehicular ni escalinata recta monumental.
+
+---
+
+## 7.3. Sección transversal paramétrica de barranca y Av. Costanera Monseñor Kemerer
+
+### 7.3.1. Cadena espacial y datum
+
+La sección se ordena de **Sur a Norte**, desde la barranca hasta el Río Paraná. No se admite invertir el orden para mejorar la composición.
+
+Se define:
+
+- `C_P`: cota del paseo junto a la baranda Norte.
+- `C_A`: cota del pelo de agua representado.
+- `ΔR = C_P − C_A ≥ 1,50 m`.
+
+El valor `1,50 m` es un **mínimo de desnivel**, no una autorización para fijar siempre exactamente 1,50 m.
+
+```text
+SUR                                                              NORTE / RÍO
+Barranca → vereda angosta → estacionamiento + calzada → boulevard
+         → segunda calzada → paseo amplio + bicisenda + baranda
+         → talud tierra/piedras ↓ ≥1,50 m → Río Paraná
+```
+
+La escalera zig-zag conecta el extremo de Beato Roque González con la primera vereda, pero no reemplaza ninguna de las siete franjas.
+
+### 7.3.2. Las siete franjas obligatorias
+
+| N.º | Franja, Sur→Norte | Parámetros y cotas | Materialidad y contenido obligatorio |
+|---:|---|---|---|
+| **1** | **Barranca natural vegetada** | Sección variable según topografía; borde superior vinculado al final de la calle y pie vinculado a la vereda Sur | Talud natural con vegetación; escalera pública en zig-zag apoyada/adaptada al talud. Prohibido sustituirla por muro vertical continuo o terraplén liso. |
+| **2** | **Vereda Sur angosta** | Ancho `W_VS`, pequeño y subordinado al espacio disponible contra la barranca | Vereda interna peatonal pegada al pie de la barranca; punto de llegada de la escalera. No convertirla en el paseo ancho con bicisenda. |
+| **3** | **Estacionamiento + primera calzada de doble vía** | `W_E1` para estacionamiento/dársena y `W_C1` para circulación; cotas y pendientes longitudinales por relevamiento | Espacio de estacionamiento y calzada vehicular de doble vía del sector Sur/Este. No fundir ambos en una explanada sin marcas ni bordes. |
+| **4** | **Boulevard/cantero central** | Ancho `W_B`; pequeño respecto del conjunto vial | Cantero con forestación predominantemente de **palmeras** e iluminación vial en altura. No sustituir por un bulevar ancho de copas forestales genéricas ni por una plaza. |
+| **5** | **Segunda calzada de doble vía** | Ancho `W_C2` | Segunda calzada vehicular de doble vía, sector Norte/Oeste, separada de la primera por el bulevar. No omitirla ni convertir el sistema en una única avenida indiferenciada. |
+| **6** | **Vereda Norte ancha de paseo** | `W_PN = W_BICI + 3,00 m aprox. de vereda peatonal + W_ENCUENTRES`, según proyecto | Bicisenda demarcada en **verde**, aproximadamente `3,00 m` de vereda peatonal y barandas metálicas costeras. La bicisenda y la vereda son bandas legibles, no una textura única. |
+| **7** | **Talud costero y Río Paraná** | `C_A ≤ C_P − 1,50 m`; geometría del talud según ribera | Descenso mediante tierra y piedras/escollera-enrocado hasta el agua. La baranda queda arriba; no colocar una playa plana, muelle urbano o agua al nivel del paseo. |
+
+### 7.3.3. Criterios de representación material
+
+Para ArchViz, la lectura material debe distinguir, como mínimo:
+
+- talud vegetado de barranca;
+- pavimento peatonal de la vereda angosta;
+- calzadas y sectores de estacionamiento;
+- cantero central plantado;
+- bicisenda verde claramente demarcada;
+- franja peatonal de aproximadamente 3 m;
+- baranda metálica continua, con sus encuentros;
+- talud de tierra y piedra de granulometría visualmente diferenciada;
+- plano de agua por debajo de la baranda.
+
+Estas indicaciones materializan la descripción validada; **no constituyen especificación de obra**. Tipos de hormigón, espesores, granulometrías, resistencias, perfiles de baranda y especies exactas deben provenir de documentación técnica específica.
+
+### 7.3.4. Perfil transversal de control
+
+```text
+Cota alta de barranca
+       \  zig-zag peatonal
+        \__/\/\__                         Palmeras + luminarias altas
+                 \                              │
+ Pie barranca → [vS][EST + CALZADA 1][BULEVAR][CALZADA 2]
+                                                       │
+                                    [BICISENDA VERDE][≈3 m PASEO][BARANDA]
+                                                                  \
+                                                                   \ tierra + piedras
+                                                                    \ 
+Pelo de agua Río Paraná  ____________________________________________● C_A
+                                                         C_P − C_A ≥ 1,50 m
+```
+
+El perfil es esquemático: no define pendientes de obra ni cotas absolutas. Su función es impedir inversiones de orden y omisiones programáticas.
+
+---
+
+## 7.4. Recetas de cámara y compuertas pre-entrega
+
+### 7.4.1. Principio de evidencia
+
+Ninguna imagen individual puede validar por sí sola los siete puntos. La entrega mínima debe incluir un **set de evidencias complementarias**, con encuadres suficientes para inspeccionar geometría y no solo atmósfera.
+
+Una vista artística no puede compensar la falta de una vista técnica. Toda compuerta funciona en modo **fail-closed**:
+
+> Si un punto no es visible, está oculto, es ambiguo o contradice la adenda, el resultado se marca `FAIL`. No se presume correcto por ausencia de evidencia contraria.
+
+### 7.4.2. Set mínimo de cámaras
+
+| ID | Cámara y encuadre | Configuración recomendada | Debe demostrar |
+|---|---|---|---|
+| **CAM-E01** | Alzado Este ortográfico con ambos linderos y extremo de calle | Proyección ortográfica o perspectiva corregida; verticales controladas; sin recortar linderos | Frentes angostos, medianeras, fuste uniforme y ausencia de falso SUM en PB. |
+| **CAM-E02** | Perspectiva peatonal desde el Sur, mirando cuesta abajo | Altura aproximada de observador peatonal; óptica moderada, sin gran angular extremo | Pendiente Sur→Norte, edificio Sur estrecho y apoyado, rampa lateral izquierda y árbol preservado. |
+| **CAM-E03** | Perspectiva inversa desde el Norte/borde de barranca | Encuadre que incluya acceso vehicular, vivienda Norte y extremo de calle | Acceso vehicular en la cota baja, vivienda pequeña en medianera y Rocha después de ella. |
+| **CAM-E04** | Detalle frontal del acceso N.º 414 | Perspectiva arquitectónica corregida; explanada completa visible | Siete alzadas, pórtico, Hall de Doble Altura, rampa peatonal y separación respecto del acceso de coches. |
+| **CAM-N01** | Vista Norte/Rocha | Vista oblicua o axonométrica que muestre simultáneamente pasaje, vivienda y fachada Norte | Recorrido de Rocha hacia el Oeste y relación con balcones Norte, sin intercalar Rocha en las medianeras. |
+| **CAM-B01** | Vista de barranca desde Costanera | Encuadre vertical amplio, con coronamiento y pie de barranca | Escalera pública en zig-zag, vegetación y desembocadura en vereda Sur. |
+| **CAM-C01** | Corte transversal ortográfico de Costanera | Sección Sur→Norte; cotas `C_P`, `C_A` y `ΔR` visibles | Las siete franjas, doble calzada, bulevar, bicisenda verde, 3 m de paseo, baranda y desnivel mínimo al río. |
+| **CAM-V01** | Axonometría general de volumetría | Altura suficiente para leer PB, fuste y coronación | PB de doble altura, 13 pisos iguales y nivel superior de amenities; sin escalonamientos 11–13. |
+| **CAM-T01** | Terraza superior orientada al Río Paraná | Vista desde la coronación, con relación visual agua–piscina | SUM/quincho, piscina infinita, solárium y gym en el tope, con vista frontal al río. |
+| **CAM-T02** | Cenital o axonométrica de coronación | Sin perspectiva que oculte la distribución | Amenities efectivamente sobre la torre, no sobre un podio frontal ni en PB. |
+
+Las ópticas y alturas definitivas pueden ajustarse por encuadre, pero no mediante deformaciones que reduzcan la pendiente, estrechen artificialmente los linderos u oculten el nivel superior.
+
+### 7.4.3. Instrucciones negativas de generación
+
+Toda receta de render exterior debe incorporar, como restricciones y no como simple sugerencia:
+
+```text
+NO nivelar la calle Beato Roque González.
+NO invertir la pendiente Sur→Norte.
+NO separar los edificios linderos de las medianeras.
+NO ensanchar el edificio Sur ni alargar la vivienda Norte.
+NO ubicar la calle Rocha antes de la vivienda Norte.
+NO omitir la escalera pública zig-zag.
+NO colocar SUM, quincho, piscina o gym en planta baja.
+NO escalonar ni retranquear los pisos 11, 12 y 13.
+NO alterar la cantidad de 13 plantas residenciales iguales.
+NO desplazar la terraza de amenities desde el tope de la torre.
+NO representar la Costanera como una sola calzada con una sola vereda.
+NO omitir el estacionamiento, el bulevar de palmeras, la bicisenda verde,
+la vereda de unos 3 m, la baranda o el talud de tierra y piedras.
+NO poner el agua del río al nivel del paseo: desnivel mínimo 1,50 m.
+```
+
+Los *negative prompts* no sustituyen la inspección: una imagen puede incumplir la instrucción aunque el texto sea correcto.
+
+### 7.4.4. Compuertas duras de aceptación
+
+| Compuerta | Condición de aprobación | Evidencia mínima | Fallo automático |
+|---|---|---|---|
+| **G01 — Lindero Sur** | Edificio de 3 plantas, frente `≈7,0–8,3 m`, apoyado en medianera Sur | CAM-E01 + CAM-E02 | Bloque ancho, separación, frente excesivo o cantidad de plantas incorrecta. |
+| **G02 — Pendiente y accesos** | Descenso Sur→Norte; rampa peatonal izquierda; escalera central de 7 alzadas; pórtico N.º 414; cocheras más abajo a la derecha | CAM-E02 + CAM-E03 + CAM-E04 | Calle plana/invertida, accesos intercambiados, vehículos en el sector alto o PB sin doble altura. |
+| **G03 — Lindero Norte** | Vivienda de 2 plantas, frente `≈6,0–7,5 m`, en medianera contra acceso vehicular; altura compatible con servidumbre | CAM-E01 + CAM-E03 | Vivienda alargada, aislada, excesiva en altura o separada por Rocha. |
+| **G04 — Rocha y barranca** | Rocha comienza pasando la vivienda, al final de la calle; recorrido hacia el Oeste; escalera zig-zag hasta Costanera | CAM-N01 + CAM-B01 | Rocha entre medianeras, escalera recta omitida o desembocadura incorrecta. |
+| **G05 — Volumetría canónica** | PB de doble altura + 13 plantas iguales + nivel superior de amenities | CAM-V01 + CAM-T01 + CAM-T02 | SUM en PB, retiros 11–13, amenities en podio o número de niveles alterado. |
+| **G06 — Amenities y río** | SUM/quincho, piscina infinita, solárium y gym en el tope, con vista frontal al Paraná | CAM-T01 + CAM-T02 | Piscina orientada a calle, terraza sin relación con el río o programa incompleto. |
+| **G07 — Sección Costanera** | Siete franjas en orden; bicisenda verde; aproximadamente 3 m de paseo; baranda; `C_P−C_A ≥1,50 m` | CAM-C01 + vista exterior coherente | Inversión Sur/Norte, omisión de una calzada o franja, agua al nivel de la vereda o talud incorrecto. |
+
+**Regla de liberación:**
+
+\[
+\text{APROBADO}
+\iff
+G01 \land G02 \land G03 \land G04 \land G05 \land G06 \land G07
+\]
+
+Una sola compuerta en `FAIL` o `NO VERIFICABLE` impide la entrega.
+
+### 7.4.5. Protocolo de rectificación y registro
+
+Cada iteración debe conservar:
+
+1. identificador de lámina y revisión;
+2. versión de la Sección 7 aplicada;
+3. lista de fuentes canónicas utilizadas;
+4. confirmación de exclusión de los documentos 2017 para las afirmaciones bloqueadas;
+5. capturas o exportaciones de las cámaras de evidencia;
+6. tabla `PASS / FAIL / NO VERIFICABLE` por compuerta;
+7. descripción de la corrección geométrica realizada, no solo del cambio de prompt;
+8. revisión humana final de topografía, volumetría y sección costanera.
+
+**Nomenclatura recomendada:**
+
+```text
+EDMON_SEC07_[LAMINA]_[CAMARA]_R[##]_[PASS|FAIL].[ext]
+```
+
+No se aceptará como corrección válida:
+
+- ocultar el lindero con vegetación;
+- recortar la escalera o el extremo de Rocha;
+- usar niebla para disimular la volumetría;
+- reducir visualmente la pendiente;
+- añadir una nota que contradiga la imagen;
+- aprobar por promedio estético cuando exista un incumplimiento geométrico.
+
+---
+
+### 7.4.6. Disposición final
+
+La nueva línea de base queda fijada así:
+
+> **Torre Edmon es una torre de fuste residencial uniforme, con subsuelos de cocheras y servicios, planta baja de acceso de doble altura, trece plantas iguales de semipisos y una terraza de amenities en su coronación, con SUM/quincho climatizado, piscina infinita, solárium y gimnasio orientados a la vista frontal del Río Paraná. Su frente de 21,00 m se adapta a una calle que desciende pronunciadamente de Sur a Norte mediante rampa peatonal lateral Sur, escalinata central de siete alzadas y acceso vehicular en el sector Norte más bajo. Está flanqueada por dos construcciones angostas apoyadas en medianera; la calle Rocha aparece únicamente después de la vivienda Norte, en el extremo sobre la barranca, donde nace la escalera pública zig-zag hacia una Costanera de siete franjas claramente diferenciadas.**
+
+Toda representación anterior incompatible queda **rectificada, no reinterpretada**.
+
+---
+
+# ESTUDIO MAESTRO FORENSE, URBANO, ARQUITECTÓNICO Y GENERATIVO  
+## TORRE EDMON — POSADAS, MISIONES  
+### Sistema definitivo de verdad documental, relevamiento geométrico y producción controlada de renders
+
+> **Dictamen ejecutivo:** el problema no es únicamente de prompting, iluminación o acabado visual. El proyecto careció de una **fuente única de verdad versionada**, y eso permitió que errores documentales antiguos se transformaran en geometría, cámaras y prompts aparentemente válidos. A ello se sumaron dos fallas independientes: una representación tridimensional demasiado pobre para sostener el estándar inmobiliario exigido y un uso de IA generativa sin restricciones suficientes para preservar la arquitectura.
+>
+> La solución no consiste en “volver a intentar” la cocina. Consiste en implantar un sistema en el que **ninguna imagen pueda generarse ni entregarse sin una cámara derivada de geometría verificada, referencias visuales correctamente identificadas y una validación forense posterior**.
+
+---
+
+# SECCIÓN 1: AUDITORÍA HISTÓRICA E INVENTARIO FORENSE DE FALLAS, OBSERVACIONES DEL USUARIO Y ENVENENAMIENTO DE CONTEXTO
+
+## 1.1. Diagnóstico central
+
+Las iteraciones anteriores mezclaron cuatro clases de información como si tuvieran el mismo valor:
+
+1. **Datos documentales verificables:** planos oficiales, DXF, escrituras, ordenanzas, informe geotécnico y croquis de mensura.
+2. **Interpretaciones humanas o de agentes:** orientaciones, usos de imágenes, relaciones vecinales y descripciones de ambientes.
+3. **Assets gráficos:** imágenes del folleto, renders de anteproyecto y referencias de interiorismo.
+4. **Imágenes sintetizadas:** resultados de IA o Blender que, por el solo hecho de existir, terminaron funcionando como referencia para nuevas iteraciones.
+
+Ese mezclado produjo un ciclo de realimentación:
+
+```text
+Documento con error
+      ↓
+Script/prompt que lo toma como verdad
+      ↓
+Render geométricamente falso
+      ↓
+Nuevo documento que describe ese render
+      ↓
+El error adquiere apariencia de consenso histórico
+```
+
+**Regla estructural a partir de ahora:** la antigüedad, la repetición o la existencia de un archivo no convierten un dato en verdadero. La verdad depende de **fuente, localización dentro de la fuente, verificación cruzada y estado de aprobación**.
+
+---
+
+## 1.2. Cronología integral de fallas y observaciones
+
+| Etapa | Trabajo realizado | Error o desviación | Observación/consecuencia | Corrección canónica |
+|---|---|---|---|---|
+| Relevamiento documental inicial | Redacción de estudios urbanos, grounding RAG y auditorías | Se incorporaron afirmaciones no verificadas como si fueran datos de plano | Los documentos secundarios contaminaron decisiones posteriores | Los documentos narrativos quedan subordinados a planos, DXF, escrituras y evidencia visual verificada |
+| Auditoría del living | Descripción del muro detrás del sofá | Se declaró muro oeste ciego de piso a techo | Se omitió un ventanal esencial | La pared oeste del living contiene un **ventanal corredizo de 3,25 × 2,28 m** |
+| Estudio territorial | Ubicación del Anfiteatro Manuel Antonio Ramírez | Se ubicó al noroeste/izquierda del balcón | Se invirtieron los conos visuales | Está al **este/noreste, U = +125,49 m**: derecha desde los balcones hacia el río; izquierda desde la Costanera/río hacia la torre |
+| Catalogación del folleto | Asignación semántica según nombres de archivo | Nombres falsos, desfasados o genéricos | Se usaron portadas, logotipos y planos como si fueran referencias de arquitectura | Catálogo depurado por contenido, no por filename |
+| Exterior — IA libre, iteración 1 | Generación volumétrica sin anclaje geométrico | Edificio sobre ochava/esquina vehicular inexistente | Configuración urbana incompatible con el lote | Frente de acceso sobre Beato Roque González; frente de balcones sobre el pasaje/continuación de Rocha; calle cortada por barranca |
+| Exterior — IA libre, iteración 1 | Inserción de la torre en el paisaje | Torre prácticamente al nivel de la Costanera | Se eliminó el principal rasgo topográfico | La torre se apoya en la meseta alta; la Costanera está al pie de una barranca con aproximadamente **15–18,70 m de desnivel respecto de PB**, y una lectura visual global del orden de **17–20 m** según sección/encuadre |
+| Rooftop — iteración 1 | Modelado/generación de piscina | Dos columnas o conductos negros dentro del agua | Error funcional y constructivo evidente | Ambos elementos quedan en **deck seco, fuera del vaso** |
+| Rooftop — iteración 1 | Vegetación y alturas | Copas de árboles a la cota del piso 14 | Se destruyó la relación altimétrica con la barranca | La vegetación de la barranca y Costanera debe aparecer decenas de metros por debajo |
+| Living — iteración 1 | Mobiliario y cerramientos | Omisión del ventanal lateral detrás/junto a los sillones | Planta interior incorrecta y pérdida de iluminación oeste | Restituir ventanal oeste de **3,25 × 2,28 m** |
+| Reparación Blender — iteración 2 | Reposicionamiento del acceso | Acceso y hall sobre frente norte | Conflicto con acceso oficial | Acceso por el lateral este, sobre **Beato Roque González N.º 414** |
+| Reparación Blender — iteración 2 | Tratamiento del río y ciudad enfrente | Encarnación aproximada a unos 200 m; río con aspecto de canal | Escala territorial falsa | Cauce de aproximadamente **2,50–2,85 km**; Encarnación a **2,8–3,8 km**, con atenuación atmosférica |
+| Reparación Blender — iteración 2 | Modelado del terreno | Edificio convertido en isla rodeada de agua | Invención absoluta de topografía | Meseta urbana continua, barranca vegetada, Costanera y luego río |
+| Reparación Blender — iteración 2 | Inserción de hitos | Anfiteatro del lado incorrecto | Contradicción con fotografía y posición geográfica | Este/noreste; izquierda en vista desde Costanera hacia el sur |
+| Reparación Blender — iteración 2 | Cámara de terraza | Edificio rotado respecto de su orientación real | Balcones, accesos y vistas pierden correspondencia | Orientación bloqueada por ejes cardinales y coordenadas del modelo |
+| Cocina v1/v2 | IA de imagen sin plano | Ambiente genérico no correspondiente a la unidad | Rechazo por falta de fidelidad | Reconstrucción desde planta oficial |
+| Cocina v1/v2 | Organización funcional | Sin puerta al lavadero | Se eliminó un flujo obligatorio | Puerta interior en borde sur |
+| Cocina v1/v2 | Relación con exterior | Sin salida independiente de cocina al balcón | Se fusionó incorrectamente con el acceso del estar/comedor | Puerta-ventana corrediza propia en borde norte |
+| Cocina v1/v2 | Equipamiento | Sin área de horno empotrado; cocina de pie o equipamiento genérico | Diseño y estándar incorrectos | Torre de carpintería con horno y microondas empotrados |
+| Cocina v1/v2 | Balcón | Sin parrilla | Programa incompleto | Núcleo de parrilla/asador en el sector este del balcón |
+| Cocina v3 | Blender Workbench procedural | Cajas planas, materiales pobres, ausencia de estilismo | Geometría insuficiente y estética no comercial | Cycles u otro motor PBR, materiales reales, mobiliario detallado e iluminación multicapa |
+| Cocina v4 | Script `35_regenerar_render17_cocina_fiel_plano.py` | Reutilización de `INT-G-min.jpg`, asset de anteproyecto descartado | Se arrastró una arquitectura superada | Asset retirado y prohibido como referencia geométrica o estética |
+| Cocina v4 | Herencia del asset | Orientación espejada | Los bordes y flujos dejaron de corresponder al plano | Cámara y orientación reconstruidas desde CAD |
+| Cocina v4 | Herencia material | Ladrillo visto rústico, alacenas crema económicas, ausencia de alacenas superiores | Lenguaje opuesto al lujo contemporáneo | Nogal/roble cálido, Calacatta, frentes sin tiradores, alacenas superiores y LED cálido |
+| Cocina v4 | Síntesis general | No alcanza decoración, mobiliario ni fotografía de unidad de alto valor | Rechazo del usuario | Pipeline híbrido con control geométrico, referencias canónicas y compuerta de validación |
+
+### Conclusión del post-mortem
+
+El usuario no ha estado cambiando arbitrariamente de criterio. Las observaciones señalaron de forma persistente tres incumplimientos:
+
+- **La planta no se estaba respetando.**
+- **El territorio y las vistas no se estaban respetando.**
+- **La ejecución visual no alcanzaba el posicionamiento de lujo del producto.**
+
+Un render puede ser fotorealista y seguir siendo arquitectónicamente falso. También puede ser geométricamente correcto y comercialmente inservible. El proyecto exige ambas condiciones simultáneamente.
+
+---
+
+## 1.3. Causas raíz
+
+### Causa raíz 1 — RAG Poisoning documental y semántico
+
+No se trata únicamente de “documentos viejos”. Se trata de una falla de gobernanza:
+
+- No existía separación entre **hecho**, **inferencia** e **hipótesis**.
+- Los nombres de archivo se utilizaron como etiquetas semánticas.
+- Los documentos derivados podían sobrescribir implícitamente a la evidencia primaria.
+- No había mecanismo de retiro o cuarentena de assets.
+- No se registraba qué versión de un dato había utilizado cada script.
+
+#### Casos críticos
+
+- `Doble_Auditoria_Arquitectonica_y_Pipeline_Blender.md`: muro oeste ciego, contradicho por plano y DXF.
+- `ESTUDIO_URBANISTICO_TERRITORIAL_Y_SIGHTLINES.md`: anfiteatro en orientación equivocada.
+- Catálogo del folleto: imágenes descriptas por filename y no por inspección visual.
+- `INT-G-min.jpg`: anteproyecto reutilizado pese a estar descartado.
+
+**Decisión:** esos documentos no se borran necesariamente, pero pasan a estado `QUARANTINED` o `SUPERSEDED`. No pueden alimentar automáticamente prompts ni scripts.
+
+---
+
+### Causa raíz 2 — Brecha entre geometría y estética
+
+Se alternaron dos extremos:
+
+| Enfoque | Ventaja | Falla |
+|---|---|---|
+| IA generativa libre | Buena apariencia superficial | Inventa muros, aberturas, mobiliario, escala y contexto |
+| Blender procedural básico | Control espacial potencial | Materiales, iluminación, modelado y styling insuficientes |
+| Imagen antigua + retoque | Rapidez | Conserva errores y decisiones de anteproyecto |
+
+El sistema correcto no elige entre CAD y fotografía. Los encadena:
+
+```text
+CAD/BIM determina QUÉ existe y DÓNDE.
+Blender determina cámara, profundidad, oclusiones y luz física.
+Referencias determinan lenguaje material y estándar.
+IA controlada mejora textura/atmósfera sin redibujar la arquitectura.
+QA forense decide si la imagen puede entregarse.
+```
+
+---
+
+### Causa raíz 3 — Reutilización de assets obsoletos
+
+`INT-G-min.jpg` no debe recibir un “prompt mejor”. Debe quedar fuera del pipeline porque contiene:
+
+- Orientación espejada.
+- Pared de ladrillo visto no correspondiente al estándar actual.
+- Alacenas bajas crema de lenguaje económico.
+- Falta de alacenas superiores.
+- Cocina de pie en lugar de torre de hornos.
+- Ausencia del programa funcional actualmente exigido.
+
+**Regla permanente:** un asset descartado no puede utilizarse como base, IP-Adapter, referencia de composición, inicialización de img2img ni ejemplo positivo.
+
+---
+
+## 1.4. Depuración del catálogo `01_ref`–`30_ref`
+
+> **Criterio:** se consigna como verificado únicamente lo contenido en la evidencia primaria del dossier. Las entradas sin inspección documentada quedan en cuarentena; inventar su contenido repetiría la falla original.
+
+| ID / archivo | Lo que sugiere el nombre o uso previo | Contenido/estado canónico | Uso permitido |
+|---|---|---|---|
+| `01_ref_fachada_general_barranca_costanera.png` | Fachada general | **No es fachada:** plano coloreado de Planta Tipo | Referencia de distribución/colores del plano; nunca de fachada |
+| `02_ref_volumetria_aerea_torre_rio_parana.png` | Volumetría aérea | Vista desde Av. Costanera, al pie de barranca, mirando hacia arriba | Relación torre–barranca y lenguaje exterior |
+| `03_ref…` | No verificado | Contenido no acreditado en el dossier | Cuarentena hasta inspección visual |
+| `04_ref_fachada_acceso_calle_beato_roque.png` | Acceso sobre calle | Vista desde Costanera hacia la torre, no acceso peatonal | No usar para reconstruir acceso; útil para vista baja |
+| `05_ref…` | No verificado | Sin descripción visual validada | Cuarentena |
+| `06_ref_detalle_arquitectonico_balcones.png` | Detalle de balcones | Vista desde el interior de las gradas del Anfiteatro hacia el oeste, mostrando fachada lateral este | Referencia de posición relativa anfiteatro–torre y fachada este |
+| `07_ref…` | No verificado | Sin descripción validada | Cuarentena |
+| `08_ref…` | No verificado | Sin descripción validada | Cuarentena |
+| `09_ref_perspectiva_peatonal_roque_gonzalez.png` | Perspectiva peatonal | Render oficial del acceso sobre Beato Roque González N.º 414 | Referencia canónica de acceso, terraza-jardín, escalinata y pórtico |
+| `10_ref…` | No verificado | Sin descripción validada | Cuarentena |
+| `11_ref_fachada_crepuscular_golden_hour.png` | Fachada crepuscular genérica | Acceso oficial sobre Beato Roque González | Referencia de acceso y atmósfera lumínica; no cambiar geometría según hora |
+| `12_ref_torre_completa_eje_vertical.png` | Torre completa | **Solo logotipo “TE — Torre Edmon”** | Identidad gráfica; prohibido como referencia arquitectónica |
+| `13_ref_foyer_acceso_rampa_cocheras.png` | Foyer/rampas | Portada gráfica con texto “HALL DE ACCESO” | No usar como geometría ni materialidad |
+| `14_ref…` | No verificado | Sin descripción validada | Cuarentena |
+| `15_ref…` | No verificado | Sin descripción validada | Cuarentena |
+| `16_ref…` | No verificado | Sin descripción validada | Cuarentena |
+| `17_ref_lobby_nocturno_iluminacion_calida.png` | Lobby nocturno | Render oficial del acceso exterior sobre Beato Roque González | Acceso nocturno; no asumir que representa lobby interior |
+| `18_ref…` | Referencia de interiorismo oficial | Incluida entre referencias de lujo para estar/comedor e iluminación; contenido milimétrico no descripto en el dossier | Solo como referencia visual después de fijar una ficha de contenido |
+| `19_ref_cocina_gourmet_isla_calacatta.png` | Cocina gourmet | Referencia de isla Calacatta, madera cálida, torre de hornos, alacenas y LED | Referencia material/de interiorismo; la geometría manda el plano |
+| `20_ref…` | Interior/mobiliario de alto valor | Referencia de integración, banquetas y lenguaje residencial de lujo según dossier | Estilo y mobiliario; no sustituye planta |
+| `21_ref…` | Interior/mobiliario de alto valor | Referencia complementaria de estar/comedor/cocina según dossier | Estilismo; requiere ficha visual propia |
+| `22_ref_balcon_aterrazado_parrilla_asador.png` | Balcón con parrilla | Referencia del balcón, asador/parrilla y atmósfera exterior | Materialidad y programa; dimensiones desde planta |
+| `23_ref…` | Referencia interior/exterior | Mencionada como parte del conjunto oficial; contenido específico no descripto | Cuarentena parcial hasta ficha visual |
+| `24_ref…` | No verificado | Sin evidencia descriptiva | Cuarentena |
+| `25_ref…` | No verificado | Sin evidencia descriptiva | Cuarentena |
+| `26_ref…` | No verificado | Sin evidencia descriptiva | Cuarentena |
+| `27_ref…` | No verificado | Sin evidencia descriptiva | Cuarentena |
+| `28_ref…` | No verificado | Sin evidencia descriptiva | Cuarentena |
+| `29_ref…` | No verificado | Sin evidencia descriptiva | Cuarentena |
+| `30_ref…` | No verificado | Sin evidencia descriptiva | Cuarentena |
+
+### Ficha obligatoria para completar el catálogo
+
+Cada imagen debe recibir, como mínimo:
+
+```yaml
+asset_id: ref_06
+sha256: ...
+verified_visual_content: "Vista desde gradas del anfiteatro hacia fachada este"
+not_depicts: ["detalle constructivo aislado de balcones"]
+camera_location: "Anfiteatro Manuel Antonio Ramírez"
+view_direction: "Oeste"
+permitted_use: ["contexto", "fachada_este", "relacion_anfiteatro"]
+forbidden_use: ["planta_interior", "acceso_principal"]
+review_status: VERIFIED
+reviewer: ...
+```
+
+---
+
+# SECCIÓN 2: ESTUDIO DEFINITIVO DEL BARRIO, CATASTRO, LINDEROS REALES, CALLE CORTADA, SERVIDUMBRE DE VISTA Y MORFOLOGÍA DE LA BARRANCA
+
+## 2.1. Identidad catastral y legal
+
+| Campo | Dato canónico |
+|---|---|
+| Provincia | Misiones |
+| Municipio | Posadas — código 04 |
+| Departamento | Capital — código 01 |
+| Sección | 001 |
+| Chacra | 0166 |
+| Manzana | 0214 |
+| Parcelas | 18, 19, 20, 21 y 22 |
+| Origen de unificación | Lotes 4, 5, 6, 7 y 8 de la subdivisión del Lote “O” |
+| Superficie unificada | **1.025,50 m²** |
+| Frente este, lado B–C | **21,00 m**, sobre Calle Beato Roque González/Calle 41 |
+| Frente norte, lado A–B | **43,30 m**, sobre pasaje de continuación de Calle Rocha/Calle 8/Pasaje La Rivera |
+| Contrafrente oeste, lado A–E | **26,50 m**, lindero con Lote 3 |
+| Lindero sur | Tramo D–E de **8,30 m** y quiebre/tramo C–D asociado al lindero de **35,00 m**, según mensura |
+| Vecino sur relevante | Yamaguchi Hnos., Parcela 17 |
+| Instrumento normativo | Ordenanza HCD N.º 492/2022, Expte. 6715-K-2017 |
+| Excepción | Indicadores urbanísticos para Parcelas 18–22 de Manzana 214 |
+| Retiro de frente | **6,50 m** respecto del Pasaje La Rivera/continuación de Rocha |
+| Lectura CAD | **3,85 m** a Línea Municipal más ancho del pasaje; no sustituir una magnitud por la otra |
+
+### Precaución de representación
+
+Los lados catastrales no deben convertirse en un rectángulo simplificado. El polígono presenta quiebres y linderos desiguales. Toda maqueta que use una caja rectangular de 43,30 × 21,00 m como sustituto del lote es una **aproximación no apta para renders urbanos finales**.
+
+---
+
+## 2.2. Anatomía de la calle y de la esquina
+
+La configuración no es una esquina vehicular convencional ni una ochava:
+
+1. **Beato Roque González/Calle 41** avanza de sur a norte desde Sgto. Cabral/Calle 12.
+2. La calle **termina al llegar al sector de barranca**.
+3. En ese extremo se vincula con el **pasaje peatonal de continuación de Calle Rocha/Calle 8**, que se desarrolla hacia el oeste.
+4. El acceso principal de Torre Edmon mira hacia Beato Roque González; el frente de balcones se relaciona con el pasaje y con la barranca/río.
+5. No debe dibujarse una rotonda, una continuación vehicular hacia el río, una isla ni una ochava inventada.
+
+### Vecinos mirando de frente la entrada
+
+Se adopta la observación directa del usuario como evidencia primaria de configuración vecinal.
+
+**Observador:** sobre Beato Roque González, de frente a la entrada, mirando hacia el oeste.
+
+| Posición en la imagen | Dirección real | Elemento | Altura/criterio |
+|---|---|---|---|
+| Izquierda | Sur, hacia Sgto. Cabral; lindero Yamaguchi/Parcela 17 | Edificio de departamentos de **3 plantas** | Aproximadamente 9,50–10,50 m como envolvente estimada; no inventar fachada específica |
+| Derecha | Norte, última propiedad antes del corte de calle/barranca | Vivienda de **2 plantas**, Parcela 9/Casa N.º 430 | Baja; no superar el tope de servidumbre aplicable, 8,50/9,00 m |
+| Centro | Acceso de Torre Edmon N.º 414 | Terraza-jardín/SUM a la izquierda del conjunto de acceso, escalinata central y componentes vehiculares | Según renders oficiales y planos |
+| Fondo/norte | Pasaje Rocha y borde de barranca | Viviendas bajas y vegetación descendente | Nunca convertir este borde en una avenida o frente de agua inmediato |
+
+**Implicancia de cámara:** un render de acceso que no muestre correctamente la secuencia “edificio de tres plantas — Torre Edmon — vivienda de dos plantas — final de calle/barranca” no representa fielmente el lugar.
+
+---
+
+## 2.3. Servidumbre Real Perpetua de Vista
+
+La Escritura Pública N.º 151, de 22/05/2018, vinculada al acuerdo con vecinos de la continuación de Calle Rocha, constituye:
+
+- **Fundo dominante:** inmueble de María Mercedes Kuri, asociado a Torre Edmon.
+- **Fundo sirviente:** viviendas bajas del sector del pasaje, comprendidas en las parcelas regularizadas y descriptas por el croquis de Camblong.
+- **Obligación principal:** no elevar construcciones por encima de **8,50 m/9,00 m**, medidos desde la cota del pasaje peatonal.
+- **Efecto proyectual:** protección de la vista por encima de la franja baja preexistente.
+
+### Secuencia visual correcta
+
+| Nivel de observación | Lectura esperada |
+|---|---|
+| PB y primer piso | Pueden participar en primer plano las viviendas bajas, el pasaje, cercos y vegetación |
+| Aproximadamente desde 2.º/3.º piso, según cota y ángulo | La torre comienza a emerger por encima de la franja baja |
+| Pisos superiores | Vista limpia sobre techos bajos, barranca, Costanera y río |
+| Piso 14 | Vista elevada; el pasaje y las viviendas se leen muy por debajo, no como objetos a la altura de la terraza |
+
+La servidumbre no significa que las viviendas desaparezcan. **Deben modelarse**, con altura contenida, para evitar tanto el error de borrarlas como el de transformarlas en torres.
+
+---
+
+## 2.4. Geotecnia, altimetría y morfología de la barranca
+
+### Matriz de cotas
+
+| Elemento | Cota IGM / NPT | Interpretación |
+|---|---|---|
+| Boca Pozo 1 | **+98,70 m IGM** | Coronamiento/lote |
+| Boca Pozo 2 | **+98,70 m IGM** | Coronamiento/lote |
+| Boca Pozo 3 | **+97,90 m IGM** | Variación topográfica |
+| 2.º subsuelo | **+94,20 m IGM**, NPT −5,76 m | Nivel inferior/fundacional |
+| 1.º subsuelo | **+96,70 m IGM**, NPT −2,88 m | Cocheras y bauleras |
+| PB/accesos | NPT +0,00 m | Hall y 6 cocheras cubiertas |
+| SUM | NPT +1,20 m | SUM, office/baños y expansión descubierta |
+| PB/SUM en IGM | Aproximadamente **+99,50/+100,70 m**, según correspondencia documental | Debe fijarse una única transformación NPT↔IGM en el modelo |
+| Av. Costanera | Aproximadamente **+83,00/+85,00 m IGM** | Pie de barranca |
+| Río Paraná | Aproximadamente **+83,00 m IGM** | Referencia de agua/horizonte |
+| Desnivel PB–Costanera | Aproximadamente **15,00–18,70 m** | No modelar torre al nivel de la Costanera |
+
+### Fundaciones y sustrato
+
+El segundo subsuelo se apoya sobre roca basáltica alveolar sana de la **Formación Serra Geral**, con los parámetros informados por el Ing. Augusto J. Leoni:
+
+- Recuperación de testigos: **90–100 %**.
+- Peso específico: **γ = 2,17 tn/m³**.
+- Resistencia a compresión simple: **qu = 34 MPa**.
+- Módulo de deformación del macizo: **E = 854 MPa**.
+- Tensión admisible en platea rígida: **60 tn/m²**.
+- Bases aisladas: **497 tn/m²**.
+- Basalto masivo a cotas aproximadas +89,00/+91,00 m: **qu ≥ 50 MPa**.
+
+Estos datos no deben “decorar” un render, pero sí impiden una falsa lectura del paisaje: la barranca no es una duna, un acantilado sedimentario blanco ni un talud de tierra tropical genérico. Es un relieve basáltico, escalonado, modificado por contenciones y densamente vegetado.
+
+### Perfil morfológico que debe modelarse
+
+```text
+Meseta alta / lote / pasaje Rocha
+              │
+              ├─ viviendas bajas y borde urbano
+              │
+              ├─ talud escalonado
+              │   ├─ roca basáltica
+              │   ├─ muros de contención de piedra
+              │   ├─ vegetación nativa y palmeras pindó
+              │   └─ escalinata pública peatonal
+              │
+              ├─ Av. Costanera Monseñor Jorge Kemerer
+              │
+              └─ franja costera / Río Paraná
+```
+
+La escalinata pública baja desde el sector de la esquina de Beato Roque González hacia la Costanera. No debe confundirse con la escalinata de siete alzadas del acceso privado de la torre.
+
+---
+
+## 2.5. Matriz cardinal, distancias y conos visuales
+
+Se recomienda fijar para todo el sistema:
+
+- **U+ = Este.**
+- **V+ = Norte.**
+- **Z = cota IGM.**
+- Acimut: **0° Norte, 90° Este**, salvo que un archivo fuente indique otra convención.
+
+| Hito | Posición respecto de Torre Edmon | Distancia/parámetro | Desde balcón mirando al río | Desde Costanera/río mirando a la torre |
+|---|---|---|---|---|
+| Barranca | Norte inmediato, tras franja del pasaje | Desnivel aproximado de 15–18,70 m desde PB | Primer plano inferior | Primer plano, sostiene visualmente la torre |
+| Av. Costanera | Norte, al pie de barranca | Cota aproximada +83/+85 m | Franja inferior | Posición de cámara para vistas bajas |
+| Anfiteatro Manuel Antonio Ramírez | **Este/noreste, U = +125,49 m** | Debe insertarse por coordenada, no por intuición | **Derecha** | **Izquierda** |
+| Parque República del Paraguay | Este/sureste, detrás del anfiteatro | U aproximada +150 a +450 m | Fuera de eje o lateral derecho según encuadre | Lateral/fondo este |
+| Río Paraná | Norte | Ancho frente al edificio **2,50–2,85 km** | Gran horizonte de agua, nunca canal | A espaldas de cámara o en primer plano si se toma desde el río |
+| Encarnación | Noreste | Acimut aproximado 35°–55°; **2,8–3,8 km** | Horizonte lejano, con bruma | No debe aparecer como ciudad pegada a la torre |
+| Puente San Roque González de Santa Cruz | Este | Acimut aproximado 75°–85°; **~2,3 km** | Lateral derecho/lejano si el campo visual lo admite | Según orientación de cámara |
+
+### Regla de profundidad atmosférica
+
+Encarnación debe tener:
+
+- Escala angular coherente con kilómetros de distancia.
+- Contraste reducido.
+- Saturación levemente menor.
+- Bruma subtropical.
+- Ausencia de detalles imposibles, como ventanas individuales nítidas o vehículos claramente identificables.
+
+---
+
+# SECCIÓN 3: ESTRUCTURA INTEGRAL DEL EDIFICIO Y RELEVAMIENTO DE LA PLANTA TIPO
+
+## 3.1. Estratigrafía documental del edificio
+
+| Estrato | Contenido | Datos principales |
+|---|---|---|
+| 2.º subsuelo | Nivel fundacional/apoyo y estacionamiento según planos | +94,20 m IGM; NPT −5,76 m |
+| 1.º subsuelo | Cocheras y bauleras | +96,70 m IGM; NPT −2,88 m; conjunto de subsuelos con 17 cocheras según cómputo documental |
+| PB | Acceso, hall y cocheras cubiertas | NPT ±0,00; 6 cocheras cubiertas |
+| Nivel SUM | SUM, office/baños y expansión | NPT +1,20 m; SUM de 98,87 m² + 96,24 m²; office/baños 34,64 m²; expansión descubierta 82,91 m² |
+| Pisos 1.º–10.º | Plantas tipo, semipisos A y B | 10 niveles; paso de losa 2,88 m |
+| Piso 10.º | Último nivel tipo | NPT +30,28 m; aproximadamente 46–48 m sobre Costanera/río según correspondencia de cotas |
+| Pisos 11.º–13.º | Semipisos retirados, terrazas escalonadas | NPT +39,08, +42,08 y +45,08 m según plano citado |
+| Piso 14/rooftop | Gimnasio, quincho, solárium, pérgola y piscina | Referencias NPT +41,80/+45,08 m en el dossier; requiere conciliación gráfica |
+| Coronamiento | Conductos/columnas y elementos técnicos | Dos elementos negros en deck seco, fuera de la piscina |
+
+### Observación forense sobre el conteo de niveles
+
+La expresión “16 niveles totales” no debe transformarse en una regla ciega de modelado. La enumeración física **2 subsuelos + PB + pisos 1.º a 14.º** produce diecisiete estratos si el piso 14 es independiente de PB. Además, coexisten referencias de NPT para rooftop que deben conciliarse.
+
+Esto no autoriza a cambiar el proyecto. Exige:
+
+1. Abrir corte oficial y planilla de niveles.
+2. Identificar qué se entiende por “nivel”, “piso”, “azotea” y “terraza”.
+3. Confirmar si +45,08 m corresponde a losa del piso 13, piso terminado del rooftop o coronamiento.
+4. Registrar la decisión con referencia de plano y detalle.
+
+**No se debe generar una nueva fachada definitiva hasta cerrar esta conciliación.**
+
+---
+
+## 3.2. Programa del rooftop
+
+- **Oeste:** gimnasio panorámico vidriado.
+- **Centro-sur:** quincho cubierto con parrilla y barra.
+- **Sector de solárium:** pérgola y deck.
+- **Noreste:** piscina de borde infinito.
+- **Deck seco:** dos columnas/conductos negros verticales.
+- **Vegetación de barranca:** muy por debajo; jamás copas emergiendo a la altura del solarium.
+- **Anfiteatro:** abajo, hacia el este/derecha cuando se mira al norte.
+
+La piscina debe modelarse con vaso, lámina de agua, reborde, desborde y deck como elementos separados. Esto permite una comprobación geométrica automática: las columnas no pueden intersectar el volumen del agua.
+
+---
+
+## 3.3. Planta tipo: núcleo y unidades
+
+### Núcleo de circulación
+
+Deben mantenerse diferenciados dos sistemas:
+
+1. **Circulación principal/privada**
+   - Palier privado.
+   - Dos ascensores principales.
+   - Acceso controlado a los semipisos.
+
+2. **Circulación técnica/de servicio**
+   - Palier técnico.
+   - Montacargas.
+   - Escalera incombustible.
+   - Vinculación funcional con la salida de servicio del lavadero.
+
+No se admite convertir esta organización en un hall único genérico ni hacer que el lavadero se abra directamente al palier privado sin verificación.
+
+### Superficies documentales
+
+| Componente | Superficie |
+|---|---:|
+| Unidad A, cubierta | 165,63 m² |
+| Unidad A, balcón | 27,68 m² |
+| **Unidad A, total propio informado** | **193,31 m²** |
+| Palier y circulaciones comunes de planta tipo | 32,66 m² |
+| Pisos 11–13, superficies cubiertas citadas | 173,33 m² y 208,96 m² |
+| Balcones-terraza citados | 27,65 m² y 35,18 m² |
+| Palier común en niveles retirados | 25,00 m² |
+
+### Advertencia sobre Unidad B
+
+El dossier contiene para B los valores 106,21 m², 113,82 m², 24,55 m² y 11,40 m², asociados a distintos polígonos de cómputo. **No deben sumarse automáticamente ni emplearse para afirmar una superficie propia sin conocer su etiqueta, solapamiento y criterio de cómputo.**
+
+Por tanto:
+
+- La equivalencia aproximada de semipiso debe tratarse como hipótesis de control, no como sustituto del cuadro oficial.
+- Cada polígono del PDF/DXF debe importarse con su capa, etiqueta y tipo de superficie.
+- La planta B debe modelarse desde geometría, no desde una supuesta simetría perfecta con A.
+
+---
+
+## 3.4. Relevamiento mínimo exigido de cada unidad
+
+Para las unidades A y B, el modelo maestro debe contener una tabla por ambiente con:
+
+- Nombre y uso.
+- Dimensiones en planta.
+- Superficie cubierta y semicubierta.
+- Cota de piso terminado y cielorraso.
+- Muros estructurales y tabiques.
+- Vanos: origen, ancho, alto, dintel y tipo de apertura.
+- Carpintería: material, color, cantidad de hojas y sentido de desplazamiento.
+- Equipamiento fijo.
+- Conexiones funcionales obligatorias.
+- Ambiente contiguo y tipo de relación: puerta, paso abierto, ventanal o muro.
+- Referencia de hoja, detalle, línea DXF o polígono PDF.
+
+Una cocina no puede reconstruirse a partir de una imagen si esta tabla no está cerrada.
+
+---
+
+# SECCIÓN 4: ANATOMÍA DE LA UNIDAD 10 A Y FOCO CRÍTICO EN LA COCINA
+
+## 4.1. Posición urbana y visual de la unidad
+
+La Unidad 10 A pertenece al nivel tipo superior, con orientación dominante hacia el norte y apertura lateral oeste en el estar. Sus vistas deben construirse desde la posición real:
+
+- Balcón norte hacia barranca, Costanera y río.
+- Costa de Encarnación como horizonte lejano.
+- Anfiteatro hacia el este/noreste, no frente al ventanal oeste ni a la izquierda del balcón.
+- Ventanal oeste como fuente de luz lateral y apertura real, no como pared sólida.
+
+No se utilizará una fotografía genérica de un río estrecho ni un skyline urbano para rellenar los ventanales. El exterior debe provenir de una matte painting/geometría territorial coherente con los acimutes.
+
+---
+
+## 4.2. Cocina: geometría y coordenadas de trabajo
+
+**Superficie:** 4,40 × 2,75 m = **12,10 m²**.
+
+Para evitar ambigüedades en los scripts se adopta, como convención de trabajo a verificar contra el DXF:
+
+- Origen local en esquina suroeste.
+- Eje `x`: oeste→este, dimensión transversal de 2,75 m.
+- Eje `y`: sur→norte, desarrollo longitudinal de 4,40 m.
+- Eje `z`: vertical.
+- Borde oeste: integración con comedor.
+- Borde sur: acceso a lavadero.
+- Borde este: frente principal de trabajo de 4,40 m.
+- Borde norte: salida independiente al balcón.
+
+Esta convención concilia el desarrollo de 4,40 m del frente este con la geometría declarada. Si el DXF emplea otra orientación local, se aplica una transformación documentada; **no se espeja la imagen**.
+
+### Relaciones obligatorias
+
+```text
+                         NORTE / RÍO
+        BALCÓN — barra exterior — PARRILLA
+                         ▲
+             puerta-ventana corrediza propia
+                         │
+COMEDOR  ⇄  ISLA  │   COCINA   │  frente este:
+          Calacatta│            │  mesada + bacha
+          banquetas│            │  anafe + torre hornos
+                         │
+                    puerta interior
+                         ▼
+                     LAVADERO
+                         │
+                salida de servicio propia
+                         ▼
+          PALIER TÉCNICO / MONTACARGAS /
+              ESCALERA INCOMBUSTIBLE
+```
+
+---
+
+## 4.3. Los cuatro bordes obligatorios
+
+### Borde oeste — integración con comedor
+
+- Isla/barra monolítica de aproximadamente **2,60 × 0,90 m**.
+- Mármol Calacatta o material pétreo equivalente de alta gama, con vetado gris cálido y dorado suave.
+- Caída en cascada tipo *waterfall*, con continuidad visual de veta.
+- Tres o cuatro banquetas altas del lado del comedor.
+- Asientos de cuero color suela/camel y estructura negra mate.
+- Nicho panelado en madera en el extremo sur del eje para heladera `HE` de doble puerta.
+- La isla no puede bloquear la circulación hacia balcón o lavadero.
+
+**Controles:** escala humana, altura de barra, espacio de rodillas, distancia entre banquetas, paso de trabajo y apertura de heladera.
+
+### Borde sur — lavadero
+
+- Puerta de paso interior visible y correctamente posicionada.
+- Lavadero independiente de **2,64 × 1,99 m**.
+- Mesada de granito/cuarzo.
+- Pileta profunda.
+- Espacio para lavarropas `LR`.
+- Salida de servicio propia hacia palier técnico.
+
+**Prohibido:** sustituir la puerta por un arco genérico, eliminar el lavadero, convertirlo en un mueble dentro de la cocina o abrirlo al living.
+
+### Borde este — frente principal de trabajo
+
+Desarrollo lineal de **4,40 m**, compuesto por:
+
+- Bajo mesada en nogal/roble americano cálido.
+- Veta vertical continua.
+- Alacenas superiores hasta cielorraso.
+- Frentes sin tiradores visibles: uñero integrado o *push-open*.
+- Mesada Calacatta.
+- Alzada continua entre mesada y alacenas.
+- Bacha doble de acero inoxidable submontada.
+- Grifería monocomando de arco alto, negra mate o bronce cepillado.
+- Anafe de inducción/vitrocerámico o gas gourmet de cuatro hornallas, según definición final de equipamiento.
+- Columna de horno eléctrico y microondas empotrados, frentes de vidrio negro/acero.
+- LED lineal cálido bajo alacena.
+- Garganta LED superior de 2700–3000 K.
+
+La torre de hornos no debe confundirse con la heladera ni duplicarse arbitrariamente. Su posición exacta debe salir del plano de carpinterías o, si no existe, declararse como **propuesta de diseño pendiente de aprobación**.
+
+### Borde norte — balcón y parrilla
+
+- Puerta-ventana corrediza de piso a techo.
+- Carpintería de aluminio negro anodizado.
+- Salida exclusiva/independiente desde cocina.
+- Machón estructural revestido entre este acceso y el ventanal del comedor.
+- Al salir:
+  - A la derecha, contra tabique divisorio este: parrilla/asador gourmet, frente de cierre, mesada y bacha de apoyo.
+  - A la izquierda, junto al machón: barra exterior de madera y piedra con dos banquetas orientadas al río.
+
+**Prohibido:** un único ventanal continuo que borre el machón, ausencia de parrilla, parrilla dentro de la cocina o salida al balcón exclusivamente desde el estar.
+
+---
+
+## 4.4. Estándar Dreamina/Pinterest interpretado con rigor
+
+El estilo buscado no consiste en añadir objetos caros de forma aleatoria. Se define como **Quiet Luxury Subtropical**: sereno, cálido, material, preciso y fotográficamente creíble.
+
+### Materiales
+
+| Superficie | Especificación |
+|---|---|
+| Piso interior | Porcelanato gran formato 120 × 120 cm, piedra arena/travertino cálido, vetas muy suaves, reflectancia controlada |
+| Carpintería | Nogal o roble americano natural, veta vertical continua, sin brillo plástico |
+| Isla/mesada | Calacatta blanco cálido, vetas orgánicas gris/taupe y dorado suave |
+| Bajo mesada/alacenas | Frentes lisos, encuentros finos, zócalos retranqueados |
+| Cielorraso | Yeso liso, gargantas para cortinas y luz indirecta |
+| Cortinas | Lino translúcido hueso, piso a techo, rieles ocultos |
+| Herrajes/carpinterías | Negro mate o bronce oscuro, sin exceso de dorado |
+| Exterior balcón | Material antideslizante compatible con interior; parrilla robusta y detalles de acero |
+
+### Mobiliario y estilismo
+
+Tipologías apropiadas, sin necesidad de falsificar marcas:
+
+- Sofá curvo o en L, bajo y profundo, bouclé hueso/champagne.
+- Mesa de centro escultural en piedra o madera, de geometría contenida.
+- Butacas de líneas contemporáneas en cuero coñac o tejido texturizado.
+- Mesa de comedor de madera maciza o piedra, con base escultórica sobria.
+- Sillas con tapizado cálido y carpintería fina.
+- Banquetas de isla en cuero suela y estructura negra.
+- Lámparas colgantes lineales o escultóricas sobre isla y comedor, dimensionadas sin obstruir vistas.
+- Objetos: cerámica artesanal, vidrio ámbar, libros de arte, una composición vegetal sobria.
+- Evitar exceso de accesorios, flores artificiales, mármoles excesivamente contrastados, dorados brillantes y mobiliario de catálogo genérico.
+
+### Iluminación en tres capas
+
+1. **Natural:** luz dorada oblicua o mañana suave, proveniente de norte y oeste según cámara.
+2. **Arquitectónica:** gargantas, LED bajo alacenas, luz indirecta de cielorraso.
+3. **Decorativa/funcional:** colgantes sobre isla y comedor, apliques puntuales y luz de tarea.
+
+La escena debe conservar negros profundos pero legibles, blancos no quemados, madera con color natural y exterior con exposición compatible.
+
+### Fotografía
+
+- Óptica arquitectónica equivalente a 22–35 mm en interiores, evitando gran angular extremo.
+- Verticales corregidas.
+- Altura de cámara aproximada de 1,35–1,60 m.
+- Composición editorial, no render de catálogo de cocina aislado.
+- Profundidad real hacia balcón/río.
+- Relación de aspecto y encuadre definidos antes de generar.
+- PBR con rugosidad variada, imperfecciones mínimas y contactos/AO físicos, sin aspecto plástico.
+
+---
+
+# SECCIÓN 5: SISTEMA ROBUSTO DE CONOCIMIENTO Y PIPELINE HÍBRIDO DE GENERACIÓN
+
+## 5.1. Principio de Single Source of Truth
+
+Debe crearse `SISTEMA_CONOCIMIENTO_MAESTRO_TORRE_EDMON.json`, acompañado de archivos de geometría y un registro de assets. El JSON no sustituye a los planos: **indexa sus hechos, coordenadas, transformaciones y estado de validación**.
+
+### Jerarquía de autoridad
+
+1. Observación directa explícita del usuario, registrada como tal.
+2. Planos oficiales, DXF, escrituras, ordenanzas e informe geotécnico.
+3. Evidencia fotográfica georreferenciada o inequívocamente identificada.
+4. Derivaciones geométricas calculadas a partir de los anteriores.
+5. Documentos narrativos.
+6. Renders y descripciones históricas.
+7. Hipótesis estéticas o completados generativos.
+
+Los niveles 5–7 nunca pueden sobrescribir silenciosamente a 1–4.
+
+### Estados de cada dato
+
+- `CANONICAL`: verificado y utilizable.
+- `DERIVED`: calculado; incluye fórmula y dependencias.
+- `PROPOSED`: decisión de diseño pendiente.
+- `NEEDS_REVIEW`: dato incompleto o conflicto.
+- `QUARANTINED`: no utilizable en generación.
+- `SUPERSEDED`: conservado solo para trazabilidad.
+
+### Esquema recomendado
+
+```json
+{
+  "schema_version": "1.0.0",
+  "project_id": "torre_edmon_posadas",
+  "coordinate_system": {
+    "U_positive": "EAST",
+    "V_positive": "NORTH",
+    "Z_datum": "IGM",
+    "azimuth_zero": "NORTH",
+    "azimuth_clockwise": true
+  },
+  "sources": {
+    "src_planta_a05": {
+      "file": "PLANTA_TIPO_OFICIAL_A05.pdf",
+      "sha256": "PENDING",
+      "authority": 2,
+      "status": "CANONICAL"
+    },
+    "src_dxf": {
+      "file": "kury_clean.dxf",
+      "sha256": "PENDING",
+      "authority": 2,
+      "status": "CANONICAL"
+    },
+    "src_int_g": {
+      "file": "INT-G-min.jpg",
+      "status": "QUARANTINED",
+      "reason": "Anteproyecto descartado, orientación espejada y diseño superado"
+    }
+  },
+  "facts": {
+    "living_west_window": {
+      "value": {"width_m": 3.25, "height_m": 2.28},
+      "source_ids": ["src_planta_a05", "src_dxf"],
+      "status": "CANONICAL"
+    },
+    "amphitheatre_relative_position": {
+      "value": {"sector": "E_NE", "U_m": 125.49},
+      "status": "CANONICAL",
+      "supersedes": ["old_northwest_sightline_claim"]
+    },
+    "roof_level_reconciliation": {
+      "status": "NEEDS_REVIEW",
+      "reason": "Conciliar +41.80/+45.08 y denominación de niveles"
+    }
+  },
+  "spaces": {},
+  "openings": {},
+  "urban_context": {},
+  "camera_recipes": {},
+  "render_jobs": {},
+  "validation_gates": {}
+}
+```
+
+### Reglas contra un nuevo envenenamiento
+
+- Todo hecho debe tener `source_id`, estado y fecha de revisión.
+- Toda modificación genera versión; no se pisa el historial.
+- Un documento en cuarentena no se indexa en el RAG generativo.
+- Las consultas recuperan primero hechos estructurados y luego texto.
+- Los prompts se producen mediante plantillas, no copiando párrafos antiguos.
+- Cada render almacena: versión del conocimiento, hash del modelo, cámara, semilla, referencias y checklist.
+- Si dos fuentes chocan, el dato pasa a `NEEDS_REVIEW`; el sistema no elige por mayoría.
+- Los datos `PROPOSED` deben aparecer como tales en la entrega.
+- Las imágenes generadas nunca se convierten automáticamente en evidencia geométrica.
+
+---
+
+## 5.2. Estructura de repositorio
+
+```text
+/TORRE_EDMON_KNOWLEDGE
+  /00_SOURCE_IMMUTABLE
+    /planos
+    /escrituras_ordenanzas
+    /geotecnia
+    /fotografias
+  /01_GEOMETRY
+    site_context.blend
+    building_levels.blend
+    unit_A.blend
+    unit_10A_kitchen.blend
+    transforms.json
+  /02_ASSET_REGISTRY
+    catalog_01_30.yaml
+    approved/
+    quarantined/
+  /03_MATERIAL_LIBRARY
+    calacatta/
+    walnut/
+    oak/
+    limestone_porcelain/
+    textiles/
+  /04_CAMERA_RECIPES
+  /05_RENDER_JOBS
+  /06_QA_REPORTS
+  /07_EXPORTS_APPROVED
+  SISTEMA_CONOCIMIENTO_MAESTRO_TORRE_EDMON.json
+  CHANGELOG.md
+```
+
+---
+
+## 5.3. Pipeline híbrido en cuatro etapas
+
+### Paso 1 — Anclaje CAD/3D determinista
+
+#### Modelo territorial
+
+- Importar polígono catastral con quiebres.
+- Insertar meseta, barranca, Costanera y río.
+- Insertar viviendas bajas y vecinos sur/norte.
+- Posicionar anfiteatro, parque, puente y Encarnación.
+- Aplicar cotas IGM y transformación NPT documentada.
+- Colocar norte y cámaras de control.
+
+#### Modelo de unidad
+
+- Importar muros, losas y vanos desde DXF/planta.
+- No trazar “a ojo” sobre una imagen raster si existe geometría vectorial.
+- Modelar puertas corredizas con hojas y machones reales.
+- Modelar isla, torre, heladera, lavadero y parrilla como objetos identificables.
+- Asignar nombres persistentes:
+
+```text
+U10A_Kitchen_Wall_S
+U10A_Kitchen_Door_Laundry
+U10A_Kitchen_Window_Balcony
+U10A_Kitchen_Island
+U10A_Kitchen_OvenTower
+U10A_Balcony_Grill
+U10A_Living_WestWindow
+```
+
+#### Salidas obligatorias
+
+- Beauty base en Cycles.
+- Depth/Z pass.
+- Normal pass, si el pipeline lo admite.
+- Lineart/freestyle o render de bordes.
+- CryptoMatte/ID masks por ambiente y objeto crítico.
+- Cámara JSON con posición, target, lente y rotación.
+- Vista superior de control con norte y cotas.
+
+### Paso 2 — Referencia visual canónica
+
+Para cada trabajo se selecciona un par explícito:
+
+```yaml
+geometry_source:
+  - PLANTA_TIPO_OFICIAL_A05.pdf
+  - kury_clean.dxf
+
+style_reference:
+  - 19_ref_cocina_gourmet_isla_calacatta.png
+  - 22_ref_balcon_aterrazado_parrilla_asador.png
+
+forbidden_reference:
+  - INT-G-min.jpg
+```
+
+Las referencias se separan por función:
+
+- **Geometría:** solo plano/modelo.
+- **Materialidad:** referencia aprobada.
+- **Mobiliario:** catálogo o asset específico.
+- **Atmósfera:** referencia fotográfica.
+- **Contexto:** modelo territorial, nunca una imagen de ciudad genérica.
+
+IP-Adapter o equivalente debe controlar estilo, no imponer la distribución de la fotografía de referencia.
+
+### Paso 3 — Síntesis fotorealista controlada
+
+Dos rutas admisibles:
+
+#### Ruta A — Máxima fidelidad
+
+Blender/Cycles completo, con mobiliario modelado, texturas PBR y postproducción leve. Es la ruta recomendada para aprobar planta y carpinterías.
+
+#### Ruta B — Acabado generativo asistido
+
+- Base Blender ya correcta.
+- Depth y lineart con peso alto.
+- Img2img con denoise bajo o moderado.
+- IP-Adapter limitado a materialidad/estilo.
+- Generación por regiones si la IA altera puertas o mobiliario.
+- Composición final que preserve pases geométricos críticos.
+
+Valores iniciales orientativos, a calibrar según motor:
+
+| Control | Rango inicial |
+|---|---|
+| Denoise img2img | 0,25–0,45 |
+| Depth | 0,80–1,00 |
+| Lineart | 0,60–0,85 |
+| IP-Adapter estilo | 0,35–0,60 |
+| Resolución de control | Igual a la imagen final o proporcional exacta |
+| Semilla | Registrada y fija durante correcciones |
+
+**No se acepta un render atractivo si la IA cierra una puerta, cambia una abertura o desplaza la parrilla.**
+
+### Paso 4 — Compuerta forense previa a entrega
+
+Deben validarse los siguientes **15 puntos**:
+
+1. **Fuente:** el trabajo usa versiones aprobadas de plano, modelo y conocimiento.
+2. **Escala:** dimensiones y alturas no fueron alteradas por perspectiva o outpainting.
+3. **Orientación:** norte, este y laterales coinciden con la escena.
+4. **Muros:** no se agregaron ni eliminaron cerramientos.
+5. **Aberturas:** todos los vanos obligatorios existen, con posición y dimensiones correctas.
+6. **Flujos:** puertas y circulaciones permanecen utilizables.
+7. **Equipamiento:** isla, heladera, torre de hornos, lavadero y parrilla según corresponda.
+8. **Mobiliario:** cantidad, escala y estilo coherentes; sin objetos duplicados o imposibles.
+9. **Materialidad:** madera, piedra, textiles y carpinterías cumplen el estándar aprobado.
+10. **Iluminación:** dirección natural compatible con orientación y hora; LED sin quemar materiales.
+11. **Contexto inmediato:** vecinos, pasaje, calle cortada y servidumbre representados correctamente.
+12. **Altimetría:** barranca, Costanera, copas de árboles y niveles de torre guardan relación real.
+13. **Sightlines:** anfiteatro, río, Encarnación y puerte/puente en el lado y distancia correctos.
+14. **Integridad visual:** sin deformaciones, reflejos incoherentes, patas flotantes, griferías imposibles, agua intersectando columnas ni texto espurio.
+15. **Comparación lado a lado:** imagen final superpuesta/comparada con depth, lineart y planta; informe QA aprobado antes de exportar.
+
+**Un solo fallo bloquea la entrega.** La corrección se hace sobre geometría o sobre la región afectada, no mediante prompts globales repetidos.
+
+---
+
+# SECCIÓN 6: MATRIZ DE RECETAS CANÓNICAS DE CÁMARA Y PROMPTS
+
+## 6.1. Bloque negativo común
+
+Debe adaptarse al motor, pero conservar el siguiente contenido:
+
+```text
+No alterar planta, escala, orientación, posición de muros, vanos ni equipamiento.
+No espejar la escena. No inventar ventanas, puertas, columnas, escaleras ni muebles.
+No eliminar la puerta al lavadero, la salida independiente de cocina al balcón,
+la torre de horno y microondas, la heladera panelada ni la parrilla exterior.
+No ladrillo rústico, alacenas crema económicas, cocina de pie, tiradores llamativos,
+mármol excesivamente contrastado, dorado brillante, estilo clásico recargado,
+objetos flotantes, mobiliario deformado ni perspectiva ojо de pez extrema.
+No río estrecho tipo canal, Encarnación cercana, edificio-isla, ochava inventada,
+barranca plana, torre al nivel de la Costanera, anfiteatro al oeste,
+copas de árboles a cota de rooftop ni conductos dentro de la piscina.
+No texto, logotipos, marcas de agua ni personas deformes.
+```
+
+El bloque negativo no sustituye el control geométrico.
+
+---
+
+## 6.2. Receta 1 — Cocina integrada Unidad 10 A
+
+### A. Cámara editorial principal
+
+**Objetivo:** mostrar isla, frente este, salida al balcón y relación con comedor.
+
+Convención local indicada en la Sección 4; coordenadas provisionales hasta fijarlas desde DXF:
+
+```yaml
+camera_id: U10A_KITCHEN_CAM_01
+position_local_m: [-1.60, -0.80, 1.55]
+target_local_m: [1.45, 2.35, 1.30]
+lens_full_frame_mm: 24
+vertical_correction: true
+aspect_ratio: "3:2"
+orientation_lock: "NO_MIRROR"
+```
+
+La cámara puede ubicarse desde el umbral del comedor para explicar la integración. No debe alejarse hasta deformar la cocina.
+
+### B. Cámara de auditoría funcional
+
+```yaml
+camera_id: U10A_KITCHEN_CAM
+
+---
+
+## SECCIÓN 10 (V3.4): ADQUISICIÓN FOTOGRAMÉTRICA DE LA VISTA AL FUTURO EDIFICIO TORRE EDMON DESDE LA EXPLANADA SUPERIOR DEL ANFITEATRO (`https://maps.app.goo.gl/tkwMtuNneZoYSkT46`)
+
+![Lámina 06 (V3.4) — Vista al Futuro Edificio Torre Edmon desde la Explanada Superior del Anfiteatro Manuel A. Ramírez](C:/Users/enlac.DESKTOP-21V7ONG/.gemini/antigravity/brain/fe35263d-aa82-454e-a7eb-a80e7e6970bf/06_LAMINA_VISTA_EXPLANADA_SUPERIOR_ANFITEATRO_STREETVIEW.png)
+
+![Fotograma Real Street View — Explanada Superior del Anfiteatro mirando hacia el acceso de Torre Edmon](C:/Users/enlac.DESKTOP-21V7ONG/.gemini/antigravity/brain/fe35263d-aa82-454e-a7eb-a80e7e6970bf/streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg)
+
+# Sección 10 — Vista exterior canónica `CAM_EXT_02_EXPLANADA_SUPERIOR_ANFITEATRO`
+
+**Proyecto:** Torre Edmon — Fideicomiso Costa Posadas  
+**Ubicación:** Beato Roque González N.º 414, Posadas, Misiones  
+**Sistema Maestro de Conocimiento:** `V3.4`  
+**Vista:** Futuro Edificio Torre Edmon desde la Explanada Superior del Anfiteatro Manuel Antonio Ramírez  
+**Estado recomendado:** `ADQUIRIDA COMO VISTA CANÓNICA / PENDIENTE DE CERTIFICACIÓN MÉTRICA Y LUMÍNICA`
+
+> **Nota de control Red-Team.** Se adoptan como datos de entrada las coordenadas, distancias, descripción arquitectónica y elementos visibles suministrados en el brief. No se ha accedido aquí al archivo local ni se ha ejecutado un ajuste fotogramétrico sobre sus píxeles. Por tanto, las distancias y cotas deben tratarse como valores de diseño hasta validarlas con mensura, modelo de terreno y *camera matching*. Una sola imagen de Street View permite integración foto-render, pero **no certifica por sí sola una fotogrametría métrica exacta**.
+
+---
+
+## 10.1 Análisis fotogramétrico y espacial del punto de vista
+
+### 10.1.1 Identificación de cámara
+
+| Parámetro | Valor de trabajo |
+|---|---:|
+| ID de cámara | `CAM_EXT_02_EXPLANADA_SUPERIOR_ANFITEATRO` |
+| Latitud | `-27.3538357` |
+| Longitud | `-55.8935637` |
+| Photo Sphere | `CIHM0ogKEICAgICEiuWC9wE` |
+| Emplazamiento | Explanada Superior del Anfiteatro Manuel Antonio Ramírez |
+| Distancia cámara–portón | `~25 m`; rango operativo `25–30 m` |
+| Distancia cámara–línea municipal de Torre Edmon | `~42–45 m` |
+| Distancia cámara–eje del fuste | `~50–55 m` |
+| Distancia angular de referencia solicitada | `48 m`, únicamente para el cálculo preliminar de §10.2 |
+| Orientación de Street View | `Heading 280°–312,4°`; encuadre general O–ONO |
+| Pitch de origen | `+16,38° a +22°` |
+| Altura de cámara definitiva | Pendiente de levantamiento |
+| Cota IGM definitiva de cámara | Pendiente de levantamiento |
+
+La posición debe almacenarse como punto terrestre y como cámara independiente. Las coordenadas geográficas **no sustituyen** la altura del sensor, la cota del terreno, la orientación del modelo ni los parámetros de proyección.
+
+### 10.1.2 Hipótesis espacial y de oclusión
+
+La cámara mira desde el interior de la explanada hacia el cerramiento oeste del Anfiteatro. El portón actúa como **marco urbano y referencia de escala**, mientras que la calle, la vereda oeste y el gran árbol constituyen planos intermedios. La torre debe insertarse **detrás de todos ellos**, no sobre la explanada ni por delante de la copa.
+
+La lectura compositiva correcta es:
+
+1. Anfiteatro y explanada dominan el primer plano.
+2. El portón y sus muros fijan la salida hacia Beato Roque González.
+3. El gran árbol filtra parcialmente el basamento.
+4. Torre Edmon emerge detrás del árbol y por encima del edificio lindero sur.
+5. El río permanece como fondo lateral derecho, sin convertir la imagen en una vista frontal irreal desde el agua.
+
+### 10.1.3 Capas de profundidad — Z-buffer y compositing
+
+| Capa | Profundidad aproximada | Contenido obligatorio | Tratamiento y prioridad de oclusión |
+|---|---:|---|---|
+| **1 — Primer plano** | `0–20 m` | Playón de tierra compactada/grava oscura; césped sur; muro de piedra mora/basalto con coronamiento de ladrillo; farolas de globo; rampa/vereda de hormigón; murete norte; coronamiento de las gradas curvas celeste/gris del Anfiteatro | **Preservación absoluta.** Debe quedar por delante de cualquier inserción. Las gradas y la rampa no pueden enderezarse, desplazarse ni regenerarse. |
+| **2 — Plano medio cercano** | `22–28 m` | Cerramiento oeste: portón metálico de rejas, pilares y muros bajos de ladrillo visto/mampostería ocre-terracota, elementos azul/gris y columna de alumbrado | **Holdout frontal.** Las rejas deben conservar su frecuencia, espesor aparente y transparencia. La torre se verá a través de ellas donde corresponda, nunca pegada sobre el portón. |
+| **3 — Plano medio urbano** | `28–38 m` | Calzada de Beato Roque González en pendiente descendente de sur a norte; vereda oeste; arboleda de acceso y gran árbol frente al solar | El árbol central requiere **Alpha Matte de alta frecuencia** para tronco, ramas y hojas. Su copa filtra el basamento y, como máximo, la zona baja del fuste. No debe convertirse en una silueta opaca recortada. |
+| **4 — Sujeto y linderos** | `42–65 m` | Edificio lindero sur; solar de `21,00 m`; basamento, fuste y remate de Torre Edmon; vivienda baja norte y apertura hacia Rocha | La torre se inserta detrás de las capas 1–3. El lindero sur permanece subordinado en altura. La vivienda norte queda baja y no puede bloquear los balcones. |
+| **5 — Fondo lejano** | `>100 m`; referencia máxima del brief `~2,85 km` | Río Paraná visible lateralmente a la derecha, vegetación de barranca, posible fondo lejano y cielo | El río no debe desplazarse detrás de la fachada Este ni ampliarse artificialmente. La distancia de `2,85 km` solo debe asociarse al elemento que efectivamente se haya verificado, no a todo el fondo. |
+
+### 10.1.4 Desglose arquitectónico de la Capa 4
+
+#### A. Lindero sur — Parcela 17
+
+- Edificio existente de escala baja respecto de la torre.
+- Frente relevado de aproximadamente `8,0–8,3 m`.
+- Muros laterales blancos.
+- Balcones corridos verde oliva claro.
+- Persianas de madera marrón en el nivel indicado por la Sección 9.
+- Debe permanecer como **referencia existente**, sin embellecimiento ni regeneración.
+- Su coronamiento puede equivaler visualmente al segundo/tercer piso de Torre Edmon por efecto de cotas y perspectiva, pero esta relación debe comprobarse en el modelo 3D.
+
+**Discrepancia a resolver antes de certificar:** el brief utiliza tanto “tres plantas” como “PB + 3 pisos”. No son equivalentes; debe prevalecer la documentación de la Sección 9.
+
+#### B. Sujeto principal — Parcelas 18A y 19
+
+**Solar y basamento:**
+
+- Frente total: `21,00 m`.
+- Rampa peatonal al sur, junto a la medianera del edificio existente.
+- Escalera central de **7 alzadas**.
+- Pórtico con numeración `414`.
+- Hall de doble altura.
+- Acceso vehicular de un nivel al norte, más abajo en la pendiente.
+- Basamento parcialmente filtrado por rejas, tronco y copa baja, pero sin ocultar completamente la lógica de accesos.
+
+**Fuste:**
+
+- Pisos `1° a 13°`: **13 plantas tipo**.
+- Fachada Este sobre Beato Roque González, con columnetas verticales blancas y aberturas de cocinas/dormitorios.
+- Escorzo norte de los balcones terraza corridos de `12,24 × 2,78 m`.
+- Los balcones miran al norte/río; no deben trasladarse a la fachada Este para hacerlos más visibles.
+- La copa puede llegar visualmente a la franja del piso 2.º/3.º, pero los pisos superiores deben quedar dominantes contra el cielo.
+
+**Remate:**
+
+- Piso 14.º: Terraza S.U.M., piscina infinita y gimnasio.
+- Pérgola/cubierta superior y frente vidriado hacia el río.
+- Altura de referencia: `~48,5 m` sobre la calle.
+- Cota superior de referencia: `IGM ~+147,5 m`.
+
+**Nomenclatura de control:** el programa equivale a **14 niveles sobre PB —pisos 1.º a 14.º— más la PB/basamento**. No debe validarse contando simplemente “14 losas visibles”.
+
+#### C. Lindero norte
+
+- Vivienda baja en medianera con el acceso vehicular.
+- Emplazada más abajo en la pendiente.
+- Puede quedar parcialmente oculta por el muro del portón y la propia perspectiva.
+- No debe elevarse, ampliarse ni convertirse en una masa que intercepte los balcones norte.
+- La apertura hacia Pasaje/Calle Rocha debe mantenerse coherente con el terreno y la barranca.
+
+---
+
+## 10.2 Geometría óptica y ángulo vertical
+
+### 10.2.1 Cálculo preliminar de altura angular
+
+Para una diferencia vertical \(\Delta z\) y una distancia horizontal \(D\), la elevación sobre el horizonte óptico es:
+
+\[
+\theta=\arctan\left(\frac{\Delta z}{D}\right)
+\]
+
+Usando estrictamente la simplificación solicitada:
+
+\[
+\theta_{ref}=\arctan\left(\frac{48,5}{48}\right)
+=\arctan(1,0104)
+\approx \mathbf{45,3^\circ}
+\]
+
+Este resultado supone implícitamente que los `48,5 m` se miden desde la altura óptica de la cámara. **No es todavía el ángulo definitivo de la fotografía.**
+
+### 10.2.2 Corrección por altura y cota de cámara
+
+El cálculo de producción debe utilizar:
+
+\[
+\theta_{top}=
+\arctan\left(\frac{z_{top}-z_{cam}}{D_{eje}}\right)
+\]
+
+donde:
+
+- \(z_{top}\approx147,5\ \mathrm{m\ IGM}\);
+- \(z_{cam}=z_{terreno,cam}+h_{sensor}\);
+- \(D_{eje}\) es la distancia horizontal real al plano superior del fuste, no una distancia inclinada.
+
+Ejemplo puramente ilustrativo: si la calle y el terreno bajo la cámara estuvieran a la misma cota y el sensor estuviera a `1,60 m`, la diferencia hasta el remate sería aproximadamente `46,9 m`.
+
+| Distancia al fuste | Elevación aproximada del remate |
+|---:|---:|
+| `48 m` | `44,3°` |
+| `50 m` | `43,2°` |
+| `52,5 m` | `41,8°` |
+| `55 m` | `40,5°` |
+
+Si la explanada está por encima de la cota de referencia de la calle, la diferencia vertical será menor y estos ángulos disminuirán.
+
+Además, la **altura angular total del edificio** no es necesariamente igual a \(\theta_{top}\). Debe calcularse como:
+
+\[
+\Delta\theta=\theta_{top}-\theta_{base}
+\]
+
+Si el basamento queda por debajo del horizonte de cámara, \(\theta_{base}\) será negativo y el campo angular necesario será mayor que la sola elevación del remate.
+
+### 10.2.3 Interpretación del encuadre de Street View
+
+Si el valor `41,4y` corresponde a un campo vertical aproximado de `41,4°`, un encuadre ideal sin distorsión tendría un límite superior aproximado de:
+
+\[
+\theta_{límite}\approx pitch+\frac{FOV_v}{2}
+\]
+
+| Pitch | Límite superior aproximado |
+|---:|---:|
+| `+16,38°` | `37,08°` |
+| `+22°` | `42,70°` |
+
+Por tanto:
+
+- El pitch de `+16,38°` **no garantiza** incluir un remate situado a `40,5–44,3°`.
+- El pitch de `+22°` puede ser suficiente en la configuración más favorable, pero no en todas.
+- El cielo libre visible en la captura es una buena **zona potencial de inserción**, no una prueba métrica de que los 14 niveles sobre PB quepan completos.
+
+La cámara final deberá reencuadrarse, abrir el campo vertical o emplear *shift* antes de declarar el encuadre resuelto.
+
+### 10.2.4 Lente y cámara física recomendadas
+
+**Configuración preferida:**
+
+- Sensor Full-Frame.
+- Lente Tilt-Shift de `20–24 mm`.
+- Sensor nivelado: `Pitch 0°`, `Roll 0°`.
+- Tilt: `0°`; no se busca modificar el plano de enfoque.
+- Shift vertical inicial: `+10 a +12 mm`, según lente, formato y cobertura del círculo de imagen.
+- Verticales arquitectónicas paralelas por construcción de cámara, no por estiramiento posterior.
+- Trípode, nivel electrónico y disparo con horquillado de exposición si la iluminación real lo requiere.
+
+**Formatos:**
+
+- `4:5` o `3:4` vertical: recomendados para el *hero shot*, por su mayor reserva vertical.
+- `16:9`: válido para contexto urbano, pero exige comprobar especialmente el remate y el desplazamiento del lente.
+
+### 10.2.5 Verificación simplificada del shift en 16:9
+
+Para un encuadre 16:9 que utiliza los `36 mm` de ancho del sensor, la altura efectiva es `20,25 mm`. Con cámara a pitch cero, una estimación de la máxima elevación encuadrable es:
+
+\[
+\theta_{máx}\approx
+\arctan\left(\frac{10,125+s}{f}\right)
+\]
+
+donde \(s\) es el shift y \(f\) la focal, ambos en milímetros.
+
+| Lente | Shift `+10 mm` | Shift `+12 mm` |
+|---|---:|---:|
+| `20 mm` | `~45,2°` | `~47,9°` |
+| `24 mm` | `~40,0°` | `~42,7°` |
+
+Son valores geométricos simplificados, sin considerar viñeteo, recorte, distorsión ni límites mecánicos. Demuestran por qué **24 mm con shift no es una solución universal**: puede quedar corto para el remate. El hero vertical ofrece mayor margen.
+
+La alternativa `Pitch +12°` con corrección de dos puntos queda como opción secundaria. Puede producir verticales paralelas tras corregir, pero introduce mayor estiramiento periférico, pérdida de encuadre y una perspectiva menos limpia que la captura nivelada con shift.
+
+---
+
+## 10.3 Flujo técnico de inserción sobre la fotografía real
+
+### 10.3.1 Principio rector
+
+La imagen base será una **Background Plate de verdad contextual**. El procedimiento correcto es *camera matching + render 3D georreferenciado + holdouts + compositing*, usando inpainting solo como apoyo local. No debe pedirse a un modelo generativo que “imagine” simultáneamente el Anfiteatro, el árbol y la torre.
+
+Archivo de entrada declarado:
+
+```text
+streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg
+```
+
+Antes de operar se deberá comprobar si se trata de:
+
+1. una proyección rectilínea;
+2. un recorte de fotoesfera;
+3. una captura de pantalla con proyección y compresión desconocidas.
+
+Si procede de una fotoesfera, deberá documentarse la conversión a perspectiva rectilínea. Las líneas curvas o discontinuidades de *stitching* no deben “corregirse” como si fueran errores del edificio.
+
+### 10.3.2 Preparación y resolución de cámara
+
+1. Conservar una copia inmutable del original, con hash de archivo.
+2. Registrar resolución, perfil de color, recorte y metadatos disponibles.
+3. Levantar cotas de cámara, portón, calzada, línea municipal y accesos.
+4. Ajustar la cámara mediante puntos de control y líneas conocidas:
+   - jambas y dintel del portón;
+   - bordes de rampa;
+   - muros laterales;
+   - edificio lindero sur;
+   - líneas de calzada y vereda.
+5. Exportar una cámara con focal, sensor, posición, rotación, cota y recorte documentados.
+6. Validar primero con un modelo *clay* de la torre y volúmenes de los linderos.
+
+**Criterio de aceptación:** las proyecciones del portón, linderos y basamento deben coincidir con sus referencias antes de incorporar materiales o vegetación generativa.
+
+### 10.3.3 Máscaras obligatorias
+
+| Máscara | Cobertura | Tratamiento |
+|---|---|---|
+| `M00_PRESERVE_FG` | Explanada, grava, césped, basalto, farolas, rampa, murete y gradas | Intocable; diferencia final de píxeles igual a cero fuera de variaciones globales expresamente aprobadas |
+| `M01_GATE_HOLDOUT` | Portón, rejas, pilares, muros y alumbrado | Holdout frontal, conservando transparencias y detalles finos |
+| `M02_TREE_ALPHA` | Tronco, ramas y hojas del gran árbol | Alpha Matte semitransparente; sin recorte duro ni halo de cielo |
+| `M03_NEIGHBOR_SOUTH` | Edificio existente de Parcela 17 | Preservación y oclusión de la torre donde corresponda |
+| `M04_TOWER_INSERT` | Volumen completo de Torre Edmon | Única zona arquitectónica principal de inserción |
+| `M05_NORTH_CONTEXT` | Vivienda baja, barranca y apertura norte | Control de profundidad; sin bloquear balcones |
+| `M06_SKY_RIVER` | Cielo y fondo de agua | Ajuste mínimo; prohibido reubicar el río o sustituir el contexto para mejorar la composición |
+
+### 10.3.4 Orden de compositing
+
+El orden lógico será:
+
+```text
+Background Plate original
+→ cielo/fondo solo donde sea imprescindible
+→ Torre Edmon y linderos nuevos
+→ edificio lindero sur como oclusor
+→ gran árbol con alpha de ramas y hojas
+→ portón, rejas y muros como holdouts
+→ explanada, rampa, basalto y gradas preservadas
+→ integración tonal y control final
+```
+
+La torre debe quedar detrás del árbol incluso en huecos pequeños entre hojas. No se acepta una máscara de copa simplificada que produzca un contorno de “recorte de papel”.
+
+### 10.3.5 Inserción arquitectónica
+
+- Utilizar el modelo BIM/CAD o una masa 3D derivada de planos, no dimensiones inferidas por el prompt.
+- Mantener los `21,00 m` de frente y la posición de ambas parcelas.
+- Modelar la pendiente del basamento y sus tres accesos diferenciados.
+- Reproducir 13 repeticiones tipo, sin variaciones arbitrarias de losa o altura.
+- Resolver el piso 14.º como remate específico, no como una planta tipo adicional.
+- Mantener balcones norte y fachada Este en su orientación real.
+- Generar pases de belleza, alpha, profundidad, normales, ID de materiales y oclusión ambiental.
+- Emplear *shadow catchers* solo sobre superficies cuya reconstrucción esté autorizada; no proyectar sombras inventadas sobre elementos preservados si contradicen la placa.
+
+### 10.3.6 Iluminación y correspondencia cromática
+
+La dirección solar no debe declararse “real” únicamente por la hora aparente de la imagen. Debe deducirse de sombras, brillos y balances de la placa o calcularse con fecha y hora conocidas.
+
+**Modo recomendado — Match Plate:**
+
+- Igualar exposición, contraste, balance de blancos y dureza de sombras de la captura.
+- Integrar el contraluz únicamente si está presente en el original.
+- Mantener reflejos de cielo coherentes con la orientación de las barandas.
+- Evitar que todas las ventanas tengan el mismo brillo o temperatura.
+
+**Variante opcional — Golden Hour:**
+
+- Contraluz cálido desde O/ONO, coherente con una tarde y con la dirección general de la vista.
+- Iluminación de borde sobre losas y columnetas, sin quemar las fachadas.
+- Interiores seleccionados a `2700–3000 K`, con intensidad moderada.
+- Esta variante es **dirección de arte**, no evidencia de las condiciones originales de Street View. No debe alterar globalmente las zonas intocables sin aprobación.
+
+### 10.3.7 Uso de inpainting y ControlNet
+
+El render alineado debe funcionar como control principal. Como valores iniciales, sujetos al software utilizado:
+
+- ControlNet Depth: peso orientativo `0,75–0,90`.
+- Lineart/Canny del render: `0,60–0,80`, sin permitir que las rejas o ramas deformen las losas.
+- Inpainting restringido a `M04_TOWER_INSERT` y a pequeñas zonas de integración.
+- Denoise bajo en retoques de borde; no aplicar regeneración global.
+- Fuera de la máscara autorizada: preservación estricta del original.
+
+El prompt controla materiales y atmósfera; **las dimensiones, niveles y oclusiones los controla el modelo 3D**.
+
+---
+
+## 10.4 Receta maestra de prompting y validación Red-Team
+
+### 10.4.1 Prompt maestro positivo
+
+```text
+CAM_EXT_02_EXPLANADA_SUPERIOR_ANFITEATRO. Photorealistic architectural
+photo-insertion of the future Torre Edmon, Beato Roque González 414,
+Posadas, Misiones, Argentina, seen from the upper esplanade of Anfiteatro
+Manuel Antonio Ramírez.
+
+Preserve the real background plate exactly. Foreground: dark compacted
+earth and gravel esplanade; grass and dark basalt rubble-stone retaining
+wall with brick coping and white globe lamps on the left; pale concrete
+ramp and low parapet on the right; the real upper curved concrete
+amphitheatre seating in light blue-grey at the right edge. Preserve the
+real metal bar gate, low ochre-terracotta brick walls and piers, street
+lamp, sloping street, sidewalks and all existing trees. The river remains
+only as a distant lateral glimpse at the right, behind vegetation and
+the amphitheatre context.
+
+Insert Torre Edmon behind the gate and behind the large central tree,
+on its real 21.00 m wide plot, between the existing small southern
+neighbour building and the lower northern slope. Sloping base: pedestrian
+ramp on the south side, central stair with exactly seven rises, entrance
+portico marked 414, double-height lobby, and a lower one-level vehicular
+access on the north side.
+
+Above the base: exactly thirteen identical apartment levels, floors 1
+through 13. East façade facing Beato Roque González with slender vertical
+white fins and kitchen/bedroom openings. Foreshortened north side with
+continuous 12.24 m × 2.78 m cantilevered glass-railing terrace balconies projecting towards the right (North, facing the Río Paraná). Crown at the 14th floor: Rooftop Terrace with S.U.M. social lounge, Infinity Pool, and Gym with architectural pergola and full glazing facing the river. Keep the existing 3-story southern neighbor building on the left (exposed brick ground floor, three levels of olive-moss continuous balconies and brown wooden shutters) reaching only up to the ~2nd/3rd floor of Torre Edmon. Full-Frame 20–24mm Tilt-Shift lens (+12mm vertical shift), two-point perspective with strictly parallel verticals, golden-hour western backlight matching the real Street View plate, warm 2700K interior architectural lighting, 8k photorealistic ArchViz.
+```
+
+### 10.4.2 Prompt maestro negativo
+
+```text
+invented amphitheatre, amphitheatre on the wrong side, building in front of the tree, tree removed, missing exit gate, missing amphitheatre bleachers on the right, missing 3-story neighbor building on the left, tall neighbor building blocking balconies on the right, SUM on the ground floor front, stepped setbacks on upper floors, corner chamfered building, river in front of the East entrance facade, wide-angle barrel distortion, converging verticals, CGI plastic foliage, cartoon textures.
+```
+
+### 10.4.3 Checklist Red-Team de Validación Pre-Entrega (`8 Invariantes Geométricas`)
+
+| # | Gate / Invariante | Criterio de Aceptación Estricto | Estado en Sistema V3.4 |
+|---|---|---|---|
+| **G1** | **Ubicación de Cámara (`-27.3538357, -55.8935637`)** | Cámara dentro de la Explanada Superior del Anfiteatro mirando al Oeste-Noroeste (`Yaw 292°–312°`) hacia el acceso de Torre Edmon `N° 414`. | **ADQUIRIDO** |
+| **G2** | **Borde Derecho (`Gradas del Anfiteatro`)** | En el sector derecho se visualizan la rampa de hormigón y **la parte superior de las gradas curvas del Anfiteatro Manuel A. Ramírez** con el brillo del Río Paraná detrás de la arboleda. | **ADQUIRIDO** |
+| **G3** | **Centro-Plano Medio (`Portón + Gran Árbol`)** | El portón metálico de salida a la calle Beato Roque González y, justo al frente cruzando la calle, **el gran árbol emplazado frente a la entrada del edificio**, actuando como máscara de oclusión orgánica (`Alpha Matte`) delante de los pisos bajos. | **ADQUIRIDO** |
+| **G4** | **Borde Izquierdo (`Edificio de 3 Plantas + Muro de Piedra`)** | En primer plano izquierdo el muro de piedra mora/basalto de la explanada; cruzando la calle a la izquierda (Sur, Parcela 17), **el pequeño edificio de 3 plantas** (`PB ladrillo + 3 niveles de balcones verde oliva y persianas`), cuya altura llega solo al `~2°/3° piso` de Torre Edmon. | **ADQUIRIDO** |
+| **G5** | **Programa Vertical Exacto de Torre Edmon** | Basamento en pendiente (rampa izquierda, escalera central de 7 alzadas + Hall Doble Altura `N° 414`, acceso vehicular derecho más abajo) + **13 plantas iguales de departamentos (`Pisos 1° a 13°`)** + **Piso 14° Terraza (`S.U.M., Piscina Infinita y Gym`) en el tope superior**. | **ADQUIRIDO** |
+| **G6** | **Orientación de Fachadas y Balcones** | Se ve de frente/escorzo la **fachada Este** (con sus columnetas blancas sobre Beato Roque González) y hacia la **derecha (Norte)** la proyección de los **13 balcones terraza de `12,24 × 2,78 m`** mirando al Río Paraná. | **ADQUIRIDO** |
+| **G7** | **Despeje del Lindero Norte (Derecha abajo)** | La vivienda baja de 2 plantas al Norte queda oculta o muy abajo en la pendiente de la calle, muy por debajo del Piso 1° y separada horizontalmente por el ancho del acceso vehicular (`0%` obstaculización). | **ADQUIRIDO** |
+| **G8** | **Óptica Tilt-Shift (`20–24 mm`, Verticales Paralelas)** | Fuga de 2 puntos con aristas verticales perfectamente paralelas de piso 1° a 14° y contraluz vespertino cálido sincronizado con el fotograma real de Street View. | **ADQUIRIDO** |
+

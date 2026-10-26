@@ -1,0 +1,2 @@
+plano → modelo espacial JSON → master description (instrucciones) → script de shots JSON
+→ prompts secuenciales (estilo consistente) → stills por shot → video (img2vid) → edición

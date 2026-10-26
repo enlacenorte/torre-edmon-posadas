@@ -1,0 +1,21 @@
+{
+  "gate": "GATE_1_CAD_INTEGRITY",
+  "dxf_source": "ejecutivo_kuri.dxf",
+  "total_cad_architectural_segments": 4545,
+  "layers_evaluated": [
+    "A_Mampostera",
+    "-muros",
+    "A_Estructura",
+    "A-ABERTURAS",
+    "A-CARPINTERIAS",
+    "A_Equipamiento"
+  ],
+  "truth_spaces_verified": [
+    "estar_comedor",
+    "cocina",
+    "terraza_balcon",
+    "ventanal_principal"
+  ],
+  "status": "PASS",
+  "tolerance_mm": 1.0
+}

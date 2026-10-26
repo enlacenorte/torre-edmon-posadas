@@ -1,0 +1,20 @@
+{
+  "style_base": "Photorealistic cinematic interior video, luxury riverside apartment Torre Edmon, Posadas Argentina. Warm minimalist: herringbone oak floor, white walls, black floor-to-ceiling aluminum windows, linen and walnut furniture, indirect warm LED coves. Smooth gimbal camera, 24mm, height 1.5m, subtle film grain.",
+  "shots": [
+    {"id":"S00","titulo":"Establishing barranca y río","amb":["exterior"],"cam":"drone, dolly forward suave","luz":"dusk","dur_s":6,"prompt_en":"Aerial drone over a tree-covered ravine with stairs descending to a two-lane coastal avenue, the Paraná river beyond and Encarnación (Paraguay) on the horizon; a luxury tower rises at golden dusk."},
+    {"id":"S01","titulo":"Ascensor privado","amb":["asc_privado"],"cam":"fijo, puertas abren","luz":"interior cálida","dur_s":5,"prompt_en":"Inside a brushed-steel private elevator; doors slide open revealing a warm oak-and-linen apartment foyer."},
+    {"id":"S02","titulo":"Reveal social","amb":["hall_ingreso","estar_comedor"],"cam":"dolly forward 6 m","luz":"golden hour entrando por terraza","dur_s":8,"prompt_en":"Camera glides from the foyer into an 84 sqm open living-dining room, ending on a 12-meter glass wall with the Paraná river glowing at sunset."},
+    {"id":"S03","titulo":"Estar","amb":["estar_comedor"],"cam":"pan lento izq→der","luz":"atardecer","dur_s":6,"prompt_en":"Slow pan across a linen sofa set, walnut TV wall and coffee table, warm cove lighting, river light through sheer curtains."},
+    {"id":"S04","titulo":"Terraza y vista","amb":["terraza"],"cam":"cruza corrediza + pan der→izq","luz":"sunset","dur_s":8,"prompt_en":"Camera steps out to a 12.2 × 2.8 m terrace with built-in grill and outdoor table; treetops of the ravine, the coastal road and the wide Paraná river at sunset, Encarnación coast in haze."},
+    {"id":"S05","titulo":"Comedor","amb":["estar_comedor"],"cam":"orbit 30° alrededor de mesa","luz":"cálida + colgantes","dur_s":6,"prompt_en":"Graceful partial orbit around a dining table for eight under brass pendant lights, river view beyond."},
+    {"id":"S06","titulo":"Cocina","amb":["cocina"],"cam":"dolly lateral junto a isla","luz":"interior","dur_s":6,"prompt_en":"Lateral dolly along a kitchen island with three stools, walnut fronts, black granite counters, integrated appliances."},
+    {"id":"S07","titulo":"Servicio","amb":["lavadero","wc_servicio"],"cam":"push-in corto","luz":"neutra","dur_s":4,"prompt_en":"Compact elegant laundry room with stacked washer-dryer and a small guest WC, porcelain tiles."},
+    {"id":"S08","titulo":"Pasillo privado","amb":["pasillo_dorm"],"cam":"dolly forward 7 m","luz":"cove light","dur_s":6,"prompt_en":"Camera advances down a 7.7 m corridor with oak doors and indirect ceiling light, herringbone floor leading the eye."},
+    {"id":"S09","titulo":"Dormitorio 2","amb":["dorm2"],"cam":"wide + push-in","luz":"mañana NE","dur_s":5,"prompt_en":"Bright bedroom with two single beds, linen headboards, built-in wardrobe, soft morning light."},
+    {"id":"S10","titulo":"Baño general","amb":["bano_gral"],"cam":"push-in","luz":"neutra cálida","dur_s":4,"prompt_en":"Small refined bathroom, large-format porcelain, backlit mirror."},
+    {"id":"S11","titulo":"Dormitorio 3","amb":["dorm3"],"cam":"wide","luz":"mañana","dur_s":5,"prompt_en":"Cozy bedroom with double bed and study desk by the window."},
+    {"id":"S12","titulo":"Suite","amb":["suite"],"cam":"reveal dolly","luz":"suave NE","dur_s":6,"prompt_en":"Master suite with king bed, upholstered headboard to the ceiling, walnut panels, calm palette."},
+    {"id":"S13","titulo":"Vestidor + baño suite","amb":["vestidor","bano_suite"],"cam":"dolly continuo","luz":"cálida","dur_s":6,"prompt_en":"Walk-through of a lit walk-in closet into a 4.4 m ensuite with double vanity and freestanding tub."},
+    {"id":"S14","titulo":"Cierre blue hour","amb":["terraza"],"cam":"pull-back lento","luz":"blue hour","dur_s":8,"prompt_en":"Slow pull-back on the terrace at blue hour; warm interior lights glow behind glass, the river darkens and city lights of Encarnación twinkle across the water."}
+  ]
+}
