@@ -75,3 +75,14 @@ Mirando de frente la fachada de entrada de Torre Edmon desde la **Calle Beato Ro
 - **Activos de Referencia en el Repositorio**:
   - Fotograma base real: `Recursos/04_Fotografia_Dron_y_Renders/streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg`
   - Lámina Técnica 06: `06_LAMINA_VISTA_EXPLANADA_SUPERIOR_ANFITEATRO_STREETVIEW.png`
+
+
+---
+
+## 11. CÁMARAS AÉREAS DE DRON DESDE EL RÍO PARANÁ (`CAM_DRONE_01` Y `CAM_DRONE_02` — V3.5)
+- **Carpeta de Activos Reales en el Proyecto**: `Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/` (`videoframe_10875.png`, `videoframe_314.png`, `watermarked_preview.mp4`, `stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage.webm`, `images.jpg`, `images (1).jpg`).
+- **Lámina Técnica 07 (`V3.5`)**: `07_LAMINA_RELEVAMIENTO_DRONE_ANFITEATRO_COSTANERA_Y_LOTE_EDMON.png`.
+- **Ley Espacial Inquebrantable vista desde el Río Paraná mirando al Sur**:
+  - **Izquierda (`Este`)**: Parque Paraguayo + **Anfiteatro Manuel Antonio Ramírez** (muro basal con mural multicolor misionero y guitarra roja sobre la Costanera, torre negra/blanca de ascensor panorámico en el flanco izquierdo del escenario, volumen curvo gris pizarra de 2 niveles detrás del escenario con 2° mural ocre-terracota, techo trapezoidal del escenario, 5 sectores radiales de gradas gris claro con pasillos turquesa y cartel `"ANFITEATRO"` arriba).
+  - **Centro-Derecha**: Explanada Superior de tierra/grava marrón, portón de salida Oeste y **calle Beato Roque González** descendiendo de Sur (arriba) a Norte (abajo) hacia la barranca.
+  - **Derecha (`Oeste` — Coordenadas `X: 0.60..0.75, Y: 0.10..0.33` en `videoframe_10875.png`)**: Cruzando Beato Roque González, entre el edificio de 3 plantas arriba (Sur, con el árbol junto a esa medianera izquierda frente a la rampa) y la vivienda baja al Norte (abajo, antes del Pasaje Rocha y la escalera zig-zag), se erige **Torre Edmon (`PB + 13 pisos iguales + Piso 14° Terraza S.U.M. / Piscina Infinita / Gym`)**, mostrando sus **13 balcones terraza de `12,24 × 2,78 m` y la Piscina Infinita de frente al Río Paraná** y su fachada lateral Este hacia el Anfiteatro.

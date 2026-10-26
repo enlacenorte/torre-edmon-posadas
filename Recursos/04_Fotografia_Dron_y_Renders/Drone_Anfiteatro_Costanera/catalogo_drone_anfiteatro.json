@@ -1,0 +1,108 @@
+[
+  {
+    "filename": "images (1).jpg",
+    "source_path": "C:\\Users\\enlac.DESKTOP-21V7ONG\\OneDrive\\Desktop\\anfiteatro\\images (1).jpg",
+    "project_path": "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\images (1).jpg",
+    "size_bytes": 6901,
+    "size_mb": 0.01,
+    "ext": ".jpg",
+    "type": "image",
+    "width": 192,
+    "height": 128
+  },
+  {
+    "filename": "images.jpg",
+    "source_path": "C:\\Users\\enlac.DESKTOP-21V7ONG\\OneDrive\\Desktop\\anfiteatro\\images.jpg",
+    "project_path": "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\images.jpg",
+    "size_bytes": 5141,
+    "size_mb": 0.0,
+    "ext": ".jpg",
+    "type": "image",
+    "width": 192,
+    "height": 128
+  },
+  {
+    "filename": "stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage.webm",
+    "source_path": "C:\\Users\\enlac.DESKTOP-21V7ONG\\OneDrive\\Desktop\\anfiteatro\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage.webm",
+    "project_path": "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage.webm",
+    "size_bytes": 3924404,
+    "size_mb": 3.74,
+    "ext": ".webm",
+    "type": "video",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vp9",
+          "width": 898,
+          "height": 506,
+          "r_frame_rate": "19001/317"
+        }
+      ],
+      "format": {
+        "duration": "14.532000"
+      }
+    },
+    "duration_s": 14.53,
+    "keyframes": [
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf1_10pct.jpg",
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf2_35pct.jpg",
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf3_65pct.jpg",
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf4_90pct.jpg"
+    ]
+  },
+  {
+    "filename": "videoframe_10875.png",
+    "source_path": "C:\\Users\\enlac.DESKTOP-21V7ONG\\OneDrive\\Desktop\\anfiteatro\\videoframe_10875.png",
+    "project_path": "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\videoframe_10875.png",
+    "size_bytes": 1302277,
+    "size_mb": 1.24,
+    "ext": ".png",
+    "type": "image",
+    "width": 960,
+    "height": 540
+  },
+  {
+    "filename": "videoframe_314.png",
+    "source_path": "C:\\Users\\enlac.DESKTOP-21V7ONG\\OneDrive\\Desktop\\anfiteatro\\videoframe_314.png",
+    "project_path": "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\videoframe_314.png",
+    "size_bytes": 1321566,
+    "size_mb": 1.26,
+    "ext": ".png",
+    "type": "image",
+    "width": 960,
+    "height": 540
+  },
+  {
+    "filename": "watermarked_preview.mp4",
+    "source_path": "C:\\Users\\enlac.DESKTOP-21V7ONG\\OneDrive\\Desktop\\anfiteatro\\watermarked_preview.mp4",
+    "project_path": "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\watermarked_preview.mp4",
+    "size_bytes": 10881561,
+    "size_mb": 10.38,
+    "ext": ".mp4",
+    "type": "video",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "50/1"
+        }
+      ],
+      "format": {
+        "duration": "13.020000"
+      }
+    },
+    "duration_s": 13.02,
+    "keyframes": [
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\watermarked_preview_kf1_10pct.jpg",
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\watermarked_preview_kf2_35pct.jpg",
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\watermarked_preview_kf3_65pct.jpg",
+      "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Drone_Anfiteatro_Costanera\\keyframes\\watermarked_preview_kf4_90pct.jpg"
+    ]
+  }
+]
