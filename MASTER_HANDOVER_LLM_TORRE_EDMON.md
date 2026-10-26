@@ -86,3 +86,18 @@ Mirando de frente la fachada de entrada de Torre Edmon desde la **Calle Beato Ro
   - **Izquierda (`Este`)**: Parque Paraguayo + **Anfiteatro Manuel Antonio Ramírez** (muro basal con mural multicolor misionero y guitarra roja sobre la Costanera, torre negra/blanca de ascensor panorámico en el flanco izquierdo del escenario, volumen curvo gris pizarra de 2 niveles detrás del escenario con 2° mural ocre-terracota, techo trapezoidal del escenario, 5 sectores radiales de gradas gris claro con pasillos turquesa y cartel `"ANFITEATRO"` arriba).
   - **Centro-Derecha**: Explanada Superior de tierra/grava marrón, portón de salida Oeste y **calle Beato Roque González** descendiendo de Sur (arriba) a Norte (abajo) hacia la barranca.
   - **Derecha (`Oeste` — Coordenadas `X: 0.60..0.75, Y: 0.10..0.33` en `videoframe_10875.png`)**: Cruzando Beato Roque González, entre el edificio de 3 plantas arriba (Sur, con el árbol junto a esa medianera izquierda frente a la rampa) y la vivienda baja al Norte (abajo, antes del Pasaje Rocha y la escalera zig-zag), se erige **Torre Edmon (`PB + 13 pisos iguales + Piso 14° Terraza S.U.M. / Piscina Infinita / Gym`)**, mostrando sus **13 balcones terraza de `12,24 × 2,78 m` y la Piscina Infinita de frente al Río Paraná** y su fachada lateral Este hacia el Anfiteatro.
+
+
+---
+
+## 12. MORFOLOGÍA Y MATERIALES EXACTOS DE LA COSTANERA DE POSADAS (V3.6 — 11 FOTOS REALES)
+- **Carpeta de Activos Reales en el Proyecto**: `Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/` (11 fotografías reales verificadas).
+- **Lámina Técnica 08 (`V3.6`)**: `08_LAMINA_MORFOLOGIA_MATERIALES_Y_DISENO_COSTANERA_POSADAS.png`.
+- **Invariantes Materiales y Constructivas de las 7 Franjas (de Sur/Barranca a Norte/Río)**:
+  1. **Barranca Verde + Vereda Interna (`~1,20–1,50 m`)**: Talud natural con pasto, piedra mora, **Lapachos Rosados en floración** (y el mural multicolor misionero en el frente del Anfiteatro), más vereda angosta con cordón amarillo vial (`#E5B822`).
+  2. **Calzada Sur (2 carriles)**: Asfalto gris oscuro (`#343A44`) con línea blanca discontinua y sendas peatonales `PARE`.
+  3. **Boulevard Central (`~2,0–3,0 m`)**: Cordón amarillo vial (`#E5B822`), césped, **hilera de Palmeras Pindó** y columnas altas de alumbrado con doble brazo curvo en `"V"`.
+  4. **Calzada Norte (2 carriles) + Estacionamiento**: Circulación vehicular y dársenas de estacionamiento junto al paseo costero.
+  5. **Bicisenda Verde + Cazuelas + Bancos**: Senda de bicicletas verde (`#3B6E4C`), cazuelas cuadradas de césped con **Chivatos aparasolados** y **bancos de listones de madera negra/oscura (`#232325`) con dos patas cilíndricas blancas (`#ECEEEF`)** mirando al río.
+  6. **Vereda Paseo Costero (`~3,50–4,50 m`) + Farolas Verdes + Baranda**: Solado en **baldosas calcáreas estriadas ROJO TERRACOTA (`#A8483B`) con grandes guardas rectangulares concéntricas en CREMA (`#E2D8C5`)**; **farolas peatonales de columna cilíndrica verde oscuro (`#1E4628`, `h ~3,40 m`)** y cabezal troncocónico invertido (luz `3000K`); y **baranda continua (`~1,05 m`) sobre cordón de hormigón** (Tipo A con parantes inclinados y pasamanos plano de madera/hormigón, y Tipo B metálica gris claro con 3 caños horizontales).
+  7. **Talud Costero (`1,50 a 2,50 m` de desnivel a `~30°–35°`) + Río Paraná**: Revestido en **manta de bloques articulados de hormigón ocre (`#9E8462`)** y **escollera de piedra basáltica negra partida (`#2C2E33`)** hasta el agua.
