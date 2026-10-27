@@ -1,6 +1,6 @@
 {
-  "schema_version": "4.0.0-KIMI31-BLENDER42-STRICT-RAG-LAW",
-  "last_updated": "2026-10-26T21:42:05.766839",
+  "schema_version": "5.0.0-EXECUTABLE-SPATIAL-SCENE-GRAPH-RAG",
+  "last_updated": "2026-10-26T22:08:08.750147",
   "project_identity": {
     "commercial_name": "Torre Edmon",
     "legal_trust_name": "Fideicomiso Costa Posadas",
@@ -104,7 +104,7 @@
     "3_island_for_4_comfortable_stools": "Isla en cascada de mármol Calacatta de 2,55 × 0,95 m donde entran cómodamente 4 banquetas tipo desayunador (módulo de 0,60 m c/u).",
     "4_ultra_luxury_styling": "Estándar Poliform / Boffi / Minotti / Dreamina Ultra-Luxury: Nogal Canaletto acanalado + vitrinas Fluted Glass retroiluminadas 2700K, mármol Calacatta con veta continua, luminarias lineales escultóricas en bronce y alabastro, boiserie de madera y piedra en muros."
   },
-  "version": "4.0.0-KIMI31-BLENDER42-STRICT-RAG-LAW",
+  "version": "5.0.0-EXECUTABLE-SPATIAL-SCENE-GRAPH-RAG",
   "cam_ext_02_explanada_superior_anfiteatro": {
     "camera_id": "CAM_EXT_02_EXPLANADA_SUPERIOR_ANFITEATRO",
     "source_streetview_short_url": "https://maps.app.goo.gl/tkwMtuNneZoYSkT46",
@@ -424,5 +424,18 @@
       "10_LAMINA_COMITE_REVISOR_JR_SR_AUDITORIA_10_ERRORES_V40.png",
       "11_LAMINA_MOTOR_BLENDER_3D_Y_RAG_ESTRICTO_LEY_V40.png"
     ]
+  },
+  "seccion_15_motor_rag_espacial_segmentado_codigo_v50": {
+    "section": "Sección 15 (V5.0 — Motor RAG Espacial Segmentado en Puro Código para Imagen y Video)",
+    "engine_script": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/scripts/edmon_spatial_rag_v50.py",
+    "spatial_sqlite_db": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/edmon_spatial_db.sqlite",
+    "compiled_packets_json": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/compiled_spatial_rag_v50_packets.json",
+    "kimi31_architecture_spec_md": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/kimi31_seccion15_motor_rag_espacial_segmentado_puro_codigo_v50.md",
+    "compiled_multimodal_passes_dir": "Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/passes_rag_v50_compiled/",
+    "total_atomic_3d_segments": 28,
+    "total_canonical_cameras_compiled": 16,
+    "total_video_trajectories_compiled": 3,
+    "overall_validation_status": "GREEN_PASS",
+    "technical_plate_12": "12_LAMINA_MOTOR_RAG_ESPACIAL_SEGMENTADO_CODIGO_V50.png"
   }
 }
