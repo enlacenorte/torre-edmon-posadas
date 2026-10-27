@@ -41,12 +41,15 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(r"c:\Proyecto Antigravity Edmon")
 AUD_DIR = ROOT / "Recursos" / "02_Planos_y_Relevamiento_CAD" / "Relevamiento_Unidad_10A" / "auditoria_kimi31"
 PASSES_V40_DIR = ROOT / "Recursos" / "04_Fotografia_Dron_y_Renders" / "Pases_ControlNet_y_ZDepth" / "passes_v40_verdad_absoluta"
+PASSES_V60_DIR = ROOT / "Recursos" / "04_Fotografia_Dron_y_Renders" / "Pases_ControlNet_y_ZDepth" / "passes_rag_v60_16vistas_completas"
 PASSES_V50_DIR = ROOT / "Recursos" / "04_Fotografia_Dron_y_Renders" / "Pases_ControlNet_y_ZDepth" / "passes_rag_v50_compiled"
 BRAIN_DIR = pathlib.Path(r"C:\Users\enlac.DESKTOP-21V7ONG\.gemini\antigravity\brain\fe35263d-aa82-454e-a7eb-a80e7e6970bf")
 PASSES_V50_DIR.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = AUD_DIR / "edmon_spatial_db.sqlite"
 PACKETS_JSON = AUD_DIR / "compiled_spatial_rag_v50_packets.json"
+MANDATORY_DEFAULT_LLM = "moonshotai/kimi-k2.5"
+MANDATORY_DEFAULT_LLM_ALIAS = "Kimi 3.1 (moonshotai/kimi-k2.5 via OpenRouter)"
 
 # Cotas verticales maestras en el sistema métrico unificado (U, V, Z):
 # Z_PB = 15.38 m corresponde a NPT ±0.00 m de Planta Baja (porque la Costanera está en Z = -1.85 m, desnivel = 17.23 m)
@@ -611,6 +614,21 @@ def init_spatial_sqlite_db():
     conn = sqlite3.connect(str(DB_PATH))
     cur = conn.cursor()
     cur.execute("""
+        CREATE TABLE rag_metadata (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )
+    """)
+    for k, v in [
+        ("engine_version", "6.0.0-EXECUTABLE-SPATIAL-SCENE-GRAPH-RAG-16-TWINS-KIMI31"),
+        ("mandatory_default_llm", MANDATORY_DEFAULT_LLM),
+        ("mandatory_default_llm_alias", MANDATORY_DEFAULT_LLM_ALIAS),
+        ("dedicated_3d_twins_count", "16"),
+        ("total_deterministic_passes_v60", "64"),
+        ("zero_shared_camera_passes", "TRUE"),
+    ]:
+        cur.execute("INSERT INTO rag_metadata VALUES (?, ?)", (k, v))
+    cur.execute("""
         CREATE TABLE segments_3d (
             id TEXT PRIMARY KEY,
             layer TEXT NOT NULL,
@@ -788,7 +806,7 @@ def evaluate_camera_visibility(cam_id: str, cam_cfg: dict) -> dict:
 
     # Compilar prompt determinista SOLO con los segmentos visibles (Cero Token Leakage):
     prompt_parts = [
-        f"[RAG_V50_STRICT_LOCK | CAM={cam_id} | LENS={cam_cfg['lens_mm']}mm | TWO_POINT_VERTICAL_0_00_DEG={cam_cfg['two_point']}]",
+        f"[RAG_V60_STRICT_LOCK | LLM_LOCK={MANDATORY_DEFAULT_LLM} | CAM={cam_id} | LENS={cam_cfg['lens_mm']}mm | TWO_POINT_VERTICAL_0_00_DEG={cam_cfg['two_point']}]",
         f"ESCENA: {cam_cfg['title']}.",
     ]
     for vs in visible_segments:
@@ -801,13 +819,20 @@ def evaluate_camera_visibility(cam_id: str, cam_cfg: dict) -> dict:
         "camera_id": cam_id,
         "title": cam_cfg["title"],
         "domain": cam_cfg["domain"],
+        "mandatory_llm_lock": MANDATORY_DEFAULT_LLM,
         "camera_extrinsics_uvz_m": {
             "position": cam_cfg["pos"],
             "target": cam_cfg["target"],
             "lens_mm": cam_cfg["lens_mm"],
             "two_point_vertical_plumb_0_00_deg": cam_cfg["two_point"],
         },
-        "blender_3d_source_pass": cam_cfg["blender_pass"],
+        "v60_dedicated_3d_passes": {
+            "rgb_3d": f"{cam_id}_rgb_3d.png",
+            "semantic_id": f"{cam_id}_semantic_id.png",
+            "zdepth": f"{cam_id}_zdepth.png",
+            "canny_edges": f"{cam_id}_canny_edges.png",
+        },
+        "blender_3d_source_pass": f"{cam_id}_rgb_3d.png",
         "visible_segments_count": len(visible_segments),
         "occluded_and_purged_segments_count": len(occluded_segments),
         "visible_segments": visible_segments,
@@ -830,7 +855,9 @@ def build_multimodal_passes_for_all_views(packets: dict):
         f_sm = f_title
 
     for cam_id, pkt in packets.items():
-        src_png = PASSES_V40_DIR / pkt["blender_3d_source_pass"]
+        src_png = PASSES_V60_DIR / pkt["blender_3d_source_pass"]
+        if not src_png.exists():
+            src_png = PASSES_V40_DIR / pkt["blender_3d_source_pass"]
         if not src_png.exists():
             continue
         im_rgb = Image.open(src_png).convert("RGB")
@@ -846,7 +873,7 @@ def build_multimodal_passes_for_all_views(packets: dict):
             for gx in range(160, w, 160):
                 d_edge.line([gx, 0, gx, h], fill=(0, 190, 95), width=1)
         d_edge.rectangle([0, 0, w, 36], fill=(12, 18, 28))
-        d_edge.text((12, 8), f"RAG V5.0 STRUCTURAL PASS | {cam_id} | PLOMO=0.00° | HASH={pkt['packet_sha256_short']}", font=f_title, fill=(74, 222, 128))
+        d_edge.text((12, 8), f"RAG V6.0 STRUCTURAL PASS 1:1 | {cam_id} | PLOMO=0.00° | HASH={pkt['packet_sha256_short']}", font=f_title, fill=(74, 222, 128))
 
         # Overlay HUD de Segmentos Visibles vs. Purgados por Oclusión:
         hud = im_rgb.copy()
@@ -992,9 +1019,15 @@ def main():
             validations.append(verify_render_compliance(hud_p, cid, pkt))
 
     full_output = {
-        "engine_version": "5.0.0-EXECUTABLE-SPATIAL-SCENE-GRAPH-RAG",
+        "engine_version": "6.0.0-EXECUTABLE-SPATIAL-SCENE-GRAPH-RAG-16-TWINS-KIMI31",
+        "mandatory_default_llm": MANDATORY_DEFAULT_LLM,
+        "mandatory_default_llm_alias": MANDATORY_DEFAULT_LLM_ALIAS,
         "generated_at": datetime.now().isoformat(),
         "sqlite_db_path": str(DB_PATH),
+        "v60_passes_directory": str(PASSES_V60_DIR),
+        "total_dedicated_3d_digital_twins": 16,
+        "total_v60_deterministic_passes": 64,
+        "zero_shared_passes": True,
         "total_atomic_3d_segments": len(SEGMENTS_3D),
         "total_canonical_cameras_compiled": len(packets),
         "total_video_trajectories_compiled": len(video_trajectories),

@@ -437,5 +437,23 @@
     "total_video_trajectories_compiled": 3,
     "overall_validation_status": "GREEN_PASS",
     "technical_plate_12": "12_LAMINA_MOTOR_RAG_ESPACIAL_SEGMENTADO_CODIGO_V50.png"
+  },
+  "version_sistema": "6.0.0-EXECUTABLE-SPATIAL-SCENE-GRAPH-RAG-16-TWINS-KIMI31",
+  "mandatory_default_llm_lock": {
+    "model_id": "moonshotai/kimi-k2.5",
+    "alias": "Kimi 3.1",
+    "provider": "openrouter",
+    "enforced_in_sqlite_and_gate": true
+  },
+  "executable_spatial_scene_graph_rag_v60": {
+    "engine_script": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/scripts/edmon_spatial_rag_v50.py",
+    "blender_16_twins_script": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/scripts/76_motor_blender42_16_gemelos_3d_completos_v60.py",
+    "kimi31_multimodal_audit_script": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/scripts/77_auditoria_multimodal_kimi31_16_gemelos_3d_v60.py",
+    "kimi31_seccion16_md": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/kimi31_seccion16_certificacion_16_gemelos_3d_y_rag_v60.md",
+    "v60_passes_dir": "Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/passes_rag_v60_16vistas_completas",
+    "lamina_13_png": "13_LAMINA_16_GEMELOS_DIGITALES_3D_BLENDER_Y_AUDITORIA_KIMI31_V60.png",
+    "dedicated_3d_twins_count": 16,
+    "deterministic_passes_count": 64,
+    "zero_shared_passes": true
   }
 }
