@@ -1,0 +1,170 @@
+{
+  "gate_name": "RAG_STRICT_GATE_V40_TORRE_EDMON",
+  "schema_version": "4.0.0-KIMI31-BLENDER42-STRICT-RAG-LAW",
+  "timestamp": "2026-10-26T21:37:03.773251",
+  "overall_status": "GREEN_PASS",
+  "total_locks_checked": 10,
+  "locks_passed": 10,
+  "checks": [
+    {
+      "lock_id": "LOCK_01_ALTURA_OFICIAL_RECALCULADA",
+      "status": "PASS",
+      "verified_metrics": {
+        "pb_doble_altura_s_npt0_m": 5.62,
+        "pb_doble_altura_s_calle_inf_m": 7.02,
+        "trece_plantas_departamentos_m": "13 x 3.06 m = 39.78 m (NPT +44.97 m s/PB)",
+        "piso_14_deck_terraza_m": "+47.00 m s/PB (+48.40 m s/calle inf.)",
+        "coronamiento_gym_sum_pergola_m": "+50.58 m s/PB (+51.98 m s/calle inf.)",
+        "coronamiento_maximo_sala_maquinas_tanques_m": "+55.97 m s/PB (+57.37 m s/calle inf. | +73.20 m s/Costanera-Río)"
+      }
+    },
+    {
+      "lock_id": "LOCK_02_CERO_BALCONES_INCLINADOS",
+      "status": "PASS",
+      "verified_metrics": {
+        "inclination_angle_deg": 0.0,
+        "balcony_dimensions_m": "12.24 x 2.78 m (34.03 m2) idénticos en Pisos 1° a 13°",
+        "purged_obsolete_reference": "180220-p 11 a 13 (DESCARTADO Y BLOQUEADO)"
+      }
+    },
+    {
+      "lock_id": "LOCK_03_ASCENSORES_SEPARADOS_902M",
+      "status": "PASS",
+      "verified_metrics": {
+        "ascensor_unidad_A_RootG93_u_m": "18.62 .. 20.86 m",
+        "ascensor_unidad_B_RootG214_u_m": "7.37 .. 9.60 m",
+        "muro_intermedio_RootG213_clear_m": 9.02,
+        "distancia_entre_ejes_m": 11.25,
+        "ascensor_servicio_camillero": "3° ascensor (2.21 x 1.20 m) en Palier Técnico Central trasero"
+      }
+    },
+    {
+      "lock_id": "LOCK_04_MASTER_BEDROOM_VENTANA_PARCIAL_180M",
+      "status": "PASS",
+      "verified_metrics": {
+        "room_dimensions_m": "6.24 x 3.33 m (Alcoba 3.95 x 3.33 m + Vestidor pasante 2.29 m)",
+        "window_dimensions_m": "1.80 x 1.50 m centrada con antepecho h=0.90 m (54.1% del muro de 3.33 m)",
+        "bed_and_tv_layout": "Cama King contra tabique Baño en Suite (4.46x1.44m); TV en pared opuesta"
+      }
+    },
+    {
+      "lock_id": "LOCK_05_Y_07_ORIENTACION_BALCONES_RIO_VS_FACHADA_ANFITEATRO",
+      "status": "PASS",
+      "verified_metrics": {
+        "balconies_azimuth_deg": "47.1° NE (hacia Pasaje Rocha y Río Paraná)",
+        "east_facade_azimuth_deg": "137.1° SE (sobre Calle Beato Roque González hacia el Anfiteatro)",
+        "amphitheater_view_rule": "Desde el Anfiteatro se ve de frente la fachada lateral Este y los balcones apuntan 90° a la DERECHA (hacia el Río)",
+        "balcony_side_edges": "Baranda continua de vidrio laminado con esquina curva y retorno de 2.78 m (cero muros laterales ciegos exteriores)"
+      }
+    },
+    {
+      "lock_id": "LOCK_06_COCINA_HORNO_INTERIOR_Y_MACHON_T",
+      "status": "PASS",
+      "verified_metrics": {
+        "dimensions_m": "3.39 x 4.09 m",
+        "alacena_and_isla": "Alacena superior de punta a punta + Isla Calacatta 2.55 x 1.05 m con 4 banquetas",
+        "oven_orientation": "Columna de horno/microondas en muro derecho orientada hacia -X (interior de la cocina / lavadero, perpendicular al comedor)",
+        "balcony_separation": "Machón estructural en 'T' y muro de respaldo de parrilla separan la cocina del balcón"
+      }
+    },
+    {
+      "lock_id": "LOCK_08_COSTANERA_OCLUSION_REAL_Y_RIO_SIN_BAJADA_CALLE",
+      "status": "PASS",
+      "verified_metrics": {
+        "base_tower_occlusion": "PB y primeros pisos ocultos desde Costanera por barranca de 17.23 m y edificaciones bajas sobre Pasaje Peatonal Rocha",
+        "zigzag_stair_visibility": "Continuación peatonal de Calle Beato Roque González, ~85% oculta por vegetación densa de la barranca",
+        "amphitheater_occlusion_from_costanera": "Gradas 100% tapadas desde abajo por el Gran Paredón Estructural del Escenario y su mural basal",
+        "river_view_bluff_continuity": "Cero bajada vehicular de Calle Beato Roque González a la Costanera (cul-de-sac superior en +17.23 m)"
+      }
+    },
+    {
+      "lock_id": "LOCK_09_TERRAZA_PISO14_COMPLETA_SIN_CATARATA",
+      "status": "PASS",
+      "verified_metrics": {
+        "footprint_m": "28.91 x 17.29 m en NPT +47.00 m",
+        "pool_t_shape": "Canal infinito frontal de 25.00 x 1.16 m + cuenco central de 7.76 x 1.90 m al ras (PROHIBIDO agua cayendo como catarata)",
+        "rooftop_program": "Gym Oeste (56.07 m2) + Núcleo Central (63.88 m2) + Sala de Máquinas (+55.97 m) + SUM Este (44.17 m2) + Pérgola 57 viguetas"
+      }
+    },
+    {
+      "lock_id": "LOCK_10_TRAZA_URBANA_INMUTABLE_Y_CATALOGO_REINDEXADO",
+      "status": "PASS",
+      "verified_metrics": {
+        "immutable_urban_elements": [
+          "calle_beato_roque_gonzalez",
+          "pasaje_peatonal_rocha",
+          "escalera_zigzag",
+          "lindero_sur_3_plantas",
+          "arbol_patrimonial",
+          "lindero_norte_bajo",
+          "anfiteatro_y_parque_paraguayo"
+        ],
+        "reindexed_brochure_files_count": 9
+      }
+    },
+    {
+      "lock_id": "LOCK_11_9_PASES_3D_BLENDER_42_VERIFICADOS",
+      "status": "PASS",
+      "verified_metrics": {
+        "blender_passes_count": 9,
+        "missing_passes": [],
+        "passes_bytes": {
+          "V40_01_FACHADA_ACCESO_ROQUE_GONZALEZ_3D.png": 1280002,
+          "V40_02_HALL_PB_ASCENSORES_REALES_9M_3D.png": 1368400,
+          "V40_03_VISTA_DESDE_ANFITEATRO_ORIENTACION_REAL_3D.png": 1137664,
+          "V40_04_VISTA_DESDE_COSTANERA_OCLUSION_REAL_3D.png": 1167944,
+          "V40_05_VISTA_DESDE_RIO_EMBARCACION_SIN_BAJADA_3D.png": 1072561,
+          "V40_06_VISTA_DRONE_TRAZA_URBANA_INMUTABLE_3D.png": 1410368,
+          "V40_07_TERRAZA_PISO14_COMPLETA_SIN_CATARATA_3D.png": 1264562,
+          "V40_08_COCINA_10A_HORNO_INTERIOR_Y_MACHON_BALCON_3D.png": 1364807,
+          "V40_09_MASTER_BEDROOM_10A_VENTANA_PARCIAL_Y_VESTIDOR_3D.png": 1414084
+        }
+      }
+    }
+  ],
+  "forbidden_terms_dictionary": {
+    "ALL": [
+      "180220-p 11 a 13",
+      "sloped balconies",
+      "inclined balconies",
+      "stepped penthouse",
+      "balcones inclinados",
+      "balcones escalonados"
+    ],
+    "02_hall": [
+      "side by side elevators",
+      "adjacent elevator doors",
+      "ascensores juntos",
+      "ascensores pegados"
+    ],
+    "05_cocina": [
+      "kitchen opening directly to balcony",
+      "oven facing dining room",
+      "horno mirando al comedor"
+    ],
+    "06_anfiteatro": [
+      "balconies facing amphitheater",
+      "balcones mirando al anfiteatro"
+    ],
+    "07_costanera": [
+      "visible ground floor entrance from costanera",
+      "visible amphitheater bleachers from costanera",
+      "gradas visibles desde costanera"
+    ],
+    "08_rio": [
+      "street ramp down to costanera",
+      "road descending bluff",
+      "bajada vehicular a costanera"
+    ],
+    "10_terraza": [
+      "waterfall cascading down building",
+      "water falling over facade",
+      "catarata cayendo por fachada"
+    ],
+    "15_master_bedroom": [
+      "floor to ceiling window wall",
+      "bedroom balcony",
+      "ventanal de pared a pared en suite"
+    ]
+  }
+}

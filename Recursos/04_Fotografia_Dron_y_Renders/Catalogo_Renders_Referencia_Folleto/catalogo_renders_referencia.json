@@ -391,5 +391,53 @@
       "enhanced_resolution": "2200x1579",
       "size_kb": 1528
     }
-  ]
+  ],
+  "v40_forensic_reindexing_audit": [
+    {
+      "file": "01_ref_folleto_p01_img01.png",
+      "wrong_label": "Portada",
+      "true_content": "Planta Tipo 2D coloreada (Pisos 1° a 13°)"
+    },
+    {
+      "file": "02_ref_ext_frente_costanera_1.png",
+      "wrong_label": "Frente completo",
+      "true_content": "Vista desde Costanera abajo: PB oculta por barranca/Rocha y balcones al río"
+    },
+    {
+      "file": "04_ref_ext_esquina_anfiteatro.png",
+      "wrong_label": "Esquina anfiteatro",
+      "true_content": "Vista diurna desde Costanera abajo: PB oculta por vegetación de barranca"
+    },
+    {
+      "file": "06_ref_ext_desde_costanera_2.png",
+      "wrong_label": "Desde costanera 2",
+      "true_content": "Vista real desde las GRADAS DEL ANFITEATRO: fachada lateral Este de frente y balcones a 90° hacia la derecha (río)"
+    },
+    {
+      "file": "11_ref_hall_acceso_doble_altura_1.png",
+      "wrong_label": "Interior Hall 1",
+      "true_content": "Vista EXTERIOR peatonal del pórtico de entrada en Calle Beato Roque González"
+    },
+    {
+      "file": "12_ref_hall_acceso_doble_altura_2.png",
+      "wrong_label": "Interior Hall 2",
+      "true_content": "Placa gráfica de texto ('Amplio Hall de Acceso') — NO es render 3D"
+    },
+    {
+      "file": "13_ref_hall_recepcion_3.png",
+      "wrong_label": "Interior Hall 3",
+      "true_content": "Portada gráfica con logo 'Edmon' — NO es render 3D"
+    },
+    {
+      "file": "17_ref_living_comedor_integrado_3.png",
+      "wrong_label": "Living comedor 3",
+      "true_content": "Vista EXTERIOR de acceso en Calle Beato Roque González (duplicado de 11_ref)"
+    },
+    {
+      "file": "28_ref_sum_interior_parrilla_1.png",
+      "wrong_label": "SUM interior 1",
+      "true_content": "Interior del GIMNASIO (duplicado de 25_ref_gym_panoramico_1.png)"
+    }
+  ],
+  "schema_version": "4.0.0-DEPUREADO-KIMI31"
 }
