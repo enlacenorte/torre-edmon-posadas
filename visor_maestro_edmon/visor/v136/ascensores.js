@@ -1,9 +1,9 @@
-ï»¿// Ascensores V136: paradas en todos los niveles, B con doble puerta en PB (Hall Sur / Cochera Norte), puertas por proximidad
-// y botonera emergente al entrar a la cabina. Coordenadas glTF (x, y arriba, z = -Y canon) salvo indicaciÃ³n.
+// Ascensores V136: paradas en todos los niveles, B con doble puerta en PB (Hall Sur / Cochera Norte), puertas por proximidad
+// y botonera emergente al entrar a la cabina. Coordenadas glTF (x, y arriba, z = -Y canon) salvo indicación.
 import * as THREE from 'three';
 import { cajaCanon, materialesPorNombre, retirarTriangulos } from './puertas.js';
 
-const ascLabel = (lv) => (lv === 'P14' ? 'T' : (lv[0] === 'P' ? lv.slice(1) : lv));
+const ascLabel = (lv) => (lv === 'P14' ? 'T' : (lv[0] === 'P' && lv !== 'PB' ? lv.slice(1) : lv));
 const wmoText = (c) => {
   if (c === 0) return 'Despejado'; if (c <= 2) return 'Poco nublado'; if (c === 3) return 'Nublado';
   if (c === 45 || c === 48) return 'Niebla'; if (c >= 51 && c <= 57) return 'Llovizna';
@@ -11,10 +11,10 @@ const wmoText = (c) => {
   return 'Variable';
 };
 const etiqueta = (eid, s) => {
-  if (s.key === 'PBN') return eid === 'B' ? 'PB Â· Cochera' : 'PB Â· Hall de entrada';
-  if (s.level === 'PB') return 'PB Â· Hall de entrada';
-  if (s.level === 'SS') return 'SS Â· Subsuelo'; if (s.level === 'EP') return 'EP Â· Entrepiso';
-  if (s.level === 'P1') return 'P1 Â· 2Â° Piso'; if (s.level === 'P14') return 'T Â· Terraza';
+  if (s.key === 'PBN') return eid === 'B' ? 'PB · Cochera' : 'PB · Hall de entrada';
+  if (s.level === 'PB') return 'PB · Hall de entrada';
+  if (s.level === 'SS') return 'SS · Subsuelo'; if (s.level === 'EP') return 'EP · Entrepiso';
+  if (s.level === 'P1') return 'P1 · 2° Piso'; if (s.level === 'P14') return 'T · Terraza';
   return s.level;
 };
 function canvasTex(w, h) {
@@ -57,14 +57,14 @@ export function crearAscensores(api) {
     const hh = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Buenos_Aires', hour12: false }).format(new Date());
     g.fillStyle = '#9fe8ff'; g.font = 'bold 76px Arial, sans-serif'; g.textAlign = 'right'; g.fillText(hh, c.width - 22, 62);
     g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.font = 'bold 44px Arial, sans-serif';
-    g.fillText(wx ? `${wx.t}Â°C Â· ${wx.txt}` : 'Posadas Â· clima no disponible', 24, 232);
+    g.fillText(wx ? `${wx.t}°C · ${wx.txt}` : 'Posadas · clima no disponible', 24, 232);
     g.fillStyle = '#9fe8ff'; g.font = '34px Arial, sans-serif';
-    g.fillText(wx ? `MaÃ±ana ${wx.tmin}Â°/${wx.tmax}Â° Â· ${wx.ftxt}` : 'PronÃ³stico: sin conexiÃ³n', 24, 292);
-    g.fillStyle = '#6b7885'; g.font = '28px Arial, sans-serif'; g.fillText('Torre EdmÃ³n Â· Posadas', 24, 352);
+    g.fillText(wx ? `Mañana ${wx.tmin}°/${wx.tmax}° · ${wx.ftxt}` : 'Pronóstico: sin conexión', 24, 292);
+    g.fillStyle = '#6b7885'; g.font = '28px Arial, sans-serif'; g.fillText('Torre Edmón · Posadas', 24, 352);
     t.needsUpdate = true;
   }
 
-  // ------------------------------------------------------------------ construcciÃ³n de elementos nuevos
+  // ------------------------------------------------------------------ construcción de elementos nuevos
   const lateral = (c) => c === 'W' || c === 'E';
   /** Hoja de puerta de piso. a = coordenada canon a lo largo del muro; planeCanon = Y (caras N/S) o X (caras W/E) del plano de la puerta. */
   function hojaPiso(nombre, a, z0, planeCanon, mat, cara) {
@@ -98,7 +98,7 @@ export function crearAscensores(api) {
   function cabinaDoble(cab, mats, centro, dispName) {
     const reglas = [];
     const L = (tag, mat, caja, pred) => reglas.push({ tag, mat, caja, pred });
-    // el "retirarTriangulos" trabaja en canon (X, Y=-z, Z=y): usamos coordenadas locales de la cabina con la misma conversiÃ³n
+    // el "retirarTriangulos" trabaja en canon (X, Y=-z, Z=y): usamos coordenadas locales de la cabina con la misma conversión
     L('fondo', 'M_WalnutWood', [-0.8, 0.8, 0.70, 0.76, -0.01, 2.3], (v) => v[1] >= 0.715 && v[4] >= 0.715 && v[7] >= 0.715 && (Math.abs(v[0] - v[3]) + Math.abs(v[0] - v[6])) > 0.5);
     L('espejo', 'M_GymMirror', [-0.8, 0.8, 0.5, 0.8, 0, 2.3]);
     L('marcoLed', 'M_LedPanel', [-0.8, 0.8, 0.5, 0.8, 0, 2.3]);
@@ -108,7 +108,7 @@ export function crearAscensores(api) {
     const mw = r.fondo.material || mats.M_WalnutWood;
     const W = new THREE.Group(); W.name = 'CAB_B_trasera'; cab.add(W);
     const bx = (x0, x1, y0, y1, z0, z1, mt) => { const m = cajaCanon(x0, x1, y0, y1, z0, z1, mt); W.add(m); return m; };
-    // coordenadas locales de cabina: pared de fondo en z = -0.75..-0.72 â†’ "Y canon" local = 0.72..0.75
+    // coordenadas locales de cabina: pared de fondo en z = -0.75..-0.72 ? "Y canon" local = 0.72..0.75
     bx(-0.70, -0.50, 0.72, 0.75, 0, 2.2, mw); bx(0.50, 0.70, 0.72, 0.75, 0, 2.2, mw); bx(-0.70, 0.70, 0.72, 0.75, 2.05, 2.2, mw);
     bx(-0.53, -0.50, 0.69, 0.75, 0, 2.05, mats.M_AluarA40Black); bx(0.50, 0.53, 0.69, 0.75, 0, 2.05, mats.M_AluarA40Black);
     // pantalla en el lateral izquierdo (mirando al lateral desde adentro)
@@ -149,7 +149,7 @@ export function crearAscensores(api) {
     return r;
   }
 
-  // ------------------------------------------------------------------ inicializaciÃ³n
+  // ------------------------------------------------------------------ inicialización
   async function iniciar(man, ascRoot, parches, torreMats) {
     const byName = {}; ascRoot.traverse((n) => { if (n.name) byName[n.name] = n; });
     const mats = { ...materialesPorNombre(ascRoot), ...torreMats };
@@ -208,7 +208,7 @@ export function crearAscensores(api) {
       E.tL = canvasTex(384, 132); if (M.hasCabDisplay) E.tC = canvasTex(448, 400);
       ASC.el[eid] = E; dibujarPiso(E); dibujarCabina(E);
     }
-    // landings: geometrÃ­a de proximidad y bloqueos
+    // landings: geometría de proximidad y bloqueos
     const nuc = api.datos.nucleos;
     for (const E of Object.values(ASC.el)) {
       const core = nuc[nucleoDe[E.eid]], c = E.man.cabCenterGltf;
@@ -333,7 +333,7 @@ export function crearAscensores(api) {
     ASC.movida = mov; return mov;
   }
 
-  /** Piso mÃ³vil de la cabina bajo (x,z): devuelve y o -Infinity. */
+  /** Piso móvil de la cabina bajo (x,z): devuelve y o -Infinity. */
   function plataforma(x, z, feet) {
     for (const E of Object.values(ASC.el)) {
       const dx = x - E.cx, dz = z - E.cz;
@@ -351,14 +351,14 @@ export function crearAscensores(api) {
   function construirPanel() {
     const p = document.createElement('div'); p.id = 'asc-panel';
     p.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:30;background:rgba(14,18,24,.86);color:#e8eef5;font:12px/1.35 system-ui,sans-serif;padding:8px 10px;border-radius:8px;max-width:330px;box-shadow:0 2px 14px rgba(0,0,0,.4)';
-    const nombres = { A: 'Ascensor A (SS Â· PB Palier/Hall Â· EP y pisos)', B: 'Ascensor B (SS Â· PB Hall/Cochera Â· EP y pisos)', S: 'Servicio (todos + terraza)' };
-    let h = '<div style="font-weight:700;margin-bottom:4px;cursor:pointer" id="asc-toggle">â–² Ascensores</div><div id="asc-body">';
+    const nombres = { A: 'Ascensor A (SS · PB Palier/Hall · EP y pisos)', B: 'Ascensor B (SS · PB Hall/Cochera · EP y pisos)', S: 'Servicio (todos + terraza)' };
+    let h = '<div style="font-weight:700;margin-bottom:4px;cursor:pointer" id="asc-toggle">? Ascensores</div><div id="asc-body">';
     for (const eid of ['A', 'B', 'S']) {
       const E = ASC.el[eid]; if (!E) continue;
       h += `<div style="margin:4px 0"><b>${nombres[eid]}</b><br><select id="asc-sel-${eid}" style="max-width:140px">` + E.stops.map((s) => `<option value="${s.key}">${etiqueta(eid, s)}</option>`).join('') +
         `</select> <button data-asc-go="${eid}">Llamar</button> <button data-asc-ride="${eid}">Entrar</button></div>`;
     }
-    h += '<label><input type="checkbox" id="asc-demo"> Demo automÃ¡tica (solo en Ã³rbita/vuelo)</label></div>';
+    h += '<label><input type="checkbox" id="asc-demo"> Demo automática (solo en órbita/vuelo)</label></div>';
     p.innerHTML = h; document.body.appendChild(p);
     const body = p.querySelector('#asc-body');
     p.querySelector('#asc-toggle').addEventListener('click', () => { body.style.display = body.style.display === 'none' ? 'block' : 'none'; });
@@ -368,7 +368,7 @@ export function crearAscensores(api) {
       const E = ASC.el[b.dataset.ascRide]; const s = E.state;
       api.colocarCamina(E.cx, E.cz, s.z, E.eid === 'S' ? -Math.PI / 2 : 0);
       if (!s.openKey) { s.openKey = E.curKey; s.phase = 'opening'; }
-      statusEl.textContent = `Dentro del ascensor ${E.eid}: elegÃ­ el piso en la botonera.`;
+      statusEl.textContent = `Dentro del ascensor ${E.eid}: elegí el piso en la botonera.`;
     }));
   }
 
@@ -396,7 +396,7 @@ export function crearAscensores(api) {
 @media (max-width:760px){#asc-popup{right:8px;width:200px}}`;
     document.head.appendChild(css);
     const pop = document.createElement('div'); pop.id = 'asc-popup'; document.body.appendChild(pop); ASC.popup = pop;
-    // atajos: flechas = piso siguiente/anterior Â· P = PB Â· S = subsuelo Â· T = terraza Â· digitos + Enter
+    // atajos: flechas = piso siguiente/anterior · P = PB · S = subsuelo · T = terraza · digitos + Enter
     let buf = '', tbuf = 0;
     window.addEventListener('keydown', (ev) => {
       const E = ASC.popupEid && ASC.el[ASC.popupEid]; if (!E || !E.occupied) return;
@@ -416,12 +416,12 @@ export function crearAscensores(api) {
     const E = Object.values(ASC.el).find((e) => e.occupied); const pop = ASC.popup; if (!pop) return;
     if (!E) { pop.style.display = 'none'; ASC.popupEid = null; return; }
     ASC.popupEid = E.eid; pop.style.display = 'block';
-    pop.innerHTML = `<div class="ap-top"><div><div class="ap-nom">Ascensor ${E.eid}</div><div class="ap-sub">TocÃ¡ el piso al que vas</div></div><div class="ap-led" id="ap-led">--</div></div><div class="ap-grid" id="asc-pop-btns"></div><div class="ap-msg"></div><div class="ap-hint">Teclado: <b>â†‘ â†“</b> piso siguiente Â· <b>P</b> PB Â· <b>S</b> subsuelo Â· <b>E</b> entrepiso Â· <b>T</b> terraza Â· o escribÃ­ el nÃºmero.</div>`;
+    pop.innerHTML = `<div class="ap-top"><div><div class="ap-nom">Ascensor ${E.eid}</div><div class="ap-sub">Tocá el piso al que vas</div></div><div class="ap-led" id="ap-led">--</div></div><div class="ap-grid" id="asc-pop-btns"></div><div class="ap-msg"></div><div class="ap-hint">Teclado: <b>? ?</b> piso siguiente · <b>P</b> PB · <b>S</b> subsuelo · <b>E</b> entrepiso · <b>T</b> terraza · o escribí el número.</div>`;
     const grid = pop.querySelector('#asc-pop-btns');
     for (const s of [...E.stops].reverse()) {
       const b = document.createElement('button'); b.className = 'ap-b'; b.textContent = etiquetaBoton(E, s);
-      b.title = etiqueta(E.eid, s) + (s.level === 'P1' ? ' (2Â° piso)' : ''); b.dataset.key = s.key;
-      b.addEventListener('click', (ev) => { ev.stopPropagation(); ir(E.eid, s.key); mensaje(`Yendo a ${etiqueta(E.eid, s)}â€¦`); });
+      b.title = etiqueta(E.eid, s) + (s.level === 'P1' ? ' (2° piso)' : ''); b.dataset.key = s.key;
+      b.addEventListener('click', (ev) => { ev.stopPropagation(); ir(E.eid, s.key); mensaje(`Yendo a ${etiqueta(E.eid, s)}…`); });
       b.addEventListener('pointerdown', (ev) => ev.stopPropagation());
       grid.appendChild(b);
     }
@@ -431,13 +431,14 @@ export function crearAscensores(api) {
     const pop = ASC.popup; if (!pop || pop.style.display === 'none' || !ASC.popupEid) return;
     const E = ASC.el[ASC.popupEid]; if (!E) return;
     const mov = E.state.phase === 'moving' || E.state.phase === 'closing';
-    const led = pop.querySelector('#ap-led'); if (led) led.innerHTML = `${ascLabel(E.curLevel)}<small>${E.state.dir > 0 ? 'â–²' : E.state.dir < 0 ? 'â–¼' : ''}</small>`;
+    const led = pop.querySelector('#ap-led'); if (led) led.innerHTML = `${ascLabel(E.curLevel)}<small>${E.state.dir > 0 ? '?' : E.state.dir < 0 ? '?' : ''}</small>`;
     const dest = E.state.queue[0];
     pop.querySelectorAll('button[data-key]').forEach((b) => { b.classList.toggle('aqui', b.dataset.key === E.curKey && !mov); b.classList.toggle('va', E.state.queue.includes(b.dataset.key) || (mov && b.dataset.key === E.state.targetKey)); });
-    const m = pop.querySelector('.ap-msg'); if (m && !mov && !dest && E.state.phase !== 'idle') m.textContent = `Piso ${ascLabel(E.curLevel)} Â· puertas abiertas`;
+    const m = pop.querySelector('.ap-msg'); if (m && !mov && !dest && E.state.phase !== 'idle') m.textContent = `Piso ${ascLabel(E.curLevel)} · puertas abiertas`;
   }
 
   return { ASC, iniciar, tick, plataforma, bloqueos: () => ASC.bloqueos, refrescarPopup, ir };
 }
+
 
 
