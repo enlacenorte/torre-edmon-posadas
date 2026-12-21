@@ -14,5 +14,6 @@ with sync_playwright() as p:
     time.sleep(2)
     for name,args in [('hallA',[15.5,9.0,-math.pi/2,'A',True]),('hallB',[14.0,9.0,math.pi/2,'B',True]),('hallC',[16.5,9.0,-math.pi/2,'A',False])]:
         print(name, pg.evaluate(JS,args)); time.sleep(4)
-        pg.screenshot(path=f"capturas_qa/v138_{name}.png")
+        pg.screenshot(path=f"capturas_qa/v138_{name}.png", timeout=240000)
     b.close()
+
