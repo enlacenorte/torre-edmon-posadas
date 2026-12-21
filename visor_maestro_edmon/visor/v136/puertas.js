@@ -126,6 +126,17 @@ export function parchearPuertas({ torre, datos, scene }) {
     }
   }
 
+  // ---- 1b) V137: puertas de servicio que estaban horneadas CERRADAS en la malla (escalera presurizada y vestibulo de servicio) ----
+  const SERV = [
+    { id: 'ESC_OESTE', p0: [14.945, 4.99], p1: [14.945, 5.95], h: 2.2, caja: [14.89, 15.00, 4.96, 5.98], mat: 'M_AluarA40Black', hoja: MAT_ACERO, niveles: ['SS', 'PB', 'EP', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14'] },
+    { id: 'VEST_SERV', p0: [13.17, 6.73], p1: [14.53, 6.73], h: 2.2, caja: [13.15, 14.55, 6.66, 6.80], mat: null, hoja: MAT_PUERTA, niveles: ['PB', 'EP'] },
+  ];
+  for (const sv of SERV) for (const lv of sv.niveles) {
+    const z0 = lv === 'P14' ? datos.terraza.z : N[lv]; const tag = `sv_${sv.id}_${lv}`;
+    R(tag, sv.mat, [sv.caja[0], sv.caja[1], sv.caja[2], sv.caja[3], z0 + 0.01, z0 + sv.h + 0.04]);
+    interior.push({ d: { id: sv.id, p0: sv.p0, p1: sv.p1, h: sv.h, hoja: true }, z0, L: Math.hypot(sv.p1[0] - sv.p0[0], sv.p1[1] - sv.p0[1]), tag, mat: sv.hoja });
+  }
+
   // ---- 2) Corredizas del balcón (P1..P13): hojas de vidrio + parante central ---------------------------------------------
   const bal = [];
   for (const lv of datos.balcon.niveles) {
@@ -198,7 +209,7 @@ export function parchearPuertas({ torre, datos, scene }) {
     const dx = d.p1[0] - ax, dy = d.p1[1] - ay, th = Math.atan2(dy, dx), len = L - 0.05, h = d.h - 0.08;
     const piv = new THREE.Group(); piv.position.copy(c2g(ax, ay, z0 + 0.04));
     const g = new THREE.BoxGeometry(len, h, 0.044); g.translate(len / 2, h / 2, 0);
-    const m = new THREE.Mesh(g, MAT_PUERTA); m.castShadow = true; m.receiveShadow = true; piv.add(m);
+    const m = new THREE.Mesh(g, it.mat || MAT_PUERTA); m.castShadow = true; m.receiveShadow = true; piv.add(m);
     add(piv);
     const pu = new PuertaBatiente(piv, th, (ax + d.p1[0]) / 2, (ay + d.p1[1]) / 2, z0);
     pu.px = ax; pu.py = ay; puertas.push(pu);
