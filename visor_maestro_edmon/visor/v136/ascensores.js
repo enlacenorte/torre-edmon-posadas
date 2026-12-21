@@ -219,6 +219,7 @@ export function crearAscensores(api) {
         let rec;
         if (face === 'S') { const am = (core.x[0] + core.x[1]) / 2; rec = { key: s.key, z: s.z, px: am, py: core.y[0], cx: am, cy: core.y[0] - 0.9, ex: [am - dw / 2 - 0.06, am + dw / 2 + 0.06, -(core.y[0] + 0.24), -core.y[0] + 0.04] }; }
         else if (face === 'N') { const am = (core.x[0] + core.x[1]) / 2; rec = { key: s.key, z: s.z, px: am, py: core.y[1], cx: am, cy: core.y[1] + 0.9, ex: [am - dw / 2 - 0.06, am + dw / 2 + 0.06, -core.y[1] - 0.04, -(core.y[1] - 0.24)] }; }
+        else if (face === 'W') { const am = (core.y[0] + core.y[1]) / 2; rec = { key: s.key, z: s.z, px: core.x[0], py: am, cx: core.x[0] - 0.9, cy: am, ex: [core.x[0] - 0.04, core.x[0] + 0.24, -(am + dw / 2 + 0.06), -(am - dw / 2 - 0.06)] }; }
         else { const am = (core.y[0] + core.y[1]) / 2; rec = { key: s.key, z: s.z, px: core.x[1], py: am, cx: core.x[1] + 0.9, cy: am, ex: [core.x[1] - 0.24, core.x[1] + 0.04, -(am + dw / 2 + 0.06), -(am - dw / 2 - 0.06)] }; }
         E.landing[s.key].rec = rec;
         ASC.bloqueos.push({ x0: rec.ex[0], x1: rec.ex[1], z0: rec.ex[2], z1: rec.ex[3], yMin: s.z - 0.6, yMax: s.z + 2.6, activo: () => !(E.state.openKey === s.key && E.state.door > 0.55) });
@@ -252,13 +253,15 @@ export function crearAscensores(api) {
       const open = key === s.openKey ? d : 0;
       ld.L.position.copy(ld.bL).addScaledVector(ld.sL, D * open); ld.R.position.copy(ld.bR).addScaledVector(ld.sR, D * open);
     }
-    const frente = s.openKey && s.openKey !== 'PBN' ? d : 0, atras = s.openKey === 'PBN' ? d : 0;
+    const sk = s.openKey && E.stopByKey[s.openKey], cf = sk ? sk.face : null;
+    const frente = s.openKey && s.openKey !== 'PBN' && cf === 'S' ? d : 0, atras = s.openKey === 'PBN' ? d : 0, lado = cf && (cf === 'W' || cf === 'E') ? d : 0;
     const f = (L, R, base, dd) => {
       L[0].position.copy(base[0]).addScaledVector(E.slideL, D * dd); L[1].position.copy(base[1]).addScaledVector(E.slideR, D * dd);
       L[0].position.y = base[0].y + s.z; L[1].position.y = base[1].y + s.z;
     };
     f(E.cabLeaves, null, E.cabLeavesBase, frente);
     if (E.cabLeaves2) f(E.cabLeaves2, null, E.cabLeaves2Base, atras);
+    if (E.cabLeaves3) { E.cabLeaves3[0].position.copy(E.cabLeaves3Base[0]).addScaledVector(E.slide3L, D * lado); E.cabLeaves3[1].position.copy(E.cabLeaves3Base[1]).addScaledVector(E.slide3R, D * lado); E.cabLeaves3.forEach((m, i) => { m.position.y = E.cabLeaves3Base[i].y + s.z; }); }
   }
 
   function paso(E, dt) {
@@ -338,6 +341,7 @@ export function crearAscensores(api) {
       let ok;
       if (E.eid === 'S') ok = dz > -hw && dz < hw && dx > -0.86 && dx < 1.10; // cara Este
       else ok = Math.abs(dx) < hw && dz < 1.10 && dz > (E.back ? -1.10 : -0.75);
+      if (!ok && E.ladoCara && Math.abs(dz) < 0.60 && (E.ladoCara === 'W' ? (dx > -1.10 && dx < 0) : (dx < 1.10 && dx > 0))) ok = true;
       if (ok && Math.abs(feet - E.state.z) < 0.45) return E.state.z;
     }
     return -Infinity;
