@@ -5,6 +5,7 @@ import { Mundo } from './colision.js';
 import { parchearPuertas } from './puertas.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
+import { crearBarra } from './barra.js';
 
 const R_CUERPO = 0.25, OJOS = 1.62, ESCALON = 0.45, CAIDA = 0.7;
 
@@ -242,6 +243,7 @@ export function iniciarV136(api) {
       modoClic = false; bClic.classList.remove('on'); colocarCamina(p.x, p.z, hint, api.getLook().yaw);
       statusEl.textContent = `Caminata libre desde X=${p.x.toFixed(2)} Y=${(-p.z).toFixed(2)} Z=${p.y.toFixed(2)}.`;
     });
+    crearBarra({ W, nivelesZ, getMode: api.getMode, reubicar, aside });
     window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && modoClic) { modoClic = false; bClic.classList.remove('on'); } });
     casa.querySelector('#v-casa-on').addEventListener('click', () => {
       const lv = casa.querySelector('#v-casa-nivel').value, z = nivelesZ[lv];
@@ -265,6 +267,7 @@ export function iniciarV136(api) {
     });
   }
 
+  function reubicar() { if (!W.activo) { irA('PB', 'Hall de entrada'); return; } colocarCamina(W.x, W.z, W.feet, api.getLook().yaw); }
   function poseActual() {
     return { p: camera.position.toArray(), q: camera.quaternion.toArray(), W: { x: W.x, z: W.z, feet: W.feet, activo: W.activo }, modo: api.getMode() };
   }
