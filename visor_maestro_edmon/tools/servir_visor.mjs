@@ -106,7 +106,7 @@ const server = http.createServer((req, res) => {
         const pins = Array.isArray(body.pins) ? body.pins : (Array.isArray(body) ? body : null);
         if (!pins) {
           res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
-          res.end(JSON.stringify({ ok: false, error: "Formato de pines inválido" }));
+          res.end(JSON.stringify({ ok: false, error: "Formato de pines invÃ¡lido" }));
           return;
         }
         const saved = savePinsDoc(pins);
@@ -173,7 +173,7 @@ const server = http.createServer((req, res) => {
         const m = dataUrl.match(/^data:image\/jpe?g;base64,(.+)$/i);
         if (!m) {
           res.writeHead(400, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ ok: false, error: "Formato JPG inválido" }));
+          res.end(JSON.stringify({ ok: false, error: "Formato JPG invÃ¡lido" }));
           return;
         }
         const now = new Date();
@@ -194,6 +194,26 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Endpoint POST /api/save-clip?name=... -> guarda video/trayecto (cuerpo binario) en el Escritorio
+  if (req.method === "POST" && urlPath === "/api/save-clip") {
+    const q = new URL(req.url, "http://localhost").searchParams;
+    const name = String(q.get("name") || "clip.webm").replace(/[^a-zA-Z0-9_.-]/g, "_").slice(0, 96);
+    const chunks = [];
+    req.on("data", (c) => chunks.push(c));
+    req.on("end", () => {
+      try {
+        const fullPath = path.join(DESKTOP_DIR, name);
+        fs.writeFileSync(fullPath, Buffer.concat(chunks));
+        console.log(`[CLIP] Guardado en Escritorio: ${fullPath}`);
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ ok: true, file: name, path: fullPath }));
+      } catch (err) {
+        res.writeHead(500, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: String(err) }));
+      }
+    });
+    return;
+  }
   let rel = decodeURIComponent(urlPath).replace(/^\/+/, "");
   if (!rel || rel === "visor" || rel === "visor/") rel = "visor/index.html";
   const target = path.resolve(ROOT, rel);
@@ -211,8 +231,8 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Torre Edmón · Visor Integral V113: http://127.0.0.1:${PORT}/visor/`);
-  console.log(`Raíz servida: ${ROOT}`);
+  console.log(`Torre EdmÃ³n Â· Visor Integral V113: http://127.0.0.1:${PORT}/visor/`);
+  console.log(`RaÃ­z servida: ${ROOT}`);
   console.log(`Escritorio para fotos JPG: ${DESKTOP_DIR}`);
   console.log(`Pines de error georreferenciados: ${PINS_FILE}`);
 });

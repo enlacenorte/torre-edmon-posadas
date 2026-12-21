@@ -270,7 +270,7 @@
   <aside>
     <div>
       <h1>Torre Edmón · V135</h1>
-      <div class="sub">27°21'11.4"S 55°53'38.2"W · Pórtico 414, Hall PB + Cartel LED, Ascensores (puerta Sur), Palacio Sur, Encarnación e Isla del Medio</div>
+      <div class="sub">27°21'11.4"S 55°53'38.2"W · Pórtico 414, Hall PB + Cartel LED, Ascensores A/B/S, Palacio Sur, Encarnación e Isla del Medio</div>
     </div>
 
     <div>
@@ -328,12 +328,13 @@
       <div class="pins-footer" id="tags-footer" style="display:none; grid-template-columns: 1fr;"><button class="primary" id="btn-copy-tags">Copiar reporte de tags</button></div>
     </div>
 
-    <div id="status">Cargando modelo integral V135…</div>
+    <div id="status">Cargando modelo integral V135 + extensión V136…</div>
 
     <div class="meta-box">
       <strong>Órbita / Caja de Muñeca:</strong> Izq. rotar · Der. desplazar · WASD mover · Rueda zoom.<br />
       <strong>Vuelo / Caminata:</strong> WASD mover · Q/E subir-bajar · Arrastrar mirar · Shift rápido.<br />
-      <strong>Motor:</strong> Blender 4.2 + Three.js (malla Low-Poly optimizada) · Pines georreferenciados.
+      <strong>Caminata libre:</strong> elegí nivel y punto de partida en «Caminata libre». Puertas y ascensores se abren al acercarte; en la cabina aparece la botonera.<br />
+      <strong>Motor:</strong> Three.js r187 (malla Low-Poly optimizada) · Pines georreferenciados · Clips 720p.
     </div>
   </aside>
 
@@ -380,12 +381,13 @@
     import * as THREE from 'three';
     import { OrbitControls } from './vendor/OrbitControls.js';
     import { GLTFLoader } from './vendor/GLTFLoader.js';
+    import { iniciarV136 } from './v136/ext_v136.js';
 
     const host = document.getElementById('canvas-host');
     const mainEl = document.getElementById('viewport-main');
     const statusEl = document.getElementById('status');
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.shadowMap.enabled = true;
@@ -426,7 +428,8 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
 
-    scene.add(new THREE.HemisphereLight(0xf2f7fc, 0x4f5a49, 0.85));
+    const hemi = new THREE.HemisphereLight(0xf2f7fc, 0x4f5a49, 0.85);
+    scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xfff4e0, 2.35);
     sun.position.set(120, 165, -90);
     sun.castShadow = true;
@@ -440,6 +443,7 @@
     sun.shadow.camera.bottom = -d;
     sun.shadow.bias = -0.0005;
     scene.add(sun);
+    scene.add(sun.target);
 
     const fill = new THREE.DirectionalLight(0xbcd3e8, 0.55);
     fill.position.set(-90, 60, 110);
@@ -448,66 +452,31 @@
     // glTF Y-up: x = X_m, y = Z_m, z = -Y_m
     const extPresets = [
       { id: 'aerea_barranca', name: 'Aérea · Barranca, Costanera y Río', pos: [-60, 56, -102], target: [14.455, 14, -10], mode: 'orbit' },
-      { id: 'acceso_414', name: 'Fachada Este · Frente Continuo, Pórtico 414 y Escalera Degradé', pos: [47.5, 2.8, -12.0], target: [34.0, 1.8, -10.8], mode: 'orbit' },
-      { id: 'portico_hall', name: 'Pórtico Acceso Peatonal · Vidrio Hall X=25,43 m', pos: [36.5, 2.2, -11.5], target: [25.4, 2.4, -10.5], mode: 'orbit' },
+      { id: 'acceso_414', name: 'Fachada Este · Frente, Pórtico 414 y Portones', pos: [47.5, 2.8, -12.0], target: [34.0, 1.8, -10.8], mode: 'orbit' },
       { id: 'fachada_norte', name: 'Fachada Norte (Balcones y Parrillas)', pos: [14.455, 28, -68], target: [14.455, 24, -14], mode: 'orbit' },
-      { id: 'fachada_sur', name: 'Fachada Sur · Ventana Simple', pos: [14.455, 22, 16], target: [14.455, 21, -4.2], mode: 'orbit' },
-      { id: 'anfi_rocha', name: 'Anfiteatro Descubierto, Muritos y Pasaje Rocha', pos: [118, 28, -102], target: [30, -8, -42], mode: 'orbit' },
-      { id: 'lancha_rio', name: 'Río Paraná · Lancha Recreativa (Deck + Fuera de Borda)', pos: [35.5, -14.2, -124.5], target: [27.912, -17.1, -131.7], mode: 'orbit' },
-      { id: 'palacio_parque', name: 'Palacio Legislativo (Frente Sur) y Parque Paraguayo', pos: [128, 42, 315], target: [80, 8, 252], mode: 'orbit' },
       { id: 'terraza_p14', name: 'Terraza P14 · Pileta 3,5×9 m, Solárium y Remate Curvo', pos: [40, 62, -26], target: [16, 49, -7], mode: 'orbit' },
-      { id: 'encarnacion_ne', name: 'Vista NE · Playa San José y Skyline Encarnación (2,76 km)', pos: [14.5, 50, -15], target: [1820, 12, -2090], mode: 'orbit' },
-      { id: 'isla_medio_nw', name: 'Vista NW · Isla del Medio y Río Paraná (5,77 km)', pos: [14.5, 50, -15], target: [-5720, -6, -780], mode: 'orbit' },
-      { id: 'puente_se', name: 'Vista SE · Puente San Roque González (3,11 km)', pos: [31, 54, -14], target: [2448, 26, 1930], mode: 'orbit' },
-      { id: 'puente_detalle', name: 'Puente San Roque · Pilones A (2,55 km)', pos: [1980, 125, 1320], target: [2448, 24, 1930], mode: 'orbit' },
+      { id: 'encarnacion_ne', name: 'Desde la torre · Encarnación y Playa San José (NE)', pos: [14.5, 50, -15], target: [1820, 12, -2090], mode: 'orbit' },
+      { id: 'isla_medio_nw', name: 'Desde la torre · Isla del Medio y Río Paraná (NW)', pos: [14.5, 50, -15], target: [-5720, -6, -780], mode: 'orbit' },
     ];
     const intPresets = [
-      { id: 'caja_muneca_p10', name: 'Caja de Muñeca · Planta 10 (Corte 3D)', pos: [14.455, 55.5, -27.5], target: [14.455, 34.0, -8.65], mode: 'orbit', dollhouseP10: true },
+      { id: 'caja_muneca_p1', name: 'Casa de muñeca · 2° Piso (P1, 3 unidades)', pos: [14.455, 27.9, -27.5], target: [14.455, 6.4, -8.65], mode: 'orbit', casaZ: 5.72 },
+      { id: 'caja_muneca_p10', name: 'Casa de muñeca · Planta tipo (P10)', pos: [14.455, 55.5, -27.5], target: [14.455, 34.0, -8.65], mode: 'orbit', casaZ: 33.26 },
       { id: 'hall_recepcion_led', name: 'PB · Hall Recepción (Y 7,90–14,06 m)', pos: [24.2, 1.75, -10.2], target: [20.4, 1.45, -13.8], mode: 'walk' },
-      { id: 'hall_servicio_pb', name: 'PB · Palier Servicio, Ascensor, Hidrante y Salida', pos: [13.9, 1.72, -7.4], target: [13.9, 1.35, -4.4], mode: 'walk' },
+      { id: 'hall_servicio_pb', name: 'PB · Palier Servicio, Ascensores y Salida', pos: [13.9, 1.72, -7.4], target: [13.9, 1.35, -4.4], mode: 'walk' },
       { id: 'p10_living_balcon', name: 'P10 · Living, Comedor e Isla Balcón', pos: [25.8, 34.91, -11.4], target: [18.0, 34.5, -14.2], mode: 'walk' },
       { id: 'p10_cocina_barra', name: 'P10 · Cocina 2,66 m, Horno y HE', pos: [17.0, 34.91, -10.8], target: [15.5, 34.3, -13.6], mode: 'walk' },
       { id: 'p10_master_suite', name: 'P10 · Dormitorio Master Suite', pos: [24.2, 34.91, -3.5], target: [27.5, 34.6, -3.5], mode: 'walk' },
-      { id: 'p10_palier_servicio', name: 'P10 · Palier, Escalera y Servicio', pos: [14.0, 34.91, -6.2], target: [16.2, 34.5, -7.0], mode: 'walk' },
       { id: 'p14_gym_interior', name: 'P14 · Gym Interior (Vista Río)', pos: [21.5, 48.66, -2.5], target: [24.8, 48.3, -6.2], mode: 'walk' },
-      { id: 'hall_doble_altura', name: 'PB · Hall Doble Altura y Muro Cortina', pos: [13.8, 1.85, -12.6], target: [25.5, 2.3, -10.2], mode: 'walk' },
-      { id: 'ep_gym_vacio', name: 'EP +2,80 · Gym Interior, Palier Asc. B y Vacío Hall', pos: [25.0, 4.55, -4.5], target: [20.0, 3.8, -10.0], mode: 'walk' },
-      { id: 'ss_cocheras', name: 'SS -2,80 · 22 Cocheras, Salas e Incendio', pos: [4.2, -1.05, -18.2], target: [16.0, -1.65, -12.2], mode: 'walk' },
+      { id: 'ss_cocheras', name: 'SS −2,80 · 22 Cocheras, Salas e Incendio', pos: [4.2, -1.05, -18.2], target: [16.0, -1.65, -12.2], mode: 'walk' },
       { id: 'basamento_cocheras', name: 'PB 0,00 · 17 Cocheras, Señalética y BIE', pos: [3.2, 1.65, -17.5], target: [3.5, 0.95, -4.5], mode: 'walk' },
-      { id: 'ep_cocheras_motos', name: 'EP +2,80 · 16 Cocheras, Motos y Rampa', pos: [3.5, 4.45, -16.5], target: [8.5, 3.65, -5.5], mode: 'walk' },
     ];
 
-    // Hardware clipping planes for Planta 10 Dollhouse cutaway (NPT +33.26 m -> sliced open at +35.78 m)
-    const DOLLHOUSE_P10_PLANES = [
-      new THREE.Plane(new THREE.Vector3(0, -1, 0), 35.78),
-      new THREE.Plane(new THREE.Vector3(0, 1, 0), -32.88),
-    ];
     let torreRoot = null;
     let entornoRoot = null;
-    let dollhouseActive = false;
-
-    function setDollhouseP10(active) {
-      dollhouseActive = !!active;
-      const planes = dollhouseActive ? DOLLHOUSE_P10_PLANES : [];
-      if (torreRoot) {
-        torreRoot.traverse((n) => {
-          if (n.isMesh && n.material) {
-            const mats = Array.isArray(n.material) ? n.material : [n.material];
-            for (const m of mats) {
-              m.clippingPlanes = planes;
-              m.clipShadows = dollhouseActive;
-              m.side = dollhouseActive ? THREE.DoubleSide : THREE.FrontSide;
-              m.needsUpdate = true;
-            }
-          }
-        });
-      }
-      if (entornoRoot) entornoRoot.visible = !dollhouseActive;
-      scene.fog.density = dollhouseActive ? 0.0 : 0.00032;
-      if (dollhouseActive) {
-        statusEl.textContent = 'Caja de Muñeca Planta 10 activa · Arrastrá, desplazá con der./WASD o cambiá a Vuelo/Caminata.';
-      }
-    }
+    let ascRoot = null;
+    let V = null;
+    const casaOn = () => !!(V && V.casaActiva);
+    const casaFuera = (y) => casaOn() && (y > V.casaZ + 2.52 || y < V.casaZ - 0.38);
 
     let camMode = 'orbit';
     let speedMul = 1.0;
@@ -532,11 +501,12 @@
         controls.target.copy(camera.position).addScaledVector(dir, 12);
         controls.update();
       }
+      if (V) V.alCambiarModo(m);
     }
 
     function applyPreset(p, btnEl) {
       currentTag = p.id;
-      setDollhouseP10(!!p.dollhouseP10);
+      if (V) V.casaMuneca(p.casaZ ?? null);
       camera.position.set(...p.pos);
       camera.lookAt(...p.target);
       controls.target.set(...p.target);
@@ -559,6 +529,13 @@
     populateCams(extPresets, document.getElementById('cams-ext'));
     populateCams(intPresets, document.getElementById('cams-int'));
 
+    V = iniciarV136({
+      scene, camera, renderer, controls, sun, hemi, statusEl, skyMat, aside: document.querySelector('aside'), rev: 'v136_20261221',
+      getMode: () => camMode, setMode, getTag: () => currentTag,
+      getLook: () => ({ yaw, pitch }), setLook: (y, p) => { yaw = y; pitch = p || 0; },
+      pickAt: (e) => pickAt(e), onResize: () => onResize(),
+    });
+    window.__edmon = { V, scene, camera, renderer, THREE };
     document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
     document.getElementById('btn-reset').addEventListener('click', () => {
       const firstBtn = document.getElementById('cams-ext').firstChild;
@@ -918,7 +895,7 @@
       pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointerNdc, camera);
       const hits = raycaster.intersectObjects(pickables, true).filter((h) => {
-        if (dollhouseActive && (h.point.y > 35.78 || h.point.y < 32.88)) return false;
+        if (casaFuera(h.point.y)) return false;
         let o = h.object;
         while (o) { if (!o.visible) return false; o = o.parent; }
         return true;
@@ -1001,7 +978,7 @@
       pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointerNdc, camera);
       const hits = raycaster.intersectObjects(pickables, true).filter((h) => {
-        if (dollhouseActive && (h.point.y > 35.78 || h.point.y < 32.88)) return false;
+        if (casaFuera(h.point.y)) return false;
         let o = h.object;
         while (o) { if (!o.visible) return false; o = o.parent; }
         return true;
@@ -1325,7 +1302,7 @@
     });
 
     // Load unified integral V135 GLBs with explicit cache-busting query string (?rev=v135_20261221b)
-    const BUILD_REV = 'v135_20261221b';
+    const BUILD_REV = 'v136_20261221';
     const loader = new GLTFLoader();
     let loaded = 0;
     const files = [
@@ -1344,189 +1321,16 @@
         });
         if (item.key === 'torre') torreRoot = gltf.scene;
         else if (item.key === 'entorno') entornoRoot = gltf.scene;
+        else if (item.key === 'asc') ascRoot = gltf.scene;
         scene.add(gltf.scene);
-        if (item.key === 'asc') { try { initAscensores(gltf.scene); } catch (e) { console.warn('ascensores', e); } }
-        if (dollhouseActive) setDollhouseP10(true);
         loaded++;
+        if (loaded === files.length) V.alCargar({ torre: torreRoot, entorno: entornoRoot, asc: ascRoot });
         applyTagVisuals();
         statusEl.textContent = loaded === files.length
-          ? 'V135 listo · Canon croquis 21/12/2026: P1 con 3 unidades, ascensores A/B con una puerta Sur, parrilla junto a cocina, aluminio anodizado y barandas de vidrio'
+          ? 'Modelo V135 cargado · iniciando extensión V136 (colisiones, puertas, ascensores)…'
           : `Cargando modelo V135 (${loaded}/${files.length})…`;
       }, undefined, () => {
         statusEl.textContent = `Error cargando ${item.url}`;
-      });
-    }
-
-    // ======================= ASCENSORES FUNCIONALES (V135) =======================
-    // 3 ascensores: A (PB + P1..P13), B (SS, PB, EP + P1..P13: unico que sirve estacionamientos), S servicio (todo + terraza).
-    // Puertas automaticas de apertura central, pantalla de piso con flechas en cada descanso, cabinas con interior.
-    const ASC = { el: {}, ride: null, demo: true, wx: null, ready: false };
-    const ascLabel = (lv) => (lv === 'P14' ? 'T' : (lv[0] === 'P' ? lv.slice(1) : lv));
-    function wmoText(c) {
-      if (c === 0) return 'Despejado'; if (c <= 2) return 'Poco nublado'; if (c === 3) return 'Nublado';
-      if (c === 45 || c === 48) return 'Niebla'; if (c >= 51 && c <= 57) return 'Llovizna';
-      if (c >= 61 && c <= 67) return 'Lluvia'; if (c >= 80 && c <= 82) return 'Chubascos'; if (c >= 95) return 'Tormenta';
-      return 'Variable';
-    }
-    async function ascWeather() {
-      try {
-        const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-27.3535&longitude=-55.894&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=3');
-        const j = await r.json();
-        ASC.wx = { t: Math.round(j.current.temperature_2m), txt: wmoText(j.current.weather_code),
-          tmax: Math.round(j.daily.temperature_2m_max[1]), tmin: Math.round(j.daily.temperature_2m_min[1]), ftxt: wmoText(j.daily.weather_code[1]) };
-      } catch (e) { ASC.wx = null; }
-    }
-    function ascCanvas(w, h) {
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false;
-      return { c, g: c.getContext('2d'), t };
-    }
-    function ascArrow(g, cx, cy, s, up, lit) {
-      g.fillStyle = lit ? '#ffb02e' : '#3a2a10'; g.beginPath();
-      if (up) { g.moveTo(cx, cy - s); g.lineTo(cx + s, cy + s); g.lineTo(cx - s, cy + s); }
-      else { g.moveTo(cx, cy + s); g.lineTo(cx + s, cy - s); g.lineTo(cx - s, cy - s); }
-      g.closePath(); g.fill();
-    }
-    function ascDrawLanding(E) {
-      const { g, c, t } = E.tL; const s = E.state;
-      g.fillStyle = '#04070b'; g.fillRect(0, 0, c.width, c.height);
-      g.fillStyle = '#ffb02e'; g.font = 'bold 96px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(ascLabel(E.curLevel), c.width * 0.40, c.height * 0.54);
-      ascArrow(g, c.width * 0.78, c.height * 0.28, 22, true, s.dir > 0);
-      ascArrow(g, c.width * 0.78, c.height * 0.74, 22, false, s.dir < 0);
-      t.needsUpdate = true;
-    }
-    function ascDrawCab(E) {
-      if (!E.tC) return;
-      const { g, c, t } = E.tC; const s = E.state; const wx = ASC.wx;
-      g.fillStyle = '#04070b'; g.fillRect(0, 0, c.width, c.height);
-      g.textAlign = 'left'; g.textBaseline = 'middle';
-      g.fillStyle = '#ffb02e'; g.font = 'bold 150px Arial, sans-serif'; g.fillText(ascLabel(E.curLevel), 24, 110);
-      ascArrow(g, 300, 62, 26, true, s.dir > 0); ascArrow(g, 300, 158, 26, false, s.dir < 0);
-      const hh = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Buenos_Aires', hour12: false }).format(new Date());
-      g.fillStyle = '#9fe8ff'; g.font = 'bold 76px Arial, sans-serif'; g.textAlign = 'right'; g.fillText(hh, c.width - 22, 62);
-      g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.font = 'bold 44px Arial, sans-serif';
-      g.fillText(wx ? `${wx.t}°C · ${wx.txt}` : 'Posadas · clima no disponible', 24, 232);
-      g.fillStyle = '#9fe8ff'; g.font = '34px Arial, sans-serif';
-      g.fillText(wx ? `Mañana ${wx.tmin}°/${wx.tmax}° · ${wx.ftxt}` : 'Pronóstico: sin conexión', 24, 292);
-      g.fillStyle = '#6b7885'; g.font = '28px Arial, sans-serif';
-      g.fillText('Torre Edmón · Posadas', 24, 352);
-      t.needsUpdate = true;
-    }
-    async function initAscensores(root) {
-      let man; try { man = await (await fetch(`../assets/ascensores.json?rev=${BUILD_REV}`)).json(); } catch (e) { return; }
-      const byName = {}; root.traverse((n) => { if (n.name) byName[n.name] = n; });
-      await ascWeather();
-      for (const [eid, M] of Object.entries(man.elevators)) {
-        const E = { eid, man: M, state: { z: 0, target: null, phase: 'idle', door: 0, dir: 0, dwell: 3 + Math.random() * 4, queue: [], openLevel: null }, landing: {}, curLevel: M.stops.find(s => s.level === 'PB') ? 'PB' : M.stops[0].level, key: '' };
-        const cab = byName[M.cab]; E.cab = cab; E.cabBaseY = cab.position.y;
-        E.cabLeaves = M.cabLeaves.map(n => byName[n]); E.cabLeavesBase = E.cabLeaves.map(n => n.position.clone());
-        for (const st of M.stops) {
-          const L = byName[`LD_${eid}_${st.level}_L`], R = byName[`LD_${eid}_${st.level}_R`];
-          if (L && R) E.landing[st.level] = { L, R, bL: L.position.clone(), bR: R.position.clone() };
-        }
-        E.tL = ascCanvas(384, 132);
-        if (M.hasCabDisplay) E.tC = ascCanvas(448, 400);
-        E.slideL = new THREE.Vector3(...M.slide.L); E.slideR = new THREE.Vector3(...M.slide.R);
-        ASC.el[eid] = E; ascDrawLanding(E); ascDrawCab(E);
-      }
-      ASC.ready = true; ascBuildPanel();
-    }
-    function ascBindPending() {
-      const need = [];
-      for (const E of Object.values(ASC.el)) { if (!E.boundL) need.push([E, 'L']); if (E.tC && !E.boundC) need.push([E, 'C']); }
-      if (!need.length) { ASC.allBound = true; return; }
-      const found = {};
-      scene.traverse((n) => { if (n.isMesh && n.material && /^M_(Cab)?Display/.test(n.material.name || '')) found[n.material.name] = n.material; });
-      for (const [E, k] of need) {
-        const m = found[k === 'L' ? E.man.dispMat : E.man.cabDispMat]; if (!m) continue;
-        const tex = k === 'L' ? E.tL.t : E.tC.t;
-        m.map = tex; m.emissiveMap = tex; m.emissive = new THREE.Color(1, 1, 1); m.emissiveIntensity = (k === 'L') ? 1.4 : 1.3; m.color.set(0x000000); m.needsUpdate = true;
-        if (k === 'L') E.boundL = true; else E.boundC = true;
-      }
-    }
-    function ascGo(eid, level) {
-      const E = ASC.el[eid]; if (!E) return; const st = E.man.stops.find(s => s.level === level); if (!st) return;
-      if (E.state.queue[E.state.queue.length - 1] !== level) E.state.queue.push(level);
-    }
-    function ascApplyDoors(E) {
-      const s = E.state, d = s.door, D = E.man.dist;
-      for (const [lv, ld] of Object.entries(E.landing)) {
-        const open = (lv === s.openLevel) ? d : 0;
-        ld.L.position.copy(ld.bL).addScaledVector(E.slideL, D * open);
-        ld.R.position.copy(ld.bR).addScaledVector(E.slideR, D * open);
-      }
-      E.cabLeaves[0].position.copy(E.cabLeavesBase[0]).addScaledVector(E.slideL, D * d); E.cabLeaves[0].position.y = E.cabLeavesBase[0].y + s.z;
-      E.cabLeaves[1].position.copy(E.cabLeavesBase[1]).addScaledVector(E.slideR, D * d); E.cabLeaves[1].position.y = E.cabLeavesBase[1].y + s.z;
-    }
-    function ascStep(E, dt) {
-      const s = E.state, stops = E.man.stops;
-      if (s.phase === 'idle') {
-        if (!s.queue.length && ASC.demo && ASC.ride !== E.eid) {
-          s.dwell -= dt;
-          if (s.dwell <= 0) { const cand = stops.filter(x => x.level !== E.curLevel); ascGo(E.eid, cand[Math.floor(Math.random() * cand.length)].level); s.dwell = 6 + Math.random() * 6; }
-        }
-        if (s.queue.length) {
-          const lv = s.queue[0]; const tz = stops.find(x => x.level === lv).z;
-          if (Math.abs(tz - s.z) < 0.02 && E.curLevel === lv) { s.queue.shift(); s.openLevel = lv; s.phase = 'opening'; }
-          else { s.target = tz; s.phase = s.door > 0 ? 'closing' : 'moving'; s.dir = tz > s.z ? 1 : -1; }
-        }
-      } else if (s.phase === 'closing') {
-        s.door = Math.max(0, s.door - dt * 1.1); if (s.door === 0) s.phase = 'moving';
-      } else if (s.phase === 'moving') {
-        const d = s.target - s.z; const v = Math.min(3.2, Math.max(0.5, Math.abs(d) * 1.2)) * dt;
-        if (Math.abs(d) <= v) { s.z = s.target; s.queue.shift(); const st = stops.find(x => Math.abs(x.z - s.z) < 0.01); E.curLevel = st.level; s.openLevel = st.level; s.dir = 0; s.phase = 'opening'; }
-        else s.z += Math.sign(d) * v;
-        let best = stops[0]; for (const x of stops) if (Math.abs(x.z - s.z) < Math.abs(best.z - s.z)) best = x; E.curLevel = best.level;
-      } else if (s.phase === 'opening') {
-        s.door = Math.min(1, s.door + dt * 1.1); if (s.door === 1) { s.phase = 'dwell'; s.dwell = 4.5; }
-      } else if (s.phase === 'dwell') {
-        s.dwell -= dt; if (s.dwell <= 0) { s.phase = 'idle'; if (!s.queue.length) s.dwell = 5 + Math.random() * 7; if (s.queue.length === 0) { /* cierra puertas */ s.phase = 'idleClose'; } }
-      } else if (s.phase === 'idleClose') {
-        s.door = Math.max(0, s.door - dt * 1.1); if (s.door === 0) { s.openLevel = null; s.phase = 'idle'; }
-      }
-      if (s.phase === 'moving') s.openLevel = null;
-      E.cab.position.y = E.cabBaseY + s.z;
-      ascApplyDoors(E);
-      const min = Math.floor(Date.now() / 30000);
-      const key = `${E.curLevel}|${s.dir}|${min}`;
-      if (key !== E.key) { E.key = key; ascDrawLanding(E); ascDrawCab(E); }
-    }
-    function ascTick(dt) {
-      if (!ASC.ready) return;
-      if (!ASC.allBound && ((ASC._f = (ASC._f || 0) + 1) % 45) === 1) ascBindPending();
-      for (const E of Object.values(ASC.el)) ascStep(E, dt);
-      if (ASC.ride) {
-        const E = ASC.el[ASC.ride], o = E.man.outDirGltf, c = E.man.cabCenterGltf;
-        camera.position.set(c[0] - o[0] * 0.30, E.state.z + 1.52, c[2] - o[2] * 0.30); walkEyeY = camera.position.y;
-      }
-    }
-    function ascBuildPanel() {
-      const p = document.createElement('div'); p.id = 'asc-panel';
-      p.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:30;background:rgba(14,18,24,.86);color:#e8eef5;font:12px/1.35 system-ui,sans-serif;padding:8px 10px;border-radius:8px;max-width:330px;box-shadow:0 2px 14px rgba(0,0,0,.4)';
-      const names = { A: 'Ascensor A (PB y pisos)', B: 'Ascensor B (SS · PB · EP y pisos)', S: 'Servicio (todos + terraza)' };
-      let h = '<div style="font-weight:700;margin-bottom:4px;cursor:pointer" id="asc-toggle">▲ Ascensores</div><div id="asc-body">';
-      for (const eid of ['A', 'B', 'S']) {
-        const E = ASC.el[eid]; if (!E) continue;
-        h += `<div style="margin:4px 0"><b>${names[eid]}</b><br><select id="asc-sel-${eid}" style="max-width:120px">` +
-          E.man.stops.map(s => `<option value="${s.level}">${ascLabel(s.level) === s.level ? s.level : (s.level === 'P14' ? 'Terraza' : 'Piso ' + ascLabel(s.level))}</option>`).join('') +
-          `</select> <button data-asc-go="${eid}">Llamar</button> <button data-asc-ride="${eid}">Entrar</button></div>`;
-      }
-      h += '<label><input type="checkbox" id="asc-demo" checked> Demo automática</label> <button id="asc-exit" style="display:none">Salir del ascensor</button></div>';
-      p.innerHTML = h; document.body.appendChild(p);
-      const body = p.querySelector('#asc-body');
-      p.querySelector('#asc-toggle').addEventListener('click', () => { body.style.display = body.style.display === 'none' ? 'block' : 'none'; });
-      p.querySelector('#asc-demo').addEventListener('change', (e) => { ASC.demo = e.target.checked; });
-      p.querySelectorAll('[data-asc-go]').forEach(b => b.addEventListener('click', () => { const eid = b.dataset.ascGo; ascGo(eid, p.querySelector(`#asc-sel-${eid}`).value); }));
-      p.querySelectorAll('[data-asc-ride]').forEach(b => b.addEventListener('click', () => {
-        const eid = b.dataset.ascRide, E = ASC.el[eid], o = E.man.outDirGltf; ASC.ride = eid;
-        setMode('walk'); yaw = Math.atan2(-o[0], -o[2]); pitch = 0; p.querySelector('#asc-exit').style.display = 'inline-block';
-        statusEl.textContent = `Dentro del ascensor ${eid}: elegí el piso en el panel (se mueve con la cabina). Mirá con el mouse.`;
-      }));
-      p.querySelector('#asc-exit').addEventListener('click', () => {
-        const E = ASC.el[ASC.ride]; if (!E) return; const o = E.man.outDirGltf, c = E.man.cabCenterGltf;
-        camera.position.set(c[0] + o[0] * 1.9, E.state.z + 1.55, c[2] + o[2] * 1.9); walkEyeY = camera.position.y; ASC.ride = null;
-        p.querySelector('#asc-exit').style.display = 'none';
       });
     }
 
@@ -1547,7 +1351,7 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       if (camMode === 'orbit') {
         // Allow smooth WASD / Arrow lateral pan displacement in Orbit & Dollhouse P10 views
-        const panSpd = (dollhouseActive ? 11.0 : 18.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1.0);
+        const panSpd = (casaOn() ? 11.0 : 18.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1.0);
         camera.getWorldDirection(fwd);
         fwd.y = 0;
         if (fwd.lengthSq() > 1e-5) {
@@ -1569,6 +1373,8 @@
       } else {
         const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
         camera.quaternion.copy(q);
+        if (camMode === 'walk' && V && V.caminando()) { V.paso(dt, keys, speedMul); }
+        else {
         const baseSpd = (camMode === 'walk' ? 4.5 : 22.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.4 : 1.0);
         camera.getWorldDirection(fwd);
         if (camMode === 'walk') { fwd.y = 0; fwd.normalize(); }
@@ -1583,8 +1389,9 @@
         } else {
           camera.position.y = walkEyeY;
         }
+        }
       }
-      try { ascTick(dt); } catch (e) { /* ascensores no deben romper el visor */ }
+      if (V) { try { V.cuadro(dt); } catch (e) { console.warn('V136', e); } }
       // Keep numbered pin badges legible regardless of camera zoom/distance
       for (const g of pinObjects.values()) {
         const dist = camera.position.distanceTo(g.position);
@@ -1592,6 +1399,7 @@
         g.scale.setScalar(s);
       }
       renderer.render(scene, camera);
+      if (V) V.despuesDeRenderizar();
     })();
   </script>
 </body>

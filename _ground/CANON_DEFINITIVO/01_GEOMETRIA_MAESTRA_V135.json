@@ -1417,8 +1417,8 @@
     "registro": "_ground/V135_croquis_preview/p2do_registration.json (escala 0,974 respecto a PLANTA TIPO)"
   },
   "ascensores_funcionales": {
-    "A": "para en PB (hall) y P1..P13; NO baja a SS/EP; no llega a terraza (sala de maquinas ciega +50,13)",
-    "B": "para en SS, PB, EP (estacionamientos) y P1..P13; no llega a terraza (sala de maquinas +50,13)",
+    "A": "V136 (decision usuario 21/12/2026): para en SS, PB, EP y P1..P13 (todas las plantas); no llega a terraza (sala de maquinas ciega +50,13)",
+    "B": "V136 (decision usuario 21/12/2026): para en SS, PB, EP y P1..P13; en PB tiene DOS puertas enfrentadas: cara Sur = hall de entrada (pasillo de servicio) y cara Norte = cochera; no llega a terraza (sala de maquinas +50,13)",
     "S": "servicio: SS, PB, EP, P1..P13 y terraza P14; sala de maquinas/tanque +55,67",
     "puerta": "una por nivel, apertura automatica central, boton de llamado y pantalla superior con piso y flechas",
     "cabinas_A_B": "revestimiento madera, pulsadores de piso, pantalla LED (temperatura, clima, pronostico, hora, piso, direccion)",

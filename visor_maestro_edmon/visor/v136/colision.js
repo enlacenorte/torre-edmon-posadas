@@ -1,0 +1,152 @@
+// Colisión y suelo para la caminata libre (V136). Sin dependencias: grilla uniforme de triángulos en planta (XZ).
+// Coordenadas = glTF (x, y arriba, z = -Y canon).
+
+const FLOOR = 1, WALL = 2;
+
+function closest2D(px, pz, ax, az, bx, bz, cx, cz, out) {
+  // Punto más cercano de un triángulo proyectado en planta (XZ). Devuelve true si (px,pz) está dentro (no degenerado).
+  const v0x = cx - ax, v0z = cz - az, v1x = bx - ax, v1z = bz - az, v2x = px - ax, v2z = pz - az;
+  const d00 = v0x * v0x + v0z * v0z, d01 = v0x * v1x + v0z * v1z, d11 = v1x * v1x + v1z * v1z;
+  const den = d00 * d11 - d01 * d01;
+  if (Math.abs(den) > 1e-9) {
+    const d02 = v0x * v2x + v0z * v2z, d12 = v1x * v2x + v1z * v2z;
+    const u = (d11 * d02 - d01 * d12) / den, v = (d00 * d12 - d01 * d02) / den;
+    if (u >= 0 && v >= 0 && u + v <= 1) { out[0] = px; out[1] = pz; return true; }
+  }
+  let best = Infinity;
+  const E = [ax, az, bx, bz, bx, bz, cx, cz, cx, cz, ax, az];
+  for (let i = 0; i < 12; i += 4) {
+    const sx = E[i], sz = E[i + 1], ex = E[i + 2] - sx, ez = E[i + 3] - sz;
+    const l2 = ex * ex + ez * ez;
+    let t = l2 > 1e-12 ? ((px - sx) * ex + (pz - sz) * ez) / l2 : 0;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const qx = sx + ex * t, qz = sz + ez * t, d = (px - qx) * (px - qx) + (pz - qz) * (pz - qz);
+    if (d < best) { best = d; out[0] = qx; out[1] = qz; }
+  }
+  return false;
+}
+
+export class Mundo {
+  constructor() { this.cell = 2; this.n = 0; this.grid = new Map(); this.big = []; this.stamp = 0; }
+
+  /** meshes: array de THREE.Mesh con matrixWorld actualizada. filtro(mesh) -> false para ignorar. */
+  construir(meshes, filtro, centro, radio) {
+    let total = 0;
+    const usables = [];
+    for (const m of meshes) {
+      if (filtro && !filtro(m)) continue;
+      const g = m.geometry; if (!g || !g.attributes.position) continue;
+      usables.push(m); total += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+    }
+    this.v = new Float32Array(total * 9); this.nrm = new Float32Array(total * 3);
+    this.fl = new Uint8Array(total); this.ymin = new Float32Array(total); this.ymax = new Float32Array(total);
+    let n = 0; const e = new Float32Array(16);
+    for (const m of usables) {
+      m.updateWorldMatrix(true, false); const me = m.matrixWorld.elements;
+      const g = m.geometry, pos = g.attributes.position, idx = g.index;
+      const cnt = idx ? idx.count : pos.count;
+      const get = (i, o) => {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        this.v[o] = me[0] * x + me[4] * y + me[8] * z + me[12];
+        this.v[o + 1] = me[1] * x + me[5] * y + me[9] * z + me[13];
+        this.v[o + 2] = me[2] * x + me[6] * y + me[10] * z + me[14];
+      };
+      for (let t = 0; t < cnt; t += 3) {
+        const o = n * 9;
+        get(idx ? idx.getX(t) : t, o); get(idx ? idx.getX(t + 1) : t + 1, o + 3); get(idx ? idx.getX(t + 2) : t + 2, o + 4 + 2);
+        const v = this.v;
+        if (centro) {
+          const cx = (v[o] + v[o + 3] + v[o + 6]) / 3, cz = (v[o + 2] + v[o + 5] + v[o + 8]) / 3;
+          if ((cx - centro[0]) ** 2 + (cz - centro[1]) ** 2 > radio * radio) continue;
+        }
+        const ux = v[o + 3] - v[o], uy = v[o + 4] - v[o + 1], uz = v[o + 5] - v[o + 2];
+        const wx = v[o + 6] - v[o], wy = v[o + 7] - v[o + 1], wz = v[o + 8] - v[o + 2];
+        let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+        const L = Math.hypot(nx, ny, nz); if (L < 1e-9) continue;
+        nx /= L; ny /= L; nz /= L;
+        this.nrm[n * 3] = nx; this.nrm[n * 3 + 1] = ny; this.nrm[n * 3 + 2] = nz;
+        let f = 0; if (ny >= 0.55) f |= FLOOR; if (Math.abs(ny) < 0.8) f |= WALL;
+        this.fl[n] = f;
+        this.ymin[n] = Math.min(v[o + 1], v[o + 4], v[o + 7]); this.ymax[n] = Math.max(v[o + 1], v[o + 4], v[o + 7]);
+        n++;
+      }
+    }
+    this.n = n; this.seen = new Int32Array(n);
+    // grilla
+    const C = this.cell, K = (ix, iz) => (ix + 4096) * 8192 + (iz + 4096);
+    for (let t = 0; t < n; t++) {
+      if (!this.fl[t]) continue;
+      const o = t * 9, v = this.v;
+      const x0 = Math.min(v[o], v[o + 3], v[o + 6]), x1 = Math.max(v[o], v[o + 3], v[o + 6]);
+      const z0 = Math.min(v[o + 2], v[o + 5], v[o + 8]), z1 = Math.max(v[o + 2], v[o + 5], v[o + 8]);
+      const ix0 = Math.floor(x0 / C), ix1 = Math.floor(x1 / C), iz0 = Math.floor(z0 / C), iz1 = Math.floor(z1 / C);
+      if ((ix1 - ix0 + 1) * (iz1 - iz0 + 1) > 120) { this.big.push(t); continue; }
+      for (let ix = ix0; ix <= ix1; ix++) for (let iz = iz0; iz <= iz1; iz++) {
+        const k = K(ix, iz); let a = this.grid.get(k); if (!a) this.grid.set(k, a = []); a.push(t);
+      }
+    }
+    this.K = K;
+    return { triangulos: n, celdas: this.grid.size, grandes: this.big.length };
+  }
+
+  _cell(x, z) { return this.grid.get(this.K(Math.floor(x / this.cell), Math.floor(z / this.cell))); }
+
+  /** Altura del suelo más alta ≤ maxY y ≥ minY bajo (x,z). -Infinity si no hay. */
+  suelo(x, z, maxY, minY) {
+    let best = -Infinity; const v = this.v, N = this.nrm;
+    const visit = (t) => {
+      if (!(this.fl[t] & FLOOR)) return;
+      const o = t * 9;
+      const ax = v[o], az = v[o + 2], bx = v[o + 3], bz = v[o + 5], cx = v[o + 6], cz = v[o + 8];
+      const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(d) < 1e-12) return;
+      const l1 = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, l2 = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, l3 = 1 - l1 - l2;
+      const eps = -0.002; if (l1 < eps || l2 < eps || l3 < eps) return;
+      const y = l1 * v[o + 1] + l2 * v[o + 4] + l3 * v[o + 7];
+      if (y <= maxY && y >= minY && y > best) best = y;
+    };
+    const a = this._cell(x, z); if (a) for (let i = 0; i < a.length; i++) visit(a[i]);
+    for (let i = 0; i < this.big.length; i++) visit(this.big[i]);
+    return best;
+  }
+
+  /** Techo más bajo sobre y (hasta maxDist) bajo (x,z): para detectar interior. Infinity si no hay. */
+  techo(x, z, y, maxDist) {
+    let best = Infinity; const v = this.v;
+    const a = this._cell(x, z); if (!a) return best;
+    for (let i = 0; i < a.length; i++) {
+      const t = a[i]; if (this.nrm[t * 3 + 1] > -0.5) continue;
+      const o = t * 9;
+      const ax = v[o], az = v[o + 2], bx = v[o + 3], bz = v[o + 5], cx = v[o + 6], cz = v[o + 8];
+      const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(d) < 1e-12) continue;
+      const l1 = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, l2 = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, l3 = 1 - l1 - l2;
+      if (l1 < 0 || l2 < 0 || l3 < 0) continue;
+      const yy = l1 * v[o + 1] + l2 * v[o + 4] + l3 * v[o + 7];
+      if (yy > y + 0.05 && yy < y + maxDist && yy < best) best = yy;
+    }
+    return best;
+  }
+
+  /** Empuja (pos[0]=x, pos[1]=z) fuera de las paredes en la banda vertical [y0,y1]. Devuelve true si hubo contacto. */
+  paredes(pos, y0, y1, r) {
+    let hit = false; const out = [0, 0], v = this.v, C = this.cell;
+    for (let it = 0; it < 3; it++) {
+      let moved = false; this.stamp++;
+      const ix0 = Math.floor((pos[0] - r) / C), ix1 = Math.floor((pos[0] + r) / C), iz0 = Math.floor((pos[1] - r) / C), iz1 = Math.floor((pos[1] + r) / C);
+      for (let ix = ix0; ix <= ix1; ix++) for (let iz = iz0; iz <= iz1; iz++) {
+        const a = this.grid.get(this.K(ix, iz)); if (!a) continue;
+        for (let i = 0; i < a.length; i++) {
+          const t = a[i]; if (!(this.fl[t] & WALL) || this.seen[t] === this.stamp) continue; this.seen[t] = this.stamp;
+          if (this.ymax[t] < y0 || this.ymin[t] > y1) continue;
+          const o = t * 9;
+          const inside = closest2D(pos[0], pos[1], v[o], v[o + 2], v[o + 3], v[o + 5], v[o + 6], v[o + 8], out);
+          let dx = pos[0] - out[0], dz = pos[1] - out[1], d = Math.hypot(dx, dz);
+          if (inside || d < 1e-6) { dx = this.nrm[t * 3]; dz = this.nrm[t * 3 + 2]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; d = 0; }
+          else { dx /= d; dz /= d; }
+          if (d < r) { pos[0] += dx * (r - d); pos[1] += dz * (r - d); moved = true; hit = true; }
+        }
+      }
+      if (!moved) break;
+    }
+    return hit;
+  }
+}
