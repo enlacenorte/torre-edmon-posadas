@@ -147,6 +147,9 @@ export function parchearPuertas({ torre, datos, scene }) {
     porto.push({ p, xm });
   }
 
+  // ---- 3b) PIN #1: quitar los carteles "ingreso/egreso" sobre los tres accesos (frente Este, X≈38,7) ----------------------
+  R('carteles_accesos', 'M_Sign_ingreso_egreso', [37.5, 40.0, -1, 25, -4, 8]);
+
   // ---- 4) Vidrios de frente del hall (puerta automática corrediza) ------------------------------------------------
   const hall = datos.vidrios_hall;
   const vp = hall.find((v) => v.id === 'PB_VIDRIO_HALL_PRINCIPAL'), vs = hall.find((v) => v.id === 'PB_VIDRIO_HALL_SERVICIO');
