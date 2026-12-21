@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Torre Edmón · Visor Integral V135</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --panel: #191b1f;
+      --border: #2a2d34;
+      --text: #ede6db;
+      --muted: #9e9b93;
+      --accent: #a98f71;
+      --pin: #c94238;
+      --pin-bg: #2e1918;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Bahnschrift", "Trebuchet MS", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 312px 1fr;
+    }
+    body.collapsed { grid-template-columns: 0 1fr; }
+    body.collapsed aside { display: none; }
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr; grid-template-rows: 46vh 54vh; }
+      aside { max-height: 46vh; border-right: none; border-bottom: 1px solid var(--border); padding: 12px; }
+      #toggle-ui { display: none; }
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      overflow-y: auto;
+      min-width: 0;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .sec-title {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 7px; }
+    .pin-action-row { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 7px; }
+    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .list { display: flex; flex-direction: column; gap: 5px; }
+    button {
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #141619;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 8px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); background: #211f1b; }
+    button.primary { border-color: var(--accent); background: #26211a; font-weight: 600; }
+    button.active { border-color: var(--accent); background: #26211a; color: var(--text); font-weight: 600; }
+    button.pin-btn { border-color: #6b312c; background: #221616; color: #f6dcd9; font-weight: 600; }
+    button.pin-btn:hover { border-color: var(--pin); background: var(--pin-bg); }
+    button.pin-btn.active { border-color: var(--pin); background: var(--pin); color: #ffffff; }
+    .cam-btn { text-align: left; }
+    .speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .speed-row input { flex: 1; accent-color: var(--accent); min-height: 44px; }
+    .pins-list { display: flex; flex-direction: column; gap: 6px; }
+    .pin-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #141619;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pin-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .pin-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: var(--pin);
+      color: #ffffff;
+      font-family: "Consolas", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pin-lvl { font-size: 11px; color: var(--accent); flex: 1; font-weight: 600; }
+    .pin-desc { font-size: 12px; color: var(--text); line-height: 1.35; }
+    .pin-coord { font-family: "Consolas", monospace; font-size: 10px; color: var(--muted); line-height: 1.35; }
+    .pin-card-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+    .pin-mini-btn { min-height: 44px; font-size: 11px; padding: 6px 8px; }
+    .pins-footer { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6px; margin-top: 6px; }
+    .pins-empty { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    #status {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #141619;
+      font-family: "Consolas", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .meta-box {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: "Consolas", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    main { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    #canvas-host { width: 100%; height: 100%; }
+    main.pin-mode #canvas-host { cursor: crosshair; }
+    #toggle-ui {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: rgba(25, 27, 31, 0.90);
+      border: 1px solid var(--border);
+      z-index: 10;
+    }
+    #pin-banner {
+      display: none;
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(25, 27, 31, 0.94);
+      border: 1px solid var(--pin);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      z-index: 12;
+      pointer-events: none;
+    }
+    main.pin-mode #pin-banner { display: block; }
+    #pin-modal {
+      display: none;
+      position: absolute;
+      top: 64px;
+      right: 16px;
+      width: min(350px, calc(100% - 32px));
+      background: #191b1f;
+      border: 1px solid var(--pin);
+      border-radius: 8px;
+      padding: 14px;
+      z-index: 20;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      flex-direction: column;
+      gap: 10px;
+    }
+    #pin-modal.open { display: flex; }
+    #pin-modal h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      color: var(--text);
+    }
+    #pin-modal-coords {
+      font-family: "Consolas", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      background: #121417;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 8px;
+      line-height: 1.45;
+    }
+    #pin-modal textarea {
+      width: 100%;
+      min-height: 78px;
+      background: #121417;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 8px 9px;
+      resize: vertical;
+    }
+    #pin-modal textarea:focus { outline: none; border-color: var(--accent); }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 7px; }
+    /* ---- TAGS invisibles (sin marcas en el modelo) ---- */
+    :root { --tag: #5b9bb5; --tag-bg: #14232b; }
+    button.tag-btn { border-color: #2f5566; background: #121d23; color: #d6ebf3; font-weight: 600; }
+    button.tag-btn:hover { border-color: var(--tag); background: var(--tag-bg); }
+    button.tag-btn.active { border-color: var(--tag); background: var(--tag); color: #08141a; }
+    main.tag-mode #canvas-host { cursor: help; }
+    #tag-banner {
+      display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(25, 27, 31, 0.94); border: 1px solid var(--tag); color: var(--text);
+      padding: 9px 14px; border-radius: 6px; font-size: 12px; z-index: 12; pointer-events: none;
+    }
+    main.tag-mode #tag-banner { display: block; }
+    #tag-modal {
+      display: none; position: absolute; top: 64px; right: 16px; width: min(360px, calc(100% - 32px));
+      background: #191b1f; border: 1px solid var(--tag); border-radius: 8px; padding: 14px; z-index: 22;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); flex-direction: column; gap: 9px;
+    }
+    #tag-modal.open { display: flex; }
+    #tag-modal h2 { font-family: Georgia, "Times New Roman", serif; font-size: 15px; color: var(--text); }
+    #tag-modal-info {
+      font-family: "Consolas", monospace; font-size: 10.5px; color: var(--muted); background: #121417;
+      border: 1px solid var(--border); border-radius: 5px; padding: 7px 8px; line-height: 1.45; white-space: pre-wrap;
+    }
+    #tag-modal input, #tag-modal select, #tag-modal textarea {
+      width: 100%; background: #121417; border: 1px solid var(--border); border-radius: 5px; color: var(--text);
+      font-family: inherit; font-size: 12.5px; padding: 8px 9px; min-height: 40px;
+    }
+    #tag-modal textarea { min-height: 96px; resize: vertical; }
+    #tag-modal input:focus, #tag-modal select:focus, #tag-modal textarea:focus { outline: none; border-color: var(--tag); }
+    .tag-field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
+    #tag-popup {
+      display: none; position: absolute; z-index: 25; width: min(320px, calc(100% - 24px));
+      background: rgba(25, 27, 31, 0.97); border: 1px solid var(--tag); border-radius: 8px; padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+    #tag-popup.open { display: block; }
+    .tag-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    #tag-popup-title { font-size: 11px; color: var(--tag); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    #tag-popup-close { min-height: 32px; min-width: 32px; padding: 2px 8px; font-size: 14px; }
+    .tag-popup-item { border-top: 1px solid var(--border); padding: 7px 0 3px; }
+    .tag-popup-item:first-of-type { border-top: none; padding-top: 0; }
+    .tag-popup-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .tag-popup-scope { font-size: 10px; color: var(--muted); font-family: "Consolas", monospace; margin: 2px 0 4px; }
+    .tag-popup-text { font-size: 12.5px; color: var(--text); line-height: 1.4; white-space: pre-wrap; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>Torre Edmón · V135</h1>
+      <div class="sub">27°21'11.4"S 55°53'38.2"W · Pórtico 414, Hall PB + Cartel LED, Ascensores (puerta Sur), Palacio Sur, Encarnación e Isla del Medio</div>
+    </div>
+
+    <div>
+      <div class="top-actions">
+        <button id="btn-reset">Reset</button>
+        <button class="primary" id="btn-photo">Tomar Foto (JPG)</button>
+      </div>
+      <div class="pin-action-row">
+        <button class="pin-btn" id="btn-pin-mode">Marcar Pin de Error (#1)</button>
+        <button class="tag-btn" id="btn-tag-mode">Agregar Tag</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Movimiento de Cámara</div>
+      <div class="mode-row">
+        <button class="active" data-mode="orbit">Órbita</button>
+        <button data-mode="fly">Vuelo</button>
+        <button data-mode="walk">Caminata</button>
+      </div>
+      <div class="speed-row">
+        <span>Velocidad</span>
+        <input id="speed" type="range" min="0.4" max="3.0" step="0.1" value="1.0" />
+        <span id="speed-val">1.0×</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">
+        <span>Pines de Error Marcados</span>
+        <span id="pins-count">0</span>
+      </div>
+      <div class="pins-list" id="pins-list">
+        <div class="pins-empty">Activá «Marcar Pin de Error» y hacé clic en cualquier parte del modelo 3D para fijar un número georreferenciado.</div>
+      </div>
+      <div class="pins-footer" id="pins-footer" style="display:none;">
+        <button class="primary" id="btn-copy-pins">Copiar reporte</button>
+        <button id="btn-clear-pins">Limpiar</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Vistas Externas</div>
+      <div class="list" id="cams-ext"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Vistas Internas</div>
+      <div class="list" id="cams-int"></div>
+    </div>
+
+    <div>
+      <div class="sec-title"><span>Tags del Proyecto</span><span id="tags-count">0</span></div>
+      <div class="pins-list" id="tags-list"><div class="pins-empty">Activá «Agregar Tag» y hacé clic en cualquier objeto para describirlo. Los tags no dejan marcas: se ven al hacer clic sobre el objeto.</div></div>
+      <div class="pins-footer" id="tags-footer" style="display:none; grid-template-columns: 1fr;"><button class="primary" id="btn-copy-tags">Copiar reporte de tags</button></div>
+    </div>
+
+    <div id="status">Cargando modelo integral V135…</div>
+
+    <div class="meta-box">
+      <strong>Órbita / Caja de Muñeca:</strong> Izq. rotar · Der. desplazar · WASD mover · Rueda zoom.<br />
+      <strong>Vuelo / Caminata:</strong> WASD mover · Q/E subir-bajar · Arrastrar mirar · Shift rápido.<br />
+      <strong>Motor:</strong> Blender 4.2 + Three.js (malla Low-Poly optimizada) · Pines georreferenciados.
+    </div>
+  </aside>
+
+  <main id="viewport-main">
+    <button id="toggle-ui">Ocultar panel</button>
+    <div id="pin-banner">Modo Pin activo: hacé clic sobre el modelo 3D para colocar el Pin #<span id="next-pin-num">1</span> (Esc para salir)</div>
+    <div id="pin-modal" role="dialog" aria-labelledby="pin-modal-title">
+      <h2 id="pin-modal-title">Nuevo Pin de Error #1</h2>
+      <div id="pin-modal-coords"></div>
+      <textarea id="pin-modal-text" placeholder="Describí la corrección a realizar en este punto exacto…"></textarea>
+      <div class="modal-actions">
+        <button id="btn-pin-cancel">Cancelar</button>
+        <button class="pin-btn active" id="btn-pin-save">Guardar Pin</button>
+      </div>
+    </div>
+    <div id="tag-banner">Modo Tag activo: hacé clic sobre cualquier objeto para describirlo (Esc para salir)</div>
+    <div id="tag-modal" role="dialog" aria-labelledby="tag-modal-title">
+      <h2 id="tag-modal-title">Nuevo Tag</h2>
+      <div id="tag-modal-info"></div>
+      <input id="tag-modal-nombre" type="text" maxlength="80" placeholder="Nombre corto (ej.: Ybyra Pyta frente)" />
+      <label class="tag-field">Alcance
+        <select id="tag-modal-alcance">
+          <option value="puntual">Solo este elemento (zona puntual)</option>
+          <option value="material">Todos los elementos iguales (mismo material)</option>
+        </select>
+      </label>
+      <label class="tag-field" id="tag-radio-row">Radio de la zona (m)
+        <input id="tag-modal-radio" type="number" min="0.5" max="60" step="0.5" value="2.5" />
+      </label>
+      <textarea id="tag-modal-text" placeholder="Descripción / atributos. Ej.: Ybyra Pyta frondoso; de noche iluminado desde abajo con luz azul…"></textarea>
+      <div class="modal-actions">
+        <button id="btn-tag-cancel">Cancelar</button>
+        <button class="tag-btn active" id="btn-tag-save">Guardar Tag</button>
+      </div>
+    </div>
+    <div id="tag-popup" role="dialog">
+      <div class="tag-popup-head"><span id="tag-popup-title">Tag</span><button id="tag-popup-close" aria-label="Cerrar">×</button></div>
+      <div id="tag-popup-body"></div>
+    </div>
+    <div id="canvas-host"></div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from './vendor/OrbitControls.js';
+    import { GLTFLoader } from './vendor/GLTFLoader.js';
+
+    const host = document.getElementById('canvas-host');
+    const mainEl = document.getElementById('viewport-main');
+    const statusEl = document.getElementById('status');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(host.clientWidth, host.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.localClippingEnabled = true;
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0xd8e5f0, 0.000048);
+
+    // Atmospheric gradient sky dome (16 km radius so Puente 3.11km, Encarnacion 2.76km & Isla del Medio 5.77km read crisp)
+    const skyGeo = new THREE.SphereGeometry(16000, 32, 20);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        topColor: { value: new THREE.Color(0x5282b5) },
+        horizonColor: { value: new THREE.Color(0xdbe6ef) },
+        bottomColor: { value: new THREE.Color(0x9fb2bd) },
+      },
+      vertexShader: `varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+      fragmentShader: `
+        uniform vec3 topColor; uniform vec3 horizonColor; uniform vec3 bottomColor;
+        varying vec3 vPos;
+        void main(){
+          float h = normalize(vPos).y;
+          vec3 col = h >= 0.0 ? mix(horizonColor, topColor, pow(h, 0.55)) : mix(horizonColor, bottomColor, pow(-h, 0.6));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+    scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+    const camera = new THREE.PerspectiveCamera(44, host.clientWidth / host.clientHeight, 0.15, 18000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+
+    scene.add(new THREE.HemisphereLight(0xf2f7fc, 0x4f5a49, 0.85));
+    const sun = new THREE.DirectionalLight(0xfff4e0, 2.35);
+    sun.position.set(120, 165, -90);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.near = 10;
+    sun.shadow.camera.far = 520;
+    const d = 140;
+    sun.shadow.camera.left = -d;
+    sun.shadow.camera.right = d;
+    sun.shadow.camera.top = d;
+    sun.shadow.camera.bottom = -d;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
+
+    const fill = new THREE.DirectionalLight(0xbcd3e8, 0.55);
+    fill.position.set(-90, 60, 110);
+    scene.add(fill);
+
+    // glTF Y-up: x = X_m, y = Z_m, z = -Y_m
+    const extPresets = [
+      { id: 'aerea_barranca', name: 'Aérea · Barranca, Costanera y Río', pos: [-60, 56, -102], target: [14.455, 14, -10], mode: 'orbit' },
+      { id: 'acceso_414', name: 'Fachada Este · Frente Continuo, Pórtico 414 y Escalera Degradé', pos: [47.5, 2.8, -12.0], target: [34.0, 1.8, -10.8], mode: 'orbit' },
+      { id: 'portico_hall', name: 'Pórtico Acceso Peatonal · Vidrio Hall X=25,43 m', pos: [36.5, 2.2, -11.5], target: [25.4, 2.4, -10.5], mode: 'orbit' },
+      { id: 'fachada_norte', name: 'Fachada Norte (Balcones y Parrillas)', pos: [14.455, 28, -68], target: [14.455, 24, -14], mode: 'orbit' },
+      { id: 'fachada_sur', name: 'Fachada Sur · Ventana Simple', pos: [14.455, 22, 16], target: [14.455, 21, -4.2], mode: 'orbit' },
+      { id: 'anfi_rocha', name: 'Anfiteatro Descubierto, Muritos y Pasaje Rocha', pos: [118, 28, -102], target: [30, -8, -42], mode: 'orbit' },
+      { id: 'lancha_rio', name: 'Río Paraná · Lancha Recreativa (Deck + Fuera de Borda)', pos: [35.5, -14.2, -124.5], target: [27.912, -17.1, -131.7], mode: 'orbit' },
+      { id: 'palacio_parque', name: 'Palacio Legislativo (Frente Sur) y Parque Paraguayo', pos: [128, 42, 315], target: [80, 8, 252], mode: 'orbit' },
+      { id: 'terraza_p14', name: 'Terraza P14 · Pileta 3,5×9 m, Solárium y Remate Curvo', pos: [40, 62, -26], target: [16, 49, -7], mode: 'orbit' },
+      { id: 'encarnacion_ne', name: 'Vista NE · Playa San José y Skyline Encarnación (2,76 km)', pos: [14.5, 50, -15], target: [1820, 12, -2090], mode: 'orbit' },
+      { id: 'isla_medio_nw', name: 'Vista NW · Isla del Medio y Río Paraná (5,77 km)', pos: [14.5, 50, -15], target: [-5720, -6, -780], mode: 'orbit' },
+      { id: 'puente_se', name: 'Vista SE · Puente San Roque González (3,11 km)', pos: [31, 54, -14], target: [2448, 26, 1930], mode: 'orbit' },
+      { id: 'puente_detalle', name: 'Puente San Roque · Pilones A (2,55 km)', pos: [1980, 125, 1320], target: [2448, 24, 1930], mode: 'orbit' },
+    ];
+    const intPresets = [
+      { id: 'caja_muneca_p10', name: 'Caja de Muñeca · Planta 10 (Corte 3D)', pos: [14.455, 55.5, -27.5], target: [14.455, 34.0, -8.65], mode: 'orbit', dollhouseP10: true },
+      { id: 'hall_recepcion_led', name: 'PB · Hall Recepción (Y 7,90–14,06 m)', pos: [24.2, 1.75, -10.2], target: [20.4, 1.45, -13.8], mode: 'walk' },
+      { id: 'hall_servicio_pb', name: 'PB · Palier Servicio, Ascensor, Hidrante y Salida', pos: [13.9, 1.72, -7.4], target: [13.9, 1.35, -4.4], mode: 'walk' },
+      { id: 'p10_living_balcon', name: 'P10 · Living, Comedor e Isla Balcón', pos: [25.8, 34.91, -11.4], target: [18.0, 34.5, -14.2], mode: 'walk' },
+      { id: 'p10_cocina_barra', name: 'P10 · Cocina 2,66 m, Horno y HE', pos: [17.0, 34.91, -10.8], target: [15.5, 34.3, -13.6], mode: 'walk' },
+      { id: 'p10_master_suite', name: 'P10 · Dormitorio Master Suite', pos: [24.2, 34.91, -3.5], target: [27.5, 34.6, -3.5], mode: 'walk' },
+      { id: 'p10_palier_servicio', name: 'P10 · Palier, Escalera y Servicio', pos: [14.0, 34.91, -6.2], target: [16.2, 34.5, -7.0], mode: 'walk' },
+      { id: 'p14_gym_interior', name: 'P14 · Gym Interior (Vista Río)', pos: [21.5, 48.66, -2.5], target: [24.8, 48.3, -6.2], mode: 'walk' },
+      { id: 'hall_doble_altura', name: 'PB · Hall Doble Altura y Muro Cortina', pos: [13.8, 1.85, -12.6], target: [25.5, 2.3, -10.2], mode: 'walk' },
+      { id: 'ep_gym_vacio', name: 'EP +2,80 · Gym Interior, Palier Asc. B y Vacío Hall', pos: [25.0, 4.55, -4.5], target: [20.0, 3.8, -10.0], mode: 'walk' },
+      { id: 'ss_cocheras', name: 'SS -2,80 · 22 Cocheras, Salas e Incendio', pos: [4.2, -1.05, -18.2], target: [16.0, -1.65, -12.2], mode: 'walk' },
+      { id: 'basamento_cocheras', name: 'PB 0,00 · 17 Cocheras, Señalética y BIE', pos: [3.2, 1.65, -17.5], target: [3.5, 0.95, -4.5], mode: 'walk' },
+      { id: 'ep_cocheras_motos', name: 'EP +2,80 · 16 Cocheras, Motos y Rampa', pos: [3.5, 4.45, -16.5], target: [8.5, 3.65, -5.5], mode: 'walk' },
+    ];
+
+    // Hardware clipping planes for Planta 10 Dollhouse cutaway (NPT +33.26 m -> sliced open at +35.78 m)
+    const DOLLHOUSE_P10_PLANES = [
+      new THREE.Plane(new THREE.Vector3(0, -1, 0), 35.78),
+      new THREE.Plane(new THREE.Vector3(0, 1, 0), -32.88),
+    ];
+    let torreRoot = null;
+    let entornoRoot = null;
+    let dollhouseActive = false;
+
+    function setDollhouseP10(active) {
+      dollhouseActive = !!active;
+      const planes = dollhouseActive ? DOLLHOUSE_P10_PLANES : [];
+      if (torreRoot) {
+        torreRoot.traverse((n) => {
+          if (n.isMesh && n.material) {
+            const mats = Array.isArray(n.material) ? n.material : [n.material];
+            for (const m of mats) {
+              m.clippingPlanes = planes;
+              m.clipShadows = dollhouseActive;
+              m.side = dollhouseActive ? THREE.DoubleSide : THREE.FrontSide;
+              m.needsUpdate = true;
+            }
+          }
+        });
+      }
+      if (entornoRoot) entornoRoot.visible = !dollhouseActive;
+      scene.fog.density = dollhouseActive ? 0.0 : 0.00032;
+      if (dollhouseActive) {
+        statusEl.textContent = 'Caja de Muñeca Planta 10 activa · Arrastrá, desplazá con der./WASD o cambiá a Vuelo/Caminata.';
+      }
+    }
+
+    let camMode = 'orbit';
+    let speedMul = 1.0;
+    let currentTag = 'aerea_barranca';
+    let yaw = 0, pitch = 0, walkEyeY = 34.91;
+    let draggingLook = false, lastX = 0, lastY = 0;
+    const keys = new Set();
+
+    function setMode(m) {
+      camMode = m;
+      controls.enabled = (m === 'orbit');
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      if (m !== 'orbit') {
+        const dir = new THREE.Vector3();
+        camera.getWorldDirection(dir);
+        yaw = Math.atan2(-dir.x, -dir.z);
+        pitch = Math.asin(Math.max(-0.98, Math.min(0.98, dir.y)));
+        walkEyeY = camera.position.y;
+      } else {
+        const dir = new THREE.Vector3();
+        camera.getWorldDirection(dir);
+        controls.target.copy(camera.position).addScaledVector(dir, 12);
+        controls.update();
+      }
+    }
+
+    function applyPreset(p, btnEl) {
+      currentTag = p.id;
+      setDollhouseP10(!!p.dollhouseP10);
+      camera.position.set(...p.pos);
+      camera.lookAt(...p.target);
+      controls.target.set(...p.target);
+      controls.update();
+      setMode(p.mode || 'orbit');
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function populateCams(list, el) {
+      list.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.className = 'cam-btn';
+        b.textContent = p.name;
+        b.addEventListener('click', () => applyPreset(p, b));
+        el.appendChild(b);
+        if (el.id === 'cams-ext' && idx === 0) applyPreset(p, b);
+      });
+    }
+    populateCams(extPresets, document.getElementById('cams-ext'));
+    populateCams(intPresets, document.getElementById('cams-int'));
+
+    document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      const firstBtn = document.getElementById('cams-ext').firstChild;
+      applyPreset(extPresets[0], firstBtn);
+      statusEl.textContent = 'Vista reiniciada al encuadre maestro.';
+    });
+
+    const speedInput = document.getElementById('speed');
+    const speedVal = document.getElementById('speed-val');
+    speedInput.addEventListener('input', () => {
+      speedMul = Number(speedInput.value);
+      speedVal.textContent = `${speedMul.toFixed(1)}×`;
+    });
+
+    const toggleUiBtn = document.getElementById('toggle-ui');
+    toggleUiBtn.addEventListener('click', () => {
+      document.body.classList.toggle('collapsed');
+      toggleUiBtn.textContent = document.body.classList.contains('collapsed') ? 'Mostrar panel' : 'Ocultar panel';
+      setTimeout(onResize, 30);
+    });
+
+    // =========================================================================
+    // SISTEMA DE PINES DE ERROR NUMERADOS Y GEORREFERENCIADOS (V109 + WGS84)
+    // =========================================================================
+    const pickables = [];
+    const pinGroup = new THREE.Group();
+    scene.add(pinGroup);
+    const pinObjects = new Map();
+    let pins = [];
+    let pinMode = false;
+    let pendingPin = null;
+
+    const btnPinMode = document.getElementById('btn-pin-mode');
+    const nextPinNumEl = document.getElementById('next-pin-num');
+    const pinsCountEl = document.getElementById('pins-count');
+    const pinsListEl = document.getElementById('pins-list');
+    const pinsFooterEl = document.getElementById('pins-footer');
+    const pinModal = document.getElementById('pin-modal');
+    const pinModalTitle = document.getElementById('pin-modal-title');
+    const pinModalCoords = document.getElementById('pin-modal-coords');
+    const pinModalText = document.getElementById('pin-modal-text');
+
+    const AZ_RAD = 6.85 * Math.PI / 180;
+    const COS_AZ = Math.cos(AZ_RAD);
+    const SIN_AZ = Math.sin(AZ_RAD);
+
+    function gltfToGeoref(pt, meshName) {
+      // glTF Y-up -> Torre Edmon Local (X=gx, Y=-gz, Z=gy)
+      const X = Number(pt.x.toFixed(3));
+      const Y = Number((-pt.z).toFixed(3));
+      const Z = Number(pt.y.toFixed(3));
+      // Inverse of ll2xy (osm_anchor_v111: dx=2.87, dy=8.16, az=6.85 deg NNE)
+      const u = X - 14.455 - 2.87;
+      const v = Y - 8.65 - 8.16;
+      const dE = u * COS_AZ + v * SIN_AZ;
+      const dN = -u * SIN_AZ + v * COS_AZ;
+      const lat = Number((-27.35351 + dN / 110809.1068).toFixed(7));
+      const lon = Number((-55.8940528 + dE / 98942.6354).toFixed(7));
+      const z_msnm = Number((100.70 + Z).toFixed(2));
+
+      let nivel = 'Entorno / Contexto';
+      if (X >= -12.5 && X <= 37.5 && Y >= -9.5 && Y <= 25.5) {
+        if (Z < -1.2) nivel = 'SS (-2.80 m)';
+        else if (Z < 2.2) nivel = 'PB (±0.00 m)';
+        else if (Z < 5.2) nivel = 'EP (+2.80 m)';
+        else if (Z < 45.55) {
+          const pnum = Math.max(1, Math.min(13, Math.floor((Z - 5.72) / 3.06) + 1));
+          nivel = `Piso P${pnum}`;
+        } else if (Z < 50.4) nivel = 'Terraza P14 (+47.01 m)';
+        else nivel = 'Remate / Tanque (+50.13..55.67 m)';
+      }
+
+      return {
+        local_torre_m: { X, Y, Z },
+        gltf_yup_m: { x: Number(pt.x.toFixed(3)), y: Number(pt.y.toFixed(3)), z: Number(pt.z.toFixed(3)) },
+        wgs84: { lat, lon, z_msnm },
+        nivel_estimado: nivel,
+        objeto_3d: meshName || 'escena',
+      };
+    }
+
+    function nextPinNumber() {
+      return pins.reduce((mx, p) => Math.max(mx, Number(p.numero) || 0), 0) + 1;
+    }
+
+    function updatePinModeUI() {
+      const nxt = nextPinNumber();
+      nextPinNumEl.textContent = String(nxt);
+      btnPinMode.classList.toggle('active', pinMode);
+      mainEl.classList.toggle('pin-mode', pinMode);
+      btnPinMode.textContent = pinMode ? `Salir de Modo Pin (#${nxt})` : `Marcar Pin de Error (#${nxt})`;
+    }
+
+    function makePinBadgeTexture(num) {
+      const cv = document.createElement('canvas');
+      cv.width = 160;
+      cv.height = 160;
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, 160, 160);
+      ctx.beginPath();
+      ctx.arc(80, 80, 62, 0, Math.PI * 2);
+      ctx.fillStyle = '#c94238';
+      ctx.fill();
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 64px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`#${num}`, 80, 84);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function createPinMarker3D(pin) {
+      const g = new THREE.Group();
+      const { x, y, z } = pin.gltf_yup_m;
+      g.position.set(x, y, z);
+
+      const matRed = new THREE.MeshBasicMaterial({ color: 0xc94238 });
+      const matWhite = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), matWhite);
+      g.add(tip);
+
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.55, 10), matRed);
+      pole.position.y = 0.78;
+      g.add(pole);
+
+      const sprMat = new THREE.SpriteMaterial({
+        map: makePinBadgeTexture(pin.numero),
+        depthTest: false,
+        depthWrite: false,
+      });
+      const sprite = new THREE.Sprite(sprMat);
+      sprite.position.y = 1.95;
+      sprite.scale.set(1.85, 1.85, 1);
+      sprite.renderOrder = 999;
+      g.add(sprite);
+
+      g.userData.pinNumber = pin.numero;
+      pinGroup.add(g);
+      pinObjects.set(pin.numero, g);
+    }
+
+    function rebuildPinMarkers() {
+      while (pinGroup.children.length) pinGroup.remove(pinGroup.children[0]);
+      pinObjects.clear();
+      for (const p of pins) createPinMarker3D(p);
+    }
+
+    function focusPin(pin) {
+      const { x, y, z } = pin.gltf_yup_m;
+      const target = new THREE.Vector3(x, y, z);
+      const dir = camera.position.clone().sub(target);
+      if (dir.length() < 0.5) dir.set(14, 10, 14);
+      dir.normalize().multiplyScalar(18);
+      camera.position.copy(target).add(dir);
+      controls.target.copy(target);
+      setMode('orbit');
+      controls.update();
+      statusEl.textContent = `Enfocado Pin #${pin.numero} (${pin.nivel_estimado}) · Local (${pin.local_torre_m.X}, ${pin.local_torre_m.Y}, ${pin.local_torre_m.Z})`;
+    }
+
+    function formatPinsReport() {
+      return pins.map((p) =>
+        `PIN #${p.numero} [${p.nivel_estimado}] — ${p.descripcion}\n` +
+        `  Local V109 (m): X=${p.local_torre_m.X}, Y=${p.local_torre_m.Y}, Z=${p.local_torre_m.Z}\n` +
+        `  WGS84: lat=${p.wgs84.lat}, lon=${p.wgs84.lon}, z=${p.wgs84.z_msnm} msnm`
+      ).join('\n\n');
+    }
+
+    const PINS_LS_KEY = 'torre_edmon_pins_v116';
+    const HAS_LOCAL_PIN_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+    async function persistPins() {
+      try { localStorage.setItem(PINS_LS_KEY, JSON.stringify(pins)); } catch {}
+      if (!HAS_LOCAL_PIN_API) {
+        statusEl.textContent = `${pins.length} pin(es) guardados en navegador (usá «Copiar reporte» para enviar).`;
+        return;
+      }
+      try {
+        const r = await fetch('/api/pins', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pins }),
+        });
+        if (!r.ok) throw new Error('static');
+        const j = await r.json();
+        if (j.ok) {
+          statusEl.textContent = `${pins.length} pin(es) guardados en pines_errores_usuario.json`;
+        }
+      } catch {
+        statusEl.textContent = `${pins.length} pin(es) guardados en navegador (usá «Copiar reporte» para enviar).`;
+      }
+    }
+
+    function renderPinsList() {
+      pinsCountEl.textContent = String(pins.length);
+      pinsFooterEl.style.display = pins.length ? 'grid' : 'none';
+      pinsListEl.innerHTML = '';
+      if (!pins.length) {
+        const d = document.createElement('div');
+        d.className = 'pins-empty';
+        d.textContent = 'Activá «Marcar Pin de Error» y hacé clic en cualquier parte del modelo 3D para fijar un número georreferenciado.';
+        pinsListEl.appendChild(d);
+        updatePinModeUI();
+        return;
+      }
+      for (const p of pins) {
+        const card = document.createElement('div');
+        card.className = 'pin-card';
+        const head = document.createElement('div');
+        head.className = 'pin-head';
+        const badge = document.createElement('span');
+        badge.className = 'pin-badge';
+        badge.textContent = `#${p.numero}`;
+        const lvl = document.createElement('span');
+        lvl.className = 'pin-lvl';
+        lvl.textContent = p.nivel_estimado;
+        head.append(badge, lvl);
+
+        const desc = document.createElement('div');
+        desc.className = 'pin-desc';
+        desc.textContent = p.descripcion;
+
+        const coord = document.createElement('div');
+        coord.className = 'pin-coord';
+        coord.textContent = `X:${p.local_torre_m.X} Y:${p.local_torre_m.Y} Z:${p.local_torre_m.Z} · ${p.wgs84.lat}, ${p.wgs84.lon}`;
+
+        const btns = document.createElement('div');
+        btns.className = 'pin-card-btns';
+        const bGo = document.createElement('button');
+        bGo.className = 'pin-mini-btn';
+        bGo.textContent = 'Ir al pin';
+        bGo.addEventListener('click', () => focusPin(p));
+        const bDel = document.createElement('button');
+        bDel.className = 'pin-mini-btn';
+        bDel.textContent = 'Borrar';
+        bDel.addEventListener('click', async () => {
+          pins = pins.filter(item => item.numero !== p.numero);
+          rebuildPinMarkers();
+          renderPinsList();
+          await persistPins();
+        });
+        btns.append(bGo, bDel);
+
+        card.append(head, desc, coord, btns);
+        pinsListEl.appendChild(card);
+      }
+      updatePinModeUI();
+    }
+
+    async function loadSavedPins() {
+      if (HAS_LOCAL_PIN_API) {
+        try {
+          const r = await fetch('/api/pins');
+          if (!r.ok) throw new Error('static');
+          const j = await r.json();
+          if (j.ok && Array.isArray(j.pins)) {
+            pins = j.pins;
+            rebuildPinMarkers();
+            renderPinsList();
+            return;
+          }
+        } catch {}
+      }
+      try {
+        const raw = localStorage.getItem(PINS_LS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            pins = arr;
+            rebuildPinMarkers();
+            renderPinsList();
+          }
+        }
+      } catch {}
+    }
+
+    btnPinMode.addEventListener('click', () => {
+      pinMode = !pinMode;
+      if (!pinMode) {
+        pinModal.classList.remove('open');
+        pendingPin = null;
+      }
+      updatePinModeUI();
+      statusEl.textContent = pinMode
+        ? `Modo Pin activo: hacé clic en el modelo 3D para ubicar Pin #${nextPinNumber()}.`
+        : 'Modo Pin desactivado.';
+    });
+
+    document.getElementById('btn-pin-cancel').addEventListener('click', () => {
+      pinModal.classList.remove('open');
+      pendingPin = null;
+    });
+
+    document.getElementById('btn-pin-save').addEventListener('click', async () => {
+      if (!pendingPin) return;
+      const desc = pinModalText.value.trim() || `Corrección solicitada en Pin #${pendingPin.numero}`;
+      const record = {
+        ...pendingPin,
+        descripcion: desc,
+        timestamp: new Date().toISOString(),
+        camara_gltf: {
+          pos: [Number(camera.position.x.toFixed(2)), Number(camera.position.y.toFixed(2)), Number(camera.position.z.toFixed(2))],
+          target: [Number(controls.target.x.toFixed(2)), Number(controls.target.y.toFixed(2)), Number(controls.target.z.toFixed(2))],
+        },
+      };
+      pins.push(record);
+      createPinMarker3D(record);
+      pinModal.classList.remove('open');
+      pinModalText.value = '';
+      pendingPin = null;
+      renderPinsList();
+      await persistPins();
+    });
+
+    document.getElementById('btn-copy-pins').addEventListener('click', async () => {
+      const txt = formatPinsReport();
+      try {
+        await navigator.clipboard.writeText(txt);
+        statusEl.textContent = `Reporte de ${pins.length} pin(es) copiado al portapapeles.`;
+      } catch {
+        statusEl.textContent = 'Pines ya guardados en canon/pines_errores_usuario.json.';
+      }
+    });
+
+    document.getElementById('btn-clear-pins').addEventListener('click', async () => {
+      pins = [];
+      try { localStorage.removeItem(PINS_LS_KEY); } catch {}
+      rebuildPinMarkers();
+      renderPinsList();
+      if (HAS_LOCAL_PIN_API) {
+        try { await fetch('/api/pins', { method: 'DELETE' }); } catch {}
+      }
+      statusEl.textContent = 'Todos los pines fueron eliminados.';
+    });
+
+    // Raycast click-vs-drag detector so Orbit rotation still works seamlessly while in Pin Mode
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let downX = 0, downY = 0;
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+      if (camMode !== 'orbit') { draggingLook = true; lastX = e.clientX; lastY = e.clientY; }
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!pinMode || e.button !== 0) return;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return; // dragged, not clicked
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(pickables, true).filter((h) => {
+        if (dollhouseActive && (h.point.y > 35.78 || h.point.y < 32.88)) return false;
+        let o = h.object;
+        while (o) { if (!o.visible) return false; o = o.parent; }
+        return true;
+      });
+      if (!hits.length) {
+        statusEl.textContent = 'Hacé clic directamente sobre la torre o el entorno 3D.';
+        return;
+      }
+      const hit = hits[0];
+      const num = nextPinNumber();
+      const geo = gltfToGeoref(hit.point, hit.object.name || 'modelo');
+      pendingPin = { numero: num, ...geo };
+      pinModalTitle.textContent = `Nuevo Pin de Error #${num}`;
+      pinModalCoords.textContent =
+        `Nivel: ${geo.nivel_estimado}\n` +
+        `Local V109 (m): X=${geo.local_torre_m.X} · Y=${geo.local_torre_m.Y} · Z=${geo.local_torre_m.Z}\n` +
+        `WGS84: ${geo.wgs84.lat}, ${geo.wgs84.lon} (${geo.wgs84.z_msnm} msnm)`;
+      pinModalText.value = '';
+      pinModal.classList.add('open');
+      pinModalText.focus();
+    });
+
+    window.addEventListener('pointerup', () => { draggingLook = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!draggingLook || camMode === 'orbit') return;
+      yaw -= (e.clientX - lastX) * 0.0032;
+      pitch = Math.max(-1.45, Math.min(1.45, pitch - (e.clientY - lastY) * 0.0032));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+
+    // Keyboard shortcuts (disable WASD while typing inside pin description modal)
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape') {
+        pinModal.classList.remove('open');
+        pendingPin = null;
+        if (pinMode) { pinMode = false; updatePinModeUI(); }
+        return;
+      }
+      if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) return;
+      keys.add(e.code);
+    });
+    window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+    // =========================================================================
+    // TAGS INVISIBLES: descripcion/atributos por elemento puntual o por material (sin marcas 3D)
+    // =========================================================================
+    let tags = [];
+    let tagMode = false;
+    let pendingTag = null;
+    let editingTagId = null;
+    const TAGS_LS_KEY = 'torre_edmon_tags_v1';
+    const btnTagMode = document.getElementById('btn-tag-mode');
+    const tagModal = document.getElementById('tag-modal');
+    const tagModalTitle = document.getElementById('tag-modal-title');
+    const tagModalInfo = document.getElementById('tag-modal-info');
+    const tagModalNombre = document.getElementById('tag-modal-nombre');
+    const tagModalAlcance = document.getElementById('tag-modal-alcance');
+    const tagModalRadio = document.getElementById('tag-modal-radio');
+    const tagRadioRow = document.getElementById('tag-radio-row');
+    const tagModalText = document.getElementById('tag-modal-text');
+    const tagPopup = document.getElementById('tag-popup');
+    const tagPopupTitle = document.getElementById('tag-popup-title');
+    const tagPopupBody = document.getElementById('tag-popup-body');
+    const tagsListEl = document.getElementById('tags-list');
+    const tagsCountEl = document.getElementById('tags-count');
+    const tagsFooterEl = document.getElementById('tags-footer');
+
+    function tagMats(t) { return t.materiales || (t.material ? [t.material] : []); }
+    function nextTagId() {
+      const mx = tags.reduce((m, t) => Math.max(m, Number(String(t.id || '').replace(/\D/g, '')) || 0), 0);
+      return `TAG-${String(mx + 1).padStart(3, '0')}`;
+    }
+    function hitMaterialName(hit) {
+      const m = Array.isArray(hit.object.material) ? hit.object.material[(hit.face && hit.face.materialIndex) || 0] : hit.object.material;
+      return (m && m.name) || 'sin_material';
+    }
+    function pickAt(e) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(pickables, true).filter((h) => {
+        if (dollhouseActive && (h.point.y > 35.78 || h.point.y < 32.88)) return false;
+        let o = h.object;
+        while (o) { if (!o.visible) return false; o = o.parent; }
+        return true;
+      });
+      return hits.length ? hits[0] : null;
+    }
+    function tagsAtHit(hit) {
+      const mat = hitMaterialName(hit);
+      const p = hit.point;
+      const out = tags.filter((t) => {
+        if (!tagMats(t).includes(mat)) return false;
+        if (t.alcance === 'material') return true;
+        const a = t.anclaje && t.anclaje.gltf_yup_m;
+        if (!a) return false;
+        return Math.hypot(p.x - a.x, p.y - a.y, p.z - a.z) <= (Number(t.radio_m) || 2.5);
+      });
+      return out.sort((a, b) => (a.alcance === 'puntual' ? 0 : 1) - (b.alcance === 'puntual' ? 0 : 1));
+    }
+    function scopeLabel(t) {
+      return t.alcance === 'material'
+        ? `Todos los elementos de material ${tagMats(t).join(', ')}`
+        : `Elemento puntual · radio ${t.radio_m || 2.5} m${t.anclaje ? ' · ' + t.anclaje.nivel_estimado : ''}`;
+    }
+
+    // Aplica cambios visuales declarados en tags (ej.: carpinteria de aluminio color aluminio, no negro)
+    function applyTagVisuals() {
+      const map = new Map();
+      for (const t of tags) {
+        if (t.alcance === 'material' && t.visual) for (const m of tagMats(t)) map.set(m, t.visual);
+      }
+      for (const mesh of pickables) {
+        const m = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+        if (!m || !m.color) continue;
+        const v = map.get(m.name);
+        if (v) {
+          if (!mesh.userData.__origMat) mesh.userData.__origMat = { color: m.color.getHex(), metalness: m.metalness, roughness: m.roughness };
+          m.color.set(v.color);
+          if (v.metalness !== undefined) m.metalness = v.metalness;
+          if (v.roughness !== undefined) m.roughness = v.roughness;
+          m.needsUpdate = true;
+        } else if (mesh.userData.__origMat) {
+          const o = mesh.userData.__origMat;
+          m.color.setHex(o.color); m.metalness = o.metalness; m.roughness = o.roughness;
+          delete mesh.userData.__origMat;
+          m.needsUpdate = true;
+        }
+      }
+    }
+
+    function updateTagModeUI() {
+      btnTagMode.classList.toggle('active', tagMode);
+      mainEl.classList.toggle('tag-mode', tagMode);
+      btnTagMode.textContent = tagMode ? 'Salir de Modo Tag' : 'Agregar Tag';
+    }
+    function hideTagPopup() { tagPopup.classList.remove('open'); }
+    function closeTagModal() { tagModal.classList.remove('open'); pendingTag = null; editingTagId = null; }
+
+    function showTagPopup(list, clientX, clientY) {
+      tagPopupBody.innerHTML = '';
+      tagPopupTitle.textContent = list.length > 1 ? `Tags (${list.length})` : 'Tag';
+      for (const t of list) {
+        const item = document.createElement('div');
+        item.className = 'tag-popup-item';
+        const nm = document.createElement('div');
+        nm.className = 'tag-popup-name';
+        nm.textContent = t.nombre || t.id;
+        const sc = document.createElement('div');
+        sc.className = 'tag-popup-scope';
+        sc.textContent = `${t.id} · ${scopeLabel(t)}`;
+        const tx = document.createElement('div');
+        tx.className = 'tag-popup-text';
+        tx.textContent = t.texto;
+        item.append(nm, sc, tx);
+        tagPopupBody.appendChild(item);
+      }
+      const rect = mainEl.getBoundingClientRect();
+      tagPopup.classList.add('open');
+      const w = tagPopup.offsetWidth, h = tagPopup.offsetHeight;
+      let left = clientX - rect.left + 14;
+      let top = clientY - rect.top + 14;
+      if (left + w > rect.width - 8) left = Math.max(8, clientX - rect.left - w - 14);
+      if (top + h > rect.height - 8) top = Math.max(8, rect.height - h - 8);
+      tagPopup.style.left = `${left}px`;
+      tagPopup.style.top = `${top}px`;
+    }
+
+    async function persistTags() {
+      try { localStorage.setItem(TAGS_LS_KEY, JSON.stringify(tags)); } catch {}
+      if (!HAS_LOCAL_PIN_API) {
+        statusEl.textContent = `${tags.length} tag(s) guardados en navegador (usá «Copiar reporte de tags» para enviar).`;
+        return;
+      }
+      try {
+        const r = await fetch('/api/tags', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tags }) });
+        const j = await r.json();
+        statusEl.textContent = j.ok
+          ? `${tags.length} tag(s) guardados en canon/tags_objetos.json y en la base canónica.`
+          : `Error guardando tags: ${j.error || 'desconocido'}`;
+      } catch {
+        statusEl.textContent = `${tags.length} tag(s) guardados en navegador (servidor local no disponible).`;
+      }
+    }
+
+    function formatTagsReport() {
+      return tags.map((t) => `TAG ${t.id} — ${t.nombre || ''}\n  Alcance: ${scopeLabel(t)}\n  ${t.texto}`).join('\n\n');
+    }
+
+    function focusTag(t) {
+      const a = t.anclaje && t.anclaje.gltf_yup_m;
+      if (!a) return;
+      const target = new THREE.Vector3(a.x, a.y, a.z);
+      const dir = camera.position.clone().sub(target);
+      if (dir.length() < 0.5) dir.set(14, 10, 14);
+      dir.normalize().multiplyScalar(18);
+      camera.position.copy(target).add(dir);
+      controls.target.copy(target);
+      setMode('orbit');
+      controls.update();
+      statusEl.textContent = `Enfocado ${t.id} (${t.anclaje.nivel_estimado}). Hacé clic sobre el objeto para ver el tag.`;
+    }
+
+    function openTagModal(tagOrNew) {
+      const isEdit = !!tagOrNew.id;
+      editingTagId = isEdit ? tagOrNew.id : null;
+      pendingTag = isEdit ? null : tagOrNew;
+      const src = isEdit ? tagOrNew : tagOrNew;
+      tagModalTitle.textContent = isEdit ? `Editar ${tagOrNew.id}` : 'Nuevo Tag';
+      tagModalInfo.textContent = isEdit
+        ? `Material: ${tagMats(tagOrNew).join(', ')}`
+        : `Material: ${src.material}\nObjeto 3D: ${src.geo.objeto_3d}\nNivel: ${src.geo.nivel_estimado}\nLocal V109 (m): X=${src.geo.local_torre_m.X} · Y=${src.geo.local_torre_m.Y} · Z=${src.geo.local_torre_m.Z}`;
+      tagModalNombre.value = isEdit ? (tagOrNew.nombre || '') : '';
+      tagModalAlcance.value = isEdit ? tagOrNew.alcance : 'puntual';
+      tagModalRadio.value = isEdit ? (tagOrNew.radio_m || 2.5) : 2.5;
+      tagModalText.value = isEdit ? tagOrNew.texto : '';
+      tagRadioRow.style.display = tagModalAlcance.value === 'puntual' ? 'flex' : 'none';
+      tagModal.classList.add('open');
+      tagModalText.focus();
+    }
+
+    function renderTagsList() {
+      tagsCountEl.textContent = String(tags.length);
+      tagsFooterEl.style.display = tags.length ? 'grid' : 'none';
+      tagsListEl.innerHTML = '';
+      if (!tags.length) {
+        const d = document.createElement('div');
+        d.className = 'pins-empty';
+        d.textContent = 'Activá «Agregar Tag» y hacé clic en cualquier objeto para describirlo. Los tags no dejan marcas: se ven al hacer clic sobre el objeto.';
+        tagsListEl.appendChild(d);
+        return;
+      }
+      for (const t of tags) {
+        const card = document.createElement('div');
+        card.className = 'pin-card';
+        const head = document.createElement('div');
+        head.className = 'pin-head';
+        const badge = document.createElement('span');
+        badge.className = 'pin-badge';
+        badge.style.background = 'var(--tag)';
+        badge.style.color = '#08141a';
+        badge.textContent = t.id;
+        const lvl = document.createElement('span');
+        lvl.className = 'pin-lvl';
+        lvl.textContent = t.nombre || scopeLabel(t);
+        head.append(badge, lvl);
+        const desc = document.createElement('div');
+        desc.className = 'pin-desc';
+        desc.textContent = t.texto;
+        const coord = document.createElement('div');
+        coord.className = 'pin-coord';
+        coord.textContent = scopeLabel(t);
+        const btns = document.createElement('div');
+        btns.className = 'pin-card-btns';
+        btns.style.gridTemplateColumns = t.alcance === 'puntual' ? '1fr 1fr 1fr' : '1fr 1fr';
+        if (t.alcance === 'puntual') {
+          const bGo = document.createElement('button');
+          bGo.className = 'pin-mini-btn';
+          bGo.textContent = 'Ir';
+          bGo.addEventListener('click', () => focusTag(t));
+          btns.appendChild(bGo);
+        }
+        const bEd = document.createElement('button');
+        bEd.className = 'pin-mini-btn';
+        bEd.textContent = 'Editar';
+        bEd.addEventListener('click', () => openTagModal(t));
+        const bDel = document.createElement('button');
+        bDel.className = 'pin-mini-btn';
+        bDel.textContent = 'Borrar';
+        bDel.addEventListener('click', async () => {
+          tags = tags.filter((x) => x.id !== t.id);
+          renderTagsList();
+          applyTagVisuals();
+          await persistTags();
+        });
+        btns.append(bEd, bDel);
+        card.append(head, desc, coord, btns);
+        tagsListEl.appendChild(card);
+      }
+    }
+
+    async function loadSavedTags() {
+      const take = (arr) => { tags = arr; renderTagsList(); applyTagVisuals(); };
+      if (HAS_LOCAL_PIN_API) {
+        try {
+          const r = await fetch('/api/tags');
+          if (r.ok) { const j = await r.json(); if (j.ok && Array.isArray(j.tags)) return take(j.tags); }
+        } catch {}
+      }
+      try {
+        const r = await fetch('../canon/tags_objetos.json', { cache: 'no-cache' });
+        if (r.ok) { const j = await r.json(); if (Array.isArray(j.tags)) return take(j.tags); }
+      } catch {}
+      try {
+        const raw = localStorage.getItem(TAGS_LS_KEY);
+        if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) take(arr); }
+      } catch {}
+    }
+
+    btnTagMode.addEventListener('click', () => {
+      tagMode = !tagMode;
+      if (tagMode) {
+        pinMode = false;
+        pinModal.classList.remove('open');
+        pendingPin = null;
+        updatePinModeUI();
+        hideTagPopup();
+      } else {
+        closeTagModal();
+      }
+      updateTagModeUI();
+      statusEl.textContent = tagMode ? 'Modo Tag activo: hacé clic en cualquier objeto para describirlo.' : 'Modo Tag desactivado. Hacé clic sobre un objeto con tag para ver su descripción.';
+    });
+    btnPinMode.addEventListener('click', () => {
+      if (pinMode && tagMode) { tagMode = false; closeTagModal(); updateTagModeUI(); }
+    });
+    tagModalAlcance.addEventListener('change', () => {
+      tagRadioRow.style.display = tagModalAlcance.value === 'puntual' ? 'flex' : 'none';
+    });
+    document.getElementById('btn-tag-cancel').addEventListener('click', closeTagModal);
+    document.getElementById('tag-popup-close').addEventListener('click', hideTagPopup);
+    tagModal.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.code === 'Escape') closeTagModal();
+    });
+    document.getElementById('btn-tag-save').addEventListener('click', async () => {
+      const texto = tagModalText.value.trim();
+      if (!texto) { statusEl.textContent = 'Escribí la descripción del tag antes de guardar.'; tagModalText.focus(); return; }
+      const alcance = tagModalAlcance.value;
+      const radio = Math.max(0.5, Math.min(60, Number(tagModalRadio.value) || 2.5));
+      if (editingTagId) {
+        const t = tags.find((x) => x.id === editingTagId);
+        if (t) { t.nombre = tagModalNombre.value.trim(); t.texto = texto; t.alcance = alcance; t.radio_m = alcance === 'puntual' ? radio : undefined; t.actualizado = new Date().toISOString(); }
+      } else if (pendingTag) {
+        const rec = {
+          id: nextTagId(),
+          nombre: tagModalNombre.value.trim(),
+          alcance,
+          materiales: [pendingTag.material],
+          texto,
+          anclaje: { ...pendingTag.geo },
+          origen: 'visor_usuario',
+          timestamp: new Date().toISOString(),
+        };
+        if (alcance === 'puntual') rec.radio_m = radio;
+        tags.push(rec);
+      }
+      closeTagModal();
+      renderTagsList();
+      applyTagVisuals();
+      await persistTags();
+    });
+    document.getElementById('btn-copy-tags').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(formatTagsReport()); statusEl.textContent = `Reporte de ${tags.length} tag(s) copiado al portapapeles.`; }
+      catch { statusEl.textContent = 'Tags ya guardados en canon/tags_objetos.json.'; }
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (pinMode || e.button !== 0) return;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return; // arrastre, no clic
+      const hit = pickAt(e);
+      if (tagMode) {
+        if (!hit) { statusEl.textContent = 'Hacé clic directamente sobre un objeto del modelo 3D.'; return; }
+        hideTagPopup();
+        openTagModal({ material: hitMaterialName(hit), geo: gltfToGeoref(hit.point, hit.object.name || 'modelo') });
+        pendingTag.geo.gltf_yup_m = { x: Number(hit.point.x.toFixed(3)), y: Number(hit.point.y.toFixed(3)), z: Number(hit.point.z.toFixed(3)) };
+        return;
+      }
+      const list = hit ? tagsAtHit(hit) : [];
+      if (list.length) showTagPopup(list, e.clientX, e.clientY); else hideTagPopup();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== 'Escape') return;
+      hideTagPopup();
+      closeTagModal();
+      if (tagMode) { tagMode = false; updateTagModeUI(); }
+    });
+
+    // Save high-quality JPG directly to user's Windows Desktop (includes visible numbered 3D pins!)
+    document.getElementById('btn-photo').addEventListener('click', async () => {
+      statusEl.textContent = 'Guardando foto JPG en el Escritorio…';
+      renderer.render(scene, camera);
+      const dataUrl = renderer.domElement.toDataURL('image/jpeg', 0.95);
+      try {
+        const r = await fetch('/api/save-photo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dataUrl, tag: currentTag }),
+        });
+        const j = await r.json();
+        if (j.ok) {
+          statusEl.textContent = `JPG guardado en Escritorio: ${j.file}`;
+        } else {
+          throw new Error(j.error || 'Error');
+        }
+      } catch {
+        const a = document.createElement('a');
+        a.download = `Torre_Edmon_${currentTag}.jpg`;
+        a.href = dataUrl;
+        a.click();
+        statusEl.textContent = `JPG descargado (fallback): Torre_Edmon_${currentTag}.jpg`;
+      }
+    });
+
+    // Load unified integral V135 GLBs with explicit cache-busting query string (?rev=v135_20261221)
+    const BUILD_REV = 'v135_20261221';
+    const loader = new GLTFLoader();
+    let loaded = 0;
+    const files = [
+      { url: `../assets/v112_torre_integral.glb?rev=${BUILD_REV}`, key: 'torre' },
+      { url: `../assets/v112_entorno_superior.glb?rev=${BUILD_REV}`, key: 'entorno' },
+    ];
+    for (const item of files) {
+      loader.load(item.url, (gltf) => {
+        gltf.scene.traverse((n) => {
+          if (n.isMesh) {
+            n.castShadow = true;
+            n.receiveShadow = true;
+            pickables.push(n);
+          }
+        });
+        if (item.key === 'torre') torreRoot = gltf.scene;
+        else entornoRoot = gltf.scene;
+        scene.add(gltf.scene);
+        if (dollhouseActive) setDollhouseP10(true);
+        loaded++;
+        applyTagVisuals();
+        statusEl.textContent = loaded === files.length
+          ? 'V135 listo · Canon croquis 21/12/2026: P1 con 3 unidades, ascensores A/B con una puerta Sur, parrilla junto a cocina, aluminio anodizado y barandas de vidrio'
+          : `Cargando modelo V135 (${loaded}/${files.length})…`;
+      }, undefined, () => {
+        statusEl.textContent = `Error cargando ${item.url}`;
+      });
+    }
+    loadSavedPins();
+    loadSavedTags();
+
+    function onResize() {
+      camera.aspect = host.clientWidth / host.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(host.clientWidth, host.clientHeight);
+    }
+    window.addEventListener('resize', onResize);
+
+    const clock = new THREE.Clock();
+    const fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+    (function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (camMode === 'orbit') {
+        // Allow smooth WASD / Arrow lateral pan displacement in Orbit & Dollhouse P10 views
+        const panSpd = (dollhouseActive ? 11.0 : 18.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1.0);
+        camera.getWorldDirection(fwd);
+        fwd.y = 0;
+        if (fwd.lengthSq() > 1e-5) {
+          fwd.normalize();
+          right.crossVectors(fwd, up).normalize();
+          const delta = new THREE.Vector3();
+          if (keys.has('KeyW') || keys.has('ArrowUp')) delta.addScaledVector(fwd, panSpd * dt);
+          if (keys.has('KeyS') || keys.has('ArrowDown')) delta.addScaledVector(fwd, -panSpd * dt);
+          if (keys.has('KeyD') || keys.has('ArrowRight')) delta.addScaledVector(right, panSpd * dt);
+          if (keys.has('KeyA') || keys.has('ArrowLeft')) delta.addScaledVector(right, -panSpd * dt);
+          if (keys.has('KeyE')) delta.y += panSpd * 0.6 * dt;
+          if (keys.has('KeyQ')) delta.y -= panSpd * 0.6 * dt;
+          if (delta.lengthSq() > 0) {
+            camera.position.add(delta);
+            controls.target.add(delta);
+          }
+        }
+        controls.update();
+      } else {
+        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
+        camera.quaternion.copy(q);
+        const baseSpd = (camMode === 'walk' ? 4.5 : 22.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.4 : 1.0);
+        camera.getWorldDirection(fwd);
+        if (camMode === 'walk') { fwd.y = 0; fwd.normalize(); }
+        right.crossVectors(fwd, up).normalize();
+        if (keys.has('KeyW') || keys.has('ArrowUp')) camera.position.addScaledVector(fwd, baseSpd * dt);
+        if (keys.has('KeyS') || keys.has('ArrowDown')) camera.position.addScaledVector(fwd, -baseSpd * dt);
+        if (keys.has('KeyD') || keys.has('ArrowRight')) camera.position.addScaledVector(right, baseSpd * dt);
+        if (keys.has('KeyA') || keys.has('ArrowLeft')) camera.position.addScaledVector(right, -baseSpd * dt);
+        if (camMode === 'fly') {
+          if (keys.has('KeyE') || keys.has('Space')) camera.position.y += baseSpd * dt;
+          if (keys.has('KeyQ') || keys.has('ControlLeft')) camera.position.y -= baseSpd * dt;
+        } else {
+          camera.position.y = walkEyeY;
+        }
+      }
+      // Keep numbered pin badges legible regardless of camera zoom/distance
+      for (const g of pinObjects.values()) {
+        const dist = camera.position.distanceTo(g.position);
+        const s = Math.max(0.45, Math.min(4.2, dist * 0.042));
+        g.scale.setScalar(s);
+      }
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>

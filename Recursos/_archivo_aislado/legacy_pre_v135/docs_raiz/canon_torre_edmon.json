@@ -1,0 +1,217 @@
+{
+  "_meta": {
+    "schema": "canon_torre_edmon/2.1",
+    "estado": "FIRMADO_POR_EL_USUARIO_2026-11-13 + RAG_COSTANERA_CORREGIDA (doble via, columnas rectas simples/dobles, barranca tupida sin pergola romana, escalera discreta; P1 y P2 resueltos)",
+    "creado": "2026-11-07",
+    "actualizado": "2026-11-13",
+    "regla": "Unica fuente de verdad para renders. Si un dato falta o esta en 'pendientes', NO se inventa: se pregunta.",
+    "arbitro": "PLANTA_TIPO_OFICIAL_A05.pdf + plano CAD 2A (Planta Baja) reproducido en L17C. Auditorias posteriores (sonda_forense_10_puntos_v40.json) desempatan en datos que A05 no cubre.",
+    "fuentes": [
+      "SISTEMA_CONOCIMIENTO_MAESTRO_TORRE_EDMON.json",
+      "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/sonda_forense_10_puntos_v40.json",
+      "Resultados imagenes y videos/L17C Plano Relevamiento Planta Baja y Hall 4K.png",
+      "Recursos/01_Identidad_y_Branding/",
+      "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/",
+      "Recursos/01_Referencia_Visual_y_Logos/Videos_Referencia/"
+    ]
+  },
+  "datums_verticales": {
+    "nota": "Existen dos orígenes Z en los archivos 3D del repo. Diferencia exacta: Z_blend_canonico = Z_skp_raw + 3.32 m.",
+    "datum_skp_raw": {
+      "archivo": "Costa Posadas-Modelo 3D.skp / costa_posadas_base.blend",
+      "rio_parana_m": [-9.97, -8.00],
+      "costanera_m": [-1.85, -1.65],
+      "pb_referencia_m": 15.38,
+      "piso_10_npt_m": 48.54,
+      "deck_piso14_m": 62.38,
+      "coronamiento_max_m": 71.35
+    },
+    "datum_blend_canonico_v1": {
+      "archivo": "edmon_base_canonica_v1.blend",
+      "pb_referencia_m": 18.70,
+      "losa_piso1_m": 24.32,
+      "piso_10_npt_m": 51.86,
+      "deck_piso14_m": 65.70,
+      "coronamiento_max_m": 74.67
+    }
+  },
+  "verificacion_contra_skp": {
+    "fecha": "2026-11-07",
+    "modelo_medido": "Recursos/03_Modelos_3D_y_Blender/Modelo_Maestro_Blender/costa_posadas_base.blend (importacion fiel de 'Costa Posadas-Modelo 3D.skp')",
+    "medido": "Niveles de losa horizontales de la torre en z (modelo): 24,30 / 27,35 / 30,40 / 33,45 / 36,50 / 39,55 / 42,65 / 45,70 / 48,75 / 51,80 / 54,85 / 57,90 / 60,95 (13 niveles, ~440 m2 cada uno). Paso medio entre losas = 3,05 m. Tambien aparece una losa en z=65,70.",
+    "coincide_con_canon": "Paso de 3,06 m (refuta el 2,95 m del visor Three.js). 13 pisos tipo. Si la PB ±0,00 esta en z=18,70, entonces piso 1 = +5,62 (z=24,32) y deck del piso 14 = +47,00 (z=65,70): ambos coinciden con el canon.",
+    "inferido_no_verificado": "z=18,70 como cota de PB ±0,00 y z=17,30 como calle inferior (-1,40). No pude confirmarlo con un objeto etiquetado.",
+    "sin_verificar": "altura libre del hall 5,23 m, cantidad de columnas de PB, cotas interiores de cocina/living: todavia no medidas en el SKP."
+  },
+  "verticales_m": {
+    "cota_calle_inferior_acceso_vehicular": -1.40,
+    "cota_subsuelo_cocheras": -2.80,
+    "pb_referencia_npt": 0.00,
+    "pb_hall_acceso_npt": 0.90,
+    "hall_doble_altura_libre": 5.23,
+    "losa_piso1_sobre_pb": 5.62,
+    "paso_entre_losas_pisos_tipo": 3.06,
+    "altura_libre_interior_depto": 2.65,
+    "pisos_tipo_iguales": 13,
+    "deck_piso14_sobre_pb": 47.00,
+    "coronamiento_max_sobre_pb": 55.97,
+    "coronamiento_max_sobre_costanera_y_rio": 73.20
+  },
+  "planta_baja_cad": {
+    "fuste_torre_m": [28.91, 17.29],
+    "frente_calle_roque_gonzalez_m": 21.00,
+    "columnas_foyer": "5 columnas H°A° 0,21x0,78 m + 1 pilar esquinero 0,64x1,31 m (total 6 elementos verticales)",
+    "hall_doble_altura_m": [19.84, 5.51],
+    "piel_vidriada_hall": "en 'L': 7,67 m al Norte + 10,95 m al Este, altura 5,23 m",
+    "ascensores": {
+      "cantidad_en_hall": 2,
+      "asc1_oeste_m": [2.23, 2.22],
+      "asc2_este_m": [2.24, 2.24],
+      "servicio_adicional": "escalera presurizada + ascensor de servicio en nucleo trasero, NO visible desde el hall"
+    },
+    "arbol_patrimonial": "ejemplar preservado en patio ajardinado de 9,91x9,50 m (cota NP -0,07 m), lado Oeste/Sur junto a la medianera Sur, con escalinata frontal y 2 tramos de rampa peatonal accesible pend. 10% (especie botanica sin confirmar: no forzar floracion rosa/lapacho)",
+    "acceso_vehicular": "3 portones vehiculares exteriores en fachada sobre Calle Beato Roque Gonzalez (1 porton Sur en cota alta Z=15,31 m [RootG40] + 2 portones contiguos al Norte en cota baja Z=14,11 m [RootG41, RootG43] de 2,88x2,38 m c/u) + 1 porton interior en U=17,48 m [RootG46] hacia cocheras; rampa a PB/EP pend. 6% y rampa a subsuelo pend. 16%"
+  },
+  "diseno_arquitectonico_frentes": {
+    "proporciones_y_esbeltez": "Torre vertical esbelta (28,91 m frente NE x 17,29 m lateral x 55,97 m altura total s/PB = 13 pisos tipo de 3,06 m + PB + P14). Desde la Costanera deben verse 9 a 12 pisos apilados sobresaliendo sobre los arboles de la barranca (PROHIBIDO edificio bajo/petiso de 6-7 pisos).",
+    "frente_ne_rio_bipartito": "Fachada al Parana (47,1 deg NE, 28,91 m) estrictamente bipartita simetrica con dominancia de alas (86,82% del frente = 2 alas x 12,55 m vs espina central 3,81 m = 13,18%, relacion 3,29:1 por ala). Cada ala tiene 13 balcones largos (luz interior 12,24 x 2,78 m, ~4,4:1 ancho/vuelo) con losas arena-marfil (#EDE6DB), madera roble, vidrio transparente y esquinas 100% rectas 90 grados; junto a la espina central, TODOS los 13 balcones exhiben el nicho abierto de parrilla arquitectonica (2,09 x 0,68 m embocadura oscura con grilla negra, bajo-parrilla madera y campana #EDE6DB) + mesada exterior con bacha (~1,60 x 0,60 m).",
+    "frentes_laterales_no_se": "Retorno recto a 90 grados del balcón en la esquina del río + pano lateral de revoque satinado #EDE6DB con fajas horizontales de losa y grilla aplomada verticalmente de 5 columnas de ventanas negras Aluar A40 (estar 3,27m + dorm2 2,08m + bano 0,82m + dorm3 1,98m + bano 0,82m). Prohibido inventar ventanitas cuadradas aleatorias o muros ciegos.",
+    "contrafrente_so": "Muro cortina / piel de vidrio integral de 28,68 x 47,88 m con perfileria negra mate hacia Parque Paraguayo.",
+    "coronamiento_p14": "Pergola casetonada blanca recta a 90 grados + piscina infinita en T (25m) al ras sin cascada + nucleo central limpio sin chimeneas/canos negros sobresalientes.",
+    "referencias_visuales_diseno": [
+      "L17E Plano Relevamiento 4 Frentes Edificio 4K.png",
+      "06A Frente Costanera Dia.png",
+      "06B Costanera Oblicua.png",
+      "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/previews_min/EXT-OP02- E-min.jpg",
+      "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/previews_min/EXT-OP02- G-min.jpg"
+    ]
+  },
+  "unidad_tipo_A05": {
+    "social_integrado_total_m": 13.60,
+    "estar_comedor_largo_m": 10.14,
+    "estar_profundidad_m": 4.05,
+    "comedor_profundidad_max_m": 6.18,
+    "ventanal_lateral_oeste_U36_m": [3.25, 2.50],
+    "cocina_m": [3.39, 4.09],
+    "cocina_isla_m": [2.55, 1.05],
+    "cocina_reglas": "Alacena superior de Nogal de punta a punta (4,09 m); columna de hornos sobre muro derecho mirando hacia el interior (-X, nunca hacia el comedor); machon estructural en T y muro de parrilla separando cocina del balcon",
+    "balcon_m": [12.24, 2.78],
+    "balcon_area_m2": 34.03,
+    "balcon_extremos_exteriores": "100% rectos ortogonales a 90 grados con baranda continua de vidrio laminado y retorno recto de 2,78 m hacia dormitorios (proyecto final alterado: SIN esquinas curvas ni bordes redondeados)",
+    "lavadero_m": [2.64, 1.99],
+    "toilette_m": [1.60, 1.12],
+    "master_bedroom": {
+      "m": [6.24, 3.33],
+      "ventana_centrada_m": [1.80, 1.50],
+      "antepecho_m": 0.90,
+      "prohibido": "ventanal pared a pared o de piso a techo"
+    }
+  },
+  "terraza_piso14": {
+    "losa_m": [28.91, 17.29],
+    "piscina": "infinita en T: canal frontal 25,00 x 1,16 m + cuenco central 7,76 x 1,90 m; borde al ras, SIN cascada sobre la fachada",
+    "gym_m2": 56.07,
+    "nucleo_m2": 63.88,
+    "sum_m2": 44.17,
+    "pergola": "casetonada blanca, 57 viguetas, 5 columnas cilindricas, sector Este/SUM"
+  },
+  "orientaciones": {
+    "balcones_azimut_deg": 47.1,
+    "fachada_acceso_azimut_deg": 137.1,
+    "puente_internacional_azimut_deg": 130.0,
+    "puente_internacional_nota": "Sureste (~130-135 deg, ~2.6-3.1 km aguas arriba; a la derecha mirando al Rio Parana desde los balcones 47.1 deg NE). Prohibido ubicarlo al Oeste/WSW.",
+    "lat": -27.35351,
+    "lon": -55.8940528
+  },
+  "entorno": {
+    "calle": "Beato Roque Gonzalez N° 414: pendiente pronunciada descendente Sur->Norte (cotas vereda IGM 100,00 m Norte -> 96,86 m Sur en relevamiento CAD / descenso hacia el rio), termina en cul-de-sac contra Pasaje Peatonal Rocha (SIN bajada vehicular a la Costanera); borde Este hacia explanada del Anfiteatro delimitado por muro de contencion de piedra mora/ladrillo oscuro",
+    "pasaje_rocha": "Pasaje Peatonal Rocha al pie Norte de la torre: corredor peatonal ribereño con viviendas bajas de techo de tejas, escaleras y sendas peatonales de descenso por la barranca hacia la Av. Costanera",
+    "lindero_sur": "edificio lindante inmediato de mitad de ancho (~8,60 m de frente, y=-21,42 a -30,02 m): Planta Baja en ladrillo visto sobre cota de vereda (z=16,80 m) con 1 porton de garage a la izquierda y 1 puerta peatonal a la derecha, 2 plantas edificadas superiores con balcones al frente (fajas blancas/verde oliva, barandas y persianas de madera) y terraza superior descubierta sin cobertura (z=26,35 m)",
+    "chalet_sur": "siguiente vivienda al Sur (y=-30,02 a -43,50 m): retiro de frente considerable (~10,50 m) tras muro blanco y reja municipal negra con jardin arbolado y vivienda tipo chalet de dos plantas con techo inclinado de tejas a dos aguas",
+    "lindero_norte": "vivienda baja de 2 plantas (~6-7 m de frente), separada ~5-6 m por la entrada vehicular, techo muy por debajo del Piso 1",
+    "barranca_y_escaleras": "barranca natural de 17,23 m de desnivel con densa espesura vegetal subtropical misionera (lapachos rosados en flor, arbolado nativo cerrado, helechos, buganvillas y palmeras Pindo) ocultando la base desde la Costanera; sin pérgola ni columnata romana al frente de la avenida en este tramo; escalinatas peatonales discretas de pocos tramos casi ocultas y disimuladas entre la espesura arborea",
+    "costanera": "Avenida Costanera de Posadas (tramo Edmon / Punta Gomez, ref. 08_LAMINA + 07_LAMINA + 30_ref_mapa + OSM way 262982261/256915413): traza CURVA obligatoria (>45-60 deg SE rodeando el cabo de Punta Gomez frente a Torre Edmon y Anfiteatro, PROHIBIDO recta infinita). Corte Sur->Norte en 7 franjas inamovibles: (1) Barranca verde espesa con lapachos rosados + vereda interna MUY ANGOSTA (~1,20-1,50 m hormigon cordon amarillo #E5B822, NUNCA terracota ni farolas verdes) y murallon basal del Anfiteatro CONTIGUO/CORTO exclusivamente al pie del Anfiteatro (35-45 m al Este/izq., NO a 125 m ni continuo bajo la torre); (2) Calzada Sur 2 carriles; (3) Cinta/boulevard central con cordon amarillo, cesped y palmeras Pindo; (4) Calzada Norte 2 carriles + estacionamiento; (5) JUNTO A LA CALLE: bicisenda acrilica VERDE (#3B6E4C) + cazuelas cuadradas cesped con chivatos + BANCAS ESCASAS Y ESPACIADAS de listones negros (#232325) patas blancas (#ECEEEF) mirando al Rio Parana (PROHIBIDO bicisenda junto al rio o bancos contra la baranda); (6) LADO RIO: paseo ancho (3,5-4,5 m) baldosas terracota (#A8483B) y guardas crema (#E2D8C5) + farolas bajas verde oscuro (#1E4628) + baranda continua; (7) FRANJA 7 100% MINERAL CERO VEGETACION (1,5-2,5 m muro bajo + escollera basaltica negra #2C2E33 / bloques ocre #9E8462 hasta el agua: PROHIBIDO plantar arboles, palmeras o arbustos en el talud o frontera entre baranda y Rio Parana).",
+    "luminarias_costanera": "OBLIGATORIO: Columnas de alumbrado vial RECTAS (PROHIBIDO columnas blancas curvas o en 'V' curvadas; rectificacion vigente sobre nota vieja de lamina 08). En veredas laterales: columnas metalicas rectas con UNA sola luminaria/brazo simple orientada hacia la Costanera/calzada. En la cinta/boulevard central: columnas metalicas rectas altas con luminaria/brazo DOBLE iluminando ambas calzadas. En vereda peatonal costera (SOLO lado rio): farolas bajas cilindricas verde oscuro (~3,2-3,5 m) con cabezal troncoconico invertido y luz calida 3000K al atardecer.",
+    "anfiteatro": "Anfiteatro Manuel Antonio Ramirez CONTIGUO al Este de Torre Edmon (~30 m al vertice NO, ~35-45 m al inicio del murallon basal y ~45-58 m al escenario Alcibiades Alarcon [OSM way 262982263, U=43,5..91,4 m], DESCARTADO el error U=+125,49 m; se ve a la IZQUIERDA mirando desde Costanera hacia Torre Edmon, ref. 07_LAMINA + 06_ref). En su base acotada contra la Costanera tiene muro corto con mural multicolor misionero, y DIRECTAMENTE ENCIMA del murallon emergen las columnas verticales negras (#1A1A1A), el cuerpo curvo de 2 niveles en gris pizarra azulado (#3D4A59), la faja ocre intermedia del escenario Alcibiades Alarcon y la torre prismatica negra/blanca del ascensor panoramico. Arriba coronan olla de 5 sectores y explanada con murete piedra mora/ladrillo y rejas negras.",
+    "entorno_civico_parque_y_encarnacion": "Parque Republica del Paraguay (Parque Paraguayo) en Villa Sarita/Punta Gomez al SSE-E (diseno original Arq. Bustillo decada 1930, caminerias graniticas, veredas arboladas, plazoletas mirador, Monolito/Piramide de piedra asperon roja de San Ignacio 1929, estatuas/bustos de Sarmiento y Mcal. Francisco Solano Lopez, escultura El Guitarrista, Museo Anibal Cambas en Roque Gonzalez 3300 cota +104.5m). Camara de Representantes/Legislatura de Misiones sobre Constituyentes Provinciales 1925 (ex Ivanowski) con fachada historica 1944 blanca preservada + anexo vidriado contemporaneo retraido. Calles vecinas: Beato Roque Gonzalez, Pasaje Rocha, Alberdi, Troazzi, Angel Acuna, Colon, Av. Sgto. Cabral y Av. Roque Perez (empedrado o asfalto sobre empedrado + veredas barriales muy arboladas). Torres vecinas de Villa Sarita: Edificio Guembe (18P), Aura 965 (9P), Marwa (10+P), Villa Angela. Orilla opuesta (35-55 deg NE a 2,5-3,5 km): Encarnacion (Costanera Rep. del Paraguay, Playa San Jose 700 m, historico Molino y Silo San Jose de ladrillo 1938-40, skyline moderno de torres ribereñas) + Puente Internacional San Roque Gonzalez al SE 130-135 deg a la derecha.",
+    "ocultamientos": "Desde la Costanera NO se ve la PB ni las gradas del Anfiteatro (barranca + paredon)"
+  },
+  "contradicciones_resueltas": [
+    {"dato": "paso entre losas", "valor_canon": "3,06 m", "descartado": "2,95 m (Visor_3D/js/escena.js)", "criterio": "CAD/sonda v40 (paso 3,057 m)"},
+    {"dato": "altura libre hall", "valor_canon": "5,23 m", "descartado": "~6,00 m (prompts V3.6), 5,40 m (caja 02A del script 89)", "criterio": "CAD planta baja (L17C)"},
+    {"dato": "columnas en PB", "valor_canon": "5 columnas + 1 pilar esquinero (6 elementos)", "descartado": "'5' (script 89) / '6 columnas' sin distinguir el pilar", "criterio": "CAD planta baja (L17C)"},
+    {"dato": "cocina", "valor_canon": "3,39 x 4,09 m", "descartado": "4,20 x 3,80 m (caja 04A)", "criterio": "A05"},
+    {"dato": "living-comedor", "valor_canon": "13,60 m total; 6,18 m comedor; 4,05 m estar", "descartado": "7,45 x 8,20 m (caja 03A)", "criterio": "A05"},
+    {"dato": "piscina", "valor_canon": "infinita en T de 25 m", "descartado": "ninguno: no era contradiccion, los prompts omitian la forma en T", "criterio": "sonda v40"},
+    {"dato": "extremos exteriores de balcones", "valor_canon": "rectos ortogonales a 90 grados (sin curvas)", "descartado": "esquinas curvas de balcones en sonda v40 y maquetas/renders previos", "criterio": "directiva explicita de proyecto final alterado por el usuario"},
+    {"dato": "portones vehiculares en fachada exterior", "valor_canon": "3 portones exteriores en fachada Beato Roque Gonzalez + 1 porton interior en U=17,48 m", "descartado": "4 portones vehiculares sobre la fachada exterior", "criterio": "verificacion directa de coordenadas SKP (RootG40, G41, G43 exteriores vs RootG46 interior) y confirmacion del usuario"}
+  ],
+  "pendientes_para_el_usuario": [
+    {"id": "P1", "dato": "ancho del Rio Parana frente al edificio", "estado": "RESUELTO: 2,5-3,5 km frente a Posadas-Encarnacion por embalse de Yacyreta (cota 83 msnm); Puente San Roque Gonzalez = 2,55 km", "afecta": "vistas con rio al fondo (balcon, terraza, aereas)"},
+    {"id": "P2", "dato": "profundidad de la isla de cocina", "estado": "RESUELTO: 1,05 m (firma del usuario sobre la sugerencia)", "afecta": "04A"}
+  ],
+  "direccion_arte_golden_hour": {
+    "iluminacion_default": "Golden Hour calida obligatoria salvo indicacion contraria (horizonte dorado-durazno #F2B57A, transicion ambarina #E8A05C, bruma calida #EAD7BE, temperatura 3200K-4000K, luces interiores 2700K encendidas)",
+    "cielo_vistas_externas": "OBLIGATORIO en TODAS las vistas externas: incluir siempre nubes livianas y suaves (cirros altos o estratocumulos tenues dispersos banados por la luz del horario) para dar realismo natural al cielo; PROHIBIDO cielos planos lisos o totalmente despejados artificiales",
+    "paleta_materiales": "Muros yeso/hormigon satinado marfil calido (#E0D9CE), porcelanato gran formato arena pulido (#EDE6DB) con reflejos suaves, revestimientos en roble/petiribi/nogal alistonado (#A98F71), marmol Calacatta (#F3EFE6), aluminio negro mate (#1C1B19) y acentos en bronce cepillado (#8C6F4E)",
+    "decoracion_y_mobiliario": "Siempre 100% decorado (prohibido espacios vacios): muebles de lujo en lino/boucle crudo (#E8E0D2), sillones de ratan/fibra natural tejida en balcones, cortinas sheer translucidas, alfombras de lana (#CDBFAC), plantas de interior reales, parrilla de acero inoxidable cepillado con luz calida integrada y barra de piedra pulida",
+    "referencias_oficiales": [
+      "Sitio web oficial: https://edmonposadas.vercel.app/",
+      "BASE_CONOCIMIENTO_BRANDING_Y_ESTILO.md"
+    ]
+  },
+  "ecosistema_identidad_visual_y_logos": {
+    "directorio_maestro": "Recursos/01_Identidad_y_Branding/",
+    "marcas": {
+      "torre_edmon": {
+        "rol": "Producto / Edificio Residencial",
+        "motivo": "Monograma TE con silueta vertical estilizada en laminas doradas/bronce (#D4AF37 / #8C6F4E) + wordmark serif romana 'TORRE EDMON'",
+        "archivos": {
+          "rgba_transparente": "Logos_Torre_Edmon/Torre Edmon sin fondo.png (451x488, RGBA)",
+          "alta_res_fondo_claro": "Logos_Torre_Edmon/Torre Edmon 1.jfif (1984x2146, RGB fondo blanco)"
+        },
+        "regla_contraste": "Sobre fondo claro (#F3EFE6/#FFFFFF) usar directo; sobre fondo oscuro (#1C1B19) aclarar/iluminar trazos oscuros a oro champan (#E8C58E) para evitar perdida de legibilidad"
+      },
+      "fideicomiso_costa_posadas": {
+        "rol": "Desarrolladora / Fideicomiso",
+        "motivo": "Monograma CP en circulo partido formando torre + olas fluviales en bronce/tinta oscura + sans 'COSTA POSADAS'",
+        "archivos": {
+          "alta_res_rgb": "Logos_Fideicomiso_Costa_Posadas/Costa Posadas 1.jfif (2412x1760, RGB)",
+          "png_sin_alfa": "Logos_Fideicomiso_Costa_Posadas/Logo costa posadas.png (1184x864, RGB con tablero ajedrez horneado: NO usar como overlay directo sin recorte/alfatizacion o vectorizacion SVG)",
+          "fondo_sensorial": "Logos_Fideicomiso_Costa_Posadas/Gotas de lluvia entre hojas tropicales.png (1919x820, RGB)",
+          "video_bumper": "Animaciones_y_Videos_Logo/Costa Posadas animado.mp4 (640x480, 6.04s, 24fps, audio=True)"
+        }
+      },
+      "inmobiliaria_rio_parana": {
+        "rol": "Comercializadora Oficial",
+        "motivo": "Isologo de ola azul o dorado metalico + serif romana 'INMOBILIARIA RIO PARANA'",
+        "archivos": {
+          "rgba_dorado_fondos_oscuros": "Logos_Inmobiliaria_Rio_Parana/Inmobiliaria_Rio_Parana_dorado_sin_fondo-removebg-preview.png (835x299, RGBA - recomendado sobre placas #1C1B19 y atardecer)",
+          "rgba_azul_fondos_claros": "Logos_Inmobiliaria_Rio_Parana/Logo inmobiliaria Rio Parana-sin fondo.png (1696x608, RGBA - recomendado sobre fondos #FFFFFF / #F3EFE6)",
+          "rgb_fondo_blanco": "Logos_Inmobiliaria_Rio_Parana/Logo inmobiliaria Rio Parana 1.png (1344x756, RGB)",
+          "png_tablero_horneado_evitar": "Logos_Inmobiliaria_Rio_Parana/Logo inmobiliaria Rio Parana.png (1696x608, RGB sin alfa)",
+          "video_bumper": "Animaciones_y_Videos_Logo/Logo Inmobiliaria animado.mp4 (1280x720, 8.0s, 24fps, audio=True)"
+        }
+      }
+    }
+  },
+  "referencias_visuales_y_audiovisuales_estudio": {
+    "fecha_incorporacion": "2026-11-12",
+    "archivos_fuente": {
+      "imagenes_rar": "10 archivos unicos en Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/ (Imagenes (1).rar verificado identico por SHA-256)",
+      "videos_rar": "5 clips MP4 en Recursos/01_Referencia_Visual_y_Logos/Videos_Referencia/ (todos 1280x720, 24fps, con pista de audio)"
+    },
+    "patrones_arquitectura_y_diseno_extraidos": {
+      "planta_tipo_333": "333.jfif (2562x1664): confirma distribucion simetrica de 2 semipisos A y B, nucleo central doble ascensor + escalera presurizada + palier privado, gran estar-comedor-cocina integrado y balcon corrido zonificado (mesa comedor exterior + living de ratan + parrilla).",
+      "interiorismo_social_y_cocina": "ambiente.jfif (2752x1536), Cocina.jfif (1365x768) y render_cocina_hacia_social_dreamina.jpg (1376x768): estandar obligatorio de boiserie listonada nogal/roble con tiras LED 2700K ocultas, sofa en L boucle arena (#E8E0D2), cortinas sheer translucidas piso-techo con brisa, ventanales Aluar A40 negros, isla monolitica Calacatta/Taj Mahal crema veteado dorado y alacenas verticales sin tiradores con iluminacion bajo alacena.",
+      "master_suite": "Gemini_Generated_Image_sj9m13sj9m13sj9m.jfif (2752x1536): respaldo cama tapizado boucle crudo sobre pared completa de boiserie vertical en madera calida con LED 2700K perimetral, cortinado doble (voile lino + blackout oscuro lateral).",
+      "balcon_y_rooftop_benchmark": "balcon.png (1673x940), Piscina.jfif (1365x768), solarium1.png (2560x1440) y Gemini_Generated_Image_xl9l4rxl9l4rxl9l.jfif (1984x2158): establecen referencia luminica Golden Hour rasante, sillones de ratan tejido con cojines arena, fuego vivo en parrilla, pergola blanca casetonada sobre columnas cilindricas en Piso 14 y barra de piedra travertino retroiluminada LED. OVERRIDE CANONICO OBLIGATORIO sobre refs 2026 antiguas: todas las esquinas exteriores de balcones son estrictamente rectas a 90 grados (nunca curvas) y los conductos centrales en Piso 14 quedan en nucleo seco blanco aislado de la piscina.",
+      "relevamiento_sitio_real": "barranca.JPG (1038x520, foto real Google Street View): documenta Av. Costanera con cordon amarillo, mural colorido bajo la barranca junto al Anfiteatro a la izquierda, escalera rustica de subida por la barranca a la derecha y masa arborea nativa verde profunda."
+    },
+    "gramatica_audiovisual_referencia": {
+      "recorrido_continuo_day_golden": "el_piso_esta_en_la_planta_.mp4 (10.01s) y gemini_generated_video_fb923d08.mp4 (10.01s): plano secuencia gimbal steady-cam desde living-comedor hacia ventanales abiertos con cortinas sheer flameando por brisa fluvial y salida al balcon frente al Parana dorado.",
+      "lifestyle_aspiracional": "gemini_generated_video_0f56b162.mp4 (10.01s): balcon en Golden Hour con cortinas en movimiento, sillones de ratan y presencia calida cotidiana (mascota caminando calmo) comunicando hogar habitado.",
+      "transicion_frame_a_frame_nocturna": "Persona_caminando_hacia_el_balcon_202608311925.mp4 (8.0s) + desde_el_ultimo_fotograma_continuar_202608311926.mp4 (8.0s): encadenamiento continuo desde comedor iluminado 2700K en Blue Hour hacia parrilla en piedra gris con fuego real de lena frente a Encarnacion iluminada en el horizonte."
+    }
+  }
+}

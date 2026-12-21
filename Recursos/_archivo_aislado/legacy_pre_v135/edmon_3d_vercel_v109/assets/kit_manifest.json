@@ -1,0 +1,122 @@
+{
+  "Kit_DiningSet": {
+    "collection": "Kit_DiningSet",
+    "glb": "kit/Kit_DiningSet.glb",
+    "size_gltf": [
+      2.164,
+      0.774,
+      2.238
+    ],
+    "min_gltf": [
+      -1.082,
+      -0.0,
+      -1.119
+    ],
+    "max_gltf": [
+      1.082,
+      0.774,
+      1.119
+    ],
+    "kb": 694.9
+  },
+  "Kit_Door": {
+    "collection": "Kit_Door",
+    "glb": "kit/Kit_Door.glb",
+    "size_gltf": [
+      0.997,
+      2.151,
+      0.824
+    ],
+    "min_gltf": [
+      -0.498,
+      0.0,
+      -0.412
+    ],
+    "max_gltf": [
+      0.498,
+      2.151,
+      0.412
+    ],
+    "kb": 23.2
+  },
+  "Kit_OutdoorSofa": {
+    "collection": "Kit_OutdoorSofa",
+    "glb": "kit/Kit_OutdoorSofa.glb",
+    "size_gltf": [
+      2.796,
+      0.819,
+      1.746
+    ],
+    "min_gltf": [
+      -1.405,
+      0.0,
+      -0.891
+    ],
+    "max_gltf": [
+      1.391,
+      0.819,
+      0.855
+    ],
+    "kb": 2662.6
+  },
+  "Kit_OutdoorTableSet": {
+    "collection": "Kit_OutdoorTableSet",
+    "glb": "kit/Kit_OutdoorTableSet.glb",
+    "size_gltf": [
+      2.95,
+      0.838,
+      2.097
+    ],
+    "min_gltf": [
+      -1.475,
+      0.0,
+      -1.049
+    ],
+    "max_gltf": [
+      1.475,
+      0.838,
+      1.049
+    ],
+    "kb": 129.6
+  },
+  "Kit_PlantIndoor": {
+    "collection": "Kit_PlantIndoor",
+    "glb": "kit/Kit_PlantIndoor.glb",
+    "size_gltf": [
+      0.643,
+      1.055,
+      1.385
+    ],
+    "min_gltf": [
+      -0.319,
+      0.0,
+      -0.692
+    ],
+    "max_gltf": [
+      0.324,
+      1.055,
+      0.693
+    ],
+    "kb": 2901.5
+  },
+  "Kit_PlantsOutdoor_1": {
+    "collection": "Kit_PlantsOutdoor_1",
+    "glb": "kit/Kit_PlantsOutdoor_1.glb",
+    "size_gltf": [
+      0.637,
+      1.197,
+      0.603
+    ],
+    "min_gltf": [
+      -0.319,
+      -0.0,
+      -0.302
+    ],
+    "max_gltf": [
+      0.318,
+      1.197,
+      0.301
+    ],
+    "kb": 685.3
+  }
+}

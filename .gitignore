@@ -10,3 +10,9 @@ Recursos/03_Modelos_3D_y_Blender/Modelos_Complementarios/terraza_piso14_cad_exac
 Recursos/03_Modelos_3D_y_Blender/Modelos_Complementarios/terraza_piso14_cad_exacto.blend1
 Recursos/03_Modelos_3D_y_Blender/Modelo_Maestro_Blender/costa_posadas_base.blend
 Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/passes_maestros_3d/edmon_maestro_ligero_v2.npz
+
+# V135: no versionar renders/QA pesados ni el archivo aislado
+Recursos/_archivo_aislado/legacy_pre_v135/modelos_blender/
+_ground/V135_croquis_preview/*.png
+_ground/V135_croquis_preview/qa/
+visor_maestro_edmon/capturas_qa/

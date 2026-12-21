@@ -1,0 +1,102 @@
+{
+  "schema": "torre_edmon_canon_integral/1.0",
+  "version": "V108_ARMONIZADO",
+  "coord_system": {
+    "description": "Global unified coordinate frame matching torre_edmon_cad_limpia.blend and exterior_v107.glb",
+    "x_axis": "West (0.00 = Unit B outer) -> Spine (14.455) -> East (28.91 = Unit A outer) -> Calle Roque Gonzalez (+36.4..+46.5)",
+    "y_axis": "South (0.00 = Lindero Sur / Contrafrente) -> Glazing (14.24) -> Balcony Edge (17.30 = North / Parana River)",
+    "z_axis": "Elevation NPT in meters (SS=-2.80, PB=0.00, EP=+2.80, P1=+5.62, P10=+33.16, P14=+47.00)",
+    "threejs_mapping": "three_x = X, three_y = Z_local, three_z = -Y"
+  },
+  "tower_envelope": {
+    "x_min": 0.56,
+    "x_mid": 14.455,
+    "x_max": 28.35,
+    "y_south": 0.0,
+    "y_north_glazing": 14.24,
+    "y_balcony_edge": 17.30,
+    "balcony_railing_pure_glass_h": 1.00,
+    "floor_to_floor_m": 3.06,
+    "interior_clear_h": 2.70,
+    "pb_hall_clear_h": 5.23
+  },
+  "street_access_roque_gonzalez": {
+    "street_x": [36.4, 46.5],
+    "sidewalk_x": [34.4, 36.4],
+    "facade_line_x": 33.8,
+    "viewer_standing_on_street_facing_west": {
+      "left_is_south": "Y = 0.00..3.45 -> Gate #1 (INGRESO VEHICULAR +2.80 ramp to Entrepiso EP)",
+      "center_left": "Y = 3.45..11.20 -> Patrimonial Ybira Pita tree + frosted glass fence",
+      "center_right": "Y = 11.20..16.40 -> Portal 414 + 7-step staircase -> Double-height Hall de Acceso",
+      "right_is_north": "Y = 16.68..24.10 -> Paired Gates #2 (PB 17 garages) & #3 (Subsuelo -2.80 ramp)"
+    },
+    "gates": [
+      {"id": "gate_1_sur_ep", "y_range": [0.15, 3.40], "dest": "entrepiso", "label": "Portón #1 Sur (+2,80 Entrepiso)"},
+      {"id": "gate_2_norte_pb", "y_range": [16.70, 20.10], "dest": "planta_baja", "label": "Portón #2 Norte (PB 17 Cocheras)"},
+      {"id": "gate_3_norte_ss", "y_range": [20.45, 23.90], "dest": "subsuelo", "label": "Portón #3 Norte (Rampa -2,80 Subsuelo)"}
+    ]
+  },
+  "vertical_cores_plumb": {
+    "ascensor_a": {
+      "x_range": [19.65, 21.60],
+      "y_range": [8.20, 10.47],
+      "doors_by_level": {
+        "SS": "W",
+        "PB": "W",
+        "EP": "W",
+        "P10": "E",
+        "P14": "CLOSED"
+      }
+    },
+    "ascensor_b": {
+      "x_range": [7.31, 9.26],
+      "y_range": [8.20, 10.47],
+      "doors_by_level": {
+        "SS": "E",
+        "PB": "E",
+        "EP": "E",
+        "P10": "W",
+        "P14": "CLOSED"
+      }
+    },
+    "escalera_presurizada": {
+      "x_range": [14.80, 18.95],
+      "y_range": [4.55, 7.21],
+      "door_face": "W"
+    },
+    "ascensor_servicio": {
+      "x_range": [10.85, 12.75],
+      "y_range": [4.85, 7.06],
+      "doors_by_level": {
+        "SS": "E",
+        "PB": "E",
+        "EP": "E",
+        "P10": "E",
+        "P14": "N"
+      }
+    }
+  },
+  "lateral_openings_harmonized": [
+    {"id": "V1_bano_master", "room": "Baño Master Suite", "y_range": [0.48, 1.38], "sill_z": 1.03, "head_z": 2.43, "mullions": 1},
+    {"id": "V2_master_suite", "room": "Master Suite", "y_range": [3.06, 5.03], "sill_z": 0.12, "head_z": 2.52, "mullions": 2},
+    {"id": "V1_bano_sec", "room": "Baño Secundario", "y_range": [5.90, 6.70], "sill_z": 1.03, "head_z": 2.43, "mullions": 1},
+    {"id": "V2_dorm2", "room": "Dormitorio 2", "y_range": [7.20, 9.27], "sill_z": 0.12, "head_z": 2.52, "mullions": 2},
+    {"id": "PV1_living", "room": "Living / Estar", "y_range": [10.77, 14.04], "sill_z": 0.08, "head_z": 2.48, "mullions": 3}
+  ],
+  "parking_counts_executed": {
+    "subsuelo_1B": 22,
+    "planta_baja_2B": 17,
+    "entrepiso_3B": 16,
+    "total": 55
+  },
+  "floor10_kitchen_clearance": {
+    "peninsula_length_m": 2.38,
+    "peninsula_width_m": 0.90,
+    "barstools_count": 4,
+    "north_walkway_clearance_m": 1.29,
+    "wall_to_wall_upper_cabinets": true,
+    "concealed_integrated_extractor": true,
+    "visible_double_door_fridge": true,
+    "balcony_exterior_sink_counter": true
+  }
+}

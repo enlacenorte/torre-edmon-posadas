@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.1.0",
+  "title": "Catálogo Auditado de Referencias Visuales — Torre Edmon (Baseline Congelada V107)",
+  "authority_tier": "CANON_VIGENTE_P0",
+  "updated": "2026-12-03",
+  "purpose": "Definir la baseline oficial congelada V107 (modelo 3D + 6 láminas exteriores aprobadas) y evitar que modelos o scripts seleccionen imágenes mal nombradas del folleto o artefactos contaminados de V105/V106.",
+  "baseline_v107_locked": {
+    "master_blend": {
+      "path": "Recursos/03_Modelos_3D_y_Blender/Modelo_Maestro_Blender/costa_posadas_maestro_v107_hd.blend",
+      "sha256": "90C1704E2FB155EDAA5F53D418EF4DC89CC7CDFF3987F96ACCCB4F0B7DEE1DC6",
+      "read_only": true
+    },
+    "quarantined_do_not_use": [
+      "Recursos/_archivo_aislado/legacy_v105_v106_contaminado/"
+    ],
+    "approved_exterior_renders": [
+      {
+        "id": "H01",
+        "file": "Resultados imagenes y videos/Blender_Studio_Nat_V107/02_hiperrealista_nativo/H01_Fachada_Frontal_NE_34.jpg",
+        "sha256_16": "5AC84CEF72839CD7",
+        "verified": "Cristal 90°, losas planas sin desnivel, 26 parrillas+bachas, social abierto sin tabiques",
+        "v109_status": "VALIDO_FACHADA_Y_ENTORNO_V109"
+      },
+      {
+        "id": "H02",
+        "file": "Resultados imagenes y videos/Blender_Studio_Nat_V107/02_hiperrealista_nativo/H02_Aerea_Hero_Costanera_Anfiteatro.jpg",
+        "sha256_16": "0778BF018D9F086D",
+        "verified": "Azotea P14 piscina T 25m + pergola 57 lamas, Lindero Sur 10.15m exactos, cero jardin, Manzana 214 consolidada, Anfiteatro descubierto",
+        "v109_status": "OBSOLETO_V109_TERRAZA_PISCINA_T"
+      },
+      {
+        "id": "H03",
+        "file": "Resultados imagenes y videos/Blender_Studio_Nat_V107/02_hiperrealista_nativo/H03_Peatonal_Costanera_Contrapicado.jpg",
+        "sha256_16": "C89D17C61E78E7B5",
+        "verified": "Arboleda frondosa barranca tapando viviendas bajas, cristal 90°, 7 franjas Costanera reales",
+        "v109_status": "VALIDO_FACHADA_Y_ENTORNO_V109"
+      },
+      {
+        "id": "H04",
+        "file": "Resultados imagenes y videos/Blender_Studio_Nat_V107/02_hiperrealista_nativo/H04_Fachada_Lateral_SE_Cristal.jpg",
+        "sha256_16": "3524612132DD3E19",
+        "verified": "Barandas de cristal, losas planas sin desnivel, 5 columnas carpinterias A40",
+        "v109_status": "VALIDO_FACHADA_Y_ENTORNO_V109"
+      },
+      {
+        "id": "H05",
+        "file": "Resultados imagenes y videos/Blender_Studio_Nat_V107/02_hiperrealista_nativo/H05_Acceso_PB_Roque_Gonzalez_414.jpg",
+        "sha256_16": "CC9B1D2C1177ED42",
+        "verified": "Barandas de cristal en balcones superiores Torre Edmon, 3 portones, frente vidriado, Ybira Pita, escalinata 7 escalones y portico 414 (nota: margen izq vecino a pulir en 2do pase cuando libere cuota)",
+        "v109_status": "VALIDO_FACHADA_Y_ENTORNO_V109"
+      },
+      {
+        "id": "H06",
+        "file": "Resultados imagenes y videos/Blender_Studio_Nat_V107/02_hiperrealista_nativo/H06_Rooftop_P14_Pergola_Piscina_T.jpg",
+        "sha256_16": "60B38229550160C5",
+        "verified": "Piscina infinita en T, baranda cristal, pergola blanca y Puente Internacional",
+        "v109_status": "OBSOLETO_V109_TERRAZA_PISCINA_T"
+      }
+    ]
+  },
+  "verified_brochure_references": [
+    {
+      "file": "01_ref_fachada_general_barranca_costanera.png",
+      "filename_claim": "Fachada general barranca Costanera",
+      "actual_visual_content": "Plano 2D de Planta Tipo (Unidades Funcionales A y B, 218 m2 y 217 m2)",
+      "misnamed": true,
+      "allowed_use": "Solo consulta de distribución en planta 2D (ubicación de parrillas junto al núcleo central, estar-comedor, 3 suites).",
+      "prohibited_use": "PROHIBIDO usar como <image-2> en renders 3D de fachada o Costanera."
+    },
+    {
+      "file": "03_ref_fachada_frontal_balcones_al_rio_diurno.png",
+      "filename_claim": "Fachada frontal balcones al río diurno",
+      "actual_visual_content": "Contrapicado desde esquina Calle Beato Roque González con árbol patrimonial en primer plano",
+      "misnamed": true,
+      "legacy_defects": [
+        "Esquinas de balcón curvas R=0.50m",
+        "Barra blanca flotante sobre Piso 13"
+      ],
+      "allowed_use": "Referencia de relación con árbol patrimonial en esquina NO.",
+      "prohibited_use": "PROHIBIDO copiar la curvatura de esquinas o la barra flotante superior."
+    },
+    {
+      "file": "04_ref_fachada_acceso_calle_beato_roque_gonzalez.png",
+      "filename_claim": "Fachada acceso Calle Beato Roque González",
+      "actual_visual_content": "Vista desde el paseo de la Av. Costanera mirando hacia arriba por la barranca vegetada hacia el frente NE",
+      "misnamed": true,
+      "legacy_defects": [
+        "Esquinas de balcón curvas R=0.50m",
+        "Barra flotante sobre Piso 13"
+      ],
+      "allowed_use": "Referencia de barranca vegetada vista desde Costanera.",
+      "prohibited_use": "PROHIBIDO usar en V04 (Acceso Calle Beato Roque González)."
+    },
+    {
+      "file": "05_ref_balcones_aterrazados_perspectiva_norte.png",
+      "filename_claim": "Balcones aterrazados perspectiva Norte",
+      "actual_visual_content": "Vista aérea 3/4 de fachada frontal NE y fachada lateral SE",
+      "misnamed": false,
+      "legacy_defects": [
+        "Esquinas de balcón curvas R=0.50m",
+        "Barra flotante sobre Piso 13"
+      ],
+      "allowed_use": "Proporción general de alas (86.82%) vs espina central (13.18%) y grilla lateral de 5 columnas de aberturas.",
+      "prohibited_use": "PROHIBIDO copiar esquinas curvas."
+    },
+    {
+      "file": "06_ref_detalle_arquitectonico_balcones_y_carpinterias.png",
+      "filename_claim": "Detalle arquitectónico balcones y carpinterías",
+      "actual_visual_content": "Vista desde las gradas del Anfiteatro Manuel Antonio Ramírez hacia la fachada lateral SE",
+      "misnamed": true,
+      "legacy_defects": [
+        "Esquinas de balcón curvas R=0.50m"
+      ],
+      "allowed_use": "Relación visual desde gradas del Anfiteatro hacia el frente lateral SE.",
+      "prohibited_use": "PROHIBIDO copiar esquinas curvas."
+    },
+    {
+      "file": "07_ref_fachada_nocturna_torre_iluminada.png",
+      "filename_claim": "Fachada nocturna torre iluminada",
+      "actual_visual_content": "Vista DIURNA peatonal del pórtico de acceso en Calle Beato Roque González N° 414, árbol patrimonial, escalinata, rampa y portón vehicular",
+      "misnamed": true,
+      "legacy_defects": [],
+      "allowed_use": "REFERENCIA CANÓNICA PRINCIPAL para V04 (Acceso diurno Calle Beato Roque González N° 414).",
+      "prohibited_use": "No es una vista nocturna de la torre completa."
+    },
+    {
+      "file": "08_ref_fachada_posterior_sur_parque_paraguayo.png",
+      "filename_claim": "Fachada posterior Sur Parque Paraguayo",
+      "actual_visual_content": "Contrapicado cercano de la recova de doble altura y piel de vidrio de Planta Baja en Calle Beato Roque González",
+      "misnamed": true,
+      "legacy_defects": [
+        "Esquina curva en losa de Piso 1"
+      ],
+      "allowed_use": "Detalle de columnas y piel vidriada de Planta Baja.",
+      "prohibited_use": "PROHIBIDO usar como referencia de fachada Sur hacia Parque Paraguayo."
+    },
+    {
+      "file": "09_ref_perspectiva_peatonal_roque_gonzalez.png",
+      "filename_claim": "Perspectiva peatonal Roque González",
+      "actual_visual_content": "Primer plano peatonal de escalinata de 7 escalones, baranda de vidrio y pórtico N° 414 en Calle Beato Roque González",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "Referencia canónica para detalle peatonal de ingreso en PB.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "10_ref_ingreso_peatonal_jardines_y_canteros.png",
+      "filename_claim": "Ingreso peatonal jardines y canteros",
+      "actual_visual_content": "Vista desde el interior de la recova de Planta Baja mirando hacia el árbol patrimonial en la vereda",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "Transición interior-exterior en Planta Baja.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "11_ref_fachada_crepuscular_golden_hour_costanera.png",
+      "filename_claim": "Fachada crepuscular Golden Hour Costanera",
+      "actual_visual_content": "Alzado frontal a nivel de calle del acceso por Calle Beato Roque González (escalinata y portones de cocheras)",
+      "misnamed": true,
+      "legacy_defects": [
+        "Esquinas de balcón curvas R=0.50m"
+      ],
+      "allowed_use": "Alzado de portones y acceso en Calle Beato Roque González.",
+      "prohibited_use": "PROHIBIDO usar en V02 (Costanera Frontal Paraná)."
+    },
+    {
+      "file": "12_ref_torre_completa_eje_vertical_estudio.png",
+      "filename_claim": "Torre completa eje vertical estudio",
+      "actual_visual_content": "Logotipo/monograma metálico dorado 'TE / TORRE EDMON' sobre fondo blanco",
+      "misnamed": true,
+      "legacy_defects": [],
+      "allowed_use": "Exclusivamente branding y superposición de isotipo.",
+      "prohibited_use": "PROHIBIDO usar como referencia de arquitectura o fachada."
+    },
+    {
+      "file": "13_ref_foyer_acceso_rampa_cocheras_pb.png",
+      "filename_claim": "Foyer acceso rampa cocheras PB",
+      "actual_visual_content": "Portada gráfica separadora con texto 'HALL DE ACCESO' sobre hojas verdes",
+      "misnamed": true,
+      "legacy_defects": [],
+      "allowed_use": "Diseño editorial de folleto.",
+      "prohibited_use": "PROHIBIDO usar como referencia arquitectónica."
+    },
+    {
+      "file": "14_ref_lobby_hall_acceso_doble_altura.png",
+      "filename_claim": "Lobby hall acceso doble altura",
+      "actual_visual_content": "Interior del Lobby de doble altura con mostrador de recepción en L (mármol y varillado de madera) y luminaria colgante orgánica",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "REFERENCIA CANÓNICA PRINCIPAL para el interior del Hall de Acceso de PB.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "15_ref_lobby_recepcion_marquesina_vidriada.png",
+      "filename_claim": "Lobby recepción marquesina vidriada",
+      "actual_visual_content": "Vista exterior de las columnas de doble altura y piel de vidrio de Planta Baja",
+      "misnamed": true,
+      "legacy_defects": [
+        "Esquina curva en losa sobre PB"
+      ],
+      "allowed_use": "Columnas y carpintería de doble altura de PB.",
+      "prohibited_use": "Ignorar esquina curva superior."
+    },
+    {
+      "file": "16_ref_lobby_sala_de_estar_ventanales.png",
+      "filename_claim": "Lobby sala de estar ventanales",
+      "actual_visual_content": "Interior del estar del Lobby de PB mirando hacia los ventanales de doble altura y el árbol patrimonial",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "Referencia canónica para estar del Lobby de PB.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "17_ref_lobby_nocturno_iluminacion_calida.png",
+      "filename_claim": "Lobby nocturno iluminación cálida",
+      "actual_visual_content": "Vista EXTERIOR crepuscular/nocturna del pórtico N° 414 en Calle Beato Roque González con cintas LED lineales",
+      "misnamed": true,
+      "legacy_defects": [],
+      "allowed_use": "Iluminación LED exterior del pórtico N° 414 y portón vehicular al anochecer.",
+      "prohibited_use": "No es una vista interior del lobby."
+    },
+    {
+      "file": "18_ref_gran_living_comedor_vista_rio_parana.png",
+      "filename_claim": "Gran living comedor vista Río Paraná",
+      "actual_visual_content": "Interior del estar-comedor-cocina integrados con sofá en L, boiserie de madera acanalada y salida al balcón con parrilla visible",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "REFERENCIA CANÓNICA PRINCIPAL de interior social Unidad 10A.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "19_ref_cocina_gourmet_isla_calacatta.png",
+      "filename_claim": "Cocina gourmet isla Calacatta",
+      "actual_visual_content": "Isla cascada de mármol Calacatta con 4 banquetas, alacenas superiores de madera y columna de hornos a la derecha",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "REFERENCIA CANÓNICA PRINCIPAL de Cocina Unidad 10A.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "20_ref_estar_comedor_cocina_integrada_social.png",
+      "filename_claim": "Estar comedor cocina integrada social",
+      "actual_visual_content": "Vista del comedor principal hacia la isla de cocina Calacatta y alacenas de madera",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "Referencia canónica de comedor y cocina.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "21_ref_cocina_perspectiva_hacia_social_y_rio.png",
+      "filename_claim": "Cocina perspectiva hacia social y río",
+      "actual_visual_content": "Vista diagonal desde detrás de la isla Calacatta hacia el comedor, boiserie y balcón al río",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "REFERENCIA CANÓNICA PRINCIPAL para V11 (Cocina diagonal hacia social y río).",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "22_ref_balcon_aterrazado_parrilla_asador_inox.png",
+      "filename_claim": "Balcón aterrazado parrilla asador inox",
+      "actual_visual_content": "Interior del balcón aterrazado mirando hacia el módulo de parrilla + mesada con bacha junto a la espina central",
+      "misnamed": false,
+      "legacy_defects": [
+        "Borde curvo en la garganta LED del cielorraso en esquina superior derecha"
+      ],
+      "allowed_use": "REFERENCIA CANÓNICA de parrilla + mesada y mobiliario de balcón.",
+      "prohibited_use": "PROHIBIDO copiar el borde curvo del cielorraso; mantener esquina recta a 90°."
+    },
+    {
+      "file": "23_ref_master_suite_dormitorio_principal.png",
+      "filename_claim": "Master suite dormitorio principal",
+      "actual_visual_content": "Dormitorio en suite con cama King tapizada bouclé, respaldar de madera acanalada con LED vertical y piso de madera",
+      "misnamed": false,
+      "legacy_defects": [
+        "Muestra ventanal de piso a techo en vez de la ventana real 1.80x1.50m sobre antepecho de 0.90m"
+      ],
+      "allowed_use": "Textura de respaldar acanalado, ropa de cama y piso de roble.",
+      "prohibited_use": "PROHIBIDO reemplazar la ventana 1.80x1.50m con antepecho de 0.90m por un ventanal de piso a techo."
+    },
+    {
+      "file": "24_ref_living_nocturno_iluminacion_intima.png",
+      "filename_claim": "Living nocturno iluminación íntima",
+      "actual_visual_content": "Duplicado idéntico de 18_ref_gran_living_comedor_vista_rio_parana.png",
+      "misnamed": true,
+      "legacy_defects": [],
+      "allowed_use": "Idéntico a 18_ref.",
+      "prohibited_use": "Evitar por redundancia con 18_ref."
+    },
+    {
+      "file": "25_ref_gimnasio_fitness_center_panoramico.png",
+      "filename_claim": "Gimnasio fitness center panorámico",
+      "actual_visual_content": "Interior del Gimnasio en Piso 14 al atardecer con máquinas y vista a la pérgola blanca exterior",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "Referencia canónica para Gimnasio P14.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "26_ref_solarium_deck_madera_rooftop.png",
+      "filename_claim": "Solárium deck madera rooftop",
+      "actual_visual_content": "Terraza Piso 14 al crepúsculo con pérgola casetonada blanca, reposeras y piscina infinita",
+      "misnamed": false,
+      "legacy_defects": [
+        "Muestra 2 caños/chimeneas negras verticales saliendo de la piscina a la derecha (eliminados en obra)"
+      ],
+      "allowed_use": "Pérgola casetonada blanca, columnas cilíndricas y reposeras.",
+      "prohibited_use": "PROHIBIDO incluir los 2 caños negros verticales en la terraza."
+    },
+    {
+      "file": "27_ref_piscina_infinita_rooftop_vista_parana.png",
+      "filename_claim": "Piscina infinita rooftop vista Paraná",
+      "actual_visual_content": "Terraza Piso 14 bajo la pérgola casetonada blanca mirando hacia el SUM vidriado y barra exterior de travertino",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "REFERENCIA CANÓNICA PRINCIPAL para Terraza P14 y expansión exterior del SUM.",
+      "prohibited_use": "Ninguno."
+    },
+    {
+      "file": "28_ref_sum_quincho_social_climatizado.png",
+      "filename_claim": "SUM quincho social climatizado",
+      "actual_visual_content": "Interior DIURNO del Gimnasio en Piso 14 (misma cámara que 25_ref con luz de día)",
+      "misnamed": true,
+      "legacy_defects": [],
+      "allowed_use": "Gimnasio diurno P14.",
+      "prohibited_use": "PROHIBIDO usar como referencia del SUM/Quincho."
+    },
+    {
+      "file": "29_ref_planta_tipo_semipisos_amoblada_cotas.png",
+      "filename_claim": "Planta tipo semipisos amoblada cotas",
+      "actual_visual_content": "Lámina completa de Planta Tipo (idéntica a 01_ref)",
+      "misnamed": false,
+      "legacy_defects": [
+        "Esquinas de balcón curvas en el dibujo 2D"
+      ],
+      "allowed_use": "Distribución funcional en planta 2D.",
+      "prohibited_use": "PROHIBIDO usar como <image-2> en renders fotorrealistas."
+    },
+    {
+      "file": "30_ref_mapa_masterplan_ubicacion_costanera.png",
+      "filename_claim": "Mapa masterplan ubicación Costanera",
+      "actual_visual_content": "Plano vectorial de ubicación urbana en Punta Gómez, Posadas",
+      "misnamed": false,
+      "legacy_defects": [],
+      "allowed_use": "Ubicación territorial en Punta Gómez.",
+      "prohibited_use": "PROHIBIDO usar como <image-2> en renders fotorrealistas."
+    }
+  ],
+  "v109_obsolete_flags": {
+    "updated": "2026-12-14",
+    "obsolete_rooftop_pool_T_refs": [
+      "H02",
+      "H06",
+      "26_ref_solarium_deck_madera_rooftop.png",
+      "27_ref_piscina_infinita_rooftop_vista_parana.png",
+      "28_ref_sum_quincho_social_climatizado.png"
+    ],
+    "reason": "Croquis 14/12/2026 reemplaza piscina infinita en T (25m) y pergola 57 lamas por pileta rectangular 3,50x9,00m + solariums + semicubierto + salon/gym 7x6,40 + quincho 9x6,40.",
+    "quarantined_v111": "Recursos/_archivo_aislado/legacy_v111_alucinado/Reels_V111_Hyperreal_Fal/"
+  }
+}

@@ -1,0 +1,174 @@
+esquema: torre-edmon/hallazgos/1
+proyecto: Torre Edmon
+fecha_auditoria: 2026-12-16
+metodo: >
+  OCR local RapidOCR sobre render 4x y teselas 4x con rotaciones; lectura ASCII de
+  recortes para desambiguar glifos; hashes SHA-256; inspección de metadatos PDF;
+  lectura de solo lectura de documentación heredada y consulta OSM/Nominatim.
+  No hubo inspección visual humana en este turno: por eso todo queda EN_REVISION.
+resumen:
+  fuente_primaria: "10 PDF raster, sin capa de texto ni vectores."
+  principal_riesgo: "Coexistencia de versiones heredadas incompatibles entre sí y con el croquis final."
+  decision_operativa: "Ninguna geometría se exporta como canónica hasta aprobación humana."
+hallazgos:
+  - id: H-001
+    titulo: "La pileta final es rectangular 3.50 x 9.00 m; no hay respaldo para la piscina en T de 25 m"
+    estado: CONFLICTO
+    severidad: bloqueante
+    evidencia_final:
+      fuentes: [F-05]
+      metodo: "OCR sobre F-05: 'pileta 3,50' (0.85) + 'x 9,00' en renglón siguiente; rótulo confirmado en pasada global y en teselas."
+      texto_ocr: ["pileta 3,50", "x 9,00", "PILEta 3,50 x 9,00 (lectura global)"]
+    afirma_legado:
+      fuentes: ["Boveda: Version Maestra V108.5", "Boveda: Version Maestra V109", "C:/Torre_Edmon_Studio/05_V109_Reels/shots/shots_manifest_v109.json"]
+      afirmacion: "Piscina infinita en T de 25 m y pergola de 57 lamas; algunos manifiestos mezclan ambas versiones."
+    resolucion_provisional: "Prevalece F-05: pileta rectangular rotulada 3.50 x 9.00 m. No construir T ni gajos de 25 m ni lamas '57' sin nueva evidencia aprobada."
+    accion: "Arquitecto confirma cotas de pileta, profundidad, solado y geometría de cubierta. Recién entonces pasa a APROBADO_HUMANO."
+  - id: H-002
+    titulo: "El croquis final ubica un GIMNASIO en el entrepiso +2.80; el canon heredado decía 'gimnasio solo en terraza'"
+    estado: CONFLICTO
+    severidad: bloqueante
+    evidencia_final:
+      fuentes: [F-03]
+      metodo: "Nombre del PDF + OCR en tres rotaciones sobre recorte (rango 0.59-0.73); lectura ASCII del recorte muestra claramente GYM junto a cota 4.02."
+      texto_ocr: ["GYM", "TOTAL EP:16 COCHERAS", "BAULERAS O ESPACIO MOTOS"]
+      ubicacion_en_render_4x_px: {x_aprox: 1764, y_aprox: 1816, ancho_render: 3368, alto_render: 4763}
+    afirma_legado:
+      fuentes: ["C:/Proyecto Antigravity Edmon/_ground/CANON_DEFINITIVO/01_FUENTE_CANONICA_ARQUITECTONICA_INTEGRAL_V109.md", "C:/Proyecto Antigravity Edmon/_ground/CANON_DEFINITIVO/01_GEOMETRIA_MAESTRA_V109.json"]
+      afirmacion: "gym_location = TERRAZA_P14_ONLY; 'SIN gym en EP'."
+    resolucion_provisional: "Prevalece F-03: el entrepiso +2.80 contiene GYM. No borrar ese programa del modelo. La terraza además rotula un ambiente 'Salón o Gym'."
+    accion: "Confirmar si son dos gimnasios, gimnasio + salón flexible o rótulo repetido. Afecta programa, circulación y renders interiores."
+  - id: H-003
+    titulo: "Terraza: salón o gym de 7.00 x 6.40 m y solárium oeste de 4.59 x 9.30 m"
+    estado: OBSERVADO_EN_FUENTE
+    severidad: alta
+    evidencia_final:
+      fuentes: [F-05]
+      metodo: "OCR sobre recorte a 1x y 2x en rotaciones 0/90/270; lectura ASCII del ambiente este."
+      texto_ocr: ["Salon oigim / Salon o Gym", "7,00 x 6,40", "solarium", "4.59", "9.30", "Semicubierto", "parrilla", "quincho", "banos", "cabina de filtro"]
+    resolucion_provisional: "Tomar 'Salón o Gym' como rótulo literal. No afirmar Gimnasio único en terraza ni inventar equipamiento."
+    accion: "Confirmar programa y mobiliario fijo de terraza. Amoblamiento será capa AMOBLAMIENTO, no canon arquitectónico."
+  - id: H-004
+    titulo: "Cotas NPT recuperadas: SS, PB, EP, P1..P13 y cuatro rótulos superiores"
+    estado: OBSERVADO_EN_FUENTE
+    severidad: alta
+    evidencia_final:
+      fuentes: [F-08, F-09, F-10, F-06, F-07]
+      metodo: "OCR global y teselado; tres cortes coinciden en la progresión."
+      texto_ocr: ["NPT -2,80", "NPT +-0.00", "NPT +2,80", "NPT +5.72 ... +42.44", "NPT +45.50", "NPT +47.01", "NPT +50.13", "NPT +55.67"]
+    resolucion_provisional: "Ver canon/niveles.yaml. Los niveles P1..P13 tienen paso constante 3.06 m."
+    accion: "Aprobar niveles y asignación de remates. No inferir de allí solo el espesor de losas: requiere corte ampliado."
+  - id: H-005
+    titulo: "Conteo de cocheras: SS 22 y EP 16 verificables; PB 17 / total 55 no recuperado por OCR"
+    estado: EN_REVISION
+    severidad: alta
+    evidencia_final:
+      fuentes: [F-01, F-03, F-02]
+      metodo: "OCR recupera 'TOTAL SS:22 COCHERAS' en F-01 y 'TOTAL EP:16 COCHERAS' en F-03. En F-02 no se recuperó rótulo de total."
+      texto_ocr: ["TOTAL SS:22 COCHERAS", "TOTAL EP:16 COCHERAS"]
+    afirma_legado:
+      fuentes: ["LEGACY: 01_FUENTE_CANONICA_ARQUITECTONICA_INTEGRAL_V109.md", "Boveda V108.5"]
+      afirmacion: "PB 17 cocheras y 55 totales."
+    resolucion_provisional: "Solo 22 en SS y 16 en EP son lecturas presentes. No publicar 55 ni 17 como dato canónico todavía."
+    accion: "Revisión humana del plano PB y cómputo de cocheras; confirmar también si hay cambios por motos/bauleras."
+  - id: H-006
+    titulo: "Georreferencia provisional: ancla heredada y punto de dirección OSM difieren ~39 m"
+    estado: PROXY
+    severidad: alta
+    evidencia_final:
+      fuentes: ["OSM Nominatim, consulta 2026-12-16", "LEGACY: 01_GEOMETRIA_MAESTRA_V109.json"]
+      metodo: "Nominatim devuelve punto de dirección 414 en -27.3538494,-55.8939418. El legado usa -27.35351,-55.8940528. Distancia haversine ~39.3 m."
+      advertencia: "Ninguno de los dos es levantamiento GNSS; OSM puede representar punto de dirección, no centro de parcela."
+    resolucion_provisional: "Usar OSM solo como ancla provisional PROXY para descargar contexto. No fijar vistas panorámicas ni alineación de skyline con precisión métrica hasta tener coordenadas de relevamiento."
+    accion: "Obtener georreferencia de agrimensor/GNSS o al menos puntos de control de drone y planta municipal."
+  - id: H-007
+    titulo: "Altura de baranda: versiones heredadas 1.00 m vs 1.11 m; OCR no lo dirime"
+    estado: EN_REVISION
+    severidad: media
+    evidencia_final:
+      fuentes: [F-05, F-04, F-08]
+      metodo: "Se detectaron rótulos numéricos ruidosos ('1,00' y otros) que no permiten asignación unívoca a baranda. No se usa ese OCR como medida."
+    afirma_legado:
+      afirmacion: "V107/V108.5: 1.00 m; V109: 1.11 m."
+    accion: "Medir en corte ampliado y confirmar con arquitecto. Hasta entonces la altura de baranda queda indeterminada."
+  - id: H-008
+    titulo: "El set final contiene solo vistas este y norte; no hay oeste/sur ni relevamiento topográfico"
+    estado: EN_REVISION
+    severidad: bloquear_360_exterior
+    evidencia_final:
+      fuentes: [F-06, F-07]
+      metodo: "Inventario de archivos y OCR de títulos."
+    resolucion_provisional: "Construir primero fachadas norte y este. Las caras sin fuente deben quedar fuera de cámara o marcadas SIN_DATO; nunca completarse por inferencia generativa."
+    accion: "Solicitar al arquitecto el juego completo (fachadas oeste/sur, planta de techos, cortes por fachada, planta de subsuelo completa y topografía)."
+  - id: H-009
+    titulo: "Los crops fuente son raster: no hay CAD/texto/vectores embebidos"
+    estado: OBSERVADO_EN_FUENTE
+    severidad: alta
+    evidencia_final:
+      fuentes: [F-01, F-02, F-03, F-04, F-05, F-06, F-07, F-08, F-09, F-10]
+      metodo: "PyMuPDF: get_text=0 caracteres, get_drawings=0 objetos vectoriales, 27 imágenes 7014x368 por hoja."
+    consecuencia: "La reconstrucción exige digitalización métrica asistida y revisión humana; el OCR no es un plano editable."
+  - id: H-010
+    titulo: "El workspace heredado contiene 4.116 objetos y 1.077.332 triángulos, con 92 materiales y 0 imágenes"
+    estado: OBSERVADO_EN_FUENTE
+    severidad: media
+    evidencia_final:
+      fuentes: ["C:/Proyecto Antigravity Edmon/Recursos/03_Modelos_3D_y_Blender/Modelo_Maestro_Blender/costa_posadas_maestro_v109.blend"]
+      metodo: "Apertura headless de solo lectura con Blender 4.2.16 LTS."
+      datos: {objetos: 4116, mallas: 4107, triangulos: 1077332, materiales: 92, imagenes: 0, camaras: 3}
+    resolucion_provisional: "Sirve como referencia visual/hipótesis. No es un gemelo verificado ni una fuente de verdad; su volumen no garantiza fidelidad y mezcla contexto proxy."
+    accion: "No importar automáticamente. Si se reutiliza una pieza, revalidarla y documentar procedencia individual."
+  - id: H-011
+    titulo: "La bóveda y los manifiestos conservan varias narrativas V107-V110 simultáneas"
+    estado: CONFLICTO
+    severidad: alta
+    evidencia_final:
+      fuentes: ["Boveda: Version Maestra V108.5 (2026-12-13)", "Boveda: Version Maestra V109 (2026-12-13)", "Boveda: Canon V109.1 (2026-12-14)", "LEGACY V109 workspace (2026-12-14)", "Torre_Edmon_Studio/05_V109_Reels/shots/shots_manifest_v109.json"]
+      metodo: "Lectura de notas y manifiestos. La bóveda conserva narrativa de pileta en T/57 lamas; el workspace V109 afirma rectangular; el manifiesto de reels mezcla descripciones de ambas."
+    resolucion_provisional: "Para este proyecto la única fuente es el PDF final. Las notas heredadas pasan a antecedente; no se editan ni se usan como prompts."
+    accion: "Registrar en bóveda el nuevo punto de entrada y pedir a cualquier generador futuro que cite este repositorio, no las notas V107-V109."
+  - id: H-012
+    titulo: "Los medios heredados son bocetos de marketing no auditables como fieles"
+    estado: EXCLUIDO_DEL_CANON
+    severidad: informativa
+    evidencia_final:
+      fuentes: ["C:/Torre_Edmon_Studio/04_Aprobados_HD_4K/Reels_Luxury_Fal_V110/00_V110_STATE.json", "C:/Torre_Edmon_Studio/05_V109_Reels/shots/shots_manifest_v109.json"]
+      metodo: "Los manifiestos declaran clips Seedance image-to-video y V2V generados a partir de keyframes/frames heredados."
+    resolucion_provisional: "Pueden usarse como referencia de tono, no como prueba de arquitectura ni como textura fuente. No se publican como fotorrealistas fieles sin nueva cadena G5."
+  - id: H-013
+    titulo: "OSM preliminar muestra vecinos de altura considerable, no solo casas bajas"
+    estado: PROXY
+    severidad: media
+    evidencia_final:
+      fuentes: ["Overpass API, consulta 2026-12-16 alrededor de -27.3538494,-55.8939418"]
+      metodo: "Conteo de tags building:levels/height en radio 320 m desde punto de dirección OSM; distancias a centroides OSM."
+      datos:
+        - "way/968805440: building=apartments, building:levels=10, height=45, a ~100 m del punto de dirección."
+        - "way/966743856: building=apartments, building:levels=5, a ~35 m."
+        - "Anfiteatro Manuel Antonio Ramirez: relation/3532440 a ~52 m; escenario Alcibiades Alarcon way/262982263 a ~78 m; Parque Republica del Paraguay way/255443035 a ~128 m."
+    resolucion_provisional: "El contexto debe incluir masa urbana real heterogénea; no asumir que todo vecino queda debajo del primer piso."
+    accion: "Descargar snapshot OSM versionado y completar alturas aproximadas solo como PROXY; reemplazar por relevamiento donde tape vistas o linderos."
+  - id: H-014
+    titulo: "Existen CAD vectorial, PDFs con texto/vectores y un SKP heredados, pero son revisiones anteriores al set final"
+    estado: OBSERVADO_EN_FUENTE
+    severidad: alta_oportunidad
+    evidencia_final:
+      fuentes: ["C:/Proyecto Antigravity Edmon/Recursos/02_Planos_y_Relevamiento_CAD/Archivos_CAD_DWG_DXF/kury_clean.dxf", "C:/Proyecto Antigravity Edmon/Recursos/02_Planos_y_Relevamiento_CAD/Planos_Kuri_Oficiales_PDF", "C:/Proyecto Antigravity Edmon/Recursos/02_Planos_y_Relevamiento_CAD/Carpinteria_Kuri_Drive", "C:/Proyecto Antigravity Edmon/Recursos/02_Planos_y_Relevamiento_CAD/Cocheras_Subsuelo_y_Fundaciones"]
+      metodo: "Inventario local, SHA-256, ezdxf y PyMuPDF en solo lectura, 16/12/2026."
+      datos:
+        - "kury_clean.dxf: AC1032, 1.821 entidades en Model, 73 capas con contenido, 298 bloques, layouts CORTE/ENTREPISO/PLANTA BAJA/PLANTA TIPO/PRIMER PISO/SUBSUELO/TECHOS/TERRAZA/VISTAS; mtime 18/09/2026. El modelo está fragmentado en varios clusters de coordenadas y tiene mucho equipamiento/instalaciones; no es un GLB listo."
+        - "kury_input.dwg: 4.272.542 bytes, SHA-256 8e5a6b77…; sin convertidor DWG instalado, pero el DXF derivado es legible."
+        - "Costa Posadas-Modelo 3D.skp: 66.080.387 bytes, 07/10/2025; SketchUp no instalado."
+        - "PDFs Kuri oficiales 2020–2025 y carpetas Carpinteria/Cocheras: cientos a decenas de miles de objetos vectoriales y capa de texto, anteriores a diciembre 2026."
+    resolucion_provisional: "Son pistas valiosas para acelerar Fase 2 y comparar, no canon automático ni sustituto del juego final. La versión final manda."
+    accion: "Pedir igualmente el DWG/IFC final. En paralelo, si el arquitecto demora, usar los vectores antiguos solo como plantilla candidate y verificar cada elemento contra los PDF finales antes de aprobación humana."
+  - id: H-015
+    titulo: "El propietario declaró el programa funcional y que no dispone de datos del arquitecto"
+    estado: DECLARACION_USUARIO
+    severidad: alta_contexto
+    evidencia_final:
+      fuentes: ["Mensaje del usuario 2026-12-16 23:14", "canon/programa_declarado_por_usuario.yaml"]
+      metodo: "Declaración directa de Alejandro Marín. No es medición ni plano."
+      contenido: "Hall de entrada; tres ingresos frontales de cocheras en SS, PB y EP; 13 plantas con dos departamentos espejados; ascensor directo a cada departamento; acceso trasero de servicio compartido con ascensor y escalera; azotea con piscina, gym, salón social, sala de máquinas de ascensores y pérgola."
+    resolucion_provisional: "Se adopta como programa declarado para orientar la reconstrucción. No cambia por sí solo los estados de otros hallazgos: el gimnasio en EP (H-002) sigue en conflicto con la declaración de gym en azotea."
+    accion: "Confirmar visualmente los puntos D-001 a D-003 y usar el raster como fuente geométrica. La vía de solicitar CAD al arquitecto queda pospuesta porque el usuario no tiene esos datos."

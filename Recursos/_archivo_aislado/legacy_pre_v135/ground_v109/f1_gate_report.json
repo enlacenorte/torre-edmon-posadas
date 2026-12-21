@@ -1,0 +1,62 @@
+{
+  "phase": "F1_DIGITALIZACION_CROQUIS",
+  "status": "PASS",
+  "max_delta_m": 0.02,
+  "tolerance_m": 0.02,
+  "checks": [
+    {
+      "dim": "profundidad_torre_NS",
+      "printed_m": 17.3,
+      "measured_m": 17.2974,
+      "delta_m": 0.0026
+    },
+    {
+      "dim": "largo_balcon_A",
+      "printed_m": 12.29,
+      "measured_m": 12.2873,
+      "delta_m": 0.0027
+    },
+    {
+      "dim": "paso_libre_cocina",
+      "printed_m": 2.66,
+      "measured_m": 2.66,
+      "delta_m": 0.0
+    },
+    {
+      "dim": "pileta_ancho_Y",
+      "printed_m": 3.52,
+      "measured_m": 3.51,
+      "delta_m": 0.01
+    },
+    {
+      "dim": "pileta_largo_X",
+      "printed_m": 9.11,
+      "measured_m": 9.09,
+      "delta_m": 0.02
+    },
+    {
+      "dim": "solarium_prof_Y",
+      "printed_m": 4.59,
+      "measured_m": 4.59,
+      "delta_m": 0.0
+    },
+    {
+      "dim": "semicubierto_prof_Y",
+      "printed_m": 3.21,
+      "measured_m": 3.21,
+      "delta_m": 0.0
+    },
+    {
+      "dim": "salon_gym_prof_Y",
+      "printed_m": 6.41,
+      "measured_m": 6.41,
+      "delta_m": 0.0
+    }
+  ],
+  "columns_extracted": 21,
+  "overlays": [
+    "c:\\Proyecto Antigravity Edmon\\_ground\\V109\\croquis_digitalizados\\overlays\\overlay_planta_tipo.png",
+    "c:\\Proyecto Antigravity Edmon\\_ground\\V109\\croquis_digitalizados\\overlays\\overlay_cocina_zoom.png",
+    "c:\\Proyecto Antigravity Edmon\\_ground\\V109\\croquis_digitalizados\\overlays\\overlay_terraza.png"
+  ]
+}

@@ -1,0 +1,6384 @@
+{
+  "type": "FeatureCollection",
+  "name": "torre_edmon_F04_muros_y_columnas",
+  "crs_note": "Metros locales V109 (X Oeste->Este, X=14.455 espina; Y Sur->Norte, Y=0.00 medianera Sur). Cada feature incluye bbox_px en 300 dpi.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "MURO_F04_001",
+      "properties": {
+        "id": "MURO_F04_001",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.114,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          707,
+          2177,
+          1016,
+          2310
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.363,
+              14.18
+            ],
+            [
+              16.363,
+              14.332
+            ],
+            [
+              15.627,
+              14.332
+            ],
+            [
+              15.608,
+              14.364
+            ],
+            [
+              15.608,
+              14.738
+            ],
+            [
+              15.627,
+              14.77
+            ],
+            [
+              16.357,
+              14.776
+            ],
+            [
+              16.357,
+              14.821
+            ],
+            [
+              15.608,
+              14.834
+            ],
+            [
+              15.614,
+              16.034
+            ],
+            [
+              16.293,
+              16.046
+            ],
+            [
+              16.293,
+              16.129
+            ],
+            [
+              15.531,
+              16.135
+            ],
+            [
+              15.525,
+              14.18
+            ],
+            [
+              16.363,
+              14.18
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_002",
+      "properties": {
+        "id": "MURO_F04_002",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.102,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          707,
+          2646,
+          1015,
+          2779
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.385,
+              16.129
+            ],
+            [
+              12.661,
+              16.135
+            ],
+            [
+              12.648,
+              16.066
+            ],
+            [
+              12.629,
+              16.072
+            ],
+            [
+              12.617,
+              16.129
+            ],
+            [
+              12.617,
+              16.046
+            ],
+            [
+              13.296,
+              16.034
+            ],
+            [
+              13.296,
+              14.834
+            ],
+            [
+              12.655,
+              14.821
+            ],
+            [
+              12.661,
+              14.77
+            ],
+            [
+              13.29,
+              14.77
+            ],
+            [
+              13.296,
+              14.345
+            ],
+            [
+              12.547,
+              14.332
+            ],
+            [
+              12.547,
+              14.186
+            ],
+            [
+              13.385,
+              14.186
+            ],
+            [
+              13.385,
+              16.129
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_003",
+      "properties": {
+        "id": "MURO_F04_003",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          929,
+          2221,
+          985,
+          2289
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.084,
+              14.726
+            ],
+            [
+              16.065,
+              14.726
+            ],
+            [
+              16.058,
+              14.605
+            ],
+            [
+              15.658,
+              14.605
+            ],
+            [
+              15.658,
+              14.548
+            ],
+            [
+              16.058,
+              14.548
+            ],
+            [
+              16.065,
+              14.383
+            ],
+            [
+              16.084,
+              14.376
+            ],
+            [
+              16.084,
+              14.726
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_004",
+      "properties": {
+        "id": "MURO_F04_004",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          929,
+          2667,
+          985,
+          2735
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.252,
+              14.605
+            ],
+            [
+              12.852,
+              14.605
+            ],
+            [
+              12.845,
+              14.726
+            ],
+            [
+              12.826,
+              14.726
+            ],
+            [
+              12.826,
+              14.376
+            ],
+            [
+              12.845,
+              14.376
+            ],
+            [
+              12.852,
+              14.548
+            ],
+            [
+              13.252,
+              14.548
+            ],
+            [
+              13.252,
+              14.605
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_005",
+      "properties": {
+        "id": "MURO_F04_005",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.114,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          934,
+          4558,
+          1077,
+          4667
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.225,
+              14.681
+            ],
+            [
+              0.812,
+              14.694
+            ],
+            [
+              0.812,
+              14.649
+            ],
+            [
+              1.199,
+              14.662
+            ],
+            [
+              1.206,
+              14.345
+            ],
+            [
+              1.034,
+              14.338
+            ],
+            [
+              1.041,
+              14.548
+            ],
+            [
+              0.952,
+              14.548
+            ],
+            [
+              0.952,
+              13.856
+            ],
+            [
+              0.774,
+              13.843
+            ],
+            [
+              0.755,
+              13.856
+            ],
+            [
+              0.755,
+              13.957
+            ],
+            [
+              0.558,
+              13.957
+            ],
+            [
+              0.558,
+              13.792
+            ],
+            [
+              1.041,
+              13.805
+            ],
+            [
+              1.041,
+              14.014
+            ],
+            [
+              0.977,
+              14.014
+            ],
+            [
+              0.971,
+              14.04
+            ],
+            [
+              1.041,
+              14.046
+            ],
+            [
+              1.047,
+              14.167
+            ],
+            [
+              1.244,
+              14.167
+            ],
+            [
+              1.225,
+              14.681
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_006",
+      "properties": {
+        "id": "MURO_F04_006",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          936,
+          1164,
+          1050,
+          1168
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.796,
+              14.681
+            ],
+            [
+              22.777,
+              14.681
+            ],
+            [
+              22.777,
+              13.964
+            ],
+            [
+              22.796,
+              13.964
+            ],
+            [
+              22.796,
+              14.681
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_007",
+      "properties": {
+        "id": "MURO_F04_007",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          936,
+          1784,
+          1050,
+          1927
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18.859,
+              14.332
+            ],
+            [
+              18.211,
+              14.332
+            ],
+            [
+              18.198,
+              14.37
+            ],
+            [
+              18.16,
+              14.332
+            ],
+            [
+              18.154,
+              14.357
+            ],
+            [
+              18.059,
+              14.357
+            ],
+            [
+              18.052,
+              14.656
+            ],
+            [
+              18.179,
+              14.656
+            ],
+            [
+              18.198,
+              14.554
+            ],
+            [
+              18.198,
+              14.675
+            ],
+            [
+              17.957,
+              14.681
+            ],
+            [
+              17.957,
+              13.964
+            ],
+            [
+              18.046,
+              13.964
+            ],
+            [
+              18.052,
+              14.18
+            ],
+            [
+              18.859,
+              14.18
+            ],
+            [
+              18.859,
+              14.332
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_008",
+      "properties": {
+        "id": "MURO_F04_008",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          936,
+          3029,
+          1050,
+          3199
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.953,
+              14.681
+            ],
+            [
+              10.655,
+              14.675
+            ],
+            [
+              10.648,
+              14.332
+            ],
+            [
+              9.88,
+              14.332
+            ],
+            [
+              9.88,
+              14.186
+            ],
+            [
+              10.858,
+              14.186
+            ],
+            [
+              10.87,
+              13.964
+            ],
+            [
+              10.953,
+              13.964
+            ],
+            [
+              10.953,
+              14.681
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_009",
+      "properties": {
+        "id": "MURO_F04_009",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.038,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          936,
+          3859,
+          1050,
+          3865
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.682,
+              14.681
+            ],
+            [
+              5.651,
+              14.681
+            ],
+            [
+              5.651,
+              13.964
+            ],
+            [
+              5.682,
+              13.964
+            ],
+            [
+              5.682,
+              14.681
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_010",
+      "properties": {
+        "id": "MURO_F04_010",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.127,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          991,
+          349,
+          1016,
+          380
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.971,
+              14.332
+            ],
+            [
+              27.78,
+              14.332
+            ],
+            [
+              27.78,
+              14.18
+            ],
+            [
+              27.971,
+              14.18
+            ],
+            [
+              27.971,
+              14.332
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_011",
+      "properties": {
+        "id": "MURO_F04_011",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "divisorio_entre_unidades",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          991,
+          2474,
+          1085,
+          2478
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.477,
+              14.332
+            ],
+            [
+              14.458,
+              14.332
+            ],
+            [
+              14.458,
+              13.741
+            ],
+            [
+              14.477,
+              13.741
+            ],
+            [
+              14.477,
+              14.332
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_012",
+      "properties": {
+        "id": "MURO_F04_012",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1050,
+          289,
+          1078,
+          321
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.352,
+              13.951
+            ],
+            [
+              28.161,
+              13.957
+            ],
+            [
+              28.155,
+              13.786
+            ],
+            [
+              28.352,
+              13.786
+            ],
+            [
+              28.352,
+              13.951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_013",
+      "properties": {
+        "id": "MURO_F04_013",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.152,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1091,
+          2195,
+          1696,
+          2494
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.249,
+              9.957
+            ],
+            [
+              16.249,
+              10.077
+            ],
+            [
+              14.534,
+              10.09
+            ],
+            [
+              14.528,
+              13.36
+            ],
+            [
+              14.553,
+              13.678
+            ],
+            [
+              14.484,
+              13.678
+            ],
+            [
+              14.477,
+              13.697
+            ],
+            [
+              14.452,
+              13.678
+            ],
+            [
+              14.363,
+              13.678
+            ],
+            [
+              14.382,
+              13.367
+            ],
+            [
+              14.376,
+              10.071
+            ],
+            [
+              14.458,
+              10.065
+            ],
+            [
+              14.458,
+              9.862
+            ],
+            [
+              14.477,
+              9.862
+            ],
+            [
+              14.49,
+              10.071
+            ],
+            [
+              14.553,
+              10.058
+            ],
+            [
+              14.553,
+              9.95
+            ],
+            [
+              14.642,
+              9.95
+            ],
+            [
+              14.649,
+              9.97
+            ],
+            [
+              16.249,
+              9.957
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_014",
+      "properties": {
+        "id": "MURO_F04_014",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1524,
+          1765,
+          2005,
+          2050
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18.979,
+              7.899
+            ],
+            [
+              18.979,
+              7.995
+            ],
+            [
+              17.29,
+              8.001
+            ],
+            [
+              17.29,
+              9.112
+            ],
+            [
+              18.084,
+              9.131
+            ],
+            [
+              18.084,
+              9.214
+            ],
+            [
+              17.29,
+              9.227
+            ],
+            [
+              17.29,
+              9.963
+            ],
+            [
+              17.982,
+              9.97
+            ],
+            [
+              17.989,
+              10.947
+            ],
+            [
+              17.195,
+              10.947
+            ],
+            [
+              17.195,
+              10.897
+            ],
+            [
+              17.932,
+              10.89
+            ],
+            [
+              17.938,
+              10.071
+            ],
+            [
+              17.201,
+              10.058
+            ],
+            [
+              17.201,
+              8.026
+            ],
+            [
+              17.176,
+              7.988
+            ],
+            [
+              17.176,
+              7.899
+            ],
+            [
+              18.979,
+              7.899
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_015",
+      "properties": {
+        "id": "MURO_F04_015",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1524,
+          2906,
+          2005,
+          3191
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.931,
+              7.899
+            ],
+            [
+              11.734,
+              7.899
+            ],
+            [
+              11.734,
+              7.995
+            ],
+            [
+              11.715,
+              7.995
+            ],
+            [
+              11.702,
+              8.026
+            ],
+            [
+              11.702,
+              10.058
+            ],
+            [
+              10.972,
+              10.071
+            ],
+            [
+              10.972,
+              10.89
+            ],
+            [
+              11.709,
+              10.897
+            ],
+            [
+              11.709,
+              10.947
+            ],
+            [
+              10.915,
+              10.947
+            ],
+            [
+              10.915,
+              9.976
+            ],
+            [
+              11.613,
+              9.963
+            ],
+            [
+              11.613,
+              9.227
+            ],
+            [
+              10.826,
+              9.207
+            ],
+            [
+              10.839,
+              9.125
+            ],
+            [
+              11.613,
+              9.112
+            ],
+            [
+              11.613,
+              8.001
+            ],
+            [
+              9.931,
+              7.995
+            ],
+            [
+              9.931,
+              7.899
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_016",
+      "properties": {
+        "id": "MURO_F04_016",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.165,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1562,
+          4636,
+          1663,
+          4666
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.742,
+              10.071
+            ],
+            [
+              0.742,
+              10.693
+            ],
+            [
+              0.564,
+              10.706
+            ],
+            [
+              0.564,
+              10.071
+            ],
+            [
+              0.742,
+              10.071
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_017",
+      "properties": {
+        "id": "MURO_F04_017",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1564,
+          293,
+          1663,
+          318
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.327,
+              10.693
+            ],
+            [
+              28.174,
+              10.687
+            ],
+            [
+              28.174,
+              10.071
+            ],
+            [
+              28.327,
+              10.071
+            ],
+            [
+              28.327,
+              10.693
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_018",
+      "properties": {
+        "id": "MURO_F04_018",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.127,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1660,
+          2494,
+          1682,
+          2763
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.35,
+              10.077
+            ],
+            [
+              12.655,
+              10.084
+            ],
+            [
+              12.648,
+              9.957
+            ],
+            [
+              14.236,
+              9.95
+            ],
+            [
+              14.255,
+              9.97
+            ],
+            [
+              14.261,
+              9.95
+            ],
+            [
+              14.35,
+              9.95
+            ],
+            [
+              14.35,
+              10.077
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_019",
+      "properties": {
+        "id": "MURO_F04_019",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.114,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1660,
+          3875,
+          1682,
+          4611
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.581,
+              10.077
+            ],
+            [
+              0.914,
+              10.084
+            ],
+            [
+              0.914,
+              9.95
+            ],
+            [
+              1.491,
+              9.957
+            ],
+            [
+              1.491,
+              9.995
+            ],
+            [
+              1.536,
+              10.008
+            ],
+            [
+              2.298,
+              10.008
+            ],
+            [
+              2.317,
+              9.995
+            ],
+            [
+              2.317,
+              9.957
+            ],
+            [
+              3.333,
+              9.957
+            ],
+            [
+              3.365,
+              9.982
+            ],
+            [
+              4.152,
+              9.982
+            ],
+            [
+              4.165,
+              9.957
+            ],
+            [
+              5.067,
+              9.957
+            ],
+            [
+              5.079,
+              10.014
+            ],
+            [
+              5.098,
+              10.008
+            ],
+            [
+              5.098,
+              9.957
+            ],
+            [
+              5.575,
+              9.95
+            ],
+            [
+              5.581,
+              10.077
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_020",
+      "properties": {
+        "id": "MURO_F04_020",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1663,
+          353,
+          2022,
+          1157
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.946,
+              10.065
+            ],
+            [
+              23.101,
+              10.065
+            ],
+            [
+              23.094,
+              8.001
+            ],
+            [
+              22.847,
+              7.995
+            ],
+            [
+              22.847,
+              7.899
+            ],
+            [
+              23.081,
+              7.899
+            ],
+            [
+              23.094,
+              7.791
+            ],
+            [
+              23.177,
+              7.791
+            ],
+            [
+              23.189,
+              7.899
+            ],
+            [
+              23.831,
+              7.899
+            ],
+            [
+              23.837,
+              7.931
+            ],
+            [
+              23.831,
+              7.988
+            ],
+            [
+              23.196,
+              7.988
+            ],
+            [
+              23.177,
+              8.007
+            ],
+            [
+              23.189,
+              9.97
+            ],
+            [
+              27.946,
+              9.97
+            ],
+            [
+              27.946,
+              10.065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_021",
+      "properties": {
+        "id": "MURO_F04_021",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.152,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1688,
+          1423,
+          1749,
+          1452
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.151,
+              9.906
+            ],
+            [
+              20.98,
+              9.906
+            ],
+            [
+              20.973,
+              9.525
+            ],
+            [
+              21.151,
+              9.531
+            ],
+            [
+              21.151,
+              9.906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_022",
+      "properties": {
+        "id": "MURO_F04_022",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.165,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1688,
+          3505,
+          1749,
+          3534
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.93,
+              9.906
+            ],
+            [
+              7.753,
+              9.906
+            ],
+            [
+              7.759,
+              9.525
+            ],
+            [
+              7.93,
+              9.525
+            ],
+            [
+              7.93,
+              9.906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_023",
+      "properties": {
+        "id": "MURO_F04_023",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1710,
+          1507,
+          1725,
+          1687
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.618,
+              9.735
+            ],
+            [
+              20.548,
+              9.735
+            ],
+            [
+              20.541,
+              9.766
+            ],
+            [
+              20.522,
+              9.735
+            ],
+            [
+              19.614,
+              9.735
+            ],
+            [
+              19.595,
+              9.76
+            ],
+            [
+              19.589,
+              9.735
+            ],
+            [
+              19.481,
+              9.728
+            ],
+            [
+              19.481,
+              9.69
+            ],
+            [
+              20.611,
+              9.677
+            ],
+            [
+              19.5,
+              9.69
+            ],
+            [
+              19.494,
+              9.716
+            ],
+            [
+              20.618,
+              9.735
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_024",
+      "properties": {
+        "id": "MURO_F04_024",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1710,
+          3270,
+          1725,
+          3449
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.423,
+              9.684
+            ],
+            [
+              9.423,
+              9.728
+            ],
+            [
+              9.353,
+              9.735
+            ],
+            [
+              9.346,
+              9.766
+            ],
+            [
+              9.327,
+              9.735
+            ],
+            [
+              8.381,
+              9.735
+            ],
+            [
+              8.375,
+              9.766
+            ],
+            [
+              8.356,
+              9.735
+            ],
+            [
+              8.292,
+              9.735
+            ],
+            [
+              9.41,
+              9.716
+            ],
+            [
+              9.404,
+              9.69
+            ],
+            [
+              8.75,
+              9.696
+            ],
+            [
+              8.299,
+              9.677
+            ],
+            [
+              9.423,
+              9.684
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_025",
+      "properties": {
+        "id": "MURO_F04_025",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "divisorio_entre_unidades",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1712,
+          2202,
+          2020,
+          2753
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.204,
+              7.988
+            ],
+            [
+              16.147,
+              8.007
+            ],
+            [
+              14.547,
+              8.02
+            ],
+            [
+              14.547,
+              9.385
+            ],
+            [
+              14.477,
+              9.392
+            ],
+            [
+              14.477,
+              9.754
+            ],
+            [
+              14.458,
+              9.754
+            ],
+            [
+              14.458,
+              9.392
+            ],
+            [
+              14.363,
+              9.385
+            ],
+            [
+              14.363,
+              8.02
+            ],
+            [
+              12.775,
+              8.014
+            ],
+            [
+              12.763,
+              7.995
+            ],
+            [
+              12.712,
+              7.995
+            ],
+            [
+              12.712,
+              7.906
+            ],
+            [
+              12.814,
+              7.88
+            ],
+            [
+              12.82,
+              7.804
+            ],
+            [
+              12.909,
+              7.804
+            ],
+            [
+              12.921,
+              7.887
+            ],
+            [
+              15.201,
+              7.887
+            ],
+            [
+              15.207,
+              7.804
+            ],
+            [
+              15.328,
+              7.804
+            ],
+            [
+              15.341,
+              7.887
+            ],
+            [
+              16.147,
+              7.887
+            ],
+            [
+              16.204,
+              7.906
+            ],
+            [
+              16.204,
+              7.988
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_026",
+      "properties": {
+        "id": "MURO_F04_026",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1723,
+          1695,
+          1906,
+          1708
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.424,
+              9.684
+            ],
+            [
+              19.379,
+              9.677
+            ],
+            [
+              19.379,
+              9.608
+            ],
+            [
+              19.348,
+              9.601
+            ],
+            [
+              19.354,
+              9.557
+            ],
+            [
+              19.379,
+              9.55
+            ],
+            [
+              19.379,
+              8.668
+            ],
+            [
+              19.354,
+              8.661
+            ],
+            [
+              19.379,
+              8.63
+            ],
+            [
+              19.348,
+              8.611
+            ],
+            [
+              19.379,
+              8.604
+            ],
+            [
+              19.386,
+              8.528
+            ],
+            [
+              19.424,
+              8.528
+            ],
+            [
+              19.392,
+              8.547
+            ],
+            [
+              19.392,
+              9.665
+            ],
+            [
+              19.424,
+              9.684
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_027",
+      "properties": {
+        "id": "MURO_F04_027",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1723,
+          3254,
+          1905,
+          3263
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.518,
+              9.684
+            ],
+            [
+              9.473,
+              9.677
+            ],
+            [
+              9.473,
+              8.534
+            ],
+            [
+              9.524,
+              8.534
+            ],
+            [
+              9.486,
+              8.553
+            ],
+            [
+              9.486,
+              9.665
+            ],
+            [
+              9.524,
+              9.665
+            ],
+            [
+              9.518,
+              9.684
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_028",
+      "properties": {
+        "id": "MURO_F04_028",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1746,
+          293,
+          1788,
+          321
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.327,
+              9.538
+            ],
+            [
+              28.155,
+              9.531
+            ],
+            [
+              28.181,
+              9.277
+            ],
+            [
+              28.327,
+              9.277
+            ],
+            [
+              28.327,
+              9.538
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_029",
+      "properties": {
+        "id": "MURO_F04_029",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.114,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1769,
+          4636,
+          1790,
+          4666
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.749,
+              9.385
+            ],
+            [
+              0.564,
+              9.392
+            ],
+            [
+              0.564,
+              9.265
+            ],
+            [
+              0.742,
+              9.265
+            ],
+            [
+              0.749,
+              9.385
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_030",
+      "properties": {
+        "id": "MURO_F04_030",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.127,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1778,
+          3797,
+          2023,
+          3959
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.054,
+              7.887
+            ],
+            [
+              5.702,
+              7.887
+            ],
+            [
+              5.708,
+              7.785
+            ],
+            [
+              5.835,
+              7.785
+            ],
+            [
+              5.848,
+              7.887
+            ],
+            [
+              6.076,
+              7.887
+            ],
+            [
+              6.076,
+              8.007
+            ],
+            [
+              5.835,
+              8.014
+            ],
+            [
+              5.835,
+              9.335
+            ],
+            [
+              5.708,
+              9.335
+            ],
+            [
+              5.708,
+              8.014
+            ],
+            [
+              5.054,
+              8.007
+            ],
+            [
+              5.054,
+              7.887
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_031",
+      "properties": {
+        "id": "MURO_F04_031",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1904,
+          3398,
+          1919,
+          3461
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.61,
+              8.528
+            ],
+            [
+              8.222,
+              8.534
+            ],
+            [
+              8.216,
+              8.484
+            ],
+            [
+              8.324,
+              8.484
+            ],
+            [
+              8.33,
+              8.445
+            ],
+            [
+              8.349,
+              8.484
+            ],
+            [
+              8.476,
+              8.484
+            ],
+            [
+              8.527,
+              8.452
+            ],
+            [
+              8.534,
+              8.484
+            ],
+            [
+              8.603,
+              8.484
+            ],
+            [
+              8.61,
+              8.528
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_032",
+      "properties": {
+        "id": "MURO_F04_032",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.051,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1915,
+          1562,
+          1924,
+          1604
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.268,
+              8.452
+            ],
+            [
+              20.021,
+              8.465
+            ],
+            [
+              20.008,
+              8.433
+            ],
+            [
+              20.078,
+              8.414
+            ],
+            [
+              20.243,
+              8.42
+            ],
+            [
+              20.268,
+              8.452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_033",
+      "properties": {
+        "id": "MURO_F04_033",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.051,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1915,
+          3352,
+          1924,
+          3395
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.902,
+              8.452
+            ],
+            [
+              8.654,
+              8.465
+            ],
+            [
+              8.635,
+              8.439
+            ],
+            [
+              8.661,
+              8.42
+            ],
+            [
+              8.851,
+              8.414
+            ],
+            [
+              8.902,
+              8.452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_034",
+      "properties": {
+        "id": "MURO_F04_034",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1923,
+          1423,
+          1980,
+          1448
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.151,
+              8.414
+            ],
+            [
+              20.999,
+              8.414
+            ],
+            [
+              20.999,
+              8.058
+            ],
+            [
+              21.151,
+              8.058
+            ],
+            [
+              21.151,
+              8.414
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_035",
+      "properties": {
+        "id": "MURO_F04_035",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1923,
+          3509,
+          1980,
+          3534
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.905,
+              8.414
+            ],
+            [
+              7.753,
+              8.414
+            ],
+            [
+              7.753,
+              8.058
+            ],
+            [
+              7.905,
+              8.064
+            ],
+            [
+              7.905,
+              8.414
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_036",
+      "properties": {
+        "id": "MURO_F04_036",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1989,
+          1312,
+          2005,
+          1423
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.856,
+              7.988
+            ],
+            [
+              21.157,
+              7.995
+            ],
+            [
+              21.157,
+              7.899
+            ],
+            [
+              21.85,
+              7.899
+            ],
+            [
+              21.856,
+              7.988
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_037",
+      "properties": {
+        "id": "MURO_F04_037",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          1989,
+          3534,
+          2005,
+          3645
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.746,
+              7.995
+            ],
+            [
+              7.054,
+              7.988
+            ],
+            [
+              7.048,
+              7.906
+            ],
+            [
+              7.746,
+              7.899
+            ],
+            [
+              7.746,
+              7.995
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_038",
+      "properties": {
+        "id": "MURO_F04_038",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.152,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2138,
+          293,
+          2208,
+          324
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.327,
+              7.048
+            ],
+            [
+              28.161,
+              7.048
+            ],
+            [
+              28.161,
+              6.801
+            ],
+            [
+              28.136,
+              6.788
+            ],
+            [
+              28.161,
+              6.61
+            ],
+            [
+              28.327,
+              6.61
+            ],
+            [
+              28.327,
+              7.048
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_039",
+      "properties": {
+        "id": "MURO_F04_039",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2138,
+          4119,
+          2208,
+          4664
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.031,
+              6.712
+            ],
+            [
+              4.031,
+              6.788
+            ],
+            [
+              0.761,
+              6.788
+            ],
+            [
+              0.742,
+              6.807
+            ],
+            [
+              0.742,
+              7.048
+            ],
+            [
+              0.577,
+              7.048
+            ],
+            [
+              0.577,
+              6.61
+            ],
+            [
+              0.742,
+              6.61
+            ],
+            [
+              0.755,
+              6.706
+            ],
+            [
+              4.031,
+              6.712
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_040",
+      "properties": {
+        "id": "MURO_F04_040",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2174,
+          351,
+          2440,
+          1118
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.958,
+              5.137
+            ],
+            [
+              27.958,
+              5.232
+            ],
+            [
+              23.951,
+              5.226
+            ],
+            [
+              23.939,
+              6.687
+            ],
+            [
+              24.021,
+              6.706
+            ],
+            [
+              24.021,
+              6.788
+            ],
+            [
+              23.189,
+              6.795
+            ],
+            [
+              23.177,
+              6.82
+            ],
+            [
+              23.094,
+              6.82
+            ],
+            [
+              23.094,
+              6.648
+            ],
+            [
+              23.17,
+              6.642
+            ],
+            [
+              23.189,
+              6.699
+            ],
+            [
+              23.85,
+              6.693
+            ],
+            [
+              23.856,
+              5.283
+            ],
+            [
+              23.837,
+              5.226
+            ],
+            [
+              23.666,
+              5.232
+            ],
+            [
+              23.666,
+              5.137
+            ],
+            [
+              27.958,
+              5.137
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_041",
+      "properties": {
+        "id": "MURO_F04_041",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2174,
+          3838,
+          2443,
+          4611
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.816,
+              6.82
+            ],
+            [
+              5.727,
+              6.82
+            ],
+            [
+              5.695,
+              6.788
+            ],
+            [
+              4.882,
+              6.788
+            ],
+            [
+              4.882,
+              6.712
+            ],
+            [
+              4.965,
+              6.693
+            ],
+            [
+              4.952,
+              5.226
+            ],
+            [
+              0.977,
+              5.226
+            ],
+            [
+              0.952,
+              5.251
+            ],
+            [
+              0.914,
+              5.251
+            ],
+            [
+              0.914,
+              5.118
+            ],
+            [
+              0.945,
+              5.118
+            ],
+            [
+              0.964,
+              5.143
+            ],
+            [
+              5.797,
+              5.143
+            ],
+            [
+              5.809,
+              5.226
+            ],
+            [
+              5.06,
+              5.239
+            ],
+            [
+              5.054,
+              6.648
+            ],
+            [
+              5.073,
+              6.706
+            ],
+            [
+              5.714,
+              6.699
+            ],
+            [
+              5.721,
+              6.655
+            ],
+            [
+              5.803,
+              6.648
+            ],
+            [
+              5.816,
+              6.82
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_042",
+      "properties": {
+        "id": "MURO_F04_042",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.051,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2178,
+          327,
+          2194,
+          348
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.111,
+              6.775
+            ],
+            [
+              28.003,
+              6.795
+            ],
+            [
+              27.984,
+              6.782
+            ],
+            [
+              27.99,
+              6.699
+            ],
+            [
+              28.015,
+              6.718
+            ],
+            [
+              28.034,
+              6.699
+            ],
+            [
+              28.111,
+              6.699
+            ],
+            [
+              28.111,
+              6.775
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_043",
+      "properties": {
+        "id": "MURO_F04_043",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2179,
+          351,
+          2194,
+          838
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.958,
+              6.788
+            ],
+            [
+              24.872,
+              6.788
+            ],
+            [
+              24.872,
+              6.706
+            ],
+            [
+              27.958,
+              6.699
+            ],
+            [
+              27.958,
+              6.788
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_044",
+      "properties": {
+        "id": "MURO_F04_044",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2186,
+          3063,
+          2553,
+          3390
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.737,
+              6.744
+            ],
+            [
+              8.705,
+              6.737
+            ],
+            [
+              8.705,
+              6.655
+            ],
+            [
+              9.188,
+              6.655
+            ],
+            [
+              9.2,
+              6.61
+            ],
+            [
+              9.194,
+              5.829
+            ],
+            [
+              8.667,
+              5.823
+            ],
+            [
+              8.68,
+              5.734
+            ],
+            [
+              9.194,
+              5.728
+            ],
+            [
+              9.2,
+              4.769
+            ],
+            [
+              9.188,
+              4.737
+            ],
+            [
+              8.705,
+              4.731
+            ],
+            [
+              8.705,
+              4.42
+            ],
+            [
+              8.788,
+              4.42
+            ],
+            [
+              8.8,
+              4.642
+            ],
+            [
+              9.277,
+              4.648
+            ],
+            [
+              9.283,
+              6.642
+            ],
+            [
+              10.648,
+              6.655
+            ],
+            [
+              10.661,
+              6.629
+            ],
+            [
+              10.737,
+              6.636
+            ],
+            [
+              10.737,
+              6.744
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_045",
+      "properties": {
+        "id": "MURO_F04_045",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.114,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2209,
+          2717,
+          2294,
+          2736
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.934,
+              6.598
+            ],
+            [
+              12.82,
+              6.591
+            ],
+            [
+              12.82,
+              6.064
+            ],
+            [
+              12.934,
+              6.071
+            ],
+            [
+              12.934,
+              6.598
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_046",
+      "properties": {
+        "id": "MURO_F04_046",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2228,
+          2798,
+          2237,
+          2978
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.42,
+              6.439
+            ],
+            [
+              12.35,
+              6.439
+            ],
+            [
+              12.344,
+              6.477
+            ],
+            [
+              12.325,
+              6.439
+            ],
+            [
+              11.378,
+              6.439
+            ],
+            [
+              11.359,
+              6.471
+            ],
+            [
+              11.353,
+              6.439
+            ],
+            [
+              11.283,
+              6.426
+            ],
+            [
+              12.42,
+              6.439
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_047",
+      "properties": {
+        "id": "MURO_F04_047",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2233,
+          2991,
+          2483,
+          3000
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.194,
+              6.445
+            ],
+            [
+              11.182,
+              6.28
+            ],
+            [
+              11.143,
+              6.274
+            ],
+            [
+              11.175,
+              6.255
+            ],
+            [
+              11.182,
+              4.959
+            ],
+            [
+              11.143,
+              4.953
+            ],
+            [
+              11.182,
+              4.934
+            ],
+            [
+              11.182,
+              4.864
+            ],
+            [
+              11.194,
+              6.445
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_048",
+      "properties": {
+        "id": "MURO_F04_048",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.114,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2331,
+          3534,
+          3245,
+          3775
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.746,
+              0.025
+            ],
+            [
+              7.746,
+              0.178
+            ],
+            [
+              7.702,
+              0.184
+            ],
+            [
+              7.702,
+              2.978
+            ],
+            [
+              7.035,
+              2.978
+            ],
+            [
+              7.022,
+              3.016
+            ],
+            [
+              7.029,
+              5.721
+            ],
+            [
+              7.689,
+              5.734
+            ],
+            [
+              7.702,
+              5.823
+            ],
+            [
+              6.914,
+              5.823
+            ],
+            [
+              6.914,
+              5.74
+            ],
+            [
+              6.933,
+              5.728
+            ],
+            [
+              6.933,
+              2.877
+            ],
+            [
+              7.594,
+              2.864
+            ],
+            [
+              7.594,
+              0.203
+            ],
+            [
+              6.222,
+              0.191
+            ],
+            [
+              6.222,
+              0.025
+            ],
+            [
+              7.746,
+              0.025
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_049",
+      "properties": {
+        "id": "MURO_F04_049",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.127,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2343,
+          293,
+          2372,
+          320
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.327,
+              5.747
+            ],
+            [
+              28.161,
+              5.747
+            ],
+            [
+              28.161,
+              5.569
+            ],
+            [
+              28.327,
+              5.569
+            ],
+            [
+              28.327,
+              5.747
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_050",
+      "properties": {
+        "id": "MURO_F04_050",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.127,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2343,
+          4636,
+          2372,
+          4664
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.749,
+              5.747
+            ],
+            [
+              0.577,
+              5.747
+            ],
+            [
+              0.577,
+              5.569
+            ],
+            [
+              0.749,
+              5.569
+            ],
+            [
+              0.749,
+              5.747
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_051",
+      "properties": {
+        "id": "MURO_F04_051",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.076,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2373,
+          4183,
+          2421,
+          4236
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3.625,
+              5.556
+            ],
+            [
+              3.295,
+              5.556
+            ],
+            [
+              3.295,
+              5.258
+            ],
+            [
+              3.365,
+              5.271
+            ],
+            [
+              3.365,
+              5.48
+            ],
+            [
+              3.543,
+              5.48
+            ],
+            [
+              3.549,
+              5.258
+            ],
+            [
+              3.625,
+              5.258
+            ],
+            [
+              3.625,
+              5.556
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_052",
+      "properties": {
+        "id": "MURO_F04_052",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.076,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2374,
+          720,
+          2421,
+          773
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.615,
+              5.55
+            ],
+            [
+              25.285,
+              5.55
+            ],
+            [
+              25.285,
+              5.258
+            ],
+            [
+              25.355,
+              5.258
+            ],
+            [
+              25.367,
+              5.48
+            ],
+            [
+              25.539,
+              5.48
+            ],
+            [
+              25.545,
+              5.258
+            ],
+            [
+              25.609,
+              5.258
+            ],
+            [
+              25.615,
+              5.55
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_053",
+      "properties": {
+        "id": "MURO_F04_053",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.064,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2393,
+          2345,
+          2559,
+          2427
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.782,
+              5.429
+            ],
+            [
+              14.782,
+              4.921
+            ],
+            [
+              14.833,
+              4.921
+            ],
+            [
+              14.846,
+              5.378
+            ],
+            [
+              15.246,
+              5.366
+            ],
+            [
+              15.239,
+              4.381
+            ],
+            [
+              15.29,
+              4.381
+            ],
+            [
+              15.296,
+              5.429
+            ],
+            [
+              14.782,
+              5.429
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_054",
+      "properties": {
+        "id": "MURO_F04_054",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2396,
+          1582,
+          2417,
+          1634
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.141,
+              5.391
+            ],
+            [
+              19.868,
+              5.391
+            ],
+            [
+              19.818,
+              5.41
+            ],
+            [
+              19.818,
+              5.283
+            ],
+            [
+              19.837,
+              5.302
+            ],
+            [
+              20.135,
+              5.302
+            ],
+            [
+              20.141,
+              5.391
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_055",
+      "properties": {
+        "id": "MURO_F04_055",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.089,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2398,
+          1119,
+          2414,
+          1144
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.081,
+              5.397
+            ],
+            [
+              22.929,
+              5.391
+            ],
+            [
+              22.929,
+              5.302
+            ],
+            [
+              23.081,
+              5.302
+            ],
+            [
+              23.081,
+              5.397
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_056",
+      "properties": {
+        "id": "MURO_F04_056",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2399,
+          1187,
+          3246,
+          2010
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.43,
+              0.025
+            ],
+            [
+              22.65,
+              0.025
+            ],
+            [
+              22.65,
+              0.197
+            ],
+            [
+              22.567,
+              0.197
+            ],
+            [
+              22.561,
+              0.178
+            ],
+            [
+              21.24,
+              0.178
+            ],
+            [
+              21.227,
+              0.21
+            ],
+            [
+              21.227,
+              2.857
+            ],
+            [
+              21.246,
+              2.889
+            ],
+            [
+              21.938,
+              2.896
+            ],
+            [
+              21.938,
+              5.29
+            ],
+            [
+              21.964,
+              5.309
+            ],
+            [
+              21.964,
+              5.391
+            ],
+            [
+              21.119,
+              5.378
+            ],
+            [
+              21.126,
+              5.302
+            ],
+            [
+              21.843,
+              5.302
+            ],
+            [
+              21.856,
+              5.264
+            ],
+            [
+              21.85,
+              2.984
+            ],
+            [
+              21.138,
+              2.972
+            ],
+            [
+              21.138,
+              0.184
+            ],
+            [
+              17.43,
+              0.178
+            ],
+            [
+              17.43,
+              0.025
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_057",
+      "properties": {
+        "id": "MURO_F04_057",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.114,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2478,
+          2717,
+          2561,
+          2736
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.934,
+              4.889
+            ],
+            [
+              12.82,
+              4.889
+            ],
+            [
+              12.826,
+              4.369
+            ],
+            [
+              12.934,
+              4.369
+            ],
+            [
+              12.934,
+              4.889
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_058",
+      "properties": {
+        "id": "MURO_F04_058",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.025,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2481,
+          2679,
+          2550,
+          2711
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.169,
+              4.864
+            ],
+            [
+              13.042,
+              4.87
+            ],
+            [
+              12.979,
+              4.845
+            ],
+            [
+              12.979,
+              4.439
+            ],
+            [
+              12.998,
+              4.851
+            ],
+            [
+              13.163,
+              4.845
+            ],
+            [
+              13.175,
+              4.439
+            ],
+            [
+              13.169,
+              4.864
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_059",
+      "properties": {
+        "id": "MURO_F04_059",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.152,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2583,
+          2030,
+          2712,
+          2080
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.17,
+              4.223
+            ],
+            [
+              16.985,
+              4.216
+            ],
+            [
+              16.992,
+              3.41
+            ],
+            [
+              17.157,
+              3.41
+            ],
+            [
+              17.157,
+              4.013
+            ],
+            [
+              17.297,
+              4.02
+            ],
+            [
+              17.157,
+              4.051
+            ],
+            [
+              17.176,
+              4.07
+            ],
+            [
+              17.17,
+              4.223
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_060",
+      "properties": {
+        "id": "MURO_F04_060",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.064,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2586,
+          1631,
+          2651,
+          1644
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.83,
+              4.204
+            ],
+            [
+              19.754,
+              4.204
+            ],
+            [
+              19.754,
+              4.166
+            ],
+            [
+              19.773,
+              4.159
+            ],
+            [
+              19.779,
+              3.797
+            ],
+            [
+              19.83,
+              3.804
+            ],
+            [
+              19.83,
+              4.204
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_061",
+      "properties": {
+        "id": "MURO_F04_061",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2682,
+          3029,
+          3209,
+          3385
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.705,
+              3.594
+            ],
+            [
+              8.705,
+              3.416
+            ],
+            [
+              10.801,
+              3.41
+            ],
+            [
+              10.801,
+              0.254
+            ],
+            [
+              10.953,
+              0.254
+            ],
+            [
+              10.953,
+              3.562
+            ],
+            [
+              10.801,
+              3.569
+            ],
+            [
+              10.801,
+              3.518
+            ],
+            [
+              10.762,
+              3.505
+            ],
+            [
+              8.807,
+              3.505
+            ],
+            [
+              8.794,
+              3.594
+            ],
+            [
+              8.705,
+              3.594
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_062",
+      "properties": {
+        "id": "MURO_F04_062",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "interior_unidad",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.102,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2779,
+          1631,
+          2845,
+          2077
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.83,
+              2.946
+            ],
+            [
+              19.779,
+              2.953
+            ],
+            [
+              19.767,
+              2.915
+            ],
+            [
+              17.157,
+              2.915
+            ],
+            [
+              17.157,
+              2.978
+            ],
+            [
+              17.005,
+              2.978
+            ],
+            [
+              17.005,
+              2.565
+            ],
+            [
+              17.157,
+              2.565
+            ],
+            [
+              17.17,
+              2.864
+            ],
+            [
+              19.83,
+              2.864
+            ],
+            [
+              19.83,
+              2.946
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_063",
+      "properties": {
+        "id": "MURO_F04_063",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.076,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2784,
+          4652,
+          2803,
+          4667
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.647,
+              2.946
+            ],
+            [
+              0.558,
+              2.946
+            ],
+            [
+              0.558,
+              2.832
+            ],
+            [
+              0.647,
+              2.832
+            ],
+            [
+              0.647,
+              2.946
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_064",
+      "properties": {
+        "id": "MURO_F04_064",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.109,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2809,
+          293,
+          2989,
+          1039
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.327,
+              2.788
+            ],
+            [
+              28.174,
+              2.788
+            ],
+            [
+              28.168,
+              1.81
+            ],
+            [
+              23.602,
+              1.81
+            ],
+            [
+              23.596,
+              1.657
+            ],
+            [
+              23.685,
+              1.651
+            ],
+            [
+              23.704,
+              1.721
+            ],
+            [
+              25.355,
+              1.721
+            ],
+            [
+              25.374,
+              1.651
+            ],
+            [
+              25.463,
+              1.651
+            ],
+            [
+              25.463,
+              1.708
+            ],
+            [
+              25.494,
+              1.721
+            ],
+            [
+              28.161,
+              1.721
+            ],
+            [
+              28.174,
+              1.657
+            ],
+            [
+              28.327,
+              1.657
+            ],
+            [
+              28.327,
+              2.788
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_065",
+      "properties": {
+        "id": "MURO_F04_065",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.102,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          2809,
+          3918,
+          2989,
+          4664
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.308,
+              1.657
+            ],
+            [
+              5.301,
+              1.81
+            ],
+            [
+              0.742,
+              1.81
+            ],
+            [
+              0.729,
+              2.788
+            ],
+            [
+              0.577,
+              2.788
+            ],
+            [
+              0.577,
+              1.657
+            ],
+            [
+              0.729,
+              1.657
+            ],
+            [
+              0.729,
+              1.702
+            ],
+            [
+              0.749,
+              1.721
+            ],
+            [
+              3.435,
+              1.721
+            ],
+            [
+              3.447,
+              1.651
+            ],
+            [
+              3.53,
+              1.651
+            ],
+            [
+              3.543,
+              1.721
+            ],
+            [
+              5.206,
+              1.721
+            ],
+            [
+              5.219,
+              1.651
+            ],
+            [
+              5.308,
+              1.657
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_066",
+      "properties": {
+        "id": "MURO_F04_066",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          3104,
+          2052,
+          3209,
+          2077
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.157,
+              0.914
+            ],
+            [
+              17.005,
+              0.914
+            ],
+            [
+              17.005,
+              0.254
+            ],
+            [
+              17.157,
+              0.254
+            ],
+            [
+              17.157,
+              0.914
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_067",
+      "properties": {
+        "id": "MURO_F04_067",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.178,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          3117,
+          4635,
+          3201,
+          4667
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.749,
+              0.832
+            ],
+            [
+              0.558,
+              0.826
+            ],
+            [
+              0.558,
+              0.305
+            ],
+            [
+              0.755,
+              0.305
+            ],
+            [
+              0.749,
+              0.832
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_068",
+      "properties": {
+        "id": "MURO_F04_068",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.14,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          3121,
+          293,
+          3202,
+          318
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.327,
+              0.806
+            ],
+            [
+              28.174,
+              0.806
+            ],
+            [
+              28.174,
+              0.298
+            ],
+            [
+              28.327,
+              0.298
+            ],
+            [
+              28.327,
+              0.806
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_069",
+      "properties": {
+        "id": "MURO_F04_069",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.152,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          3123,
+          318,
+          3246,
+          1109
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.168,
+              0.178
+            ],
+            [
+              25.621,
+              0.178
+            ],
+            [
+              25.615,
+              0.667
+            ],
+            [
+              25.247,
+              0.667
+            ],
+            [
+              25.247,
+              0.362
+            ],
+            [
+              25.323,
+              0.362
+            ],
+            [
+              25.329,
+              0.591
+            ],
+            [
+              25.552,
+              0.584
+            ],
+            [
+              25.539,
+              0.184
+            ],
+            [
+              23.697,
+              0.178
+            ],
+            [
+              23.685,
+              0.794
+            ],
+            [
+              23.602,
+              0.794
+            ],
+            [
+              23.596,
+              0.184
+            ],
+            [
+              23.151,
+              0.178
+            ],
+            [
+              23.151,
+              0.019
+            ],
+            [
+              28.161,
+              0.019
+            ],
+            [
+              28.168,
+              0.178
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_070",
+      "properties": {
+        "id": "MURO_F04_070",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.178,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          3126,
+          3848,
+          3249,
+          4639
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.752,
+              0.197
+            ],
+            [
+              5.327,
+              0.203
+            ],
+            [
+              5.327,
+              0.775
+            ],
+            [
+              5.2,
+              0.775
+            ],
+            [
+              5.187,
+              0.197
+            ],
+            [
+              3.689,
+              0.197
+            ],
+            [
+              3.682,
+              0.692
+            ],
+            [
+              3.269,
+              0.692
+            ],
+            [
+              3.257,
+              0.197
+            ],
+            [
+              0.742,
+              0.197
+            ],
+            [
+              0.736,
+              0.006
+            ],
+            [
+              5.74,
+              0.0
+            ],
+            [
+              5.752,
+              0.197
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MURO_F04_071",
+      "properties": {
+        "id": "MURO_F04_071",
+        "tipo": "muro_mamposteria",
+        "rol_muro": "exterior_o_balcon",
+        "nivel": "P1..P13",
+        "espesor_estimado_m": 0.152,
+        "altura_libre_losa_m": 2.74,
+        "altura_libre_cielorraso_m": 2.42,
+        "bbox_px": [
+          3220,
+          3096,
+          3246,
+          3304
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_vectorial_hsv_naranja_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "material_tentativo": "mamposteria_ladrillo_o_tabique (color naranja en plano)",
+        "metodo_espesor": "cv2_distanceTransform_p90_2x"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.528,
+              0.178
+            ],
+            [
+              9.213,
+              0.178
+            ],
+            [
+              9.213,
+              0.025
+            ],
+            [
+              10.528,
+              0.019
+            ],
+            [
+              10.528,
+              0.178
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C01",
+      "properties": {
+        "id": "COL_C01",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_norte_vidrio",
+        "seccion_xy_m": [
+          0.349,
+          0.724
+        ],
+        "bbox_px": [
+          936,
+          292,
+          1050,
+          347
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.984,
+              13.957
+            ],
+            [
+              28.333,
+              13.957
+            ],
+            [
+              28.333,
+              14.681
+            ],
+            [
+              27.984,
+              14.681
+            ],
+            [
+              27.984,
+              13.957
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C02",
+      "properties": {
+        "id": "COL_C02",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_norte_vidrio",
+        "seccion_xy_m": [
+          0.33,
+          0.724
+        ],
+        "bbox_px": [
+          936,
+          1109,
+          1050,
+          1161
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.815,
+              13.957
+            ],
+            [
+              23.145,
+              13.957
+            ],
+            [
+              23.145,
+              14.681
+            ],
+            [
+              22.815,
+              14.681
+            ],
+            [
+              22.815,
+              13.957
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C03",
+      "properties": {
+        "id": "COL_C03",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_norte_vidrio",
+        "seccion_xy_m": [
+          0.235,
+          0.724
+        ],
+        "bbox_px": [
+          936,
+          1927,
+          1050,
+          1964
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.716,
+              13.957
+            ],
+            [
+              17.951,
+              13.957
+            ],
+            [
+              17.951,
+              14.681
+            ],
+            [
+              17.716,
+              14.681
+            ],
+            [
+              17.716,
+              13.957
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C04",
+      "properties": {
+        "id": "COL_C04",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_norte_vidrio",
+        "seccion_xy_m": [
+          0.235,
+          0.724
+        ],
+        "bbox_px": [
+          936,
+          2992,
+          1050,
+          3029
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.953,
+              13.957
+            ],
+            [
+              11.188,
+              13.957
+            ],
+            [
+              11.188,
+              14.681
+            ],
+            [
+              10.953,
+              14.681
+            ],
+            [
+              10.953,
+              13.957
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C05",
+      "properties": {
+        "id": "COL_C05",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_norte_vidrio",
+        "seccion_xy_m": [
+          0.286,
+          0.724
+        ],
+        "bbox_px": [
+          936,
+          3814,
+          1050,
+          3859
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.682,
+              13.957
+            ],
+            [
+              5.968,
+              13.957
+            ],
+            [
+              5.968,
+              14.681
+            ],
+            [
+              5.682,
+              14.681
+            ],
+            [
+              5.682,
+              13.957
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C06",
+      "properties": {
+        "id": "COL_C06",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_norte_vidrio",
+        "seccion_xy_m": [
+          0.349,
+          0.699
+        ],
+        "bbox_px": [
+          957,
+          4605,
+          1067,
+          4660
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.596,
+              13.849
+            ],
+            [
+              0.945,
+              13.849
+            ],
+            [
+              0.945,
+              14.548
+            ],
+            [
+              0.596,
+              14.548
+            ],
+            [
+              0.596,
+              13.849
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C07",
+      "properties": {
+        "id": "COL_C07",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "ESPINA",
+        "fila": "fila_norte_vidrio",
+        "seccion_xy_m": [
+          0.203,
+          0.743
+        ],
+        "bbox_px": [
+          990,
+          2463,
+          1107,
+          2495
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.344,
+              13.595
+            ],
+            [
+              14.547,
+              13.595
+            ],
+            [
+              14.547,
+              14.338
+            ],
+            [
+              14.344,
+              14.338
+            ],
+            [
+              14.344,
+              13.595
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C08",
+      "properties": {
+        "id": "COL_C08",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_media_social",
+        "seccion_xy_m": [
+          0.35,
+          0.603
+        ],
+        "bbox_px": [
+          1661,
+          4610,
+          1756,
+          4665
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.564,
+              9.474
+            ],
+            [
+              0.914,
+              9.474
+            ],
+            [
+              0.914,
+              10.077
+            ],
+            [
+              0.564,
+              10.077
+            ],
+            [
+              0.564,
+              9.474
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C09",
+      "properties": {
+        "id": "COL_C09",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_media_social",
+        "seccion_xy_m": [
+          0.387,
+          0.629
+        ],
+        "bbox_px": [
+          1663,
+          292,
+          1762,
+          353
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.946,
+              9.436
+            ],
+            [
+              28.333,
+              9.436
+            ],
+            [
+              28.333,
+              10.065
+            ],
+            [
+              27.946,
+              10.065
+            ],
+            [
+              27.946,
+              9.436
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C10",
+      "properties": {
+        "id": "COL_C10",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "ESPINA",
+        "fila": "fila_media_social",
+        "seccion_xy_m": [
+          0.279,
+          0.68
+        ],
+        "bbox_px": [
+          1663,
+          2462,
+          1770,
+          2506
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.274,
+              9.385
+            ],
+            [
+              14.553,
+              9.385
+            ],
+            [
+              14.553,
+              10.065
+            ],
+            [
+              14.274,
+              10.065
+            ],
+            [
+              14.274,
+              9.385
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C11",
+      "properties": {
+        "id": "COL_C11",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_media_social",
+        "seccion_xy_m": [
+          0.241,
+          0.749
+        ],
+        "bbox_px": [
+          1661,
+          3838,
+          1779,
+          3876
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.575,
+              9.328
+            ],
+            [
+              5.816,
+              9.328
+            ],
+            [
+              5.816,
+              10.077
+            ],
+            [
+              5.575,
+              10.077
+            ],
+            [
+              5.575,
+              9.328
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C12",
+      "properties": {
+        "id": "COL_C12",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_media_dormitorios",
+        "seccion_xy_m": [
+          0.241,
+          0.59
+        ],
+        "bbox_px": [
+          2330,
+          3831,
+          2423,
+          3869
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.619,
+              5.239
+            ],
+            [
+              5.86,
+              5.239
+            ],
+            [
+              5.86,
+              5.829
+            ],
+            [
+              5.619,
+              5.829
+            ],
+            [
+              5.619,
+              5.239
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C13",
+      "properties": {
+        "id": "COL_C13",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_media_dormitorios",
+        "seccion_xy_m": [
+          0.387,
+          0.489
+        ],
+        "bbox_px": [
+          2370,
+          292,
+          2447,
+          353
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.946,
+              5.086
+            ],
+            [
+              28.333,
+              5.086
+            ],
+            [
+              28.333,
+              5.575
+            ],
+            [
+              27.946,
+              5.575
+            ],
+            [
+              27.946,
+              5.086
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C14",
+      "properties": {
+        "id": "COL_C14",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_media_dormitorios",
+        "seccion_xy_m": [
+          0.343,
+          0.495
+        ],
+        "bbox_px": [
+          2370,
+          4610,
+          2448,
+          4664
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.571,
+              5.08
+            ],
+            [
+              0.914,
+              5.08
+            ],
+            [
+              0.914,
+              5.575
+            ],
+            [
+              0.571,
+              5.575
+            ],
+            [
+              0.571,
+              5.08
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C15",
+      "properties": {
+        "id": "COL_C15",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_media_dormitorios",
+        "seccion_xy_m": [
+          0.578,
+          0.241
+        ],
+        "bbox_px": [
+          2402,
+          1028,
+          2440,
+          1119
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.081,
+              5.131
+            ],
+            [
+              23.659,
+              5.131
+            ],
+            [
+              23.659,
+              5.372
+            ],
+            [
+              23.081,
+              5.372
+            ],
+            [
+              23.081,
+              5.131
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C16",
+      "properties": {
+        "id": "COL_C16",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_sur_medianera",
+        "seccion_xy_m": [
+          0.343,
+          0.286
+        ],
+        "bbox_px": [
+          3200,
+          4636,
+          3245,
+          4690
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.406,
+              0.019
+            ],
+            [
+              0.749,
+              0.019
+            ],
+            [
+              0.749,
+              0.305
+            ],
+            [
+              0.406,
+              0.305
+            ],
+            [
+              0.406,
+              0.019
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C17",
+      "properties": {
+        "id": "COL_C17",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_sur_medianera",
+        "seccion_xy_m": [
+          0.584,
+          0.279
+        ],
+        "bbox_px": [
+          3202,
+          226,
+          3246,
+          318
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.168,
+              0.013
+            ],
+            [
+              28.752,
+              0.013
+            ],
+            [
+              28.752,
+              0.292
+            ],
+            [
+              28.168,
+              0.292
+            ],
+            [
+              28.168,
+              0.013
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C18",
+      "properties": {
+        "id": "COL_C18",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_sur_medianera",
+        "seccion_xy_m": [
+          0.584,
+          0.223
+        ],
+        "bbox_px": [
+          3209,
+          1109,
+          3244,
+          1201
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.561,
+              0.025
+            ],
+            [
+              23.145,
+              0.025
+            ],
+            [
+              23.145,
+              0.248
+            ],
+            [
+              22.561,
+              0.248
+            ],
+            [
+              22.561,
+              0.025
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C19",
+      "properties": {
+        "id": "COL_C19",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_sur_medianera",
+        "seccion_xy_m": [
+          0.501,
+          0.235
+        ],
+        "bbox_px": [
+          3208,
+          3774,
+          3245,
+          3853
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.721,
+              0.019
+            ],
+            [
+              6.222,
+              0.019
+            ],
+            [
+              6.222,
+              0.254
+            ],
+            [
+              5.721,
+              0.254
+            ],
+            [
+              5.721,
+              0.019
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C20",
+      "properties": {
+        "id": "COL_C20",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "A_ESTE",
+        "fila": "fila_sur_medianera",
+        "seccion_xy_m": [
+          0.578,
+          0.235
+        ],
+        "bbox_px": [
+          3209,
+          2010,
+          3246,
+          2101
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.846,
+              0.013
+            ],
+            [
+              17.424,
+              0.013
+            ],
+            [
+              17.424,
+              0.248
+            ],
+            [
+              16.846,
+              0.248
+            ],
+            [
+              16.846,
+              0.013
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "COL_C21",
+      "properties": {
+        "id": "COL_C21",
+        "tipo": "columna_ha",
+        "nivel": "SS..TECHO_P13",
+        "unidad": "B_OESTE",
+        "fila": "fila_sur_medianera",
+        "seccion_xy_m": [
+          0.533,
+          0.235
+        ],
+        "bbox_px": [
+          3209,
+          3012,
+          3246,
+          3096
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf",
+        "hoja": "F-04",
+        "metodo": "extraccion_hsv_verde_300dpi_1_75",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.528,
+              0.013
+            ],
+            [
+              11.061,
+              0.013
+            ],
+            [
+              11.061,
+              0.248
+            ],
+            [
+              10.528,
+              0.248
+            ],
+            [
+              10.528,
+              0.013
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "muros_mamposteria_hsv_naranja": 71,
+    "columnas_ha_hsv_verde": 21,
+    "transformacion_300dpi": {
+      "px_per_m": 157.480315,
+      "PT_X_SOUTH": 3248.0,
+      "PT_Y_SPINE": 2477.5
+    }
+  }
+}

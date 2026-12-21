@@ -1,0 +1,126 @@
+{
+  "schema": "torre_edmon_render_tags/1.0",
+  "version": "V109_DRAMATICO_ULTRALUJO",
+  "purpose": "Sistema de etiquetado determinista para generación de renders e imágenes/videos IA de Torre Edmon minimizando alucinaciones. Cada etiqueta inyecta cláusulas positivas auditadas en ai_router.py.",
+  "defaults": {
+    "time_of_day": "golden_hour_posadas",
+    "season_flora": "primavera_lapachos",
+    "materials_palette": "frente_y_lujo_calido",
+    "furnishing_style": "editorial_ad_minimal",
+    "env_blocks": [
+      "costanera_7_franjas",
+      "anfiteatro_hormigon",
+      "frente_calle_414",
+      "calle_rocha_chalet",
+      "parque_legislatura_encarnacion"
+    ]
+  },
+  "groups": {
+    "time_of_day": {
+      "label": "Hora del Día e Iluminación",
+      "options": {
+        "golden_hour_posadas": {
+          "label": "Golden Hour Posadas (17:45 hs · Recomendado)",
+          "clause": "Golden Hour late afternoon sunlight (17:45 in Posadas, Misiones) raking softly from West-Northwest across warm #EDE6DB ivory plaster slabs, soft golden-blue sky with light scattered clouds, warm 2700K interior architectural glow and oak soffit downlights."
+        },
+        "manana_luminosa": {
+          "label": "Mañana Luminosa (09:30 hs · Cielo Celeste)",
+          "clause": "Crisp bright morning daylight (09:30 in Posadas, Misiones), clear Misiones azure sky, crisp architectural shadows, shimmering turquoise-blue Parana River and crystal-clear visibility toward the Encarnacion skyline."
+        },
+        "hora_azul_crepusculo": {
+          "label": "Crepúsculo / Hora Azul (19:00 hs · LEDs Encendidos)",
+          "clause": "Architectural blue-hour twilight (19:00), deep cobalt dusk sky, glowing 2700K linear LED coves inside Portal 414, vehicle gate lintels, balcony oak soffit downlights, warm lit Floor 10 interiors, and softly illuminated Floor 14 rectangular rooftop pool (3.50x9.00m) flanked by travertine solariums."
+        },
+        "mediodia_editorial": {
+          "label": "Mediodía Editorial (13:00 hs · Luz Cenital)",
+          "clause": "High crisp midday editorial daylight, high-contrast clean architectural geometry, vivid turquoise water in the Floor 14 rectangular pool (3.50x9.00m), natural daylight filling Floor 10 open social space."
+        }
+      }
+    },
+    "season_flora": {
+      "label": "Época del Año y Vegetación Misionera",
+      "options": {
+        "primavera_lapachos": {
+          "label": "Primavera Misionera (Lapachos Rosados/Amarillos · Recomendado)",
+          "clause": "Spring season in Misiones (August-October): dense 11-16m native subtropical barranca and Parque Paraguayo canopy enriched with blooming pink and yellow lapacho trees (Handroanthus), native pindo palms, and the lush green patrimonial Ybira Pita tree at Portal 414."
+        },
+        "verano_exuberante": {
+          "label": "Verano Misionero (Verde Selva Profundo)",
+          "clause": "Summer season in Posadas: deep lush subtropical Misiones green foliage across the barranca and Parque Paraguayo, vibrant blue-green Parana River, clear sunny atmosphere."
+        },
+        "otono_templado": {
+          "label": "Otoño Templado (Tonos Sobrios y Luz Baja)",
+          "clause": "Mild autumn season in Misiones: rich sober deep greens with subtle warm ochre accents in the park canopy, crisp low-angle golden sun."
+        }
+      }
+    },
+    "materials_palette": {
+      "label": "Materiales, Colores y Revestimientos",
+      "options": {
+        "frente_y_lujo_calido": {
+          "label": "Canónico Edmon (#EDE6DB + Roble #A98F71 + Cristal Puro + Calacatta)",
+          "clause": "Canonical Torre Edmon V109 materials: matte warm ivory plaster (#EDE6DB, flat uniform 0.40m slab edges), warm oak/petiribi balcony soffits (#A98F71), 100% pure frameless transparent laminated glass balustrades (h=1.11m, strictly zero metal rails/posts/pickets on balconies and rooftop), black anodized Aluar A40 window frames (#16181C), textured exposed architectural concrete on Portal 414 and PB piers; interiors in warm light stone porcelain (#EBE5DC), natural oak flooring (#C8AB87), fluted walnut boiserie (#5A3B26), Calacatta Oro veined marble counters, linear kitchen counter along central spine with 0.74m breakfast bar (2 barstools) and recessed fridge niche (HE)."
+        },
+        "fachada_hormigon_cristal": {
+          "label": "Énfasis Exterior Pórtico Hormigón + Vidrio Esmerilado",
+          "clause": "Architectural exposed concrete portico 414 with warm recessed linear LED strips, brushed metallic 414 signage, black horizontal-slat vehicular gates, frosted-glass perimeter fence with black vertical mullions, matte ivory #EDE6DB tower slabs, and 100% pure transparent glass balcony balustrades (h=1.11m)."
+        },
+        "interior_calido_nogal": {
+          "label": "Énfasis Interior V109 (Techo Negro LED + Nogal + Cocina Lineal + Barra 2 Banquetas + HE)",
+          "clause": "Ultra-luxury V109 interior finishes: matte architectural black ceilings (#141619) with continuous warm 2700K recessed perimeter LED light coves, vertical fluted walnut boiserie, linear kitchen counter along central spine wall (double sink North, 4-burner cooktop center, concealed extractor), 2.66m clear kitchen corridor, 0.74m Calacatta Oro breakfast bar with 2 barstools facing dining room, recessed double-door stainless fridge niche (HE) between breakfast bar and toilette/laundry wall, laundry access door (0.90m) behind, direct 1.30m exit to balcony parrilla (0.68m + 1.17m sink counter) and exterior 0.88m balcony bar (2 stools), natural wide-plank oak flooring, full marble-clad bathrooms."
+        }
+      }
+    },
+    "furnishing_style": {
+      "label": "Amoblamiento y Styling",
+      "options": {
+        "editorial_ad_minimal": {
+          "label": "Editorial Dreamina / Pinterest Ultra-Lujo Dramático (Recomendado V109)",
+          "clause": "High-drama Dreamina / Pinterest / Architectural Digest ultra-luxury editorial staging with cinematic depth, rich light-and-shadow contrast, and tactile photorealism: dressed dining table with designer table runner, floral centerpiece and glassware; living room with floating wood TV deck, TV powered ON showing lush Misiones landscape, quality sheer and blackout double curtains on all openings, decorative modern framed artwork, sculptural vases with plants/flowers, plush textured rugs; balcony with full-depth Calacatta bar counter extending to front edge, modern designer outdoor lounge set, lush architectural planters, glowing live embers in parrilla; bedrooms with upholstered luxury king sommier, layered pillows/throws, double curtains, large wall-mounted TV ON; entrance hall with large modern framed artwork illuminated by dedicated brass picture lamp, sculptural floral vases, glossy dark marble reflections."
+        },
+        "habitado_lifestyle": {
+          "label": "Lifestyle Habitado (Brasas en Parrilla + Detalles Sutiles)",
+          "clause": "Warm lived-in luxury staging: cream boucle sofas with terracotta throws, subtle architectural books and ceramic bowls, warm glowing embers inside the built-in balcony parrilla, inviting afternoon atmosphere."
+        },
+        "arquitectonico_vacio": {
+          "label": "Arquitectura Pura (Sin Muebles Sueltos)",
+          "clause": "Pure architectural shell photography with fixed joinery, kitchen cabinets, Calacatta counters, built-in parrillas, bathroom vanities, and zero loose furniture for pure spatial evaluation."
+        }
+      }
+    },
+    "env_blocks": {
+      "label": "Constitución del Entorno Urbano (Multi-Selección)",
+      "multi": true,
+      "options": {
+        "costanera_7_franjas": {
+          "label": "Costanera Punta Gómez (7 Franjas + Barranca Alta 100% Vegetada + Escalera Disimulada)",
+          "clause": "Curving Punta Gomez Av. Costanera right at the foot of the steep ~15m vertical vegetated barranca escarpment (showing Torre Edmon's real close proximity perched dramatically atop the bluff): 100% lush dense native Misiones forestation with pink/yellow lapachos following the entire Costanera curve BEFORE the Amphitheatre and PAST Torre Edmon + Parque Paraguayo — STRICTLY ZERO invented buildings between the Amphitheatre and Torre Edmon and STRICTLY ZERO invented buildings on or at the foot of the barranca (ONLY the subtle new multi-flight pedestrian staircase tucked naturally inside the dense foliage); narrow inner sidewalk, dual-carriageway asphalt avenue with grassy median, green bike lane, terracotta riverwalk, coastal railing, and purely mineral dark basalt riprap boulder slope into the Parana River."
+        },
+        "anfiteatro_hormigon": {
+          "label": "Anfiteatro 100% Hormigón + Escenario 100% Descubierto + Explanada + Obelisco",
+          "clause": "Contiguous Anfiteatro Manuel Antonio Ramirez built 100% in unpainted natural architectural grey concrete (zero painted colored tiers) with a STRICTLY 100% UNCOVERED OPEN-AIR STAGE (zero stage roof or canopy!), dark compacted gravel upper esplanade with basalt stone retaining wall, paved frontal plaza, and the small granite obelisk (Monolito) on the Av. Sargento Cabral asphalt bifurcation island."
+        },
+        "frente_calle_414": {
+          "label": "Frente Calle 414 (Sin Salida + Escalinata + Lindero Pintado + Vivienda Retiro/Escalera Externa)",
+          "clause": "Calle Beato Roque Gonzalez 414 cleanly DEAD-ENDING at the adjacent North house beside pedestrian Calle Rocha (NEVER descending down the barranca to Costanera!), STRICTLY ZERO utility poles and ZERO overhead wires: FULL intact grand graduated staircase (zero sign wall cutting steps), translucent frosted glass panels beside patrimonial Ybira Pita tree, wide 3.35m black slatted gates #1, #2 and #3 with flush driveway aprons, freshly painted clean 10.15m South neighbor with wood/stone decorative cladding and backlit metallic 'TORRE EDMON' logo on the exposed party wall, and adjacent to Gate #3 (flush, zero gap; Calle Rocha starts AFTER it) sits the neighbor house with a FRONT SETBACK courtyard, ground floor, EXTERNAL FRONT STAIRCASE rising up to the upper terrace, and a MUCH SMALLER second-floor volume set back above."
+        },
+        "calle_rocha_chalet": {
+          "label": "Calle Rocha (Pasaje Angosto + Casas Bajas + Chalet 2 Plantas + Parroquia San Roque)",
+          "clause": "Narrow pedestrian Calle Rocha immediately North of Torre Edmon lined with subtle single-story low houses and a 2-story terracotta-roof corner chalet subtly screened by lush native greenery, all strictly below Floor 1; immediately West of Torre Edmon sits ONLY the low 1-story white Parroquia San Roque church with its distinctive pitched emerald-green roof (strictly zero tall or brick mid-rise building adjacent to Torre Edmon's West side)."
+        },
+        "parque_legislatura_encarnacion": {
+          "label": "Vista Abierta Río Paraná + Skyline Encarnación (Paraguay) + Puente Internacional",
+          "clause": "From Floor 10 Living, Dining, and Balcony (+48m above water), the front view opens 100% WIDE AND UNOBSTRUCTED over the vast shimmering blue-silver Parana River directly across to the full sunlit waterfront skyline of Encarnacion, Paraguay (Playa San Jose, Molino/Silo San Jose, and crisp white & glass high-rise towers lining the entire far Northern shore), with the San Roque Gonzalez International Bridge sweeping gracefully across the river to the right — STRICTLY ZERO hills, peninsulas, or trees blocking the open river horizon! In urban/aerial views, also preserve Parque Republica del Paraguay, Museo Cambas and Camara de Representantes."
+        }
+      }
+    }
+  },
+  "hard_geometry_invariants": [
+    "Sharp 90-degree flat-edged balcony slabs (#EDE6DB) aligned flush with lateral facades — zero curved corners, zero vertical corner columns, zero wrap-around balcony fin beside the lateral Living window.",
+    "Lateral facades strictly sealed with solid masonry between Dormitorio 2 and Living PV1 (exact 5 aligned window columns: V1, V2, V1, V2, PV1).",
+    "100% pure frameless transparent laminated glass balustrades (h=1.11m) on all 13 balconies and Floor 14 rooftop — zero metal pickets or bars on Torre Edmon.",
+    "26 built-in parrillas (0.68m + 1.17m sink counter) plus 0.88m exterior balcony bar (2 stools) across all 13 residential levels.",
+    "Floor 14 rooftop (NPT +47.01): rectangular pool 3.50x9.00m (depth 1.47m) centered on North edge flanked by East/West solariums (4.59m deep), 3.21m semi-covered gallery on slender circular columns, glazed Salon/Gym (7.00x6.40m East) and Quincho with parrilla (9.00x6.40m West) under clean curved-edge slab roof (+50.13) + water tank (+55.67). ZERO T-shaped 25m pool, ZERO 57-slat pergola.",
+    "Geo-anchored environment: tower front (+Y) faces NE 47.1 deg across Parana River toward Encarnacion skyline; San Roque Gonzalez International Bridge sits exclusively at SE 134.7 deg (3.07 km, 87.6 deg to the right of front view) — NEVER directly in front of the building."
+  ]
+}

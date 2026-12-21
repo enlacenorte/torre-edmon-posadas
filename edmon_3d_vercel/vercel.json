@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/(.*)", "destination": "https://torre-edmon-visor-3d.vercel.app/visor/index.html", "permanent": false }
+  ]
+}

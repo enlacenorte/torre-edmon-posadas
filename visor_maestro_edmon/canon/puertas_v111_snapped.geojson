@@ -1,0 +1,1063 @@
+{
+  "type": "FeatureCollection",
+  "name": "torre_edmon_F04_puertas",
+  "crs_note": "Metros locales V109 (X Oeste->Este, X=14.455 espina; Y Sur->Norte, Y=0.00 medianera Sur). Cada feature incluye bbox_px en 300 dpi.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "PTA_A_ASC_PALIER",
+      "properties": {
+        "id": "PTA_A_ASC_PALIER",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P1_ASC",
+        "ambiente_origen": "Ascensor_A",
+        "ambiente_destino": "Hall_Privado_A",
+        "ancho_vano_m": 0.9,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente_o_automatica_ascensor",
+        "sentido_apertura": "hacia_Este_unidad_A",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          1752,
+          1415,
+          1909,
+          1431
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Puerta directa ascensor A en cara Este hacia recepcion privada",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            21.15,
+            8.55
+          ],
+          [
+            21.15,
+            9.45
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_INGRESO_CIRC",
+      "properties": {
+        "id": "PTA_A_INGRESO_CIRC",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P1",
+        "ambiente_origen": "Hall_Privado_A",
+        "ambiente_destino": "Circulacion_A",
+        "ancho_vano_m": 0.9,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "izquierda_hacia_Sur",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2012,
+          1250,
+          2028,
+          1407
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Puerta divisoria entre recepcion social y pasillo dormitorios",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            21.3,
+            7.9
+          ],
+          [
+            22.2,
+            7.9
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_COCINA_LAV",
+      "properties": {
+        "id": "PTA_A_COCINA_LAV",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P1",
+        "ambiente_origen": "Cocina_A",
+        "ambiente_destino": "Lavadero_A",
+        "ancho_vano_m": 0.9,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Lavadero",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          1673,
+          2044,
+          1689,
+          2201
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Cota impresa 0.90 m en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.02
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            16.26,
+            9.97
+          ],
+          [
+            17.16,
+            9.97
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_LAV_PALIER",
+      "properties": {
+        "id": "PTA_A_LAV_PALIER",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P1",
+        "ambiente_origen": "Lavadero_A",
+        "ambiente_destino": "Palier_Tecnico",
+        "ancho_vano_m": 0.9,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Palier_Tecnico",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2004,
+          2211,
+          2020,
+          2368
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Acceso de servicio Unidad A desde palier trasero",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.06
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            15.2,
+            7.91
+          ],
+          [
+            16.1,
+            7.91
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_TOILET",
+      "properties": {
+        "id": "PTA_A_TOILET",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P4",
+        "ambiente_origen": "Hall_Social_A",
+        "ambiente_destino": "Toilette_A",
+        "ancho_vano_m": 0.75,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_interior_toilette",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          1996,
+          1777,
+          2012,
+          1911
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Ancho 0.75x2.20 de planilla P4 Carpinteria_Kuri (02/12/2026); ubicacion en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "media",
+        "estado": "HEREDADO_DE_VERSION_ANTERIOR",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            18.1,
+            7.9
+          ],
+          [
+            18.85,
+            7.9
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_DORM2",
+      "properties": {
+        "id": "PTA_A_DORM2",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P2",
+        "ambiente_origen": "Circulacion_A",
+        "ambiente_destino": "Dormitorio_2_A",
+        "ancho_vano_m": 0.85,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Dorm2_Norte",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2012,
+          1108,
+          2161,
+          1124
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "P2 0.85x2.20 madera dura; arco visible en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.1,
+            6.95
+          ],
+          [
+            23.1,
+            7.8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_BANO2",
+      "properties": {
+        "id": "PTA_A_BANO2",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P3",
+        "ambiente_origen": "Circulacion_A",
+        "ambiente_destino": "Bano_2_A",
+        "ancho_vano_m": 0.8,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Bano2_Este",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2177,
+          935,
+          2319,
+          951
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "P3 0.80x2.20; arco visible en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.26
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.94,
+            5.95
+          ],
+          [
+            23.94,
+            6.75
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_SUITE_MASTER",
+      "properties": {
+        "id": "PTA_A_SUITE_MASTER",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P2",
+        "ambiente_origen": "Circulacion_A",
+        "ambiente_destino": "Vestidor_Master_A",
+        "ancho_vano_m": 0.85,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Vestidor_Sur",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2413,
+          1155,
+          2429,
+          1305
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Ingreso a suite principal; arco visible en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.06
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            21.95,
+            5.31
+          ],
+          [
+            22.8,
+            5.31
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_BANO_MASTER",
+      "properties": {
+        "id": "PTA_A_BANO_MASTER",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P3",
+        "ambiente_origen": "Vestidor_Master_A",
+        "ambiente_destino": "Bano_Master_A",
+        "ancho_vano_m": 0.8,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Antebano_Sur",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2972,
+          935,
+          2988,
+          1077
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Ingreso a bano en suite; segunda hoja a sector inodoro/bidet",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.02
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4,
+            1.72
+          ],
+          [
+            24.2,
+            1.72
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_DORM3",
+      "properties": {
+        "id": "PTA_A_DORM3",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P2",
+        "ambiente_origen": "Circulacion_A",
+        "ambiente_destino": "Dormitorio_3_A",
+        "ancho_vano_m": 0.85,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Dorm3_Oeste",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2791,
+          1415,
+          2941,
+          1431
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Ingreso a Dormitorio 3; arco visible en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            21.15,
+            2.0
+          ],
+          [
+            21.15,
+            2.85
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_A_BANO3",
+      "properties": {
+        "id": "PTA_A_BANO3",
+        "unidad": "Unidad_A",
+        "codigo_planilla_carpinteria": "P4",
+        "ambiente_origen": "Dormitorio_3_A",
+        "ambiente_destino": "Bano_3_A",
+        "ancho_vano_m": 0.75,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Bano3_Norte",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2634,
+          1620,
+          2768,
+          1636
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Bano en suite Dormitorio 3",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.02
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            19.83,
+            3.1
+          ],
+          [
+            19.83,
+            3.85
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_ASC_PALIER",
+      "properties": {
+        "id": "PTA_B_ASC_PALIER",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P1_ASC",
+        "ambiente_origen": "Ascensor_B",
+        "ambiente_destino": "Hall_Privado_B",
+        "ancho_vano_m": 0.9,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente_o_automatica_ascensor",
+        "sentido_apertura": "hacia_Oeste_unidad_B",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          1752,
+          3526,
+          1909,
+          3541
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Puerta directa ascensor B en cara Oeste hacia recepcion privada",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.75,
+            8.55
+          ],
+          [
+            7.75,
+            9.45
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_COCINA_LAV",
+      "properties": {
+        "id": "PTA_B_COCINA_LAV",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P1",
+        "ambiente_origen": "Cocina_B",
+        "ambiente_destino": "Lavadero_B",
+        "ancho_vano_m": 0.9,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Lavadero",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          1673,
+          2754,
+          1689,
+          2911
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Cota impresa 0.90 m en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.02
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.75,
+            9.97
+          ],
+          [
+            12.65,
+            9.97
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_LAV_PALIER",
+      "properties": {
+        "id": "PTA_B_LAV_PALIER",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P1",
+        "ambiente_origen": "Lavadero_B",
+        "ambiente_destino": "Palier_Tecnico",
+        "ancho_vano_m": 0.9,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Palier_Tecnico",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2004,
+          2589,
+          2020,
+          2746
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Acceso de servicio Unidad B desde palier trasero",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.06
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            12.8,
+            7.91
+          ],
+          [
+            13.7,
+            7.91
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_TOILET",
+      "properties": {
+        "id": "PTA_B_TOILET",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P4",
+        "ambiente_origen": "Hall_Social_B",
+        "ambiente_destino": "Toilette_B",
+        "ancho_vano_m": 0.75,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_interior_toilette",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          1996,
+          3045,
+          2012,
+          3179
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Espejo de A",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "media",
+        "estado": "HEREDADO_DE_VERSION_ANTERIOR",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.05,
+            7.9
+          ],
+          [
+            10.8,
+            7.9
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_DORM2",
+      "properties": {
+        "id": "PTA_B_DORM2",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P2",
+        "ambiente_origen": "Circulacion_B",
+        "ambiente_destino": "Dormitorio_2_B",
+        "ancho_vano_m": 0.85,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Dorm2_Norte",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2012,
+          3833,
+          2161,
+          3848
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Espejo de A",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.8,
+            6.95
+          ],
+          [
+            5.8,
+            7.8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_BANO2",
+      "properties": {
+        "id": "PTA_B_BANO2",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P3",
+        "ambiente_origen": "Circulacion_B",
+        "ambiente_destino": "Bano_2_B",
+        "ancho_vano_m": 0.8,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Bano2_Oeste",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2177,
+          4004,
+          2319,
+          4020
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Espejo de A",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": -0.26
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            4.97,
+            5.95
+          ],
+          [
+            4.97,
+            6.75
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_SUITE_MASTER",
+      "properties": {
+        "id": "PTA_B_SUITE_MASTER",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P2",
+        "ambiente_origen": "Circulacion_B",
+        "ambiente_destino": "Vestidor_Master_B",
+        "ancho_vano_m": 0.85,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Vestidor_Sur",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2413,
+          3652,
+          2429,
+          3801
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Espejo de A",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.1,
+            5.25
+          ],
+          [
+            6.95,
+            5.25
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_BANO_MASTER",
+      "properties": {
+        "id": "PTA_B_BANO_MASTER",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P3",
+        "ambiente_origen": "Vestidor_Master_B",
+        "ambiente_destino": "Bano_Master_B",
+        "ancho_vano_m": 0.8,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Antebano_Sur",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2972,
+          3880,
+          2988,
+          4022
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Espejo de A",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.02
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            4.7,
+            1.72
+          ],
+          [
+            5.5,
+            1.72
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_DORM3",
+      "properties": {
+        "id": "PTA_B_DORM3",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P2",
+        "ambiente_origen": "Circulacion_B",
+        "ambiente_destino": "Dormitorio_3_B",
+        "ancho_vano_m": 0.85,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Dorm3_Sur",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2697,
+          3352,
+          2713,
+          3502
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Dormitorio 3 Unidad B (asimetrico)",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.0,
+            3.45
+          ],
+          [
+            8.85,
+            3.45
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_B_BANO3",
+      "properties": {
+        "id": "PTA_B_BANO3",
+        "unidad": "Unidad_B",
+        "codigo_planilla_carpinteria": "P4",
+        "ambiente_origen": "Circulacion_B",
+        "ambiente_destino": "Bano_3_B",
+        "ancho_vano_m": 0.75,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente",
+        "sentido_apertura": "hacia_Bano3_Este",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2240,
+          3360,
+          2374,
+          3376
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Bano 3 Unidad B junto a ascensor servicio (asimetrico)",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.8,
+            5.6
+          ],
+          [
+            8.8,
+            6.35
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_COMUN_ESCALERA",
+      "properties": {
+        "id": "PTA_COMUN_ESCALERA",
+        "unidad": "Comun",
+        "codigo_planilla_carpinteria": "P5_RF",
+        "ambiente_origen": "Palier_Tecnico",
+        "ambiente_destino": "Escalera_Presurizada",
+        "ancho_vano_m": 1.0,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "batiente_cortafuego",
+        "sentido_apertura": "hacia_Escalera_Este",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2264,
+          2407,
+          2437,
+          2423
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Puerta presurizada escalera (cota 1.08/1.12m en F-04, P5 1.00x2.20 en planilla)",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.02
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.83,
+            5.2
+          ],
+          [
+            14.83,
+            6.2
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_COMUN_ASC_SERV",
+      "properties": {
+        "id": "PTA_COMUN_ASC_SERV",
+        "unidad": "Comun",
+        "codigo_planilla_carpinteria": "ASC_SERV",
+        "ambiente_origen": "Palier_Tecnico",
+        "ambiente_destino": "Ascensor_Servicio",
+        "ancho_vano_m": 1.2,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "corrediza_automatica",
+        "sentido_apertura": "cara_Este_hacia_Palier",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2256,
+          2708,
+          2461,
+          2724
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Cota impresa 1.20 m en F-04 (puerta ascensor servicio camillero/carga)",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.02
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            12.92,
+            5.05
+          ],
+          [
+            12.92,
+            6.25
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PTA_COMUN_BALCON_TEC",
+      "properties": {
+        "id": "PTA_COMUN_BALCON_TEC",
+        "unidad": "Comun",
+        "codigo_planilla_carpinteria": "DOBLE_BT",
+        "ambiente_origen": "Palier_Tecnico",
+        "ambiente_destino": "Balcon_Tecnico_Sur",
+        "ancho_vano_m": 1.23,
+        "alto_vano_m": 2.2,
+        "dintel_m": 2.2,
+        "alfeizar_m": 0.0,
+        "tipo_puerta": "doble_hoja_batiente",
+        "sentido_apertura": "hacia_Palier_Norte",
+        "nivel": "P1..P13",
+        "bbox_px": [
+          2579,
+          2458,
+          2594,
+          2667
+        ],
+        "archivo_origen": "PLANTA TIPO SIN PISO.pdf + 03 CARPINTERIAS KURI-PUERTAS.pdf",
+        "hoja": "F-04",
+        "cita": "Cota impresa 1.23 m doble hoja en F-04",
+        "metodo": "trazado_visual_contrastado_con_planilla_vectorial",
+        "confianza": "alta",
+        "estado": "OBSERVADO_EN_FUENTE_FINAL",
+        "snap_offset_m": 0.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            13.3,
+            4.2
+          ],
+          [
+            14.53,
+            4.2
+          ]
+        ]
+      }
+    }
+  ]
+}

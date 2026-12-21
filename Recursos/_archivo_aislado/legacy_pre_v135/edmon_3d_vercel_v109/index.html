@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torre Edmon · Plano Interactivo 3D (Posadas, Misiones)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif&display=swap" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/vendor/three/build/three.module.js",
+        "three/addons/": "/static/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark">TE</span>
+        <div>
+          <h1 class="brand-title">Edmon Drone Studio</h1>
+          <div class="brand-sub">Plano Interactivo 3D · Blender + Three.js (threejs.org) · Canon V109 (Croquis 14/12/2026)</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="segmented" role="group" aria-label="Selector de nivel 3D">
+          <button id="btn-lvl-ss" class="seg-btn" type="button" title="Subsuelo -2.80m (22 cocheras)">SS</button>
+          <button id="btn-lvl-pb" class="seg-btn" type="button" title="Planta Baja Calle 414 + 17 cocheras">PB 414</button>
+          <button id="btn-lvl-ep" class="seg-btn" type="button" title="Entrepiso +2.80m (16 cocheras)">EP</button>
+          <button id="btn-lvl-p10" class="seg-btn active" type="button" title="Piso 10 completo (10A + 10B)">P10</button>
+          <button id="btn-lvl-p14" class="seg-btn" type="button" title="Terraza P14 V109 (Pileta 3,50×9,00, Soláriums, Salón/Gym y Quincho)">P14</button>
+          <button id="btn-lvl-ext" class="seg-btn" type="button" title="Exterior Torre V109 + Encarnación NE + Puente 134,7° SE">Exterior</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Modo de navegación">
+          <button id="btn-mode-human" class="seg-btn active" type="button" title="Altura humana 1.55m (Tecla H)">Humano</button>
+          <button id="btn-mode-drone" class="seg-btn" type="button" title="Vuelo libre 6-DoF (Tecla F)">Dron</button>
+        </div>
+
+        <div id="flow-credit-pill" class="credit-pill" title="Créditos disponibles en Google Flow">
+          <span class="credit-dot"></span>
+          <span id="flow-credit-text">Flow: consultando...</span>
+        </div>
+
+        <button id="btn-open-folder" class="btn" type="button">Carpeta</button>
+      </div>
+    </header>
+
+    <!-- 3D VIEWPORT -->
+    <main class="viewport-stage">
+      <canvas id="three-canvas"></canvas>
+
+      <div id="loading-banner" class="loading-banner">
+        <div id="loading-text">Cargando Unidad 10A Canónica...</div>
+      </div>
+
+      <div id="rec-badge" class="rec-badge">● GRABANDO 480p · <span id="rec-timer">0.0s</span></div>
+
+      <div id="elevator-hud" class="elevator-hud" aria-live="polite">
+        <div class="elev-title" id="elev-hud-label">Ascensor · Puerta abierta</div>
+        <div class="elev-btns">
+          <button class="elev-btn" data-elev-dest="ss" type="button">SS · 22 Coch.</button>
+          <button class="elev-btn" data-elev-dest="pb" type="button">PB · Hall 414</button>
+          <button class="elev-btn" data-elev-dest="ep" type="button">EP · 16 Coch.</button>
+          <button class="elev-btn" data-elev-dest="p10a" type="button">P10 · 10A</button>
+          <button class="elev-btn" data-elev-dest="p10b" type="button">P10 · 10B</button>
+          <button class="elev-btn" data-elev-dest="p10s" type="button">P10 Servicio</button>
+          <button class="elev-btn" data-elev-dest="p14" type="button" style="grid-column:span 2;">P14 · Terraza (vía Servicio)</button>
+        </div>
+      </div>
+
+      <div class="hud-top-left">
+        <div id="preset-bar" class="hud-row"></div>
+        <div class="hud-row">
+          <button id="btn-tool-nav" class="hud-chip active" type="button">Navegar</button>
+          <button id="btn-tool-edit" class="hud-chip" type="button">Editar Muebles</button>
+          <button id="btn-tool-pin" class="hud-chip" type="button">Marcar Error (Pin)</button>
+          <button id="btn-dollhouse" class="hud-chip" type="button" title="Vista Casa de Muñecas 3D sin techo sobre toda la planta (Tecla M)">Casa de Muñecas (M)</button>
+          <button id="btn-toggle-ceiling" class="hud-chip" type="button" title="Ocultar/Mostrar techo">Techo: ON</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom-bar">
+        <div class="hud-telemetry">
+          <span>Modo: <strong id="tel-mode">Humano</strong></span>
+          <span>Pos: <strong id="tel-pos">0.0, 1.55, 0.0</strong></span>
+          <span>Lente: <strong id="tel-lens">24mm</strong></span>
+          <span>FPS: <strong id="tel-fps">60</strong></span>
+          <span class="tel-hint" id="tel-selection">WASD · Arrastrar · P foto</span>
+        </div>
+
+        <div class="hud-action-dock">
+          <button id="btn-snap-480" class="btn btn-primary" type="button" title="Captura 854x480 a 01_Capturas_3D (Tecla P)">Foto 480p (P)</button>
+          <button id="btn-rec-live" class="btn" type="button" title="Grabar recorrido 480p MP4 (Tecla R)">Grabar 480p (R)</button>
+          <button id="btn-add-kf" class="btn" type="button" title="Agregar punto de cámara gimbal (Tecla K)">+ Keyframe (K)</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- SIDEBAR WORKBENCH -->
+    <aside class="sidebar">
+      <nav class="tab-bar" aria-label="Paneles de trabajo">
+        <button class="tab-btn active" data-tab="camara" type="button">Cámara</button>
+        <button class="tab-btn" data-tab="corregir" type="button">Corregir</button>
+        <button class="tab-btn" data-tab="ia" type="button">IA 480p</button>
+        <button class="tab-btn" data-tab="galeria" type="button">Galería</button>
+      </nav>
+
+      <div class="tab-body">
+        <!-- TAB 1: CAMERA & GIMBAL -->
+        <section id="tab-camara" class="tab-pane active">
+          <div class="panel-card">
+            <h2 class="panel-title">Control de Cámara y Óptica</h2>
+            <label class="field-label">
+              <span>Lente arquitectónico: <strong id="lbl-lens-mm">19 mm</strong></span>
+              <input id="slider-lens" type="range" min="16" max="50" step="1" value="19" />
+            </label>
+            <label class="field-label">
+              <span>Altura modo humano: <strong id="lbl-eye-h">1.55 m</strong></span>
+              <input id="slider-eye-h" type="range" min="1.30" max="1.80" step="0.05" value="1.55" />
+            </label>
+            <label class="field-label">
+              <span>Velocidad desplazamiento: <strong id="lbl-speed">3.5 m/s</strong></span>
+              <input id="slider-speed" type="range" min="1.0" max="24.0" step="0.5" value="3.5" />
+            </label>
+            <div class="field-row">
+              <label class="field-label">
+                <span>Resolución foto</span>
+                <select id="sel-capture-res">
+                  <option value="480p" selected>480p (854×480 rápido)</option>
+                  <option value="720p">720p (1280×720)</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>Etiqueta de toma</span>
+                <input id="inp-room-tag" type="text" value="living_rio" placeholder="ej. balcon_parrilla" />
+              </label>
+            </div>
+            <p class="help-hint">Atajos: WASD mover · Q/E bajar/subir (Dron) · Shift acelerar · Arrastrar mouse para rotar vista.</p>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title">Trayectoria Gimbal (Video 480p sin temblor)</h2>
+            <p class="help-hint">Marcá 2 a 5 puntos de cámara con <strong>+ Keyframe (K)</strong> para grabar un paneo cinematográfico suave listo para Omni 1.2 Flash.</p>
+            <div class="field-row">
+              <label class="field-label">
+                <span>Duración (seg)</span>
+                <input id="inp-kf-duration" type="number" min="3" max="12" value="5" />
+              </label>
+              <div class="field-label">
+                <span>Puntos marcados</span>
+                <div id="kf-count" class="cost-box" style="padding:7px 10px;">0 puntos</div>
+              </div>
+            </div>
+            <div id="kf-list" class="list-stack"></div>
+            <div class="btn-grid">
+              <button id="btn-kf-preview" class="btn" type="button">Previsualizar</button>
+              <button id="btn-kf-record" class="btn btn-primary" type="button">Grabar Gimbal 480p</button>
+            </div>
+            <button id="btn-kf-clear" class="btn" type="button">Limpiar Trayectoria</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: ON-THE-FLY CORRECTIONS -->
+        <section id="tab-corregir" class="tab-pane">
+          <div class="panel-card">
+            <h2 class="panel-title">Edición en Vivo de Muebles (Piso 10A)</h2>
+            <p class="help-hint">Activá <strong>Editar Muebles</strong> arriba y hacé clic en cualquier sofá, mesa, barra desayunadora o planta. Los 9 candados P0 estructurales V109 están protegidos.</p>
+            <div id="selected-obj-box" class="cost-box">Ningún objeto seleccionado</div>
+            <div class="btn-grid">
+              <button id="btn-gizmo-translate" class="btn" type="button">Mover (G)</button>
+              <button id="btn-gizmo-rotate" class="btn" type="button">Rotar (R)</button>
+              <button id="btn-gizmo-scale" class="btn" type="button">Escalar (S)</button>
+              <button id="btn-gizmo-hide" class="btn btn-danger" type="button">Ocultar (Del)</button>
+            </div>
+            <div class="btn-grid">
+              <button id="btn-save-edits" class="btn btn-ok" type="button">Guardar Cambios</button>
+              <button id="btn-reset-hidden" class="btn" type="button">Mostrar Ocultos</button>
+            </div>
+            <button id="btn-export-glb" class="btn" type="button">Exportar Piso 10A editado (.glb)</button>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title">Pins 3D de Errores Detectados</h2>
+            <p class="help-hint">Activá <strong>Marcar Error (Pin)</strong> y hacé clic en cualquier punto 3D para dejar una nota con coordenadas exactas. Para enviarme las correcciones desde la web, usá los botones de abajo.</p>
+            <div id="pins-list" class="list-stack"></div>
+            <div class="btn-grid">
+              <button id="btn-export-corrections-json" class="btn btn-primary" type="button">Exportar Correcciones (.json)</button>
+              <button id="btn-copy-corrections-txt" class="btn btn-ok" type="button">Copiar Notas (Texto)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: AI LOW-COST RENDER & VIDEO -->
+        <section id="tab-ia" class="tab-pane">
+          <div class="panel-card">
+            <h2 class="panel-title">0. Etiquetas Anti-Alucinación (Canon V108.5)</h2>
+            <p class="help-hint">Elegí hora, época, materiales, amoblamiento y entorno para inyectar cláusulas canónicas verificadas en fotos y videos.</p>
+            <label class="field-label">
+              <span>Hora del día e iluminación</span>
+              <select id="tag-time"></select>
+            </label>
+            <label class="field-label">
+              <span>Época del año y vegetación</span>
+              <select id="tag-season"></select>
+            </label>
+            <label class="field-label">
+              <span>Materiales, colores y revestimientos</span>
+              <select id="tag-materials"></select>
+            </label>
+            <label class="field-label">
+              <span>Amoblamiento y styling</span>
+              <select id="tag-furnish"></select>
+            </label>
+            <div class="field-label">
+              <span>Constitución del entorno (Costanera / Anfiteatro / Frente / Encarnación)</span>
+              <div id="tag-env-checks" class="list-stack" style="gap:4px;"></div>
+            </div>
+            <button id="btn-apply-tags" class="btn btn-ok" type="button">Aplicar Etiquetas a Prompts Foto y Video</button>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title">1. Render Fotográfico IA (Borrador Económico)</h2>
+            <label class="field-label">
+              <span>Captura 3D base</span>
+              <select id="sel-ai-img-src"></select>
+            </label>
+            <label class="field-label">
+              <span>Motor de imagen (menor costo primero)</span>
+              <select id="sel-ai-img-model">
+                <option value="flow_nano21" selected>Google Flow · Nano Banana 2.1 ($0 extra · créditos Flow)</option>
+                <option value="flow_nano2_lite">Google Flow · Nano Banana 2 Lite ($0 extra · ultrarrápido)</option>
+                <option value="flow_nano_pro">Google Flow · Nano Banana Pro ($0 extra · Hero)</option>
+                <option value="gemini_nano_banana_3">Google AI Studio · Nano Banana 3 (~$0.034 · soporta máscara)</option>
+                <option value="fal_flux_kontext">fal.ai · Flux Pro Kontext (~$0.04 fallback)</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>Referencia canónica extra opcional (V107)</span>
+              <select id="sel-ai-img-ref">
+                <option value="">(Ninguna extra — solo captura 3D)</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>Prompt canónico blindado (editable)</span>
+              <textarea id="txt-ai-img-prompt"></textarea>
+            </label>
+            <div id="img-cost-box" class="cost-box">Estimado: ~10 créditos Flow ($0.00 extra)</div>
+            <button id="btn-run-ai-img" class="btn btn-primary" type="button">Generar Render IA (Con Confirmación)</button>
+          </div>
+
+          <div class="panel-card">
+            <h2 class="panel-title">2. Video Promocional IA (360p / 480p Primero)</h2>
+            <label class="field-label">
+              <span>Fuente base (Video 3D 480p o Foto Aprobada)</span>
+              <select id="sel-ai-vid-src"></select>
+            </label>
+            <label class="field-label">
+              <span>Motor de video</span>
+              <select id="sel-ai-vid-model">
+                <option value="flow_omni_360p" selected>Google Flow · Omni 1.2 Flash 360p (V2V sobre Dron 3D · $0 extra)</option>
+                <option value="flow_veo_lite_lp">Google Flow · Veo 3.1 Lite LP (Foto → Video / Foto A→B · $0 extra)</option>
+                <option value="fal_happy_wan_480p">fal.ai · Happy Wan 480p ($0.05/s ≈ $0.25 por 5s)</option>
+                <option value="fal_seedance_mini_480p">fal.ai · Seedance Lite 480p ($0.07/s ≈ $0.35 por 5s)</option>
+                <option value="flow_omni_720p">Google Flow · Omni 1.2 Flash 720p (Final tras aprobar)</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>Foto destino opcional (solo para Foto A → Foto B)</span>
+              <select id="sel-ai-vid-end">
+                <option value="">(Ninguna)</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>Prompt de movimiento y fidelidad</span>
+              <textarea id="txt-ai-vid-prompt"></textarea>
+            </label>
+            <div id="vid-cost-box" class="cost-box">Estimado: ~20 créditos Flow ($0.00 extra · tope 40)</div>
+            <button id="btn-run-ai-vid" class="btn btn-primary" type="button">Generar Video Borrador (Con Confirmación)</button>
+          </div>
+        </section>
+
+        <!-- TAB 4: GALLERY & ZERO-COST UPSCALING -->
+        <section id="tab-galeria" class="tab-pane">
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h2 class="panel-title">Archivos en C:\Torre_Edmon_Studio</h2>
+              <button id="btn-refresh-gallery" class="mini-btn" type="button">Actualizar</button>
+            </div>
+            <select id="sel-gallery-bucket">
+              <option value="captures">01 · Capturas 3D (480p/720p)</option>
+              <option value="videos_3d">02 · Videos Dron 3D (480p MP4)</option>
+              <option value="drafts_ai">03 · Borradores IA (Revisar / Aprobar)</option>
+              <option value="approved">04 · Aprobados HD / 4K</option>
+              <option value="refs_v107">06 · Referencias Aprobadas V107</option>
+            </select>
+            <div id="gallery-list" class="list-stack"></div>
+            <button id="btn-export-colab" class="btn" type="button">Generar Lote 4K Real-ESRGAN para Google Colab ($0)</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SURGICAL 2D MASK MODAL (NANO BANANA 3) -->
+  <div id="mask-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="panel-title">Corrección Quirúrgica con Máscara · Nano Banana 3 (~$0.034)</h2>
+        <button id="btn-mask-close" class="mini-btn" type="button">Cerrar</button>
+      </div>
+      <p class="help-hint">Pintá en blanco SOLO el sector que querés corregir; el resto de la foto queda intacto.</p>
+      <div class="mask-canvas-wrap">
+        <img id="mask-bg-img" alt="Imagen a corregir" />
+        <canvas id="mask-draw-canvas" width="960" height="540"></canvas>
+      </div>
+      <div class="field-row">
+        <label class="field-label">
+          <span>Tamaño de pincel</span>
+          <input id="mask-brush-size" type="range" min="8" max="64" value="26" />
+        </label>
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <button id="btn-mask-clear" class="btn" type="button">Limpiar Máscara</button>
+        </div>
+      </div>
+      <label class="field-label">
+        <span>¿Qué corregir en el área pintada?</span>
+        <input id="inp-mask-instruction" type="text" placeholder="Ej: reemplazar reflejo metálico por cristal laminado transparente limpio" />
+      </label>
+      <button id="btn-mask-submit" class="btn btn-primary" type="button">Aplicar Corrección con Nano Banana 3 (~$0.034 USD)</button>
+    </div>
+  </div>
+
+  <!-- COST CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="width:min(480px, 100%);">
+      <h2 class="panel-title">Confirmación Obligatoria de Costo</h2>
+      <div id="confirm-details" class="cost-box"></div>
+      <p class="help-hint">Ninguna llamada a Google Flow, AI Studio o fal.ai se ejecuta sin tu confirmación explícita.</p>
+      <div class="btn-grid">
+        <button id="btn-confirm-cancel" class="btn" type="button">Cancelar</button>
+        <button id="btn-confirm-go" class="btn btn-primary" type="button">Confirmar y Generar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="status-toast" class="status-toast"></div>
+
+  <script src="/static/static-bridge.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
+
+

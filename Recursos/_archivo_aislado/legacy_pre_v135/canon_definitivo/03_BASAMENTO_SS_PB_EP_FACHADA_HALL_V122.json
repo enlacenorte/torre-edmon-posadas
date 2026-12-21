@@ -1,0 +1,76 @@
+{
+  "schema": "torre_edmon_basamento_canon/1.0",
+  "version": "V122_BASAMENTO_SS_PB_EP_FACHADA_HALL",
+  "source_plans": [
+    "C:\\Torre_Edmon_Studio\\Croquis nuevo\\1-NIVEL -'2,80 COCHERAS.pdf",
+    "C:\\Torre_Edmon_Studio\\Croquis nuevo\\2-NIVEL 0,00 PLANTA BAJA.pdf",
+    "C:\\Torre_Edmon_Studio\\Croquis nuevo\\3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM.pdf",
+    "C:\\Torre_Edmon_Studio\\Croquis nuevo\\8-vista este.pdf",
+    "C:\\Torre_Edmon_Studio\\Croquis nuevo\\10-CORTE 1.pdf",
+    "C:\\Torre_Edmon_Studio\\Croquis nuevo\\11-CORTE 2.pdf"
+  ],
+  "calibration_rms_m": 0.018,
+  "envelope": {
+    "x_west_em": -4.72,
+    "x_sw_wing_east": 9.24,
+    "x_hall_glazing_recessed": 25.50,
+    "x_east_building_facade": 28.91,
+    "x_front_crystals_lm": 34.10,
+    "y_sw_wing_south": -8.22,
+    "y_south_em_lindero": 0.00,
+    "y_north_hall_line": 14.55,
+    "y_north_pb_ramp_end": 17.84,
+    "y_north_ss_ramp_end": 21.05,
+    "npt_ss": -2.80,
+    "npt_pb": 0.00,
+    "npt_ep": 2.80,
+    "npt_p1": 5.72,
+    "hall_double_height_clear_m": 5.23
+  },
+  "parking_counts": {
+    "SS": 22,
+    "PB": 17,
+    "EP": 16,
+    "total": 55
+  },
+  "hall_and_facade_impact": {
+    "recessed_portico_depth_m": 2.17,
+    "double_height_void_ep": {
+      "x_range": [11.20, 25.50],
+      "y_range": [7.89, 14.10],
+      "printed_dims_m": [13.57, 5.98]
+    },
+    "ep_gym_recinto": {
+      "main_l_east": {"x_range": [19.85, 28.60], "y_range": [0.30, 7.89]},
+      "over_south_ramp": {"x_range": [22.80, 28.60], "y_range": [0.30, 3.30]},
+      "bathroom": {"x_range": [17.20, 19.85], "y_range": [3.30, 4.20]},
+      "east_facade_windows_y": [[0.42, 3.22], [3.62, 4.82], [5.42, 6.52]]
+    },
+    "east_facade_piers_x28_4_28_9": [
+      {"id": "P_SUR_0", "y_range": [0.00, 0.35], "z_range": [0.00, 5.72]},
+      {"id": "P_SUR_1", "y_range": [3.30, 3.62], "z_range": [0.00, 5.72]},
+      {"id": "P_GYM_1", "y_range": [4.85, 5.40], "z_range": [0.00, 5.72]},
+      {"id": "P_GYM_2", "y_range": [6.55, 7.20], "z_range": [0.00, 5.72]},
+      {"id": "P_HALL_C09", "y_range": [9.40, 10.10], "z_range": [0.00, 5.72]},
+      {"id": "P_HALL_C01", "y_range": [13.95, 14.68], "z_range": [0.00, 5.72]}
+    ],
+    "front_crystals_x34_10": {
+      "south_vehicular_gate_ep": {"y_range": [0.00, 3.45], "z_range": [0.00, 2.42]},
+      "tree_zone_crystals": {"y_range": [3.55, 9.95], "panels": 5, "top_z": 2.25},
+      "pedestrian_entry_portal_crystals": {"y_range": [9.95, 14.55], "panels": 4, "door_y": [11.65, 13.05], "top_z": 2.62},
+      "north_vehicular_gate_pb": {"y_range": [14.68, 17.74], "z_range": [-1.42, 1.25]},
+      "north_vehicular_gate_ss": {"y_range": [17.96, 20.95], "z_range": [-1.42, 1.25]}
+    }
+  },
+  "fire_safety_and_signage_standard": {
+    "extinguishers_abc_plus_sand_buckets": "Station pairs (ABC 5/10kg red cylinder on red/white striped backplate + red conical/cylindrical ARENA sand bucket on stand) at every parking sector, ramp entry, elevator lobby and technical room",
+    "fire_hose_cabinets_bie": "Red recessed/surface glazed BIE hose reel cabinets with white canvas hose, brass nozzle, red standpipe riser and HIDRANTE sign at stair/service core and garage sectors on SS, PB and EP",
+    "signage_and_markings": [
+      "55 numbered bay markings (a1..a22, b1..b17, c1..c16) with concrete/rubber wheel stops",
+      "Yellow/black chevron column bumpers on all garage circulation columns",
+      "Directional floor arrows & anti-slip grooves on all 3 vehicular ramps",
+      "Photoluminescent green SALIDA signs at pressurized stair doors & PB hall exit",
+      "Level headers (SS -2.80, PB 0.00, EP +2.80), height clearance bars (2.10 m) and technical room placards"
+    ]
+  }
+}

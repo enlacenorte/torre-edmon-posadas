@@ -1,0 +1,83 @@
+# Registro de fuentes primarias. Los originales viven fuera de este repo, en
+# C:\Torre_Edmon_Studio\Croquis nuevo, y no se modifican.
+esquema: torre-edmon/fuentes/1
+proyecto: Torre Edmon
+estado_global: FUENTE_PRIMARIA
+declaracion: "Los 10 PDF de Croquis nuevo son el conjunto final definitivo segun el usuario (2026-12-16)."
+control:
+  herramienta: inventario local 2026-12-16
+  hash: sha256
+  tamano_bytes_total: 58129509
+  hojas: 10
+  paginas_por_hoja: 1
+  formato_pagina: "A3 retrato, 841.92 x 1190.52 pt"
+  productor: "Microsoft: Print to PDF"
+  capa_texto: 0
+  dibujos_vectoriales: 0
+  imagenes_embebidas_por_hoja: 27
+  tiras_embebidas_px: "7014 x 368 cada una (mosaico raster de alta resolucion)"
+fuentes:
+  - id: F-01
+    archivo: "1-NIVEL -'2,80 COCHERAS.pdf"
+    nivel_o_tema: "Subsuelo -2.80 m: cocheras, tanque de bombeo, grupo electrógeno, bauleras"
+    bytes: 4920687
+    sha256: "0a0fc5ce0ce1d5320f8a691f094491efa7544c64a2158f4971298d93d91ef302"
+    creado_pdf: "2026-12-12T16:07:21-03:00"
+  - id: F-02
+    archivo: "2-NIVEL 0,00 PLANTA BAJA.pdf"
+    nivel_o_tema: "Planta baja ±0.00 m"
+    bytes: 6105141
+    sha256: "450bdc04636cb66ed82350a0f1246125b4ee65b50959b3aa5978099c2b6d3211"
+    creado_pdf: "2026-12-12T16:12:32-03:00"
+  - id: F-03
+    archivo: "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM.pdf"
+    nivel_o_tema: "Entrepiso +2.80 m: cocheras, bauleras/motos, GYM"
+    bytes: 4847895
+    sha256: "3ada4573de767db732ab8e365c6ade2e5254648c4dc081acd048809c74bf18fb"
+    creado_pdf: "2026-12-12T16:32:43-03:00"
+  - id: F-04
+    archivo: "PLANTA TIPO SIN PISO.pdf"
+    nivel_o_tema: "Planta tipo: dos unidades y núcleo"
+    bytes: 4876949
+    sha256: "127a14cb76860417b129c2cfcae9ebcedd031dc9fa175ba6f3faf4d5cadc1db3"
+    creado_pdf: "2026-12-14T16:33:54-03:00"
+  - id: F-05
+    archivo: "7-terraza.pdf"
+    nivel_o_tema: "Terraza: pileta, solárium, salón/gimnasio, quincho, parrilla, baños"
+    bytes: 5119820
+    sha256: "d45cc5f068d245af833c4db96906fcac71f22a196b53b6dcc42e431b384847a2"
+    creado_pdf: "2026-12-14T09:43:34-03:00"
+  - id: F-06
+    archivo: "8-vista este.pdf"
+    nivel_o_tema: "Vista exterior este"
+    bytes: 6148531
+    sha256: "02d6956edfea7142b16f68eec4009b9ea66e0833a50608f22925c00e64dbd238"
+    creado_pdf: "2026-12-14T09:44:52-03:00"
+  - id: F-07
+    archivo: "9-vista norte.pdf"
+    nivel_o_tema: "Vista exterior norte"
+    bytes: 6616512
+    sha256: "41cb051e810dc6c3274ef0489452c931e490c059f424b1410f2eaa45db710567"
+    creado_pdf: "2026-12-14T09:46:09-03:00"
+  - id: F-08
+    archivo: "10-CORTE 1.pdf"
+    nivel_o_tema: "Corte 1, escala declarada 1:150"
+    bytes: 4631236
+    sha256: "1ef55d61800d1e92c4aa6c2fd1eee728446ef968d6aac287fffab6040ace9a9b"
+    creado_pdf: "2026-12-14T09:47:38-03:00"
+  - id: F-09
+    archivo: "11-CORTE 2.pdf"
+    nivel_o_tema: "Corte 2 (rótulo 'vista norte'), escala declarada 1:150"
+    bytes: 6746728
+    sha256: "ec0077c94cbf8417c033dd3102cc55477371f1a798f8a49ebf10265eed29d4f2"
+    creado_pdf: "2026-12-14T09:48:19-03:00"
+  - id: F-10
+    archivo: "12-CORTE X NUCLEO.pdf"
+    nivel_o_tema: "Corte por núcleo de circulación"
+    bytes: 8116010
+    sha256: "5fde812220d64b762bb2bd72ac86490d6766660be36e6c1902df42d936a534d4"
+    creado_pdf: "2026-12-14T09:48:54-03:00"
+observaciones:
+  - "Los PDF no tienen capa de texto ni dibujos vectoriales: todo dato proviene de OCR sobre raster. Los originales CAD no fueron entregados en esta carpeta."
+  - "Faltan las numeraciones 4, 5 y 6 dentro del juego; el usuario declara que estos 10 son el conjunto final. El antecedente LEGACY registra 'missing_sheets_4_6: NONE_USE_10_CURRENT'."
+  - "El juego contiene dos vistas exteriores (este y norte). No hay láminas tituladas oeste o sur en esta carpeta."

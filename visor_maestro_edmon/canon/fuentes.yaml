@@ -1,0 +1,96 @@
+# Fuentes primarias UNICAS de V135 (carpeta externa, solo lectura)
+esquema: torre-edmon/fuentes/2
+carpeta: C:\Torre_Edmon_Studio\Croquis nuevo
+fuentes:
+  - archivo: "1-NIVEL -'2,80 COCHERAS.pdf"
+    bytes: 4920687
+    sha256: "0a0fc5ce0ce1d5320f8a691f094491efa7544c64a2158f4971298d93d91ef302"
+    rol: "CAD SS -2,80 (22 cocheras) [sin cambios]"
+  - archivo: "10-CORTE 1.pdf"
+    bytes: 4631236
+    sha256: "1ef55d61800d1e92c4aa6c2fd1eee728446ef968d6aac287fffab6040ace9a9b"
+    rol: "referencia"
+  - archivo: "11-CORTE 2.pdf"
+    bytes: 6746728
+    sha256: "ec0077c94cbf8417c033dd3102cc55477371f1a798f8a49ebf10265eed29d4f2"
+    rol: "referencia"
+  - archivo: "12-CORTE X NUCLEO.pdf"
+    bytes: 8116010
+    sha256: "5fde812220d64b762bb2bd72ac86490d6766660be36e6c1902df42d936a534d4"
+    rol: "Corte por nucleo, niveles NPT [sin cambios]"
+  - archivo: "2-NIVEL 0,00 PLANTA BAJA.pdf"
+    bytes: 6105141
+    sha256: "450bdc04636cb66ed82350a0f1246125b4ee65b50959b3aa5978099c2b6d3211"
+    rol: "CAD PB (17 cocheras, hall) [sin cambios]"
+  - archivo: "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM.pdf"
+    bytes: 4847895
+    sha256: "3ada4573de767db732ab8e365c6ade2e5254648c4dc081acd048809c74bf18fb"
+    rol: "CAD EP (16 cocheras + GYM) [sin cambios]"
+  - archivo: "5-PRIMER PISO.pdf"
+    bytes: 5413710
+    sha256: "794741b48efe6ab5900de2501fab2e52c8be0ec176f21556940e0014d14ce53c"
+    rol: "CAD implantacion + primer piso + jardin [NUEVO 21/12]"
+  - archivo: "7-terraza.pdf"
+    bytes: 5119820
+    sha256: "d45cc5f068d245af833c4db96906fcac71f22a196b53b6dcc42e431b384847a2"
+    rol: "CAD terraza [sin cambios]"
+  - archivo: "8-vista este.pdf"
+    bytes: 6148531
+    sha256: "02d6956edfea7142b16f68eec4009b9ea66e0833a50608f22925c00e64dbd238"
+    rol: "referencia"
+  - archivo: "9-vista norte.pdf"
+    bytes: 6616512
+    sha256: "41cb051e810dc6c3274ef0489452c931e490c059f424b1410f2eaa45db710567"
+    rol: "referencia"
+  - archivo: "FOLLETO-2 (1).pdf"
+    bytes: 15456864
+    sha256: "4c61448e0b16d418c7bfd53cd7b5d3db7b8e7cd6a75aeeba7005b5e13c14a50e"
+    rol: "referencia"
+  - archivo: "frente y hall de entrada/FRENTE 1.JPG"
+    bytes: 124580
+    sha256: "e02d1fa827c4cc43e96ba8585d8c4ed02560a7e689bc6feae659379a4054e1a3"
+    rol: "referencia"
+  - archivo: "frente y hall de entrada/FRENTE 2.JPG"
+    bytes: 163161
+    sha256: "ae1b190f422fdb7706ffa678ce0dd9828235aa13452e0708f59b74a58084c414"
+    rol: "referencia"
+  - archivo: "frente y hall de entrada/FRENTE 3.JPG"
+    bytes: 149676
+    sha256: "4f46ab0738314b91c9cd21a07d8b51ff64e87a50b91342e8b6d83d5987cb4376"
+    rol: "referencia"
+  - archivo: "frente y hall de entrada/FRENTE 4.JPG"
+    bytes: 184434
+    sha256: "55251dc3cc29c7b8e683f07696a42fd590505096792b1b72ad173ac851165b0a"
+    rol: "referencia"
+  - archivo: "frente y hall de entrada/FRENTE 5.JPG"
+    bytes: 161908
+    sha256: "f3f6502130a9392723f7a57a240d57d15f4aab91b49856a118ff3d1ebe02caeb"
+    rol: "referencia"
+  - archivo: "frente y hall de entrada/HALL 1.JPG"
+    bytes: 136632
+    sha256: "7772d463291d69fc360d261cb8c594618b50b3ee0167ea29e879d505143e8f03"
+    rol: "referencia"
+  - archivo: "frente y hall de entrada/HALL DE ACCESO 2.JPG"
+    bytes: 128670
+    sha256: "fd1b5a31daea3e0c7209c4263dc8fe981e14d9d6c45645ae3780d568036d18ee"
+    rol: "referencia"
+  - archivo: "PLANTA 2DO PISO.pdf"
+    bytes: 4441091
+    sha256: "463187f507ee46ebaaf3748e4c3a92c5f7c57734f9d568331a92622d1dfce8d2"
+    rol: "CAD P1 '2 piso' 3 unidades A/B/C [NUEVO 21/12]"
+  - archivo: "PLANTA 2° PISO.pdf"
+    bytes: 15070872
+    sha256: "0030fb86642233ed79c43da1848e40e66ff999ae6b9f47a28978794fe9185f5a"
+    rol: "referencia"
+  - archivo: "PLANTA BAJA.pdf"
+    bytes: 14638931
+    sha256: "12130047fc82d66f22f59a9c7a3a4726bb5cb2b7a5f74c59c71ea68de425f48c"
+    rol: "referencia"
+  - archivo: "PLANTA TIPO SIN PISO.pdf"
+    bytes: 4876949
+    sha256: "127a14cb76860417b129c2cfcae9ebcedd031dc9fa175ba6f3faf4d5cadc1db3"
+    rol: "CAD planta tipo P2..P13 [sin cambios]"
+  - archivo: "PLANTA TIPO.pdf"
+    bytes: 14990103
+    sha256: "39ae35076c65256d924781d0fe10a7851c6f8048d3c12c018b574a972db992ba"
+    rol: "referencia"

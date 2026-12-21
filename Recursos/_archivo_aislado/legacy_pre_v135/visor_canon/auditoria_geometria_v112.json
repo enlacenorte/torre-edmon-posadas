@@ -1,0 +1,19 @@
+{
+  "version": "V112_INTEGRAL",
+  "pisos_con_interiores_completos": 13,
+  "muros_hsv_unicos_por_piso": 71,
+  "dobles_paredes_exteriores_eliminadas": true,
+  "cara_sur_servicio_Y419_sellada_13_pisos": true,
+  "puerta_doble_servicio_123m_y_baranda_sur_111m": true,
+  "cocinas_lineales_y_barras_074m": 26,
+  "parrillas_y_barras_balcon_088m": 26,
+  "nucleos_huecos_con_escalera_real_13_pisos": true,
+  "anfiteatro_escenario_descubierto_cero_techo": true,
+  "terreno_barranca_curva_desde_ribera_76pts": true,
+  "pasaje_rocha_escalonado_real": true,
+  "costanera_7_franjas_curvas": true,
+  "gym_p14_equipado": true,
+  "basamento_L_55_cocheras": true,
+  "azimut_real_deg": 6.85,
+  "estado": "PASS"
+}

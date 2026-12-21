@@ -1,0 +1,1132 @@
+{
+  "schema": "torre_edmon_canon_integral/2.0",
+  "version": "V109_CROQUIS_2026_12_14",
+  "supersedes": "V108_ARMONIZADO",
+  "decisions_F0": {
+    "gym_location": "TERRAZA_P14_ONLY",
+    "terraza_railing": "PURE_LAMINATED_GLASS",
+    "balcony_railing_h_m": 1.11,
+    "missing_sheets_4_6": "NONE_USE_10_CURRENT",
+    "quarantine_v111": true
+  },
+  "geo_verified": {
+    "lat": -27.35351,
+    "lon": -55.8940528,
+    "tower_front_plus_y_azimuth_deg": 47.1,
+    "lateral_se_azimuth_deg": 137.1,
+    "lateral_no_azimuth_deg": 317.1,
+    "bridge_san_roque_center": {
+      "lat": -27.373,
+      "lon": -55.872
+    },
+    "bridge_azimuth_from_lot_deg": 134.7,
+    "bridge_distance_km": 3.07,
+    "bridge_relative_to_front_deg": 87.6,
+    "encarnacion_shore_azimuth_range_deg": [
+      15.0,
+      80.0
+    ]
+  },
+  "coord_system": {
+    "description": "Global unified coordinate frame matching torre_edmon_v109.blend and croquis 14/12/2026 (1:75 exact)",
+    "x_axis": "West (0.00 = Unit B outer) -> Spine (14.455) -> East (28.91 = Unit A outer) -> Calle Roque Gonzalez (+36.4..+46.5)",
+    "y_axis": "South (0.00 = Lindero Sur) -> Glazing (14.38) -> Balcony Edge (17.30 = North / Parana River)",
+    "z_axis": "Elevation NPT in meters (SS=-2.80, PB=0.00, EP=+2.80, P1=+5.72, P10=+33.26, P13=+42.44, TECHO_P13=+45.50, TERRAZA=+47.01, REMATE=+50.13, TANQUE=+55.67)",
+    "threejs_mapping": "three_x = X, three_y = Z_local, three_z = -Y"
+  },
+  "niveles_npt": {
+    "SS": -2.8,
+    "PB": 0.0,
+    "EP": 2.8,
+    "P1": 5.72,
+    "P2": 8.78,
+    "P3": 11.84,
+    "P4": 14.9,
+    "P5": 17.96,
+    "P6": 21.02,
+    "P7": 24.08,
+    "P8": 27.14,
+    "P9": 30.2,
+    "P10": 33.26,
+    "P11": 36.32,
+    "P12": 39.38,
+    "P13": 42.44,
+    "TECHO_P13": 45.5,
+    "TERRAZA_P14": 47.01,
+    "REMATE_CUBIERTA": 50.13,
+    "TANQUE_TECHO": 55.67,
+    "paso_piso_tipo_m": 3.06,
+    "altura_libre_losa_m": 2.74,
+    "altura_libre_cielorraso_m": 2.42,
+    "delta_vs_v108_m": 0.1
+  },
+  "tower_envelope": {
+    "x_min": 0.56,
+    "x_mid": 14.455,
+    "x_max": 28.35,
+    "y_south": 0.0,
+    "y_north_glazing": 14.38,
+    "y_balcony_edge": 17.3,
+    "balcony_railing_pure_glass_h": 1.11,
+    "terraza_railing_pure_glass_h": 1.11,
+    "floor_to_floor_m": 3.06,
+    "interior_clear_h": 2.74,
+    "interior_clear_slab_h": 2.74,
+    "interior_clear_ceiling_h": 2.42,
+    "pb_hall_clear_h": 5.23,
+    "lote_ancho_fondo_em_m": 29.27,
+    "lote_fondo_ew_m": 43.23
+  },
+  "columns_ha_planta_tipo": [
+    {
+      "id": "C01",
+      "row": "fila_norte_vidrio",
+      "unit": "A_ESTE",
+      "x_range": [
+        27.984,
+        28.333
+      ],
+      "y_range": [
+        13.957,
+        14.681
+      ],
+      "center": [
+        28.159,
+        14.319
+      ],
+      "size_xy": [
+        0.349,
+        0.724
+      ]
+    },
+    {
+      "id": "C02",
+      "row": "fila_norte_vidrio",
+      "unit": "A_ESTE",
+      "x_range": [
+        22.815,
+        23.145
+      ],
+      "y_range": [
+        13.957,
+        14.681
+      ],
+      "center": [
+        22.98,
+        14.319
+      ],
+      "size_xy": [
+        0.33,
+        0.724
+      ]
+    },
+    {
+      "id": "C03",
+      "row": "fila_norte_vidrio",
+      "unit": "A_ESTE",
+      "x_range": [
+        17.716,
+        17.951
+      ],
+      "y_range": [
+        13.957,
+        14.681
+      ],
+      "center": [
+        17.834,
+        14.319
+      ],
+      "size_xy": [
+        0.235,
+        0.724
+      ]
+    },
+    {
+      "id": "C04",
+      "row": "fila_norte_vidrio",
+      "unit": "B_OESTE",
+      "x_range": [
+        10.953,
+        11.188
+      ],
+      "y_range": [
+        13.957,
+        14.681
+      ],
+      "center": [
+        11.07,
+        14.319
+      ],
+      "size_xy": [
+        0.235,
+        0.724
+      ]
+    },
+    {
+      "id": "C05",
+      "row": "fila_norte_vidrio",
+      "unit": "B_OESTE",
+      "x_range": [
+        5.682,
+        5.968
+      ],
+      "y_range": [
+        13.957,
+        14.681
+      ],
+      "center": [
+        5.825,
+        14.319
+      ],
+      "size_xy": [
+        0.286,
+        0.724
+      ]
+    },
+    {
+      "id": "C06",
+      "row": "fila_norte_vidrio",
+      "unit": "B_OESTE",
+      "x_range": [
+        0.596,
+        0.945
+      ],
+      "y_range": [
+        13.849,
+        14.548
+      ],
+      "center": [
+        0.77,
+        14.198
+      ],
+      "size_xy": [
+        0.349,
+        0.699
+      ]
+    },
+    {
+      "id": "C07",
+      "row": "fila_norte_vidrio",
+      "unit": "ESPINA",
+      "x_range": [
+        14.344,
+        14.547
+      ],
+      "y_range": [
+        13.595,
+        14.338
+      ],
+      "center": [
+        14.445,
+        13.966
+      ],
+      "size_xy": [
+        0.203,
+        0.743
+      ]
+    },
+    {
+      "id": "C08",
+      "row": "fila_media_social",
+      "unit": "B_OESTE",
+      "x_range": [
+        0.564,
+        0.914
+      ],
+      "y_range": [
+        9.474,
+        10.077
+      ],
+      "center": [
+        0.739,
+        9.776
+      ],
+      "size_xy": [
+        0.35,
+        0.603
+      ]
+    },
+    {
+      "id": "C09",
+      "row": "fila_media_social",
+      "unit": "A_ESTE",
+      "x_range": [
+        27.946,
+        28.333
+      ],
+      "y_range": [
+        9.436,
+        10.065
+      ],
+      "center": [
+        28.139,
+        9.75
+      ],
+      "size_xy": [
+        0.387,
+        0.629
+      ]
+    },
+    {
+      "id": "C10",
+      "row": "fila_media_social",
+      "unit": "ESPINA",
+      "x_range": [
+        14.274,
+        14.553
+      ],
+      "y_range": [
+        9.385,
+        10.065
+      ],
+      "center": [
+        14.413,
+        9.725
+      ],
+      "size_xy": [
+        0.279,
+        0.68
+      ]
+    },
+    {
+      "id": "C11",
+      "row": "fila_media_social",
+      "unit": "B_OESTE",
+      "x_range": [
+        5.575,
+        5.816
+      ],
+      "y_range": [
+        9.328,
+        10.077
+      ],
+      "center": [
+        5.696,
+        9.703
+      ],
+      "size_xy": [
+        0.241,
+        0.749
+      ]
+    },
+    {
+      "id": "C12",
+      "row": "fila_media_dormitorios",
+      "unit": "B_OESTE",
+      "x_range": [
+        5.619,
+        5.86
+      ],
+      "y_range": [
+        5.239,
+        5.829
+      ],
+      "center": [
+        5.739,
+        5.534
+      ],
+      "size_xy": [
+        0.241,
+        0.59
+      ]
+    },
+    {
+      "id": "C13",
+      "row": "fila_media_dormitorios",
+      "unit": "A_ESTE",
+      "x_range": [
+        27.946,
+        28.333
+      ],
+      "y_range": [
+        5.086,
+        5.575
+      ],
+      "center": [
+        28.139,
+        5.331
+      ],
+      "size_xy": [
+        0.387,
+        0.489
+      ]
+    },
+    {
+      "id": "C14",
+      "row": "fila_media_dormitorios",
+      "unit": "B_OESTE",
+      "x_range": [
+        0.571,
+        0.914
+      ],
+      "y_range": [
+        5.08,
+        5.575
+      ],
+      "center": [
+        0.742,
+        5.328
+      ],
+      "size_xy": [
+        0.343,
+        0.495
+      ]
+    },
+    {
+      "id": "C15",
+      "row": "fila_media_dormitorios",
+      "unit": "A_ESTE",
+      "x_range": [
+        23.081,
+        23.659
+      ],
+      "y_range": [
+        5.131,
+        5.372
+      ],
+      "center": [
+        23.37,
+        5.252
+      ],
+      "size_xy": [
+        0.578,
+        0.241
+      ]
+    },
+    {
+      "id": "C16",
+      "row": "fila_sur_medianera",
+      "unit": "B_OESTE",
+      "x_range": [
+        0.406,
+        0.749
+      ],
+      "y_range": [
+        0.019,
+        0.305
+      ],
+      "center": [
+        0.578,
+        0.162
+      ],
+      "size_xy": [
+        0.343,
+        0.286
+      ]
+    },
+    {
+      "id": "C17",
+      "row": "fila_sur_medianera",
+      "unit": "A_ESTE",
+      "x_range": [
+        28.168,
+        28.752
+      ],
+      "y_range": [
+        0.013,
+        0.292
+      ],
+      "center": [
+        28.46,
+        0.152
+      ],
+      "size_xy": [
+        0.584,
+        0.279
+      ]
+    },
+    {
+      "id": "C18",
+      "row": "fila_sur_medianera",
+      "unit": "A_ESTE",
+      "x_range": [
+        22.561,
+        23.145
+      ],
+      "y_range": [
+        0.025,
+        0.248
+      ],
+      "center": [
+        22.853,
+        0.137
+      ],
+      "size_xy": [
+        0.584,
+        0.223
+      ]
+    },
+    {
+      "id": "C19",
+      "row": "fila_sur_medianera",
+      "unit": "B_OESTE",
+      "x_range": [
+        5.721,
+        6.222
+      ],
+      "y_range": [
+        0.019,
+        0.254
+      ],
+      "center": [
+        5.972,
+        0.137
+      ],
+      "size_xy": [
+        0.501,
+        0.235
+      ]
+    },
+    {
+      "id": "C20",
+      "row": "fila_sur_medianera",
+      "unit": "A_ESTE",
+      "x_range": [
+        16.846,
+        17.424
+      ],
+      "y_range": [
+        0.013,
+        0.248
+      ],
+      "center": [
+        17.135,
+        0.131
+      ],
+      "size_xy": [
+        0.578,
+        0.235
+      ]
+    },
+    {
+      "id": "C21",
+      "row": "fila_sur_medianera",
+      "unit": "B_OESTE",
+      "x_range": [
+        10.528,
+        11.061
+      ],
+      "y_range": [
+        0.013,
+        0.248
+      ],
+      "center": [
+        10.794,
+        0.131
+      ],
+      "size_xy": [
+        0.533,
+        0.235
+      ]
+    }
+  ],
+  "vertical_cores_plumb": {
+    "ascensor_a": {
+      "x_range": [
+        18.979,
+        21.151
+      ],
+      "y_range": [
+        7.893,
+        10.065
+      ],
+      "size_xy": [
+        2.172,
+        2.172
+      ],
+      "doors_by_level": {
+        "SS": "W",
+        "PB": "W",
+        "EP": "W",
+        "P10": "E",
+        "P14": "CLOSED"
+      }
+    },
+    "ascensor_b": {
+      "x_range": [
+        7.753,
+        9.924
+      ],
+      "y_range": [
+        7.893,
+        10.065
+      ],
+      "size_xy": [
+        2.171,
+        2.172
+      ],
+      "doors_by_level": {
+        "SS": "E",
+        "PB": "E",
+        "EP": "E",
+        "P10": "W",
+        "P14": "CLOSED"
+      }
+    },
+    "escalera_presurizada": {
+      "x_range": [
+        14.846,
+        19.83
+      ],
+      "y_range": [
+        4.197,
+        6.744
+      ],
+      "size_xy": [
+        4.984,
+        2.547
+      ],
+      "door_face": "W",
+      "access_terraza_p14": true
+    },
+    "ascensor_servicio": {
+      "x_range": [
+        10.655,
+        12.941
+      ],
+      "y_range": [
+        4.21,
+        6.744
+      ],
+      "size_xy": [
+        2.286,
+        2.534
+      ],
+      "doors_by_level": {
+        "SS": "E",
+        "PB": "E",
+        "EP": "E",
+        "P10": "E",
+        "P14": "N"
+      }
+    }
+  },
+  "cocina_v109": {
+    "unidad_A": {
+      "layout": "lineal_contra_espina_central",
+      "mesada_lineal": {
+        "x_range": [
+          14.55,
+          15.2
+        ],
+        "y_range": [
+          10.05,
+          14.05
+        ],
+        "components": [
+          "bacha_doble_norte",
+          "anafe_4_hornallas_centro",
+          "extractor_integrado",
+          "calefon_o_horno_sur"
+        ]
+      },
+      "paso_libre_cocina_m": 2.66,
+      "barra_desayunadora": {
+        "x_range": [
+          17.16,
+          17.9
+        ],
+        "y_range": [
+          11.0,
+          13.05
+        ],
+        "width_m": 0.74,
+        "barstools": 2,
+        "barstools_side": "este_comedor"
+      },
+      "nicho_heladera_HE": {
+        "x_range": [
+          17.16,
+          17.9
+        ],
+        "y_range": [
+          10.05,
+          10.95
+        ],
+        "adjacent_to": [
+          "barra_desayunadora_norte",
+          "placard_y_toilet_sur"
+        ]
+      },
+      "lavadero": {
+        "x_range": [
+          14.55,
+          17.16
+        ],
+        "y_range": [
+          7.9,
+          9.95
+        ],
+        "puerta_ancho_m": 0.9,
+        "ventana_norte_espina": false,
+        "salida_palier_tecnico": true
+      },
+      "salida_balcon_parrilla_ancho_m": 1.3
+    },
+    "unidad_B": {
+      "layout": "lineal_contra_espina_central_espejo",
+      "mesada_lineal": {
+        "x_range": [
+          13.71,
+          14.36
+        ],
+        "y_range": [
+          10.05,
+          14.05
+        ],
+        "components": [
+          "bacha_doble_norte",
+          "anafe_4_hornallas_centro",
+          "extractor_integrado",
+          "calefon_o_horno_sur"
+        ]
+      },
+      "paso_libre_cocina_m": 2.66,
+      "barra_desayunadora": {
+        "x_range": [
+          11.01,
+          11.75
+        ],
+        "y_range": [
+          11.0,
+          13.05
+        ],
+        "width_m": 0.74,
+        "barstools": 2,
+        "barstools_side": "oeste_comedor"
+      },
+      "nicho_heladera_HE": {
+        "x_range": [
+          11.01,
+          11.75
+        ],
+        "y_range": [
+          10.05,
+          10.95
+        ],
+        "adjacent_to": [
+          "barra_desayunadora_norte",
+          "placard_y_toilet_sur"
+        ]
+      },
+      "lavadero": {
+        "x_range": [
+          11.75,
+          14.36
+        ],
+        "y_range": [
+          7.9,
+          9.95
+        ],
+        "puerta_ancho_m": 0.9,
+        "salida_palier_tecnico": true
+      },
+      "salida_balcon_parrilla_ancho_m": 1.3
+    }
+  },
+  "balcon_v109": {
+    "unidad_a_largo_m": 12.29,
+    "unidad_b_largo_m": 11.87,
+    "profundidad_libre_estar_m": 2.41,
+    "profundidad_total_voladizo_m": 2.82,
+    "y_vidrio_norte": 14.38,
+    "y_borde_losa_norte": 17.3,
+    "baranda_vidrio_puro_h_m": 1.11,
+    "parrilla_A": {
+      "x_range": [
+        15.52,
+        16.36
+      ],
+      "y_range": [
+        14.38,
+        16.14
+      ],
+      "boca_m": 0.68,
+      "mesada_bacha_m": 1.17
+    },
+    "parrilla_B": {
+      "x_range": [
+        12.55,
+        13.39
+      ],
+      "y_range": [
+        14.38,
+        16.14
+      ],
+      "boca_m": 0.68,
+      "mesada_bacha_m": 1.17
+    },
+    "barra_exterior_A": {
+      "x_range": [
+        17.64,
+        18.52
+      ],
+      "y_range": [
+        14.55,
+        16.85
+      ],
+      "width_m": 0.88,
+      "barstools": 2
+    },
+    "barra_exterior_B": {
+      "x_range": [
+        10.39,
+        11.27
+      ],
+      "y_range": [
+        14.55,
+        16.85
+      ],
+      "width_m": 0.88,
+      "barstools": 2
+    }
+  },
+  "balcon_tecnico_sur": {
+    "x_range": [
+      11.4,
+      17.48
+    ],
+    "y_range": [
+      0.0,
+      4.19
+    ],
+    "width_x_m": 6.08,
+    "depth_y_m": 4.19
+  },
+  "terraza_p14_v109": {
+    "npt_piso_terraza_m": 47.01,
+    "npt_losa_techo_p13_m": 45.5,
+    "npt_remate_cubierta_m": 50.13,
+    "npt_tanque_m": 55.67,
+    "baranda_perimetral": "vidrio_laminado_puro_sin_barrotes",
+    "pileta_rectangular": {
+      "x_range": [
+        9.9,
+        18.99
+      ],
+      "y_range": [
+        11.11,
+        14.62
+      ],
+      "borde_norte_exterior_y": 14.79,
+      "profundidad_agua_m": 1.47,
+      "escalera_ingreso_x_range": [
+        9.9,
+        11.2
+      ],
+      "escalera_ingreso_y_range": [
+        11.11,
+        12.6
+      ],
+      "reemplaza_canon_anterior": "ELIMINA piscina infinita en T de 25m"
+    },
+    "solarium_este": {
+      "x_range": [
+        18.99,
+        28.32
+      ],
+      "y_range": [
+        10.08,
+        14.67
+      ]
+    },
+    "solarium_oeste": {
+      "x_range": [
+        0.6,
+        9.9
+      ],
+      "y_range": [
+        10.08,
+        14.67
+      ]
+    },
+    "semicubierto_este": {
+      "x_range": [
+        18.99,
+        28.32
+      ],
+      "y_range": [
+        6.87,
+        10.08
+      ],
+      "columnas_circulares": [
+        [
+          27.95,
+          9.85
+        ],
+        [
+          27.95,
+          7.15
+        ],
+        [
+          21.3,
+          9.85
+        ]
+      ]
+    },
+    "semicubierto_oeste": {
+      "x_range": [
+        0.6,
+        9.9
+      ],
+      "y_range": [
+        6.87,
+        10.08
+      ],
+      "columnas_circulares": [
+        [
+          0.95,
+          9.85
+        ],
+        [
+          0.95,
+          7.15
+        ],
+        [
+          7.55,
+          9.85
+        ]
+      ]
+    },
+    "salon_o_gym_este": {
+      "x_range": [
+        20.15,
+        27.38
+      ],
+      "y_range": [
+        0.46,
+        6.87
+      ],
+      "vidriado_norte": true,
+      "decision_F0": "Gym confirmado en Terraza P14"
+    },
+    "quincho_oeste": {
+      "x_range": [
+        1.55,
+        10.45
+      ],
+      "y_range": [
+        0.46,
+        6.87
+      ],
+      "parrilla_interior": {
+        "x_range": [
+          9.4,
+          10.45
+        ],
+        "y_range": [
+          0.46,
+          2.75
+        ]
+      },
+      "vidriado_norte": true
+    },
+    "banos_centrales_sur": {
+      "x_range": [
+        16.9,
+        20.15
+      ],
+      "y_range": [
+        0.46,
+        2.7
+      ]
+    },
+    "cabina_filtro_pileta": {
+      "x_range": [
+        17.15,
+        18.95
+      ],
+      "y_range": [
+        7.9,
+        10.05
+      ],
+      "ancho_m": 1.8
+    },
+    "nucleos_terraza": {
+      "ascensor_a_caja_ciega": {
+        "x_range": [
+          18.98,
+          21.15
+        ],
+        "y_range": [
+          7.89,
+          10.06
+        ]
+      },
+      "ascensor_b_caja_ciega": {
+        "x_range": [
+          7.76,
+          9.94
+        ],
+        "y_range": [
+          7.89,
+          10.06
+        ]
+      },
+      "escalera_presurizada_abierta": {
+        "x_range": [
+          15.26,
+          19.85
+        ],
+        "y_range": [
+          4.19,
+          6.77
+        ]
+      },
+      "ascensor_servicio_abierto": {
+        "x_range": [
+          10.78,
+          12.95
+        ],
+        "y_range": [
+          4.19,
+          6.77
+        ]
+      }
+    },
+    "cubierta_remate": {
+      "tipo": "losa_borde_curvo_sin_pergola_57_lamas",
+      "npt_m": 50.13,
+      "reemplaza_canon_anterior": "ELIMINA pérgola casetonada de 57 lamas"
+    }
+  },
+  "street_access_roque_gonzalez": {
+    "street_x": [
+      36.4,
+      46.5
+    ],
+    "sidewalk_x": [
+      34.4,
+      36.4
+    ],
+    "facade_line_x": 33.8,
+    "viewer_standing_on_street_facing_west": {
+      "left_is_south": "Y = 0.00..3.45 -> Gate #1 (INGRESO VEHICULAR +2.80 ramp to Entrepiso EP)",
+      "center_left": "Y = 3.45..11.20 -> Patrimonial Ybira Pita tree + frosted glass fence",
+      "center_right": "Y = 11.20..16.40 -> Portal 414 + 7-step staircase -> Double-height Hall de Acceso",
+      "right_is_north": "Y = 16.68..24.10 -> Paired Gates #2 (PB 17 garages) & #3 (Subsuelo -2.80 ramp)"
+    },
+    "gates": [
+      {
+        "id": "gate_1_sur_ep",
+        "y_range": [
+          0.15,
+          3.4
+        ],
+        "dest": "entrepiso",
+        "label": "Portón #1 Sur (+2,80 Entrepiso)"
+      },
+      {
+        "id": "gate_2_norte_pb",
+        "y_range": [
+          16.7,
+          20.1
+        ],
+        "dest": "planta_baja",
+        "label": "Portón #2 Norte (PB 17 Cocheras)"
+      },
+      {
+        "id": "gate_3_norte_ss",
+        "y_range": [
+          20.45,
+          23.9
+        ],
+        "dest": "subsuelo",
+        "label": "Portón #3 Norte (Rampa -2,80 Subsuelo)"
+      }
+    ]
+  },
+  "lateral_openings_harmonized": [
+    {
+      "id": "V1_bano_master",
+      "room": "Baño Master Suite",
+      "y_range": [
+        0.48,
+        1.38
+      ],
+      "sill_z": 1.03,
+      "head_z": 2.43,
+      "mullions": 1
+    },
+    {
+      "id": "V2_master_suite",
+      "room": "Master Suite",
+      "y_range": [
+        3.06,
+        5.03
+      ],
+      "sill_z": 0.12,
+      "head_z": 2.52,
+      "mullions": 2
+    },
+    {
+      "id": "V1_bano_sec",
+      "room": "Baño Secundario",
+      "y_range": [
+        5.9,
+        6.7
+      ],
+      "sill_z": 1.03,
+      "head_z": 2.43,
+      "mullions": 1
+    },
+    {
+      "id": "V2_dorm2",
+      "room": "Dormitorio 2",
+      "y_range": [
+        7.2,
+        9.27
+      ],
+      "sill_z": 0.12,
+      "head_z": 2.52,
+      "mullions": 2
+    },
+    {
+      "id": "PV1_living",
+      "room": "Living / Estar",
+      "y_range": [
+        10.77,
+        14.04
+      ],
+      "sill_z": 0.08,
+      "head_z": 2.48,
+      "mullions": 3
+    }
+  ],
+  "parking_counts_executed": {
+    "SS_subsuelo": {
+      "count": 22,
+      "labels": "a1..a22",
+      "npt": -2.8,
+      "extras": [
+        "grupo_electrogeno",
+        "tanque_bombeo",
+        "cabina_trafo",
+        "bauleras"
+      ]
+    },
+    "PB_planta_baja": {
+      "count": 17,
+      "labels": "b1..b17",
+      "npt": 0.0,
+      "extras": [
+        "hall_doble_altura",
+        "arbol_patrimonial",
+        "portico_414"
+      ]
+    },
+    "EP_entrepiso": {
+      "count": 16,
+      "labels": "c1..c16",
+      "npt": 2.8,
+      "extras": [
+        "bauleras_motos",
+        "vacio_doble_altura_hall"
+      ],
+      "decision_F0": "SIN gym en EP; gym confirmado en P14"
+    },
+    "total": 55,
+    "ancho_lote_fondo_EM_m": 29.27,
+    "fondo_lote_EW_m": 43.23
+  }
+}

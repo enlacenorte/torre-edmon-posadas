@@ -1,0 +1,116 @@
+{
+  "source_blend": "costa_posadas_maestro_v109.blend",
+  "glb_file": "exterior_v109.glb",
+  "version": "V109_CROQUIS_2026_12_14",
+  "balcony_flush_corners_m": [
+    0.56,
+    28.35
+  ],
+  "pure_glass_balustrades": true,
+  "balcony_railing_h_m": 1.11,
+  "rooftop_pool_m": [
+    3.5,
+    9.0
+  ],
+  "bridge_azimuth_deg": 134.7,
+  "cameras_gltf": [
+    {
+      "name": "CAM_V109_Aerea_Puente_SE",
+      "pos": [
+        -120.0,
+        92.0,
+        -52.0
+      ],
+      "target": [
+        35.0,
+        44.0,
+        -20.0
+      ],
+      "lens_mm": 22.0
+    },
+    {
+      "name": "CAM_V109_Fachada_Norte_Dron",
+      "pos": [
+        -38.0,
+        56.0,
+        -98.0
+      ],
+      "target": [
+        14.455,
+        42.0,
+        -14.0
+      ],
+      "lens_mm": 24.0
+    },
+    {
+      "name": "CAM_V109_Terraza_Pileta_3x9",
+      "pos": [
+        34.0,
+        74.0,
+        -28.0
+      ],
+      "target": [
+        14.455,
+        62.6,
+        -11.0
+      ],
+      "lens_mm": 22.0
+    },
+    {
+      "name": "CAM_V109_Peatonal_Costanera",
+      "pos": [
+        -26.0,
+        12.0,
+        -128.0
+      ],
+      "target": [
+        14.455,
+        36.0,
+        -14.0
+      ],
+      "lens_mm": 24.0
+    },
+    {
+      "name": "CAM_V109_Acceso_Calle_414",
+      "pos": [
+        50.0,
+        18.2,
+        -16.0
+      ],
+      "target": [
+        28.3,
+        22.0,
+        -12.0
+      ],
+      "lens_mm": 22.0
+    },
+    {
+      "name": "CAM_V109_Balcon_P10_Encarnacion",
+      "pos": [
+        22.0,
+        50.5,
+        -16.4
+      ],
+      "target": [
+        22.0,
+        42.0,
+        -1800.0
+      ],
+      "lens_mm": 24.0
+    },
+    {
+      "name": "CAM_V109_Balcon_P10_Puente_SE",
+      "pos": [
+        22.0,
+        50.5,
+        -16.4
+      ],
+      "target": [
+        3081.0,
+        45.0,
+        -128.0
+      ],
+      "lens_mm": 32.0
+    }
+  ]
+}

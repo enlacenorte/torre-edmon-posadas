@@ -1,0 +1,40 @@
+esquema: torre-edmon/niveles/1
+proyecto: Torre Edmon
+unidad: m
+sistema: "NPT (nivel de piso terminado)"
+estado: EXTRAIDO_OCR
+aprobado_humano: false
+fuentes_método: [F-08, F-09, F-10, F-06, F-07]
+nota: >
+  Los valores son lecturas OCR normalizadas de rótulos NPT repetidos en los tres
+  cortes. La consistencia entre láminas es fuerte, pero la adopción como canon
+  requiere revisión humana contra el original. No usar todavía para construir.
+pisos:
+  - {id: SS, cota_m: -2.80, fuentes: [F-08, F-09, F-10]}
+  - {id: PB, cota_m: 0.00, fuentes: [F-08, F-09, F-10]}
+  - {id: EP, cota_m: 2.80, fuentes: [F-08, F-09, F-10]}
+  - {id: P01, cota_m: 5.72, fuentes: [F-08, F-09, F-10]}
+  - {id: P02, cota_m: 8.78, fuentes: [F-08, F-09, F-10]}
+  - {id: P03, cota_m: 11.84, fuentes: [F-08, F-09, F-10]}
+  - {id: P04, cota_m: 14.90, fuentes: [F-08, F-09, F-10]}
+  - {id: P05, cota_m: 17.96, fuentes: [F-08, F-09, F-10]}
+  - {id: P06, cota_m: 21.02, fuentes: [F-08, F-09, F-10]}
+  - {id: P07, cota_m: 24.08, fuentes: [F-08, F-09, F-10]}
+  - {id: P08, cota_m: 27.14, fuentes: [F-08, F-09, F-10]}
+  - {id: P09, cota_m: 30.20, fuentes: [F-08, F-09, F-10]}
+  - {id: P10, cota_m: 33.26, fuentes: [F-08, F-09, F-10]}
+  - {id: P11, cota_m: 36.32, fuentes: [F-08, F-09, F-10]}
+  - {id: P12, cota_m: 39.38, fuentes: [F-08, F-09, F-10]}
+  - {id: P13, cota_m: 42.44, fuentes: [F-08, F-09, F-10]}
+derivados:
+  paso_pisos_1_a_13_m: 3.06
+  verificado_por_resta: "P01..P13 son progresión aritmética de paso 3.06 m; los rótulos individuales fueron recuperados por OCR."
+rotulos_superiores_observados:
+  - {valor_m: 45.50, estado: EXTRAIDO_OCR, fuentes: [F-08, F-09], interpretacion_legacy: "techo sobre P13"}
+  - {valor_m: 47.01, estado: EXTRAIDO_OCR, fuentes: [F-08, F-09], interpretacion_legacy: "Terraza P14"}
+  - {valor_m: 50.13, estado: EXTRAIDO_OCR, fuentes: [F-08, F-09, F-10], interpretacion_legacy: "remate de cubierta"}
+  - {valor_m: 55.67, estado: EXTRAIDO_OCR, fuentes: [F-08, F-09, F-10], interpretacion_legacy: "tanque en cubierta"}
+notas_interpretativas:
+  - "Hay 13 pisos numerados 1..13 más SS, PB, EP y una lámina de terraza. La cifra 14 no debe usarse como número de piso edificado sin aclarar que es denominación comercial/heredada de la terraza."
+  - "Los cuatro rótulos superiores existen; su asignación a techo, terraza, remate y tanque es HIPOTESIS heredada coherente con las alturas, no aprobada en este acta."
+  - "No se adoptan medidas de barandas, cielorrasos, muros ni aberturas a partir de OCR débil."

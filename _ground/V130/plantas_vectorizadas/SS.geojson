@@ -1,0 +1,2586 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "schema": "torre_edmon_planta_vectorizada/1.0",
+    "version": "V130",
+    "ancla_ascensor_a_m": [
+      20.065,
+      8.979
+    ],
+    "escala_px_m": 96.78,
+    "nivel": "SS",
+    "npt": -2.8,
+    "cocheras": 22
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_LOTE",
+        "nivel": "SS",
+        "tipo": "lote",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          415,
+          394,
+          3231,
+          4566
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "npt": -2.8
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              0.0
+            ],
+            [
+              38.5,
+              0.0
+            ],
+            [
+              38.5,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_LM",
+        "nivel": "SS",
+        "tipo": "linea_municipal",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          415,
+          394,
+          2433,
+          394
+        ],
+        "metodo": "deteccion_color_y_grilla_300dpi_v130",
+        "confianza": 0.98
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            38.5,
+            0.0
+          ],
+          [
+            38.5,
+            20.85
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_LOSA_MAIN",
+        "nivel": "SS",
+        "tipo": "losa",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          415,
+          1377,
+          2433,
+          4566
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -3.15,
+        "z1": -2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              0.0
+            ],
+            [
+              28.35,
+              0.0
+            ],
+            [
+              28.35,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_LOSA_ALA_L",
+        "nivel": "SS",
+        "tipo": "losa",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2433,
+          3213,
+          3231,
+          4566
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -3.15,
+        "z1": -2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              0.0
+            ],
+            [
+              -4.6,
+              0.0
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_LOSA_TRAFO",
+        "nivel": "SS",
+        "tipo": "losa",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1001,
+          394,
+          1373,
+          1377
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -3.15,
+        "z1": -2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.35,
+              10.95
+            ],
+            [
+              38.5,
+              10.95
+            ],
+            [
+              38.5,
+              14.8
+            ],
+            [
+              28.35,
+              14.8
+            ],
+            [
+              28.35,
+              10.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_FONDO_OESTE",
+        "nivel": "SS",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          415,
+          4542,
+          3231,
+          4566
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              -4.36,
+              -8.25
+            ],
+            [
+              -4.36,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_ALA_SUR_L",
+        "nivel": "SS",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          3208,
+          3213,
+          3231,
+          4566
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.01
+            ],
+            [
+              -4.6,
+              -8.01
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_QUIEBRE_L",
+        "nivel": "SS",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2433,
+          3213,
+          3231,
+          3236
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.14,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              0.0
+            ],
+            [
+              9.14,
+              0.0
+            ],
+            [
+              9.14,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_MEDIANERA_SUR",
+        "nivel": "SS",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2410,
+          1377,
+          2433,
+          3236
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.14,
+              0.0
+            ],
+            [
+              28.35,
+              0.0
+            ],
+            [
+              28.35,
+              0.24
+            ],
+            [
+              9.14,
+              0.24
+            ],
+            [
+              9.14,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_MEDIANERA_NORTE",
+        "nivel": "SS",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          415,
+          1377,
+          438,
+          4566
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              20.61
+            ],
+            [
+              28.35,
+              20.61
+            ],
+            [
+              28.35,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              20.61
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_ESTE_SUR",
+        "nivel": "SS",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          705,
+          1377,
+          2433,
+          1400
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.11,
+              0.0
+            ],
+            [
+              28.35,
+              0.0
+            ],
+            [
+              28.35,
+              17.85
+            ],
+            [
+              28.11,
+              17.85
+            ],
+            [
+              28.11,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_RAMPA_NORTE",
+        "nivel": "SS",
+        "tipo": "rampa",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          438,
+          636,
+          705,
+          1377
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z_x0": -2.8,
+        "z_x1": -1.4,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.35,
+              17.85
+            ],
+            [
+              36.0,
+              17.85
+            ],
+            [
+              36.0,
+              20.61
+            ],
+            [
+              28.35,
+              20.61
+            ],
+            [
+              28.35,
+              17.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_NORTE_PATIO",
+        "nivel": "SS",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          415,
+          394,
+          438,
+          1377
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": 1.7,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.35,
+              20.61
+            ],
+            [
+              38.5,
+              20.61
+            ],
+            [
+              38.5,
+              20.85
+            ],
+            [
+              28.35,
+              20.85
+            ],
+            [
+              28.35,
+              20.61
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_RECINTO_TANQUES",
+        "nivel": "SS",
+        "tipo": "recinto_tecnico",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1954,
+          1400,
+          2410,
+          2161
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "nombre": "Tanques de Bombeo"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.25,
+              0.24
+            ],
+            [
+              28.11,
+              0.24
+            ],
+            [
+              28.11,
+              4.95
+            ],
+            [
+              20.25,
+              4.95
+            ],
+            [
+              20.25,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_TANQUES_W",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1954,
+          2143,
+          2410,
+          2161
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.25,
+              0.24
+            ],
+            [
+              20.43,
+              0.24
+            ],
+            [
+              20.43,
+              4.95
+            ],
+            [
+              20.25,
+              4.95
+            ],
+            [
+              20.25,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_TANQUES_N",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1951,
+          1400,
+          1968,
+          2161
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.25,
+              4.8
+            ],
+            [
+              28.11,
+              4.8
+            ],
+            [
+              28.11,
+              4.98
+            ],
+            [
+              20.25,
+              4.98
+            ],
+            [
+              20.25,
+              4.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_RECINTO_GE",
+        "nivel": "SS",
+        "tipo": "recinto_tecnico",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1480,
+          1400,
+          1920,
+          1894
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "nombre": "Grupo Electrógeno"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.0,
+              5.3
+            ],
+            [
+              28.11,
+              5.3
+            ],
+            [
+              28.11,
+              9.85
+            ],
+            [
+              23.0,
+              9.85
+            ],
+            [
+              23.0,
+              5.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_GE_W",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1480,
+          1877,
+          1920,
+          1894
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.0,
+              5.3
+            ],
+            [
+              23.18,
+              5.3
+            ],
+            [
+              23.18,
+              9.85
+            ],
+            [
+              23.0,
+              9.85
+            ],
+            [
+              23.0,
+              5.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_GE_N",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1480,
+          1400,
+          1497,
+          1894
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.0,
+              9.67
+            ],
+            [
+              28.11,
+              9.67
+            ],
+            [
+              28.11,
+              9.85
+            ],
+            [
+              23.0,
+              9.85
+            ],
+            [
+              23.0,
+              9.67
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_GE_S",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1905,
+          1400,
+          1922,
+          1894
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.0,
+              5.28
+            ],
+            [
+              28.11,
+              5.28
+            ],
+            [
+              28.11,
+              5.46
+            ],
+            [
+              23.0,
+              5.46
+            ],
+            [
+              23.0,
+              5.28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_RECINTO_BAULERAS",
+        "nivel": "SS",
+        "tipo": "recinto_tecnico",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2038,
+          2209,
+          2410,
+          2978
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "nombre": "Bauleras SS"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.8,
+              0.24
+            ],
+            [
+              19.75,
+              0.24
+            ],
+            [
+              19.75,
+              4.08
+            ],
+            [
+              11.8,
+              4.08
+            ],
+            [
+              11.8,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_BAUL_N",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2038,
+          2209,
+          2054,
+          2978
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.8,
+              3.92
+            ],
+            [
+              19.75,
+              3.92
+            ],
+            [
+              19.75,
+              4.08
+            ],
+            [
+              11.8,
+              4.08
+            ],
+            [
+              11.8,
+              3.92
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_BAUL_W",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2038,
+          2963,
+          2410,
+          2978
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.8,
+              0.24
+            ],
+            [
+              11.96,
+              0.24
+            ],
+            [
+              11.96,
+              4.08
+            ],
+            [
+              11.8,
+              4.08
+            ],
+            [
+              11.8,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_BAUL_E",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2038,
+          2208,
+          2410,
+          2224
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.6,
+              0.24
+            ],
+            [
+              19.76,
+              0.24
+            ],
+            [
+              19.76,
+              4.08
+            ],
+            [
+              19.6,
+              4.08
+            ],
+            [
+              19.6,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_TAB_BAUL_1",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2051,
+          2774,
+          2410,
+          2786
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13.79,
+              0.24
+            ],
+            [
+              13.91,
+              0.24
+            ],
+            [
+              13.91,
+              3.95
+            ],
+            [
+              13.79,
+              3.95
+            ],
+            [
+              13.79,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_TAB_BAUL_2",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2051,
+          2585,
+          2410,
+          2597
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15.74,
+              0.24
+            ],
+            [
+              15.86,
+              0.24
+            ],
+            [
+              15.86,
+              3.95
+            ],
+            [
+              15.74,
+              3.95
+            ],
+            [
+              15.74,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_TAB_BAUL_3",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2051,
+          2397,
+          2410,
+          2408
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.69,
+              0.24
+            ],
+            [
+              17.81,
+              0.24
+            ],
+            [
+              17.81,
+              3.95
+            ],
+            [
+              17.69,
+              3.95
+            ],
+            [
+              17.69,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_RECINTO_TRAFO",
+        "nivel": "SS",
+        "tipo": "recinto_tecnico",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1020,
+          414,
+          1373,
+          1101
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "nombre": "Cabina Transformador"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.2,
+              10.95
+            ],
+            [
+              38.3,
+              10.95
+            ],
+            [
+              38.3,
+              14.6
+            ],
+            [
+              31.2,
+              14.6
+            ],
+            [
+              31.2,
+              10.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_TRAFO_S",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1354,
+          394,
+          1373,
+          1377
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.35,
+              10.95
+            ],
+            [
+              38.5,
+              10.95
+            ],
+            [
+              38.5,
+              11.15
+            ],
+            [
+              28.35,
+              11.15
+            ],
+            [
+              28.35,
+              10.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_TRAFO_N",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1018,
+          394,
+          1037,
+          1101
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.2,
+              14.42
+            ],
+            [
+              38.5,
+              14.42
+            ],
+            [
+              38.5,
+              14.62
+            ],
+            [
+              31.2,
+              14.62
+            ],
+            [
+              31.2,
+              14.42
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_TRAFO_W",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1018,
+          1083,
+          1373,
+          1103
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.18,
+              10.95
+            ],
+            [
+              31.38,
+              10.95
+            ],
+            [
+              31.38,
+              14.62
+            ],
+            [
+              31.18,
+              14.62
+            ],
+            [
+              31.18,
+              10.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_TRAFO_E",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1018,
+          394,
+          1373,
+          416
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.28,
+              10.95
+            ],
+            [
+              38.5,
+              10.95
+            ],
+            [
+              38.5,
+              14.62
+            ],
+            [
+              38.28,
+              14.62
+            ],
+            [
+              38.28,
+              10.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_PALIER_20M2",
+        "nivel": "SS",
+        "tipo": "palier",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1475,
+          2284,
+          1669,
+          3160
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -2.76,
+        "mat": 12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.92,
+              7.89
+            ],
+            [
+              18.98,
+              7.89
+            ],
+            [
+              18.98,
+              9.9
+            ],
+            [
+              9.92,
+              9.9
+            ],
+            [
+              9.92,
+              7.89
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SS_MURO_PALIER_N",
+        "nivel": "SS",
+        "tipo": "muro_interior",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1473,
+          2284,
+          1488,
+          3160
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": -2.8,
+        "z1": -0.3,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.92,
+              9.76
+            ],
+            [
+              18.98,
+              9.76
+            ],
+            [
+              18.98,
+              9.92
+            ],
+            [
+              9.92,
+              9.92
+            ],
+            [
+              9.92,
+              9.76
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a1",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          439,
+          4027,
+          692,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              17.99
+            ],
+            [
+              0.97,
+              17.99
+            ],
+            [
+              0.97,
+              20.6
+            ],
+            [
+              -4.35,
+              20.6
+            ],
+            [
+              -4.35,
+              17.99
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a2",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          692,
+          4027,
+          944,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              15.39
+            ],
+            [
+              0.97,
+              15.39
+            ],
+            [
+              0.97,
+              17.99
+            ],
+            [
+              -4.35,
+              17.99
+            ],
+            [
+              -4.35,
+              15.39
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a3",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          944,
+          4057,
+          1188,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              12.86
+            ],
+            [
+              0.65,
+              12.86
+            ],
+            [
+              0.65,
+              15.39
+            ],
+            [
+              -4.35,
+              15.39
+            ],
+            [
+              -4.35,
+              12.86
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a4",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1188,
+          4057,
+          1433,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a4"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              10.33
+            ],
+            [
+              0.65,
+              10.33
+            ],
+            [
+              0.65,
+              12.86
+            ],
+            [
+              -4.35,
+              12.86
+            ],
+            [
+              -4.35,
+              10.33
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a5",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1433,
+          4057,
+          1676,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a5"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              7.82
+            ],
+            [
+              0.65,
+              7.82
+            ],
+            [
+              0.65,
+              10.33
+            ],
+            [
+              -4.35,
+              10.33
+            ],
+            [
+              -4.35,
+              7.82
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a6",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1676,
+          4057,
+          1927,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a6"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              5.23
+            ],
+            [
+              0.65,
+              5.23
+            ],
+            [
+              0.65,
+              7.82
+            ],
+            [
+              -4.35,
+              7.82
+            ],
+            [
+              -4.35,
+              5.23
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a7",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1927,
+          4057,
+          2175,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a7"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              2.67
+            ],
+            [
+              0.65,
+              2.67
+            ],
+            [
+              0.65,
+              5.23
+            ],
+            [
+              -4.35,
+              5.23
+            ],
+            [
+              -4.35,
+              2.67
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a8",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2175,
+          4057,
+          2418,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a8"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              0.15
+            ],
+            [
+              0.65,
+              0.15
+            ],
+            [
+              0.65,
+              2.67
+            ],
+            [
+              -4.35,
+              2.67
+            ],
+            [
+              -4.35,
+              0.15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a9",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2418,
+          4053,
+          2662,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a9"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              -2.37
+            ],
+            [
+              0.7,
+              -2.37
+            ],
+            [
+              0.7,
+              0.15
+            ],
+            [
+              -4.35,
+              0.15
+            ],
+            [
+              -4.35,
+              -2.37
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a10",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2662,
+          4053,
+          2902,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a10"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              -4.85
+            ],
+            [
+              0.7,
+              -4.85
+            ],
+            [
+              0.7,
+              -2.37
+            ],
+            [
+              -4.35,
+              -2.37
+            ],
+            [
+              -4.35,
+              -4.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a11",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2902,
+          3993,
+          3208,
+          4541
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a11"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              -8.01
+            ],
+            [
+              1.32,
+              -8.01
+            ],
+            [
+              1.32,
+              -4.85
+            ],
+            [
+              -4.35,
+              -4.85
+            ],
+            [
+              -4.35,
+              -8.01
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a12",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2433,
+          3258,
+          2878,
+          3506
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a12"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.35,
+              -4.6
+            ],
+            [
+              8.91,
+              -4.6
+            ],
+            [
+              8.91,
+              0.0
+            ],
+            [
+              6.35,
+              0.0
+            ],
+            [
+              6.35,
+              -4.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a13",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          2147,
+          3009,
+          2389,
+          3506
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a13"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.35,
+              0.45
+            ],
+            [
+              11.48,
+              0.45
+            ],
+            [
+              11.48,
+              2.95
+            ],
+            [
+              6.35,
+              2.95
+            ],
+            [
+              6.35,
+              0.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a14",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          1906,
+          3022,
+          2147,
+          3506
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a14"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.35,
+              2.95
+            ],
+            [
+              11.35,
+              2.95
+            ],
+            [
+              11.35,
+              5.45
+            ],
+            [
+              6.35,
+              5.45
+            ],
+            [
+              6.35,
+              2.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a15",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          972,
+          3277,
+          1456,
+          3520
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a15"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.2,
+              10.1
+            ],
+            [
+              8.71,
+              10.1
+            ],
+            [
+              8.71,
+              15.1
+            ],
+            [
+              6.2,
+              15.1
+            ],
+            [
+              6.2,
+              10.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a16",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          972,
+          3030,
+          1456,
+          3277
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a16"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.71,
+              10.1
+            ],
+            [
+              11.27,
+              10.1
+            ],
+            [
+              11.27,
+              15.1
+            ],
+            [
+              8.71,
+              15.1
+            ],
+            [
+              8.71,
+              10.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a17",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          940,
+          2683,
+          1470,
+          3017
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a17"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.4,
+              9.95
+            ],
+            [
+              14.85,
+              9.95
+            ],
+            [
+              14.85,
+              15.43
+            ],
+            [
+              11.4,
+              15.43
+            ],
+            [
+              11.4,
+              9.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a18",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          940,
+          2349,
+          1470,
+          2683
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a18"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.85,
+              9.95
+            ],
+            [
+              18.3,
+              9.95
+            ],
+            [
+              18.3,
+              15.43
+            ],
+            [
+              14.85,
+              15.43
+            ],
+            [
+              14.85,
+              9.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a19",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          962,
+          2092,
+          1446,
+          2335
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a19"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18.45,
+              10.2
+            ],
+            [
+              20.96,
+              10.2
+            ],
+            [
+              20.96,
+              15.2
+            ],
+            [
+              18.45,
+              15.2
+            ],
+            [
+              18.45,
+              10.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a20",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          962,
+          1848,
+          1446,
+          2092
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a20"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.96,
+              10.2
+            ],
+            [
+              23.48,
+              10.2
+            ],
+            [
+              23.48,
+              15.2
+            ],
+            [
+              20.96,
+              15.2
+            ],
+            [
+              20.96,
+              10.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a21",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          962,
+          1600,
+          1446,
+          1848
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a21"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.48,
+              10.2
+            ],
+            [
+              26.04,
+              10.2
+            ],
+            [
+              26.04,
+              15.2
+            ],
+            [
+              23.48,
+              15.2
+            ],
+            [
+              23.48,
+              10.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_a22",
+        "nivel": "SS",
+        "tipo": "cochera",
+        "archivo_origen": "1-NIVEL -'2,80 COCHERAS_300dpi.png",
+        "bbox_px": [
+          952,
+          1382,
+          1465,
+          1600
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "a22"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.04,
+              10.0
+            ],
+            [
+              28.3,
+              10.0
+            ],
+            [
+              28.3,
+              15.3
+            ],
+            [
+              26.04,
+              15.3
+            ],
+            [
+              26.04,
+              10.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

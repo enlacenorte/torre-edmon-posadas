@@ -1,0 +1,2132 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "schema": "torre_edmon_planta_vectorizada/1.0",
+    "version": "V130",
+    "ancla_ascensor_a_m": [
+      20.065,
+      8.979
+    ],
+    "escala_px_m": 96.78,
+    "nivel": "EP",
+    "npt": 2.8,
+    "cocheras": 16
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOTE",
+        "nivel": "EP",
+        "tipo": "lote",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          522,
+          3272,
+          4694
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "npt": 2.8
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              0.0
+            ],
+            [
+              38.5,
+              0.0
+            ],
+            [
+              38.5,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LM",
+        "nivel": "EP",
+        "tipo": "linea_municipal",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          522,
+          2473,
+          522
+        ],
+        "metodo": "deteccion_color_y_grilla_300dpi_v130",
+        "confianza": 0.98
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            38.5,
+            0.0
+          ],
+          [
+            38.5,
+            20.85
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOSA_OESTE",
+        "nivel": "EP",
+        "tipo": "losa",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          3288,
+          2473,
+          4694
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.55,
+        "z1": 2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              0.0
+            ],
+            [
+              9.92,
+              0.0
+            ],
+            [
+              9.92,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOSA_ALA_L",
+        "nivel": "EP",
+        "tipo": "losa",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2473,
+          3341,
+          3272,
+          4694
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.55,
+        "z1": 2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              0.0
+            ],
+            [
+              -4.6,
+              0.0
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOSA_NORTE_C15_C16",
+        "nivel": "EP",
+        "tipo": "losa",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          2521,
+          1113,
+          3288
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.55,
+        "z1": 2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.92,
+              14.06
+            ],
+            [
+              17.85,
+              14.06
+            ],
+            [
+              17.85,
+              20.85
+            ],
+            [
+              9.92,
+              20.85
+            ],
+            [
+              9.92,
+              14.06
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOSA_DESEMBARCO_RAMPA_S",
+        "nivel": "EP",
+        "tipo": "losa",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2144,
+          3179,
+          2473,
+          3288
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.55,
+        "z1": 2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.92,
+              0.0
+            ],
+            [
+              11.05,
+              0.0
+            ],
+            [
+              11.05,
+              3.4
+            ],
+            [
+              9.92,
+              3.4
+            ],
+            [
+              9.92,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOSA_SERVICIO_Y_BAUL",
+        "nivel": "EP",
+        "tipo": "losa",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1709,
+          2061,
+          2144,
+          3288
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.55,
+        "z1": 2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.92,
+              3.4
+            ],
+            [
+              22.6,
+              3.4
+            ],
+            [
+              22.6,
+              7.9
+            ],
+            [
+              9.92,
+              7.9
+            ],
+            [
+              9.92,
+              3.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOSA_GYM_ESTE",
+        "nivel": "EP",
+        "tipo": "losa",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1709,
+          1505,
+          2473,
+          2061
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.55,
+        "z1": 2.8,
+        "mat": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.6,
+              0.0
+            ],
+            [
+              28.35,
+              0.0
+            ],
+            [
+              28.35,
+              7.9
+            ],
+            [
+              22.6,
+              7.9
+            ],
+            [
+              22.6,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_LOSA_PALIER_ASCB",
+        "nivel": "EP",
+        "tipo": "palier",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1486,
+          3092,
+          1709,
+          3288
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.55,
+        "z1": 2.8,
+        "mat": 12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.92,
+              7.9
+            ],
+            [
+              11.95,
+              7.9
+            ],
+            [
+              11.95,
+              10.2
+            ],
+            [
+              9.92,
+              10.2
+            ],
+            [
+              9.92,
+              7.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_VACIO_DOBLE_ALTURA",
+        "nivel": "EP",
+        "tipo": "vacio_doble_altura",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1113,
+          1779,
+          1709,
+          3092
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "nota": "13.57 x 6.16 m sin losa EP"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.95,
+              7.9
+            ],
+            [
+              25.52,
+              7.9
+            ],
+            [
+              25.52,
+              14.06
+            ],
+            [
+              11.95,
+              14.06
+            ],
+            [
+              11.95,
+              7.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_FONDO_OESTE",
+        "nivel": "EP",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          4670,
+          3272,
+          4694
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              -4.36,
+              -8.25
+            ],
+            [
+              -4.36,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_ALA_SUR_L",
+        "nivel": "EP",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          3249,
+          3341,
+          3272,
+          4694
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.01
+            ],
+            [
+              -4.6,
+              -8.01
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_QUIEBRE_L",
+        "nivel": "EP",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2473,
+          3341,
+          3272,
+          3364
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.14,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              0.0
+            ],
+            [
+              9.14,
+              0.0
+            ],
+            [
+              9.14,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_MEDIANERA_SUR",
+        "nivel": "EP",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2450,
+          1505,
+          2473,
+          3364
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.14,
+              0.0
+            ],
+            [
+              28.35,
+              0.0
+            ],
+            [
+              28.35,
+              0.24
+            ],
+            [
+              9.14,
+              0.24
+            ],
+            [
+              9.14,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_MEDIANERA_NORTE",
+        "nivel": "EP",
+        "tipo": "muro_perimetral",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          1505,
+          479,
+          4694
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              20.61
+            ],
+            [
+              28.35,
+              20.61
+            ],
+            [
+              28.35,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              20.61
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_C15_C16_E",
+        "nivel": "EP",
+        "tipo": "muro_interior",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          2521,
+          1113,
+          2540
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.65,
+              14.06
+            ],
+            [
+              17.85,
+              14.06
+            ],
+            [
+              17.85,
+              20.85
+            ],
+            [
+              17.65,
+              20.85
+            ],
+            [
+              17.65,
+              14.06
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_VACIO_OESTE",
+        "nivel": "EP",
+        "tipo": "muro_interior",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1113,
+          3092,
+          1709,
+          3108
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.78,
+              7.9
+            ],
+            [
+              11.95,
+              7.9
+            ],
+            [
+              11.95,
+              14.06
+            ],
+            [
+              11.78,
+              14.06
+            ],
+            [
+              11.78,
+              7.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_PALIER_ASCB_N",
+        "nivel": "EP",
+        "tipo": "muro_interior",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1482,
+          3092,
+          1500,
+          3288
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.92,
+              10.06
+            ],
+            [
+              11.95,
+              10.06
+            ],
+            [
+              11.95,
+              10.24
+            ],
+            [
+              9.92,
+              10.24
+            ],
+            [
+              9.92,
+              10.06
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_VIDRIO_GYM_ESTE",
+        "nivel": "EP",
+        "tipo": "vidrio_frente",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1711,
+          1508,
+          2450,
+          1517
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.84,
+        "z1": 5.4,
+        "mat": 5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.22,
+              0.24
+            ],
+            [
+              28.32,
+              0.24
+            ],
+            [
+              28.32,
+              7.88
+            ],
+            [
+              28.22,
+              7.88
+            ],
+            [
+              28.22,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_BARANDA_RAMPA_S",
+        "nivel": "EP",
+        "tipo": "muro_interior",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2131,
+          2058,
+          2148,
+          3179
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 3.88,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.05,
+              3.36
+            ],
+            [
+              22.63,
+              3.36
+            ],
+            [
+              22.63,
+              3.54
+            ],
+            [
+              11.05,
+              3.54
+            ],
+            [
+              11.05,
+              3.36
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_MURO_GYM_RAMPA_W",
+        "nivel": "EP",
+        "tipo": "muro_interior",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2131,
+          2058,
+          2450,
+          2076
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 5.4,
+        "mat": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.45,
+              0.24
+            ],
+            [
+              22.63,
+              0.24
+            ],
+            [
+              22.63,
+              3.54
+            ],
+            [
+              22.45,
+              3.54
+            ],
+            [
+              22.45,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_BARANDA_VACIO_E",
+        "nivel": "EP",
+        "tipo": "vidrio_interior",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1707,
+          1787,
+          1713,
+          2201
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 3.91,
+        "mat": 4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.15,
+              7.86
+            ],
+            [
+              25.43,
+              7.86
+            ],
+            [
+              25.43,
+              7.92
+            ],
+            [
+              21.15,
+              7.92
+            ],
+            [
+              21.15,
+              7.86
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_BARANDA_VACIO_W",
+        "nivel": "EP",
+        "tipo": "vidrio_interior",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1707,
+          2412,
+          1713,
+          3092
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 3.91,
+        "mat": 4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.95,
+              7.86
+            ],
+            [
+              18.98,
+              7.86
+            ],
+            [
+              18.98,
+              7.92
+            ],
+            [
+              11.95,
+              7.92
+            ],
+            [
+              11.95,
+              7.86
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_PISO_GYM",
+        "nivel": "EP",
+        "tipo": "recinto_gym",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1713,
+          1514,
+          2131,
+          2329
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 2.84,
+        "mat": 12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.83,
+              3.54
+            ],
+            [
+              28.25,
+              3.54
+            ],
+            [
+              28.25,
+              7.86
+            ],
+            [
+              19.83,
+              7.86
+            ],
+            [
+              19.83,
+              3.54
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_PISO_GYM_SUR",
+        "nivel": "EP",
+        "tipo": "recinto_gym",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2131,
+          1514,
+          2450,
+          2058
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 2.8,
+        "z1": 2.84,
+        "mat": 12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.63,
+              0.24
+            ],
+            [
+              28.25,
+              0.24
+            ],
+            [
+              28.25,
+              3.54
+            ],
+            [
+              22.63,
+              3.54
+            ],
+            [
+              22.63,
+              0.24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_BAULERAS_MOTOS",
+        "nivel": "EP",
+        "tipo": "recinto_tecnico",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1738,
+          3232,
+          2067,
+          3494
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "nombre": "Espacio Bauleras o Motos"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.8,
+              4.2
+            ],
+            [
+              10.5,
+              4.2
+            ],
+            [
+              10.5,
+              7.6
+            ],
+            [
+              7.8,
+              7.6
+            ],
+            [
+              7.8,
+              4.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_TECHO_OESTE_P1",
+        "nivel": "EP",
+        "tipo": "cubierta_basamento",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          4194,
+          3272,
+          4694
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 5.38,
+        "z1": 5.72,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.6,
+              -8.25
+            ],
+            [
+              0.56,
+              -8.25
+            ],
+            [
+              0.56,
+              20.85
+            ],
+            [
+              -4.6,
+              20.85
+            ],
+            [
+              -4.6,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_TECHO_ALA_L_P1",
+        "nivel": "EP",
+        "tipo": "cubierta_basamento",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2473,
+          3341,
+          3272,
+          4194
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 5.38,
+        "z1": 5.72,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.56,
+              -8.25
+            ],
+            [
+              9.38,
+              -8.25
+            ],
+            [
+              9.38,
+              0.0
+            ],
+            [
+              0.56,
+              0.0
+            ],
+            [
+              0.56,
+              -8.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_TECHO_NORTE_C15_C16",
+        "nivel": "EP",
+        "tipo": "cubierta_basamento",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          2521,
+          799,
+          4194
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 5.38,
+        "z1": 5.72,
+        "mat": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.56,
+              17.3
+            ],
+            [
+              17.85,
+              17.3
+            ],
+            [
+              17.85,
+              20.85
+            ],
+            [
+              0.56,
+              20.85
+            ],
+            [
+              0.56,
+              17.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EP_TECHO_ACCESO_NORTE",
+        "nivel": "EP",
+        "tipo": "cubierta_basamento",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          456,
+          1505,
+          1044,
+          2521
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "z0": 1.4,
+        "z1": 1.7,
+        "mat": 58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.85,
+              14.77
+            ],
+            [
+              28.35,
+              14.77
+            ],
+            [
+              28.35,
+              20.85
+            ],
+            [
+              17.85,
+              20.85
+            ],
+            [
+              17.85,
+              14.77
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c1",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          480,
+          4155,
+          732,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              17.99
+            ],
+            [
+              0.97,
+              17.99
+            ],
+            [
+              0.97,
+              20.6
+            ],
+            [
+              -4.35,
+              20.6
+            ],
+            [
+              -4.35,
+              17.99
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c2",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          732,
+          4155,
+          984,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              15.39
+            ],
+            [
+              0.97,
+              15.39
+            ],
+            [
+              0.97,
+              17.99
+            ],
+            [
+              -4.35,
+              17.99
+            ],
+            [
+              -4.35,
+              15.39
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c3",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          984,
+          4185,
+          1229,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              12.86
+            ],
+            [
+              0.65,
+              12.86
+            ],
+            [
+              0.65,
+              15.39
+            ],
+            [
+              -4.35,
+              15.39
+            ],
+            [
+              -4.35,
+              12.86
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c4",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1229,
+          4185,
+          1474,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c4"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              10.33
+            ],
+            [
+              0.65,
+              10.33
+            ],
+            [
+              0.65,
+              12.86
+            ],
+            [
+              -4.35,
+              12.86
+            ],
+            [
+              -4.35,
+              10.33
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c5",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1474,
+          4185,
+          1717,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c5"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              7.82
+            ],
+            [
+              0.65,
+              7.82
+            ],
+            [
+              0.65,
+              10.33
+            ],
+            [
+              -4.35,
+              10.33
+            ],
+            [
+              -4.35,
+              7.82
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c6",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1717,
+          4185,
+          1967,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c6"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              5.23
+            ],
+            [
+              0.65,
+              5.23
+            ],
+            [
+              0.65,
+              7.82
+            ],
+            [
+              -4.35,
+              7.82
+            ],
+            [
+              -4.35,
+              5.23
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c7",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1967,
+          4185,
+          2215,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c7"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              2.67
+            ],
+            [
+              0.65,
+              2.67
+            ],
+            [
+              0.65,
+              5.23
+            ],
+            [
+              -4.35,
+              5.23
+            ],
+            [
+              -4.35,
+              2.67
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c8",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2215,
+          4185,
+          2459,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c8"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              0.15
+            ],
+            [
+              0.65,
+              0.15
+            ],
+            [
+              0.65,
+              2.67
+            ],
+            [
+              -4.35,
+              2.67
+            ],
+            [
+              -4.35,
+              0.15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c9",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2459,
+          4181,
+          2703,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c9"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              -2.37
+            ],
+            [
+              0.7,
+              -2.37
+            ],
+            [
+              0.7,
+              0.15
+            ],
+            [
+              -4.35,
+              0.15
+            ],
+            [
+              -4.35,
+              -2.37
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c10",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2703,
+          4181,
+          2943,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c10"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              -4.85
+            ],
+            [
+              0.7,
+              -4.85
+            ],
+            [
+              0.7,
+              -2.37
+            ],
+            [
+              -4.35,
+              -2.37
+            ],
+            [
+              -4.35,
+              -4.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c11",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2943,
+          4121,
+          3249,
+          4669
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c11"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.35,
+              -8.01
+            ],
+            [
+              1.32,
+              -8.01
+            ],
+            [
+              1.32,
+              -4.85
+            ],
+            [
+              -4.35,
+              -4.85
+            ],
+            [
+              -4.35,
+              -8.01
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c12",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          2473,
+          3386,
+          2919,
+          3634
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c12"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.35,
+              -4.6
+            ],
+            [
+              8.91,
+              -4.6
+            ],
+            [
+              8.91,
+              0.0
+            ],
+            [
+              6.35,
+              0.0
+            ],
+            [
+              6.35,
+              -4.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c13",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1012,
+          3405,
+          1496,
+          3648
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c13"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.2,
+              10.1
+            ],
+            [
+              8.71,
+              10.1
+            ],
+            [
+              8.71,
+              15.1
+            ],
+            [
+              6.2,
+              15.1
+            ],
+            [
+              6.2,
+              10.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c14",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          1012,
+          3174,
+          1496,
+          3405
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c14"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.71,
+              10.1
+            ],
+            [
+              11.1,
+              10.1
+            ],
+            [
+              11.1,
+              15.1
+            ],
+            [
+              8.71,
+              15.1
+            ],
+            [
+              8.71,
+              10.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c15",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          746,
+          2533,
+          1002,
+          3068
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c15"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.2,
+              15.2
+            ],
+            [
+              17.72,
+              15.2
+            ],
+            [
+              17.72,
+              17.85
+            ],
+            [
+              12.2,
+              17.85
+            ],
+            [
+              12.2,
+              15.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "COCH_c16",
+        "nivel": "EP",
+        "tipo": "cochera",
+        "archivo_origen": "3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM_300dpi.png",
+        "bbox_px": [
+          480,
+          2533,
+          746,
+          3068
+        ],
+        "metodo": "vectorizacion_calibrada_nucleos_300dpi_v130",
+        "confianza": 0.96,
+        "etiqueta": "c16"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.2,
+              17.85
+            ],
+            [
+              17.72,
+              17.85
+            ],
+            [
+              17.72,
+              20.6
+            ],
+            [
+              12.2,
+              20.6
+            ],
+            [
+              12.2,
+              17.85
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

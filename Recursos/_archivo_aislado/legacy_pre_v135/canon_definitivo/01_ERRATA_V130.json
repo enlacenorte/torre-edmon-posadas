@@ -1,0 +1,148 @@
+{
+  "schema": "torre_edmon_errata/1.0",
+  "version": "V130_ERRATA_CROQUIS_2026_12_20",
+  "applies_to_readonly_canon": "_ground/CANON_DEFINITIVO/01_GEOMETRIA_MAESTRA_V109.json",
+  "precedence_policy": "CROQUIS_100_PERCENT_SINGLE_SOURCE_OF_TRUTH",
+  "audit_source": "_auditoria_v129/REPORTE_FALLOS_V129.md",
+  "human_approval": {
+    "date": "2026-12-20",
+    "decisions_D1_to_D9": "CROQUIS_WINS_ALL",
+    "ascensor_a_ep": "CLOSED_NO_STOP",
+    "errata_file_authorized": true
+  },
+  "lot_envelope_verified": {
+    "x_west_back_m": -4.60,
+    "x_east_lm_m": 38.50,
+    "x_l_step_m": 9.39,
+    "y_south_tower_m": 0.00,
+    "y_south_l_wing_m": -8.25,
+    "y_north_limit_m": 20.85,
+    "total_length_ew_m": 43.10,
+    "total_width_ns_m": 29.10,
+    "notes": "Verificado en 1-NIVEL, 2-NIVEL y 3-NIVEL 300 dpi (s=96.78 px/m, ancla Ascensor A)."
+  },
+  "errata_overrides": {
+    "street_access_roque_gonzalez": {
+      "facade_line_x": 28.35,
+      "hall_glass_line_x": 25.43,
+      "lm_line_x": 38.50,
+      "sidewalk_x": [38.50, 41.00],
+      "street_x": [41.00, 48.70],
+      "hall_y_range": [7.90, 14.06],
+      "patrimonial_tree_trunk_xy": [34.78, 4.59],
+      "pedestrian_stairs_fan": {
+        "x_range": [35.50, 38.50],
+        "y_range": [6.60, 14.40],
+        "oblique": true
+      },
+      "gates": [
+        {
+          "id": "gate_1_sur_ep",
+          "x_lm": 38.50,
+          "y_range": [0.14, 3.59],
+          "dest": "entrepiso",
+          "label": "Portón #1 Sur (+2,80 Entrepiso)"
+        },
+        {
+          "id": "gate_2_norte_pb",
+          "x_lm": 38.50,
+          "y_range": [14.93, 17.85],
+          "dest": "planta_baja",
+          "label": "Portón #2 Norte (PB 17 Cocheras)"
+        },
+        {
+          "id": "gate_3_norte_ss",
+          "x_lm": 38.50,
+          "y_range": [17.85, 20.85],
+          "dest": "subsuelo",
+          "label": "Portón #3 Norte (Rampa -2,80 Subsuelo)"
+        }
+      ],
+      "replaces_v109_errors": [
+        "facade_line_x=33.8",
+        "sidewalk_x=[34.4,36.4]",
+        "street_x=[36.4,46.5]",
+        "gate_2_norte_pb y_range=[16.7,20.1]",
+        "gate_3_norte_ss y_range=[20.45,23.9] (fuera del lote)"
+      ]
+    },
+    "vertical_cores_plumb_doors": {
+      "ascensor_a": {
+        "SS": "E",
+        "PB": "E",
+        "EP": "CLOSED",
+        "P1_P13": "E",
+        "P14": "CLOSED",
+        "replaces_v109_errors": "SS/PB/EP estaban marcados 'W'; croquis dibuja 'E' en SS/PB y vacío en EP (sin parada); P14 caja ciega."
+      },
+      "ascensor_b": {
+        "SS": "E",
+        "PB": "E",
+        "EP": "E",
+        "P1_P13": "W",
+        "P14": "CLOSED",
+        "notes": "En EP se restaura el palier X=9.92..11.95, Y=7.90..10.06 con puerta E; P14 caja ciega."
+      },
+      "ascensor_servicio": {
+        "SS": "E",
+        "PB": "E",
+        "EP": "E",
+        "P1_P13": "E",
+        "P14": "E",
+        "replaces_v109_errors": "P14 estaba marcado 'N'; verificado en 7-terraza y 12-CORTE X NUCLEO que el ascensor de servicio abre al Este ('E') sobre el palier central de 2,27 m."
+      },
+      "escalera_presurizada": {
+        "SS": "W",
+        "PB": "W",
+        "EP": "W",
+        "P1_P13": "W",
+        "P14": "W"
+      }
+    },
+    "terraza_p14_v109_errata": {
+      "salon_o_gym_este_x_range": [20.42, 27.15],
+      "quincho_oeste_x_range": [1.61, 10.36],
+      "quincho_oeste_parrilla_interior": {
+        "x_range": [8.10, 9.00],
+        "y_range": [0.46, 2.75],
+        "replaces_v109_errors": "Estaba corrido a X=9.40..10.45."
+      },
+      "franja_sur_central": {
+        "x_range": [10.45, 16.90],
+        "y_range": [0.46, 2.90],
+        "type": "recinto_cerrado_sin_parrilla",
+        "notes": "Revierte pin V127 #8; croquis dibuja recinto cerrado."
+      },
+      "semicubierto_este_columnas_circulares": [
+        [27.97, 9.92],
+        [28.03, 6.61],
+        [21.30, 9.85]
+      ],
+      "pergola_lamas": false,
+      "sala_maquinas_tanque_only_central_core": true,
+      "replaces_v109_errors": "Columna este [1] era (27.95, 7.15), croquis mide (28.03, 6.61)."
+    },
+    "decisions_F0_errata": {
+      "gym_ep_present_in_drawing": true,
+      "gym_ep_label": "GYM (NP +2,80, lámina 3-NIVEL + 2,80 ENTREPISO COCHERAS Y GIM)",
+      "gym_ep_slab_envelope": {
+        "east_full_block": { "x_range": [22.60, 28.35], "y_range": [0.20, 7.89] },
+        "mid_service_band": { "x_range": [12.94, 22.60], "y_range": [3.40, 7.89] },
+        "south_ramp_clearance_verified": "Rampa Sur entra plana en PB (Z=0.00) de X=38.50 a X=22.60 bajo losa GYM (+2.80, gálibo libre 2.25 m verificado en 12-CORTE X NUCLEO) y asciende a EP (+2.80) de X=22.60 a X=11.00 con cielo libre hasta losa P1 (+5.72)."
+      },
+      "gym_p14_also_present": true,
+      "replaces_v109_errors": "decisions_F0.gym_location decía 'sin gym en EP', pero lámina 3 y 8-vista este dibujan GYM en EP y 7-terraza dibuja 'salon o gim' en P14."
+    },
+    "conflict_resolutions_D1_D9": {
+      "D1_frente_portico": "CROQUIS: sin alero +3m ni 4 columnas piedra; vidrio hall en X=25.43 bajo losa P1 (X=28.35) con 5 columnas estructurales de la torre en X=28.16.",
+      "D2_balcon_tecnico_sur": "OVERRIDE USUARIO PIN #4 V131: remover balcones tecnicos sur en todos los pisos P1-P13 (X=11.40..17.48, Y=0.00..4.19 queda hueco vertical vacio limpio).",
+      "D3_heladera_cocina": "OVERRIDE USUARIO PIN #5 V131: heladera doble puerta en X_A=15.54..16.36, Y=13.42..14.16 conectada por esquina L (X_A=14.55..15.54, Y=13.50..14.16) a la mesada/bajomesada lineal; barra 0.74x1.87m con 2 banquetas y despensero en nicho SE.",
+      "D4_ascensores_p14": "CROQUIS: Ascensores A y B caja ciega en P14 (sin puertas ni displays); solo escalera presurizada (W) y ascensor de servicio (E) abren en P14.",
+      "D5_sala_maquinas": "CROQUIS (12-CORTE X NUCLEO): volumen tanque/sala de máquinas únicamente sobre núcleo central (escalera + ascensor servicio, X=10.66..19.83, Y=3.60..6.85).",
+      "D6_pergola_p14": "CROQUIS: sin pérgola de lamas en semicubiertos de terraza P14 (losa limpia con columnas cilíndricas).",
+      "D7_parrillas_p14": "CROQUIS: parrilla dentro del quincho oeste (X=8.10..9.00, Y=0.46..2.75); franja sur central (X=10.45..16.90, Y=0.46..2.90) cerrada sin parrilla.",
+      "D8_gym_ep": "CROQUIS (lámina 3 + 8-vista este + 12-corte): mantener GYM en EP (X=22.60..28.35 sobre Y=0.20..7.89 y corredor/gym X=19.83..22.60 sobre Y=3.40..7.89) respetando el gálibo de la rampa Sur.",
+      "D9_carriles_norte_cantero_ep": "CROQUIS (10-CORTE 1 + 11-CORTE 2 + 8-VISTA ESTE): losa/techo sobre carriles norte dentro del límite Y=20.85 hasta el fondo X=-4.60, con remate limpio y cantero bajo sobre accesos norte según vista este (sin sobresalir a Y=24.15)."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": "V130",
+  "supersedes": "osm_anchor_v111.json",
+  "calibration_basis": "L.M. real verificada en croquis 300 dpi X=38.50 m (delta +4.70 m vs L.M. erronea 33.80 m de V111) y medianera Sur Y=0.00 m.",
+  "dx_anchor_m": 7.57,
+  "dy_anchor_m": 8.16,
+  "delta_dx_vs_v111_m": 4.70,
+  "lm_verified_x_m": 38.50,
+  "roque_gonzalez_sidewalk_x": [38.50, 40.65],
+  "roque_gonzalez_road_center_x": 44.50,
+  "roque_gonzalez_road_x": [40.65, 48.35],
+  "lindero_sur_x_verified": [9.39, 38.50],
+  "lindero_raw_x": [4.63, 26.03],
+  "lindero_raw_y": [-17.01, -8.21]
+}

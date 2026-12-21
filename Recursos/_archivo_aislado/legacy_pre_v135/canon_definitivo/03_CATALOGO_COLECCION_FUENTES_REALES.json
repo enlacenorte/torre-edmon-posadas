@@ -1,0 +1,301 @@
+{
+  "schema": "torre_edmon_real_sources_finetuning/1.0",
+  "version": "V108.5",
+  "collection_root": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning",
+  "policy": "SOLO fotografias reales, imagenes de Google Earth/StreetView/Catastro y videos reales de dron. Cero renders sinteticos ni archivos legacy.",
+  "counts": {
+    "photos_and_frames": 14,
+    "google_maps_streetview": 8,
+    "real_drone_videos": 3
+  },
+  "assets": [
+    {
+      "category": "01_Fotografias_Reales_Terreno",
+      "file": "foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg",
+      "size_kb": 480.4,
+      "dims": [
+        1024,
+        768
+      ],
+      "sha256_16": "0AA8A963ED615A65",
+      "description": "Foto real Calle Beato Roque Gonzalez: Lindero Sur Parcela 17 (PB ladrillo + balcones verde oliva + persianas) y pendiente hacia el Norte"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno",
+      "file": "foto_real_barranca_misiones.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\foto_real_barranca_misiones.jpg",
+      "size_kb": 87.2,
+      "dims": [
+        1038,
+        520
+      ],
+      "sha256_16": "D689DFCBF1CE0939",
+      "description": "Foto real de la barranca frondosa y vegetacion nativa misionera hacia la Costanera"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno",
+      "file": "foto_real_anfiteatro_01.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\foto_real_anfiteatro_01.jpg",
+      "size_kb": 5.0,
+      "dims": [
+        192,
+        128
+      ],
+      "sha256_16": "EC574B7EE6D5EB3C",
+      "description": "Foto real del Anfiteatro Manuel Antonio Ramirez y entorno inmediato"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno",
+      "file": "foto_real_anfiteatro_02.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\foto_real_anfiteatro_02.jpg",
+      "size_kb": 6.7,
+      "dims": [
+        192,
+        128
+      ],
+      "sha256_16": "A443177C836D6AFF",
+      "description": "Foto real panoramica del Anfiteatro, Rio Parana y entorno"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno",
+      "file": "drone_frame_10875_anfi_solar.png",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\drone_frame_10875_anfi_solar.png",
+      "size_kb": 1271.8,
+      "dims": [
+        960,
+        540
+      ],
+      "sha256_16": "F8B6D0AC05348F6D",
+      "description": "Fotograma aereo real de dron: Costanera, Anfiteatro, Calle Roque Gonzalez, Calle Rocha y solar Torre Edmon"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno",
+      "file": "drone_frame_314_oblicua.png",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\drone_frame_314_oblicua.png",
+      "size_kb": 1290.6,
+      "dims": [
+        960,
+        540
+      ],
+      "sha256_16": "1A53D2591F15EA6F",
+      "description": "Fotograma aereo oblicuo real de dron sobre Costanera y Punta Gomez"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "streetview_explanada_superior_anfiteatro.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\streetview_explanada_superior_anfiteatro.jpg",
+      "size_kb": 317.9,
+      "dims": [
+        1200,
+        800
+      ],
+      "sha256_16": "26652752E2EC767F",
+      "description": "Google Street View oficial (-27.3538357, -55.8935637): Explanada Superior del Anfiteatro, grava, muro piedra mora, porton oeste, rampa y gradas"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "streetview_anfiteatro_ya292_pi22_fo90.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\streetview_anfiteatro_ya292_pi22_fo90.jpg",
+      "size_kb": 261.5,
+      "dims": [
+        1200,
+        800
+      ],
+      "sha256_16": "CD8F4876E093FB1D",
+      "description": "Google Street View balanceado (Yaw 292, Pitch 22, FOV 90) mirando hacia solar Torre Edmon y Lindero Sur"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "streetview_anfiteatro_ya312_fo55.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\streetview_anfiteatro_ya312_fo55.jpg",
+      "size_kb": 297.6,
+      "dims": [
+        1200,
+        800
+      ],
+      "sha256_16": "AC626F7C9DF0477D",
+      "description": "Google Street View detalle cercano (Yaw 312, FOV 55) del porton, gran arbol, borde de gradas y Rio Parana"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "streetview_explanada_metadata.json",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\streetview_explanada_metadata.json",
+      "size_kb": 1.1,
+      "dims": null,
+      "sha256_16": "9D7C2DE565B41E7B",
+      "description": "Metadatos georreferenciados exactos de la camara Google Street View"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "google_earth_foto_aerea_zoom.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\google_earth_foto_aerea_zoom.jpg",
+      "size_kb": 128.5,
+      "dims": [
+        1568,
+        971
+      ],
+      "sha256_16": "EAC2EE0E0464EF3C",
+      "description": "Imagen satelital Google Earth zoom sobre Punta Gomez, Anfiteatro, Av. Costanera, Calle Rocha y Manzana 214"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "catastro_croquis_manzana_214.jpeg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\catastro_croquis_manzana_214.jpeg",
+      "size_kb": 71.4,
+      "dims": [
+        620,
+        875
+      ],
+      "sha256_16": "981722E983CD1E12",
+      "description": "Croquis oficial Direccion de Catastro Posadas (Seccion 01, Manzana 214, Calle Rocha, Beato Roque Gonzalez, Sargento Cabral, Angel Acuna)"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "croquis_lotes_divididos.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\croquis_lotes_divididos.jpg",
+      "size_kb": 920.6,
+      "dims": [
+        1381,
+        2336
+      ],
+      "sha256_16": "B17FF246D33F037A",
+      "description": "Croquis catastral de subdivision de parcelas del lote"
+    },
+    {
+      "category": "02_Google_StreetView_Earth_Mapas",
+      "file": "mapa_ubicacion_punta_gomez.png",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\02_Google_StreetView_Earth_Mapas\\mapa_ubicacion_punta_gomez.png",
+      "size_kb": 1528.6,
+      "dims": [
+        2200,
+        1579
+      ],
+      "sha256_16": "A0980ACE12981B60",
+      "description": "Mapa urbano de implantacion Punta Gomez, Parque Paraguayo, Costanera y calles aledanas"
+    },
+    {
+      "category": "03_Videos_Dron_Reales",
+      "file": "dron_real_Costanera_Posadas_Anfiteatro.mp4",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\03_Videos_Dron_Reales\\dron_real_Costanera_Posadas_Anfiteatro.mp4",
+      "size_kb": 2724.8,
+      "dims": null,
+      "sha256_16": "6A54FB103BDF098E",
+      "description": "Video real de dron sobre Av. Costanera de Posadas, Anfiteatro, barranca y Punta Gomez"
+    },
+    {
+      "category": "03_Videos_Dron_Reales",
+      "file": "dron_real_Anfiteatro_escenario_costanera.webm",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\03_Videos_Dron_Reales\\dron_real_Anfiteatro_escenario_costanera.webm",
+      "size_kb": 3832.4,
+      "dims": null,
+      "sha256_16": "A67322E7C7E88C77",
+      "description": "Video real de dron oblicuo bajo frente al Anfiteatro Manuel Antonio Ramirez y Costanera (14.5s)"
+    },
+    {
+      "category": "03_Videos_Dron_Reales",
+      "file": "dron_real_cenital_espiral_tracking_ref.mp4",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\03_Videos_Dron_Reales\\dron_real_cenital_espiral_tracking_ref.mp4",
+      "size_kb": 10626.5,
+      "dims": null,
+      "sha256_16": "89A3CBF953A515A6",
+      "description": "Video aereo real en espiral cenital sobre Anfiteatro, Costanera y solar Edmon (REF_TRACKING / layout)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf1_10pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf1_10pct.jpg",
+      "size_kb": 114.3,
+      "dims": [
+        898,
+        506
+      ],
+      "sha256_16": "43EE8F4C3422A5C9",
+      "description": "Keyframe real de vuelo de dron (stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf1_10pct.jpg)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf2_35pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf2_35pct.jpg",
+      "size_kb": 114.6,
+      "dims": [
+        898,
+        506
+      ],
+      "sha256_16": "CD974058256547BC",
+      "description": "Keyframe real de vuelo de dron (stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf2_35pct.jpg)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf3_65pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf3_65pct.jpg",
+      "size_kb": 109.7,
+      "dims": [
+        898,
+        506
+      ],
+      "sha256_16": "4397190505341305",
+      "description": "Keyframe real de vuelo de dron (stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf3_65pct.jpg)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf4_90pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf4_90pct.jpg",
+      "size_kb": 113.3,
+      "dims": [
+        898,
+        506
+      ],
+      "sha256_16": "E8C57571B0865A6B",
+      "description": "Keyframe real de vuelo de dron (stock-footage-posadas-argentina-the-iconic-anfiteatro-manuel-antonio-ramirez-amphitheater-stage_kf4_90pct.jpg)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "watermarked_preview_kf1_10pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\watermarked_preview_kf1_10pct.jpg",
+      "size_kb": 135.3,
+      "dims": [
+        960,
+        540
+      ],
+      "sha256_16": "16854B28F797443A",
+      "description": "Keyframe real de vuelo de dron (watermarked_preview_kf1_10pct.jpg)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "watermarked_preview_kf2_35pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\watermarked_preview_kf2_35pct.jpg",
+      "size_kb": 130.7,
+      "dims": [
+        960,
+        540
+      ],
+      "sha256_16": "40FD4BDDEBB7D250",
+      "description": "Keyframe real de vuelo de dron (watermarked_preview_kf2_35pct.jpg)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "watermarked_preview_kf3_65pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\watermarked_preview_kf3_65pct.jpg",
+      "size_kb": 132.7,
+      "dims": [
+        960,
+        540
+      ],
+      "sha256_16": "1BE10D1EF4E638BF",
+      "description": "Keyframe real de vuelo de dron (watermarked_preview_kf3_65pct.jpg)"
+    },
+    {
+      "category": "01_Fotografias_Reales_Terreno/keyframes_dron",
+      "file": "watermarked_preview_kf4_90pct.jpg",
+      "path": "C:\\Torre_Edmon_Studio\\07_Coleccion_Fuentes_Reales_FineTuning\\01_Fotografias_Reales_Terreno\\keyframes_dron\\watermarked_preview_kf4_90pct.jpg",
+      "size_kb": 126.2,
+      "dims": [
+        960,
+        540
+      ],
+      "sha256_16": "794DEA2E9049230B",
+      "description": "Keyframe real de vuelo de dron (watermarked_preview_kf4_90pct.jpg)"
+    }
+  ]
+}

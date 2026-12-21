@@ -1,0 +1,7 @@
+capturas_qa
+canon/*
+!canon/tags_objetos.json
+tools
+*.blend
+*.log
+

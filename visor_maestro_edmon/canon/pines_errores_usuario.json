@@ -1,0 +1,50 @@
+{
+  "version": "V113",
+  "updated_at": "2026-12-18T01:32:22.971Z",
+  "crs_local": "Torre Edmon V109 local_m (+Y = 6.85 deg NNE, +X = 96.85 deg E-ESE, Z = NPT m)",
+  "wgs84_ref": {
+    "lat0": -27.35351,
+    "lon0": -55.8940528,
+    "z_msnm_pb": 100.7,
+    "az_deg": 6.85,
+    "dx_anchor_m": 2.87,
+    "dy_anchor_m": 8.16
+  },
+  "total": 1,
+  "pins": [
+    {
+      "numero": 1,
+      "local_torre_m": {
+        "X": 79.357,
+        "Y": 10.702,
+        "Z": -4.271
+      },
+      "gltf_yup_m": {
+        "x": 79.357,
+        "y": -4.271,
+        "z": -10.702
+      },
+      "wgs84": {
+        "lat": -27.3536315,
+        "lon": -55.8934377,
+        "z_msnm": 96.43
+      },
+      "nivel_estimado": "Entorno / Contexto",
+      "objeto_3d": "SM_Entorno_Superior_V119_12",
+      "descripcion": "eliminar arboleda y vegeacion en el hemiciclo del anfiteatro",
+      "timestamp": "2026-12-18T01:32:22.961Z",
+      "camara_gltf": {
+        "pos": [
+          98.08,
+          31.36,
+          -50.17
+        ],
+        "target": [
+          92.87,
+          24.16,
+          -42.11
+        ]
+      }
+    }
+  ]
+}
