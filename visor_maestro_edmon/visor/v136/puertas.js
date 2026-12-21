@@ -189,7 +189,9 @@ export function parchearPuertas({ torre, datos, scene }) {
   };
   defCorte('B', 'ascensor_b', 'N', 'PBN', N.PB, N.EP);
   // V138 (croquis PLANTA BAJA / SS / EP): en SS, PB y EP las puertas de A y B se enfrentan sobre el hall (A cara Oeste, B cara Este).
-  for (const [lv, a, b] of [['SS', N.SS, N.PB], ['PB', N.PB, N.EP], ['EP', N.EP, N.P1]]) { defCorte('A', 'ascensor_a', 'W', lv, a, b); defCorte('B', 'ascensor_b', 'E', lv, a, b); }
+  for (const [lv, a, b] of [['SS', N.SS, N.PB], ['PB', N.PB, N.EP], ['EP', N.EP, N.P1]]) { if (lv !== 'EP') defCorte('A', 'ascensor_a', 'W', lv, a, b); defCorte('B', 'ascensor_b', 'E', lv, a, b); }
+  // EP: delante de A (lado Oeste) esta el vacio del lobby de doble altura (croquis EP) -> A sirve EP por la cara Sur (palier)
+  defCorte('A', 'ascensor_a', 'S', 'EP', N.EP, N.P1);
 
   // V137: tabique huerfano dentro del hueco de A/B (Y~8,46) que tapaba la puerta Sur en todos los pisos
   // V137: puerta peatonal de vidrio del frente (calle Roque Gonzalez, X=38,5): estaba horneada cerrada y bloqueaba la salida

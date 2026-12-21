@@ -23,8 +23,9 @@ with sync_playwright() as p:
     pg.goto("http://127.0.0.1:4177/visor/")
     pg.wait_for_function("window.__edmon && window.__edmon.V && window.__edmon.V.listo",timeout=240000)
     time.sleep(1)
-    for a in [['A',16.5,1,'EP'],['B',12.5,-1,'SS'],['A',16.5,1,'P5']]:
+    for a in [['A',16.5,1,'EP'],['B',12.5,-1,'EP'],['A',16.5,1,'SS']]:
         try: print(a, json.dumps(pg.evaluate(JS,a)))
         except Exception as e: print(a,'ERR',str(e)[:300])
         pg.reload(); pg.wait_for_function("window.__edmon && window.__edmon.V && window.__edmon.V.listo",timeout=240000); time.sleep(1)
     b.close()
+
