@@ -321,29 +321,69 @@ export function crearAscensores(api) {
     }));
   }
 
-  function construirPopup() {
-    const pop = document.createElement('div'); pop.id = 'asc-popup';
-    pop.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:40;background:rgba(10,14,20,.94);color:#e8eef5;font:13px system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #3a4655;box-shadow:0 6px 26px rgba(0,0,0,.55);display:none;max-width:520px;max-height:62vh;overflow:auto';
-    document.body.appendChild(pop); ASC.popup = pop;
+  // ---- Botonera V137: panel fijo a la derecha, botones redondos grandes, display del piso actual y atajos de teclado.
+  function etiquetaBoton(E, s) {
+    if (s.key === 'PBN') return E.eid === 'B' ? 'PB-C' : 'PB-H';
+    if (s.level === 'PB') return 'PB';
+    if (s.level === 'SS' || s.level === 'EP') return s.level;
+    return ascLabel(s.level);
   }
+  function construirPopup() {
+    const css = document.createElement('style');
+    css.textContent = `#asc-popup{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:none;width:236px;background:linear-gradient(180deg,#1a1f27,#10141a);color:#eef3f8;font:13px system-ui,sans-serif;padding:12px;border-radius:16px;border:1px solid #4a5666;box-shadow:0 10px 36px rgba(0,0,0,.6);max-height:92vh;overflow:auto}
+#asc-popup .ap-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#asc-popup .ap-nom{font-weight:700;font-size:14px}#asc-popup .ap-sub{font-size:11px;color:#9fb0c0}
+#asc-popup .ap-led{background:#04070b;border:1px solid #2a3340;border-radius:10px;padding:4px 12px;min-width:92px;text-align:center;color:#ffb02e;font:700 34px/1.1 ui-monospace,Consolas,monospace;letter-spacing:1px;text-shadow:0 0 10px rgba(255,176,46,.6)}
+#asc-popup .ap-led small{font-size:15px;margin-left:4px}
+#asc-popup .ap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;justify-items:center}
+#asc-popup .ap-b{width:52px;height:52px;border-radius:50%;border:2px solid #5b6878;background:radial-gradient(circle at 35% 30%,#3a4452,#1b222c);color:#eef3f8;font:700 17px system-ui,sans-serif;cursor:pointer;transition:transform .08s,box-shadow .15s}
+#asc-popup .ap-b:hover{border-color:#ffb02e;transform:scale(1.07)}#asc-popup .ap-b:active{transform:scale(.95)}
+#asc-popup .ap-b.aqui{border-color:#ffb02e;color:#ffb02e;box-shadow:0 0 0 3px rgba(255,176,46,.18)}
+#asc-popup .ap-b.va{border-color:#5cc8ff;background:radial-gradient(circle at 35% 30%,#2d6a8a,#173a4f);box-shadow:0 0 14px rgba(92,200,255,.7)}
+#asc-popup .ap-hint{margin-top:10px;font-size:11px;color:#9fb0c0;line-height:1.35}
+#asc-popup .ap-msg{margin-top:8px;font-size:12px;color:#ffd48a;min-height:16px}
+@media (max-width:760px){#asc-popup{right:8px;width:200px}}`;
+    document.head.appendChild(css);
+    const pop = document.createElement('div'); pop.id = 'asc-popup'; document.body.appendChild(pop); ASC.popup = pop;
+    // atajos: flechas = piso siguiente/anterior · P = PB · S = subsuelo · T = terraza · digitos + Enter
+    let buf = '', tbuf = 0;
+    window.addEventListener('keydown', (ev) => {
+      const E = ASC.popupEid && ASC.el[ASC.popupEid]; if (!E || !E.occupied) return;
+      const tg = ev.target && ev.target.tagName; if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
+      const orden = E.stops.filter((s) => s.key !== 'PBN'); const iAct = Math.max(0, orden.findIndex((s) => s.key === E.curKey));
+      const k = ev.key; let destino = null;
+      if (k === 'ArrowUp' || k === 'PageUp') destino = orden[Math.min(orden.length - 1, iAct + 1)];
+      else if (k === 'ArrowDown' || k === 'PageDown') destino = orden[Math.max(0, iAct - 1)];
+      else if (/^[pP]$/.test(k)) destino = orden.find((s) => s.key === 'PB'); else if (/^[sS]$/.test(k)) destino = orden.find((s) => s.key === 'SS');
+      else if (/^[eE]$/.test(k)) destino = orden.find((s) => s.key === 'EP'); else if (/^[tT]$/.test(k)) destino = orden.find((s) => s.level === 'P14');
+      else if (/^\d$/.test(k)) { buf = (performance.now() - tbuf < 900 ? buf : '') + k; tbuf = performance.now(); const n = buf; destino = orden.find((s) => ascLabel(s.level) === n && /^P\d+$/.test(s.level)); if (!destino && n.length < 2) { ev.preventDefault(); return; } }
+      if (!destino) return; ev.preventDefault(); ev.stopPropagation(); ir(E.eid, destino.key); mensaje(`Yendo a ${etiqueta(E.eid, destino)}`);
+    }, true);
+  }
+  function mensaje(t) { const m = ASC.popup && ASC.popup.querySelector('.ap-msg'); if (m) m.textContent = t; statusEl.textContent = t; }
   function actualizarPopup() {
     const E = Object.values(ASC.el).find((e) => e.occupied); const pop = ASC.popup; if (!pop) return;
     if (!E) { pop.style.display = 'none'; ASC.popupEid = null; return; }
     ASC.popupEid = E.eid; pop.style.display = 'block';
-    pop.innerHTML = `<div style="font-weight:700;margin-bottom:6px">Ascensor ${E.eid} · ¿A qué piso vas?</div><div id="asc-pop-btns" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div><div id="asc-pop-cur" style="margin-top:6px;font-size:11px;color:#9fb0c0"></div>`;
+    pop.innerHTML = `<div class="ap-top"><div><div class="ap-nom">Ascensor ${E.eid}</div><div class="ap-sub">Tocá el piso al que vas</div></div><div class="ap-led" id="ap-led">--</div></div><div class="ap-grid" id="asc-pop-btns"></div><div class="ap-msg"></div><div class="ap-hint">Teclado: <b>↑ ↓</b> piso siguiente · <b>P</b> PB · <b>S</b> subsuelo · <b>E</b> entrepiso · <b>T</b> terraza · o escribí el número.</div>`;
     const grid = pop.querySelector('#asc-pop-btns');
     for (const s of [...E.stops].reverse()) {
-      const b = document.createElement('button'); b.textContent = s.key === 'PBN' ? (E.eid === 'B' ? 'PB Coch.' : 'PB Hall') : (s.level === 'PB' ? (E.eid === 'B' ? 'PB Hall' : 'PB Palier') : (s.level === 'P1' ? 'P1 (2°)' : (s.level === 'P14' ? 'T' : s.level)));
-      b.title = etiqueta(E.eid, s); b.dataset.key = s.key; b.style.cssText = 'padding:7px 4px;border-radius:6px;border:1px solid #475466;background:#1b2531;color:#e8eef5;cursor:pointer;font-weight:600';
-      b.addEventListener('click', (ev) => { ev.stopPropagation(); ir(E.eid, s.key); statusEl.textContent = `Ascensor ${E.eid} → ${etiqueta(E.eid, s)}`; });
+      const b = document.createElement('button'); b.className = 'ap-b'; b.textContent = etiquetaBoton(E, s);
+      b.title = etiqueta(E.eid, s) + (s.level === 'P1' ? ' (2° piso)' : ''); b.dataset.key = s.key;
+      b.addEventListener('click', (ev) => { ev.stopPropagation(); ir(E.eid, s.key); mensaje(`Yendo a ${etiqueta(E.eid, s)}…`); });
+      b.addEventListener('pointerdown', (ev) => ev.stopPropagation());
       grid.appendChild(b);
     }
+    refrescarPopup(true);
   }
-  function refrescarPopup() {
+  function refrescarPopup(forzar) {
     const pop = ASC.popup; if (!pop || pop.style.display === 'none' || !ASC.popupEid) return;
     const E = ASC.el[ASC.popupEid]; if (!E) return;
-    const cur = pop.querySelector('#asc-pop-cur'); if (cur) cur.textContent = `Ahora: ${etiqueta(E.eid, E.stopByKey[E.curKey])}${E.state.phase === 'moving' ? ' · en marcha' : ''}`;
-    pop.querySelectorAll('button[data-key]').forEach((b) => { const on = b.dataset.key === E.curKey && E.state.phase !== 'moving'; b.style.background = on ? '#a86a12' : '#1b2531'; });
+    const mov = E.state.phase === 'moving' || E.state.phase === 'closing';
+    const led = pop.querySelector('#ap-led'); if (led) led.innerHTML = `${ascLabel(E.curLevel)}<small>${E.state.dir > 0 ? '▲' : E.state.dir < 0 ? '▼' : ''}</small>`;
+    const dest = E.state.queue[0];
+    pop.querySelectorAll('button[data-key]').forEach((b) => { b.classList.toggle('aqui', b.dataset.key === E.curKey && !mov); b.classList.toggle('va', E.state.queue.includes(b.dataset.key) || (mov && b.dataset.key === E.state.targetKey)); });
+    const m = pop.querySelector('.ap-msg'); if (m && !mov && !dest && E.state.phase !== 'idle') m.textContent = `Piso ${ascLabel(E.curLevel)} · puertas abiertas`;
   }
 
   return { ASC, iniciar, tick, plataforma, bloqueos: () => ASC.bloqueos, refrescarPopup, ir };
