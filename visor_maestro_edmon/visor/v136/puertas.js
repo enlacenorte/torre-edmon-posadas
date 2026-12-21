@@ -186,6 +186,10 @@ export function parchearPuertas({ torre, datos, scene }) {
   defCorte('A', 'ascensor_a', 'S', 'EP', N.EP, N.P1);
 
   // V137: tabique huerfano dentro del hueco de A/B (Y~8,46) que tapaba la puerta Sur en todos los pisos
+  // V137: puerta peatonal de vidrio del frente (calle Roque Gonzalez, X=38,5): estaba horneada cerrada y bloqueaba la salida
+  R('ped_L', 'M_GlassRail', [38.46, 38.54, 12.14, 12.88, -0.06, 2.51]);
+  R('ped_R', 'M_GlassRail', [38.46, 38.54, 12.92, 13.66, -0.06, 2.51]);
+  R('ped_mango', 'M_AluarA40Black', [38.41, 38.59, 12.74, 13.00, 0.82, 1.80]);
   R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
   R('tabique_huerfano_B', 'M_InteriorWall', [8.70, 9.20, 8.40, 8.52, 5.0, 46.5]);
   const rr = retirarTriangulos(torre, reglas);
@@ -275,6 +279,23 @@ export function parchearPuertas({ torre, datos, scene }) {
     const pu = new PuertaCorrediza([{ obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, 1), dist: (d1 - d0) - 0.02, sacar: 0.07 }], (x0 + x1) / 2, dym, 0, 2.6, 1.2);
     pu.vel = 1.1; puertas.push(pu);
     bloq(pu, x0 - 0.12, x1 + 0.12, d0, d1, 0, 0.7);
+  }
+
+  // --- V137: puerta peatonal del frente, dos hojas corredizas de vidrio
+  if (rr.ped_L.n && rr.ped_R.n) {
+    const mG = rr.ped_L.material, X0 = 38.47, X1 = 38.53;
+    const hojaPed = (y0, y1, dir) => {
+      const gr = new THREE.Group(); gr.position.copy(c2g(0, (y0 + y1) / 2, 0));
+      const loc = (a0, a1, c0, c1, e0, e1, mt) => { const m = cajaCanon(a0, a1, c0, c1, e0, e1, mt); m.position.sub(gr.position); gr.add(m); };
+      loc(X0, X1, y0 + 0.01, y1 - 0.01, 0.06, 2.46, mG);
+      loc(X0 - 0.03, X1 + 0.03, y0, y1, -0.04, 0.06, MAT_ALU); loc(X0 - 0.03, X1 + 0.03, y0, y1, 2.46, 2.52, MAT_ALU);
+      loc(X0 - 0.03, X1 + 0.03, y0, y0 + 0.04, -0.04, 2.52, MAT_ALU); loc(X0 - 0.03, X1 + 0.03, y1 - 0.04, y1, -0.04, 2.52, MAT_ALU);
+      const ym = dir < 0 ? y1 - 0.12 : y0 + 0.12; loc(X0 - 0.08, X1 + 0.08, ym - 0.02, ym + 0.02, 0.85, 1.80, MAT_ACERO);
+      add(gr); sinCol(gr);
+      return { obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, -dir), dist: 0.72, sacar: 0.07 };
+    };
+    const pu = new PuertaCorrediza([hojaPed(12.15, 12.87, -1), hojaPed(12.93, 13.65, +1)], 38.5, 12.9, 0, 3.2, 1.2); pu.vel = 1.2; puertas.push(pu);
+    bloq(pu, 38.38, 38.62, 12.12, 13.68, 0, 0.7);
   }
 
   // --- cortes de núcleos (devuelve descripciones para el módulo de ascensores)
