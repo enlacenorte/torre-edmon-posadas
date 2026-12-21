@@ -1,4 +1,4 @@
-ï»¿// V137 Â· Detalle visual: texturas procedurales triplanares (sin imagenes externas), color y vestido del hall de entrada.
+// V137 · Detalle visual: texturas procedurales triplanares (sin imagenes externas), color y vestido del hall de entrada.
 // Todo en coordenadas glTF salvo las funciones de "canon" (X, Y, Z = NPT). Sin Blender: se trabaja sobre la malla horneada.
 import * as THREE from 'three';
 import { cajaCanon } from './puertas.js';
@@ -233,7 +233,7 @@ export function vestirHall({ scene, mats, nucleoA }) {
   bloqueos.push({ x0: 13.0, x1: 15.9, z0: -13.80, z1: -13.15, yMin: -0.6, yMax: 1.2, activo: () => true });
   const maceta = new THREE.MeshStandardMaterial({ color: 0x2b2f33, roughness: 0.5, metalness: 0.2 });
   const hoja = mats.M_LeafBig || mats.M_TreeFoliage, hoja2 = mats.M_LeafBig2 || hoja, tierra = mats.M_Soil || maceta;
-  for (const [px, py] of [[24.55, 8.75], [24.55, 13.25], [11.95, 8.7]]) {
+  for (const [px, py] of [[24.55, 8.75], [24.55, 13.25], [12.3, 11.0]]) {
     const cil = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.27, 0.62, 20), maceta); cil.position.set(px, ZP + 0.31, -py); cil.castShadow = true; cil.userData.sinColision = true; G.add(cil);
     const tie = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.03, 16), tierra); tie.position.set(px, ZP + 0.6, -py); tie.userData.sinColision = true; G.add(tie);
     const R = semilla(Math.floor(px * 100 + py * 10));
@@ -256,7 +256,7 @@ export function vestirHall({ scene, mats, nucleoA }) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Cierre de ranuras (tabiques que no se tocan, cuÃ±as sin cerrar): cajas de piso a cielorraso detectadas por tools/rellenar_ranuras_v137.py
+// Cierre de ranuras (tabiques que no se tocan, cuñas sin cerrar): cajas de piso a cielorraso detectadas por tools/rellenar_ranuras_v137.py
 // ---------------------------------------------------------------------------------------------------------------------
 export function crearRellenos({ datos, rellenos, mats }) {
   const G = new THREE.Group(); G.name = 'Rellenos_V137';
@@ -291,6 +291,7 @@ export function crearRellenos({ datos, rellenos, mats }) {
   G.userData.informe = { cajas: n, omitidasPorPuerta: omitidas };
   return G;
 }
+
 
 
 
