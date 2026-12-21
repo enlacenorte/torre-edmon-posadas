@@ -129,8 +129,11 @@ export function parchearPuertas({ torre, datos, scene }) {
   // ---- 1b) V137: puertas de servicio que estaban horneadas CERRADAS en la malla (escalera presurizada y vestibulo de servicio) ----
   const SERV = [
     { id: 'ESC_OESTE', p0: [14.945, 4.99], p1: [14.945, 5.95], h: 2.2, caja: [14.89, 15.00, 4.96, 5.98], mat: 'M_AluarA40Black', hoja: MAT_ACERO, niveles: ['SS', 'PB', 'EP', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14'] },
+    { id: 'ESC_PB_L', p0: [14.945, 4.75], p1: [14.945, 5.46], h: 2.16, caja: [14.86, 15.00, 4.74, 5.47], mat: null, hoja: MAT_ACERO, niveles: ['SS', 'PB', 'EP'] },
+    { id: 'ESC_PB_R', p0: [14.945, 6.19], p1: [14.945, 5.48], h: 2.16, caja: [14.86, 15.00, 5.47, 6.20], mat: null, hoja: MAT_ACERO, niveles: ['SS', 'PB', 'EP'] },
     { id: 'VEST_SERV', p0: [13.17, 6.73], p1: [14.53, 6.73], h: 2.2, caja: [13.15, 14.55, 6.66, 6.80], mat: null, hoja: MAT_PUERTA, niveles: ['PB', 'EP'] },
   ];
+  for (const lv of ['SS', 'PB', 'EP']) R(`sv_barra_${lv}`, null, [14.85, 14.94, 4.92, 6.02, N[lv] + 0.94, N[lv] + 1.06]);
   for (const sv of SERV) for (const lv of sv.niveles) {
     const z0 = lv === 'P14' ? datos.terraza.z : N[lv]; const tag = `sv_${sv.id}_${lv}`;
     R(tag, sv.mat, [sv.caja[0], sv.caja[1], sv.caja[2], sv.caja[3], z0 + 0.01, z0 + sv.h + 0.04]);

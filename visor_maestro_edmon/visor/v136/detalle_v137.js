@@ -268,6 +268,9 @@ export function crearRellenos({ datos, rellenos, mats }) {
     return b[1] > x0 && b[0] < x1 && b[3] > y0 && b[2] < y1;
   });
   const geos = []; let n = 0, omitidas = 0;
+  // zonas con hojas de puerta horneadas que ahora se animan: nunca se rellenan
+  const libres = [[14.5, 15.4, 4.4, 6.35], [12.5, 13.05, 4.5, 6.45], [13.05, 14.65, 6.5, 6.9]];
+  const enZonaLibre = (b) => libres.some((z) => b[1] > z[0] && b[0] < z[1] && b[3] > z[2] && b[2] < z[3]);
   const dentroNucleo = (b) => Object.values(datos.nucleos || {}).some((c) => (b[0] + b[1]) / 2 > c.x[0] && (b[0] + b[1]) / 2 < c.x[1] && (b[2] + b[3]) / 2 > c.y[0] + 0.25 && (b[2] + b[3]) / 2 < c.y[1] - 0.25);
   const poner = (b, z0, alto) => {
     const w = b[1] - b[0], d = b[3] - b[2]; if (w < 0.02 || d < 0.02) return;
@@ -276,7 +279,7 @@ export function crearRellenos({ datos, rellenos, mats }) {
   for (const [nombre, N] of Object.entries(rellenos.niveles)) {
     const niveles = nombre === 'P5' ? Array.from({ length: 12 }, (_, i) => datos.niveles['P' + (i + 2)]) : [N.z0];
     for (const b of N.cajas) {
-      if (dentroNucleo(b)) { omitidas++; continue; }
+      if (dentroNucleo(b) || enZonaLibre(b)) { omitidas++; continue; }
       if (nombre === 'P5' || nombre === 'P1') { if (cercaDePuerta(b)) { omitidas++; continue; } }
       for (const z0 of niveles) poner(b, z0, N.alto);
     }
