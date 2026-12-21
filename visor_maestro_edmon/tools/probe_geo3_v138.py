@@ -2,7 +2,7 @@ import json, sys
 from playwright.sync_api import sync_playwright
 Z0=float(sys.argv[1]) if len(sys.argv)>1 else 0.0
 JS = """(z0)=>{ const T=window.__edmon.THREE, sc=window.__edmon.scene; const hits=[];
- const X=[11.6,13.0], Y=[8.0,10.0];
+ const X=[16.0,19.0], Y=[8.3,9.7];
  sc.traverse(m=>{ if(!m.isMesh||!m.geometry.attributes.position||!m.visible) return; if(m.userData.sinColision && !/Hall|Rell/.test(m.parent&&m.parent.name||'')) {}
   m.updateWorldMatrix(true,false); const g=m.geometry,p=g.attributes.position,ix=g.index; const n=ix?ix.count:p.count; const v=new T.Vector3();
   for(let t=0;t<n;t+=3){ let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
