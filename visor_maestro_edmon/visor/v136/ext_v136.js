@@ -2,7 +2,8 @@
 // grabación de clips/trayectos (V2V) y mejoras de rendimiento y realismo. Coordenadas glTF salvo "canon".
 import * as THREE from 'three';
 import { Mundo } from './colision.js';
-import { parchearPuertas } from './puertas.js';
+import { parchearPuertas, materialesPorNombre } from './puertas.js';
+import { mejorarMateriales, vestirHall, crearRellenos } from './detalle_v137.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
 import { crearBarra } from './barra.js';
@@ -57,16 +58,29 @@ export function iniciarV136(api) {
     const t0 = performance.now();
     parches = parchearPuertas({ torre, datos: V.datos, scene });
     console.info('[V136] parches', parches.informe, `${(performance.now() - t0).toFixed(0)} ms`);
+    let relleno = null; // V137: cierre de ranuras detectadas en la auditoría de malla
+    try {
+      const rj = await (await fetch(`../canon/rellenos_v137.json?rev=${api.rev}`)).json();
+      relleno = crearRellenos({ datos: V.datos, rellenos: rj, mats: parches.mats }); scene.add(relleno);
+      console.info('[V137] rellenos', relleno.userData.informe);
+    } catch (e) { console.warn('[V137] rellenos', e); }
     // 2) ascensores (datos + extras)
     let man; try { man = await (await fetch(`../assets/ascensores.json?rev=${api.rev}`)).json(); } catch (e) { man = null; }
     ascM = crearAscensores({ scene, statusEl, datos: V.datos, caminando: () => W.activo, colocarCamina });
     if (man && asc) await ascM.iniciar(man, asc, parches, parches.mats);
     // 3) colisión (torre + parches + entorno cercano)
-    const mesh = []; for (const raiz of [torre, parches.grupo, entorno]) raiz && raiz.traverse((n) => { if (n.isMesh) mesh.push(n); });
+    const mesh = []; for (const raiz of [torre, parches.grupo, entorno, relleno]) raiz && raiz.traverse((n) => { if (n.isMesh) mesh.push(n); });
     const t1 = performance.now();
     const info = mundo.construir(mesh, FILTRO_COLISION, [14.5, -8], 260);
     console.info('[V136] colisión', info, `${(performance.now() - t1).toFixed(0)} ms`);
     for (const z of V.datos.terraza.no_ir) bloqueosFijos.push({ x0: z.x[0], x1: z.x[1], z0: -z.y[1], z1: -z.y[0], yMin: V.datos.terraza.z - 2.5, yMax: V.datos.terraza.z + 4, activo: () => true });
+    // 3b) V137: vestido del hall + texturas procedurales triplanares
+    try {
+      const hall = vestirHall({ scene, mats: { ...materialesPorNombre(asc), ...parches.mats }, nucleoA: V.datos.nucleos.ascensor_a });
+      bloqueosFijos.push(...hall.bloqueos);
+      const nDet = mejorarMateriales([torre, entorno, asc, parches.grupo, hall.grupo], renderer);
+      console.info('[V137] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
+    } catch (e) { console.warn('[V137] detalle falló', e); }
     // 4) materiales: anisotropía y reflejos
     const aniso = renderer.capabilities.getMaxAnisotropy();
     for (const raiz of [torre, entorno, asc]) raiz && raiz.traverse((n) => {
@@ -85,7 +99,7 @@ export function iniciarV136(api) {
   }
 
   // ------------------------------------------------------------------ caminata
-  function bloqueosActivos() { return [...(ascM ? ascM.bloqueos() : []), ...bloqueosFijos]; }
+  function bloqueosActivos() { return [...(ascM ? ascM.bloqueos() : []), ...bloqueosFijos, ...(parches ? parches.bloqueos : [])]; }
   function empujarRect(pos, b, feet) {
     if (feet < b.yMin || feet > b.yMax || !b.activo()) return;
     const cx = Math.max(b.x0, Math.min(pos[0], b.x1)), cz = Math.max(b.z0, Math.min(pos[1], b.z1));
@@ -291,14 +305,15 @@ export function iniciarV136(api) {
     // iluminación interior y sombras de alta resolución alrededor del caminante
     if (W.activo) {
       const adentro = mundo.techo(W.x, W.z, W.feet + 1.0, 3.4) < Infinity;
-      luzInterior.position.set(W.x, W.feet + 2.1, W.z); luzInterior.intensity = adentro ? 9 : 0;
-      hemi.intensity = adentro ? hemiBase * 1.05 : hemiBase * 0.7;
+      luzInterior.position.set(W.x, W.feet + 2.1, W.z); luzInterior.intensity = adentro ? 4.5 : 0;
+      hemi.intensity = adentro ? hemiBase * 0.5 : hemiBase * 0.7;
+      scene.environmentIntensity = adentro ? 0.2 : 0.55;
       if (Math.hypot(W.x - ultimoCentroSombra[0], W.z - ultimoCentroSombra[1]) > 6) {
         const d = 46; sun.shadow.camera.left = -d; sun.shadow.camera.right = d; sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d; sun.shadow.camera.updateProjectionMatrix();
         sun.target.position.set(W.x, W.feet, W.z); sun.position.set(W.x + 120, W.feet + 165, W.z - 90); sun.target.updateMatrixWorld();
         ultimoCentroSombra = [W.x, W.z]; pedirSombras();
       }
-    } else if (luzInterior.intensity) { luzInterior.intensity = 0; hemi.intensity = hemiBase * 0.7; }
+    } else if (luzInterior.intensity) { luzInterior.intensity = 0; hemi.intensity = hemiBase * 0.7; scene.environmentIntensity = 0.55; }
     const ahora = performance.now();
     if (sombrasSucias && ahora - ultimaSombra > 220) { renderer.shadowMap.needsUpdate = true; sombrasSucias = false; ultimaSombra = ahora; }
   }

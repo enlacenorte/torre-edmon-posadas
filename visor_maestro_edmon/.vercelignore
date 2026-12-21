@@ -5,3 +5,5 @@ tools
 *.blend
 *.log
 
+!canon/puertas_animadas_v136.json
+!canon/rellenos_v137.json

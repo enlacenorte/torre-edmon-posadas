@@ -1,4 +1,4 @@
-// Parches de geometría y puertas animadas (V136). Todo en coordenadas glTF salvo donde se indica "canon" (X, Y, Z = NPT).
+﻿// Parches de geometría y puertas animadas (V136). Todo en coordenadas glTF salvo donde se indica "canon" (X, Y, Z = NPT).
 // Se trabaja SOBRE la malla horneada del GLB (sin Blender): se retiran las hojas fijas y se las reemplaza por hojas móviles.
 import * as THREE from 'three';
 
@@ -174,6 +174,9 @@ export function parchearPuertas({ torre, datos, scene }) {
   defCorte('A', 'ascensor_a', 'S', 'SS', N.SS, N.PB);
   defCorte('A', 'ascensor_a', 'S', 'EP', N.EP, N.P1);
 
+  // V137: tabique huerfano dentro del hueco de A/B (Y~8,46) que tapaba la puerta Sur en todos los pisos
+  R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
+  R('tabique_huerfano_B', 'M_InteriorWall', [8.70, 9.20, 8.40, 8.52, 5.0, 46.5]);
   const rr = retirarTriangulos(torre, reglas);
   Object.assign(informe, { retirados: Object.fromEntries(Object.entries(rr).filter(([, v]) => v.n).map(([k, v]) => [k, v.n])) });
   informe.sinCoincidencia = Object.entries(rr).filter(([, v]) => !v.n).map(([k]) => k).filter((k) => !k.startsWith('bal_') && !k.startsWith('pi_'));
@@ -182,6 +185,11 @@ export function parchearPuertas({ torre, datos, scene }) {
 
   const puertas = [];
   const add = (o) => { grupo.add(o); return o; };
+  // V137: las hojas animadas NO entran al mundo de colision (se movian en pantalla pero seguian bloqueando cerradas);
+  // cada puerta aporta un bloqueo rectangular que se desactiva cuando esta abierta.
+  const bloqueos = [];
+  const sinCol = (o) => { o.traverse((n) => { if (n.isMesh) n.userData.sinColision = true; }); return o; };
+  const bloq = (pu, x0, x1, y0, y1, z0, umbral) => { bloqueos.push({ x0, x1, z0: -y1, z1: -y0, yMin: z0 - 0.6, yMax: z0 + 1.2, activo: () => pu.amt < umbral }); };
 
   // --- interiores batientes
   for (const it of interior) {
@@ -194,6 +202,7 @@ export function parchearPuertas({ torre, datos, scene }) {
     add(piv);
     const pu = new PuertaBatiente(piv, th, (ax + d.p1[0]) / 2, (ay + d.p1[1]) / 2, z0);
     pu.px = ax; pu.py = ay; puertas.push(pu);
+    sinCol(piv); bloq(pu, Math.min(ax, d.p1[0]) - 0.07, Math.max(ax, d.p1[0]) + 0.07, Math.min(ay, d.p1[1]) - 0.07, Math.max(ay, d.p1[1]) + 0.07, z0, 0.5);
   }
 
   // --- corredizas de balcón
@@ -206,6 +215,7 @@ export function parchearPuertas({ torre, datos, scene }) {
     const dist = (b.sx1 - b.sx0) / 2 - 0.01;
     const pu = new PuertaCorrediza([{ obj: hojaB, base: hojaB.position.clone(), dir: new THREE.Vector3(-1, 0, 0), dist }], b.mid, b.yg, b.z0, 1.9, 1.5);
     pu.balcon = true; puertas.push(pu);
+    sinCol(hojaB); bloq(pu, b.mid - 0.04, b.sx1 - 0.04, b.yg - 0.08, b.yg + 0.08, b.z0, 0.5);
   }
 
   // --- portones
@@ -219,6 +229,7 @@ export function parchearPuertas({ torre, datos, scene }) {
     for (let k = 0; k <= nb; k++) { const yb = p.y0 + 0.04 + ((p.y1 - p.y0 - 0.08) * k) / nb; rel(yb - 0.014, yb + 0.014, p.z0 + 0.05, p.z1 - 0.03, 0.018); }
     add(g);
     const pu = new Porton(g, xm, (p.y0 + p.y1) / 2, p.z0, 6.0, 3.2); pu.vel = 0.55; puertas.push(pu);
+    sinCol(g); bloq(pu, xm - 0.06, xm + 0.06, p.y0, p.y1, p.z0, 0.85);
   }
 
   // --- hall: puerta doble corrediza + puerta de servicio
@@ -232,11 +243,12 @@ export function parchearPuertas({ torre, datos, scene }) {
       loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 0.05, 0.13, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 2.58, 2.66, MAT_ALU);
       loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y0 + 0.09, 0.05, 2.66, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y1 - 0.09, y1 - 0.04, 0.05, 2.66, MAT_ALU);
       const ym = dir > 0 ? y0 + 0.14 : y1 - 0.14; loc(x0 - 0.09, x1 + 0.09, ym - 0.02, ym + 0.02, 0.86, 1.86, MAT_ACERO);
-      add(gr);
+      add(gr); sinCol(gr);
       return { obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, -dir), dist: pw - 0.04, sacar: 0.07 };
     };
     // hoja izquierda (y chica) se desliza hacia −Y; la derecha hacia +Y
     const pu = new PuertaCorrediza([hoja(ydL, ydM, -1), hoja(ydM, ydR, +1)], (x0 + x1) / 2, ydM, 0, 3.6, 1.2); pu.vel = 1.1; puertas.push(pu);
+    bloq(pu, x0 - 0.12, x1 + 0.12, ydL, ydR, 0, 0.7);
   }
   if (rr.serv_vidrio.n) {
     const mV = rr.serv_vidrio.material, x0 = vs.x0, x1 = vs.x1, zb = 0.04, zt = vs.z1;
@@ -248,9 +260,10 @@ export function parchearPuertas({ torre, datos, scene }) {
     loc(x0 - 0.03, x1 + 0.03, d0, d1, zb, zb + 0.08, MAT_ALU); loc(x0 - 0.03, x1 + 0.03, d0, d1, zt - 0.06, zt, MAT_ALU);
     loc(x0 - 0.03, x1 + 0.03, d0, d0 + 0.05, zb, zt, MAT_ALU); loc(x0 - 0.03, x1 + 0.03, d1 - 0.05, d1, zb, zt, MAT_ALU);
     loc(x0 - 0.07, x1 + 0.07, dym - 0.02, dym + 0.02, 0.90, 1.75, MAT_ACERO);
-    add(gr);
+    add(gr); sinCol(gr);
     const pu = new PuertaCorrediza([{ obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, 1), dist: (d1 - d0) - 0.02, sacar: 0.07 }], (x0 + x1) / 2, dym, 0, 2.6, 1.2);
     pu.vel = 1.1; puertas.push(pu);
+    bloq(pu, x0 - 0.12, x1 + 0.12, d0, d1, 0, 0.7);
   }
 
   // --- cortes de núcleos (devuelve descripciones para el módulo de ascensores)
@@ -267,7 +280,9 @@ export function parchearPuertas({ torre, datos, scene }) {
 
   scene.add(grupo);
   return {
-    grupo, puertas, informe, nuevasAperturas: nuevas, mats,
+    grupo, puertas, informe, nuevasAperturas: nuevas, mats, bloqueos,
     tick(dt, W) { let mov = false; for (const p of puertas) { p.tick(dt, W); mov = mov || p.movida; } return mov; },
   };
 }
+
+

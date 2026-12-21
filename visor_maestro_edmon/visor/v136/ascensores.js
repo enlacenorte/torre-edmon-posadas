@@ -1,4 +1,4 @@
-// Ascensores V136: paradas en todos los niveles, B con doble puerta en PB (Hall Sur / Cochera Norte), puertas por proximidad
+﻿// Ascensores V136: paradas en todos los niveles, B con doble puerta en PB (Hall Sur / Cochera Norte), puertas por proximidad
 // y botonera emergente al entrar a la cabina. Coordenadas glTF (x, y arriba, z = -Y canon) salvo indicación.
 import * as THREE from 'three';
 import { cajaCanon, materialesPorNombre, retirarTriangulos } from './puertas.js';
@@ -11,8 +11,8 @@ const wmoText = (c) => {
   return 'Variable';
 };
 const etiqueta = (eid, s) => {
-  if (s.key === 'PBN') return 'PB · Cochera';
-  if (s.level === 'PB') return eid === 'B' ? 'PB · Hall' : 'PB · Hall / Calle';
+  if (s.key === 'PBN') return eid === 'B' ? 'PB · Cochera' : 'PB · Hall de entrada';
+  if (s.level === 'PB') return eid === 'B' ? 'PB · Hall' : 'PB · Palier de servicio';
   if (s.level === 'SS') return 'SS · Subsuelo'; if (s.level === 'EP') return 'EP · Entrepiso';
   if (s.level === 'P1') return 'P1 · 2° Piso'; if (s.level === 'P14') return 'T · Terraza';
   return s.level;
@@ -90,14 +90,14 @@ export function crearAscensores(api) {
   }
 
   /** Cabina B con segunda puerta (cara Norte): quita pared de fondo, espejo y pantalla; agrega marco y hojas; mueve pantalla al lateral. */
-  function cabinaDoble(cab, mats, centro) {
+  function cabinaDoble(cab, mats, centro, dispName) {
     const reglas = [];
     const L = (tag, mat, caja, pred) => reglas.push({ tag, mat, caja, pred });
     // el "retirarTriangulos" trabaja en canon (X, Y=-z, Z=y): usamos coordenadas locales de la cabina con la misma conversión
     L('fondo', 'M_WalnutWood', [-0.8, 0.8, 0.70, 0.76, -0.01, 2.3], (v) => v[1] >= 0.715 && v[4] >= 0.715 && v[7] >= 0.715 && (Math.abs(v[0] - v[3]) + Math.abs(v[0] - v[6])) > 0.5);
     L('espejo', 'M_GymMirror', [-0.8, 0.8, 0.5, 0.8, 0, 2.3]);
     L('marcoLed', 'M_LedPanel', [-0.8, 0.8, 0.5, 0.8, 0, 2.3]);
-    L('pantalla', 'M_CabDisplayB', [-0.8, 0.8, 0.5, 0.8, 0, 2.3]);
+    L('pantalla', dispName || 'M_CabDisplayB', [-0.8, 0.8, 0.5, 0.8, 0, 2.3]);
     L('pasamanos', 'M_SteelAppliance', [-0.8, 0.8, 0.6, 0.8, 0.7, 1.5], (v) => v[1] >= 0.66 && v[4] >= 0.66 && v[7] >= 0.66);
     const r = retirarTriangulos(cab, reglas); // Y local canon = -z local
     const mw = r.fondo.material || mats.M_WalnutWood;
@@ -109,7 +109,7 @@ export function crearAscensores(api) {
     // pantalla en el lateral izquierdo (mirando al lateral desde adentro)
     const g = new THREE.PlaneGeometry(0.74, 0.66), uv = g.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
-    const disp = new THREE.Mesh(g, r.pantalla.material || mats.M_CabDisplayB); disp.rotation.y = Math.PI / 2; disp.position.set(-0.668, 1.70, 0.0); W.add(disp);
+    const disp = new THREE.Mesh(g, r.pantalla.material || mats[dispName || 'M_CabDisplayB']); disp.rotation.y = Math.PI / 2; disp.position.set(-0.668, 1.70, 0.0); W.add(disp);
     const mf = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.72, 0.80), mats.M_LedPanel || mats.M_SteelAppliance); mf.position.set(-0.667, 1.70, 0); W.add(mf);
     return r;
   }
@@ -150,12 +150,12 @@ export function crearAscensores(api) {
         }
       }
       // segunda puerta de cabina de B
-      if (eid === 'B' && E.stopByKey.PBN) {
+      if (E.stopByKey.PBN) {
         const c = M.cabCenterGltf; E.back = true;
-        const info = cabinaDoble(cab, mats, c);
+        const info = cabinaDoble(cab, mats, c, M.cabDispMat);
         const steel = mats.M_SteelAppliance;
         const mk = (n, sx) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.48, 2.12, 0.05), steel); m.position.set(c[0] + sx * M.dw * 0.245, 1.06, c[2] - 0.70); m.name = n; m.castShadow = true; decor.add(m); return m; };
-        E.cabLeaves2 = [mk('CD_B2_L', -1), mk('CD_B2_R', 1)]; E.cabLeaves2Base = E.cabLeaves2.map((m) => m.position.clone());
+        E.cabLeaves2 = [mk(`CD_${eid}2_L`, -1), mk(`CD_${eid}2_R`, 1)]; E.cabLeaves2Base = E.cabLeaves2.map((m) => m.position.clone());
         E.cabLeaves2.forEach((m) => { m.userData.baseY = m.position.y; });
       }
       E.tL = canvasTex(384, 132); if (M.hasCabDisplay) E.tC = canvasTex(448, 400);
@@ -257,7 +257,7 @@ export function crearAscensores(api) {
       const dentro = W.activo && dentroCabina(E, W);
       if (dentro !== E.occupied) { E.occupied = dentro; actualizarPopup(); }
       if (!W.activo || dentro) {
-        if (dentro && s.openKey && s.phase === 'dwell') { const r = E.landing[s.openKey] && E.landing[s.openKey].rec; if (r && Math.hypot(W.X - r.px, W.Y - r.py) < 1.3) s.dwell = Math.max(s.dwell, 1.5); }
+        if (dentro && s.openKey && s.phase === 'dwell' && !s.queue.length) { const r = E.landing[s.openKey] && E.landing[s.openKey].rec; if (r && Math.hypot(W.X - r.px, W.Y - r.py) < 0.7) s.dwell = Math.max(s.dwell, 1.5); }
         continue;
       }
       for (const [key, ld] of Object.entries(E.landing)) {
@@ -300,7 +300,7 @@ export function crearAscensores(api) {
   function construirPanel() {
     const p = document.createElement('div'); p.id = 'asc-panel';
     p.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:30;background:rgba(14,18,24,.86);color:#e8eef5;font:12px/1.35 system-ui,sans-serif;padding:8px 10px;border-radius:8px;max-width:330px;box-shadow:0 2px 14px rgba(0,0,0,.4)';
-    const nombres = { A: 'Ascensor A (SS · PB · EP y pisos)', B: 'Ascensor B (SS · PB Hall/Cochera · EP y pisos)', S: 'Servicio (todos + terraza)' };
+    const nombres = { A: 'Ascensor A (SS · PB Palier/Hall · EP y pisos)', B: 'Ascensor B (SS · PB Hall/Cochera · EP y pisos)', S: 'Servicio (todos + terraza)' };
     let h = '<div style="font-weight:700;margin-bottom:4px;cursor:pointer" id="asc-toggle">▲ Ascensores</div><div id="asc-body">';
     for (const eid of ['A', 'B', 'S']) {
       const E = ASC.el[eid]; if (!E) continue;
@@ -323,7 +323,7 @@ export function crearAscensores(api) {
 
   function construirPopup() {
     const pop = document.createElement('div'); pop.id = 'asc-popup';
-    pop.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:40;background:rgba(10,14,20,.94);color:#e8eef5;font:13px system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #3a4655;box-shadow:0 6px 26px rgba(0,0,0,.55);display:none;max-width:520px';
+    pop.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:40;background:rgba(10,14,20,.94);color:#e8eef5;font:13px system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #3a4655;box-shadow:0 6px 26px rgba(0,0,0,.55);display:none;max-width:520px;max-height:62vh;overflow:auto';
     document.body.appendChild(pop); ASC.popup = pop;
   }
   function actualizarPopup() {
@@ -333,7 +333,7 @@ export function crearAscensores(api) {
     pop.innerHTML = `<div style="font-weight:700;margin-bottom:6px">Ascensor ${E.eid} · ¿A qué piso vas?</div><div id="asc-pop-btns" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div><div id="asc-pop-cur" style="margin-top:6px;font-size:11px;color:#9fb0c0"></div>`;
     const grid = pop.querySelector('#asc-pop-btns');
     for (const s of [...E.stops].reverse()) {
-      const b = document.createElement('button'); b.textContent = s.key === 'PBN' ? 'PB Coch.' : (s.level === 'PB' && E.eid === 'B' ? 'PB Hall' : (s.level === 'P1' ? 'P1 (2°)' : (s.level === 'P14' ? 'T' : s.level)));
+      const b = document.createElement('button'); b.textContent = s.key === 'PBN' ? (E.eid === 'B' ? 'PB Coch.' : 'PB Hall') : (s.level === 'PB' ? (E.eid === 'B' ? 'PB Hall' : 'PB Palier') : (s.level === 'P1' ? 'P1 (2°)' : (s.level === 'P14' ? 'T' : s.level)));
       b.title = etiqueta(E.eid, s); b.dataset.key = s.key; b.style.cssText = 'padding:7px 4px;border-radius:6px;border:1px solid #475466;background:#1b2531;color:#e8eef5;cursor:pointer;font-weight:600';
       b.addEventListener('click', (ev) => { ev.stopPropagation(); ir(E.eid, s.key); statusEl.textContent = `Ascensor ${E.eid} → ${etiqueta(E.eid, s)}`; });
       grid.appendChild(b);
@@ -348,3 +348,5 @@ export function crearAscensores(api) {
 
   return { ASC, iniciar, tick, plataforma, bloqueos: () => ASC.bloqueos, refrescarPopup, ir };
 }
+
+
