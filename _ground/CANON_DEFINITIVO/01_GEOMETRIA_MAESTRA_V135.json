@@ -615,11 +615,9 @@
     ],
     "width_x_m": 6.08,
     "depth_y_m": 4.19,
-    "niveles_con_balcon": [
-      "P2..P13"
-    ],
+    "niveles_con_balcon": [],
     "niveles_vacio": {
-      "P1": "vacio sobre rampa (cruz en PLANTA 2DO PISO)"
+      "P1..P13": "vacio; solo plataformas perimetrales de A/A"
     },
     "baranda": "vidrio laminado h=1,11 con perfil de aluminio"
   },
@@ -1205,7 +1203,7 @@
   "overrides_croquis": {
     "vertical_cores_plumb_doors": {
       "ascensor_a": {
-        "SS": "S",
+        "SS": "CLOSED",
         "PB": "S",
         "EP": "CLOSED",
         "P1_P13": "S",
@@ -1417,5 +1415,22 @@
     },
     "muros_geojson": "visor_maestro_edmon/canon/muros_p1_2do_piso.geojson",
     "registro": "_ground/V135_croquis_preview/p2do_registration.json (escala 0,974 respecto a PLANTA TIPO)"
-  }
+  },
+  "ascensores_funcionales": {
+    "A": "para en PB (hall) y P1..P13; NO baja a SS/EP; no llega a terraza (sala de maquinas ciega +50,13)",
+    "B": "para en SS, PB, EP (estacionamientos) y P1..P13; no llega a terraza (sala de maquinas +50,13)",
+    "S": "servicio: SS, PB, EP, P1..P13 y terraza P14; sala de maquinas/tanque +55,67",
+    "puerta": "una por nivel, apertura automatica central, boton de llamado y pantalla superior con piso y flechas",
+    "cabinas_A_B": "revestimiento madera, pulsadores de piso, pantalla LED (temperatura, clima, pronostico, hora, piso, direccion)",
+    "cabina_S": "revestimiento metalico, solo pulsadores (sin pantalla)"
+  },
+  "area_tecnica_sur": {
+    "piso": "NINGUNO (vacio en todos los niveles P1..P13)",
+    "equipos_AA": "perimetro inferior, plataformas en voladizo del ancho de cada equipo, bajo las ventanas laterales"
+  },
+  "jardin_vertical": {
+    "ubicacion": "muro medianero con edificio lindero Sur (Y=0), X 28,7..38,3, Z 0,7..9,9",
+    "plantas": "hojas grandes, helechos, flores silvestres"
+  },
+  "portones": "3 portones tipo reja (transparentes); ingreso y egreso por aproximacion"
 }

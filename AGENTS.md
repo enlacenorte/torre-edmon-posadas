@@ -18,11 +18,11 @@
 ## 3. CANDADOS P0 V135
 1. **Barandas** de balcones y terraza: vidrio laminado **de perfil**, `h = 1,11 m`, zócalo de aluminio. Prohibidos barrotes/parantes.
 2. **Carpintería de aberturas = aluminio anodizado natural `#C3C7CA`**. Prohibido negro, antracita o bronce oscuro.
-3. **Ascensores A y B: UNA puerta por nivel, cara SUR** (hacia el paso/palier). Prohibida la doble puerta E/W. Terraza: A y B son salas ciegas hasta `+50,13`; el núcleo central sube hasta `+55,67`.
+3. **Ascensores A y B: UNA puerta por nivel, cara SUR** (apertura automática central, botón de llamado y pantalla de piso con flechas; paradas: A = PB y pisos; **B = SS, PB, EP y pisos** (único que sirve estacionamientos); servicio = todos + terraza; cabinas A/B en madera con pantalla LED, servicio metálico sin pantalla) (hacia el paso/palier). Prohibida la doble puerta E/W. Terraza: A y B son salas ciegas hasta `+50,13`; el núcleo central sube hasta `+55,67`.
 4. **Cocina:** lineal contra la espina; **heladera de DOS PUERTAS de espalda al muro exterior con la mesada extendida junto a ella**; barra `0,74 m` con 2 banquetas. Sin nicho HE ni península de 4 butacas.
 5. **Balcón:** la parrilla (`0,68 m` + mesada) está junto a la cocina y **a continuación queda balcón libre** (`1,16 m`); no está al final. Barra exterior `0,88 m` con 2 banquetas.
 6. **Numeración y plantas:** el primer piso de deptos (`+5,72`) es el **"2° PISO"** con **3 unidades** A `68,82` / B `98,90` / C `217,00 m²`. P2..P13 = Planta Tipo (A `218` + B `217 m²`).
-7. **Balcón técnico Sur** en P2..P13 (`6,08 × 4,19 m`); en P1 es vacío.
+7. **Área técnica Sur** (`6,08 × 4,19 m`): **VACÍO sin piso en todos los niveles**; equipos A/A en el perímetro inferior sobre plataformas del ancho de cada equipo, bajo las ventanas laterales.
 8. **Niveles NPT:** `SS −2,80`, `PB ±0,00`, `EP +2,80`, `P1 +5,72`, paso `3,06`, `P13 +42,44`, techo P13 `+45,50`, Terraza `+47,01`, remate `+50,13`, tanque `+55,67`.
 9. **Cocheras:** `22 SS + 17 PB + 16 EP = 55`. **GYM en EP** y "salón o gym" en la terraza.
 10. **Terraza P14:** pileta `3,50 × 9,00`, 2 soláriums, galería semicubierta con columnas cilíndricas, quincho Oeste con parrilla interior, salón/gym Este. Sin pérgola de lamas ni piscina en T.

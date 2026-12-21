@@ -1,0 +1,36 @@
+    # ---- V135: materiales nuevos (indices 69+) ----
+    def add_mat(m):
+        mats.append(m)
+        return len(mats) - 1
+
+    def tex_mat(name, png):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        bs = nt.nodes.get("Principled BSDF")
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = bpy.data.images.load(str(SIGN_DIR / png))
+        nt.links.new(tn.outputs["Color"], bs.inputs["Base Color"])
+        bs.inputs["Roughness"].default_value = 0.55
+        return m
+
+    M_LED = add_mat(make_mat("M_LedPanel", "#0B0F14", 0.0, 0.3))                 # 69
+    M_WALNUT = add_mat(make_mat("M_WalnutWood", "#6E4A2E", 0.0, 0.5))            # 70 revestimiento madera cabinas A/B
+    M_BSTEEL = add_mat(make_mat("M_BrushedSteel", "#B9BEC4", 0.0, 0.38))         # 71 revestimiento metalico servicio
+    M_DISPL = {k: add_mat(make_mat(f"M_Display{k}", "#04070B", 0.0, 0.4)) for k in "ABS"}
+    M_CABD = {k: add_mat(make_mat(f"M_CabDisplay{k}", "#04070B", 0.0, 0.4)) for k in "AB"}
+    DISP_MAT.update(M_DISPL)
+    M_LEAFB = add_mat(make_mat("M_LeafBig", "#2F6B3A", 0.0, 0.8))
+    M_LEAFB2 = add_mat(make_mat("M_LeafBig2", "#3F8247", 0.0, 0.8))
+    M_FERN = add_mat(make_mat("M_Fern", "#4C8A3A", 0.0, 0.8))
+    M_FLR = [add_mat(make_mat("M_FlowerRed", "#C8383A", 0.0, 0.7)), add_mat(make_mat("M_FlowerYellow", "#E8C23A", 0.0, 0.7)),
+             add_mat(make_mat("M_FlowerViolet", "#8A5BC4", 0.0, 0.7)), add_mat(make_mat("M_FlowerWhite", "#F2F0E8", 0.0, 0.7))]
+    M_VGBASE = add_mat(make_mat("M_VerticalGardenBase", "#26352A", 0.0, 0.9))
+    M_SOIL = add_mat(make_mat("M_Soil", "#4A3B2C", 0.0, 0.95))
+    M_EVGREEN = add_mat(make_mat("M_EVGreen", "#19A05A", 0.0, 0.7))
+    M_FIRE = 54
+    SIGNS = {n: add_mat(tex_mat("M_Sign_" + n, n + ".png")) for n in
+             ("salida_der", "salida_izq", "hall_der", "hall_izq", "entrada", "ingreso_egreso", "ev", "matafuego", "balde",
+              "nivel_ss", "nivel_pb", "nivel_ep")}
+    MI = {"walnut": M_WALNUT, "bsteel": M_BSTEEL, "cabd": M_CABD}
+

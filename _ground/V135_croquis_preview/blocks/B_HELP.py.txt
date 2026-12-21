@@ -1,0 +1,227 @@
+SIGN_DIR = MAESTRO / "assets_src" / "signs"
+LEAVES = []          # hojas de puertas de ascensor: se exportan aparte (ascensores.glb) y se animan en el visor
+FACE_N = {"S": (0, -1), "N": (0, 1), "E": (1, 0), "W": (-1, 0)}
+FACE_R = {"S": (1, 0), "N": (-1, 0), "E": (0, 1), "W": (0, -1)}
+EL_ID = {"ascensor_a": "A", "ascensor_b": "B", "ascensor_servicio": "S"}
+DISP_MAT = {}        # id ascensor -> indice de material de pantalla (lo completa main)
+LV_ORDER = ["SS", "PB", "EP"] + [f"P{i}" for i in range(1, 14)] + ["P14"]
+
+
+def add_uv_quad(bm, p0, p1, p2, p3, mat_idx):
+    vs = [bm.verts.new(p) for p in (p0, p1, p2, p3)]
+    f = bm.faces.new(vs)
+    f.material_index = mat_idx
+    uvl = bm.loops.layers.uv.verify()
+    for lp, uv in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        lp[uvl].uv = uv
+    return f
+
+
+def sign_quad(bm, face, cx, cy, z_c, w, h, off, mat_idx):
+    """Cartel/pantalla vertical que MIRA hacia `face` (normal saliente). u crece de izquierda a derecha para quien lo mira."""
+    n, r = FACE_N[face], FACE_R[face]
+    bx, by = cx + n[0] * off, cy + n[1] * off
+
+    def P(s, z):
+        return (bx + r[0] * s * w / 2, by + r[1] * s * w / 2, z)
+    return add_uv_quad(bm, P(-1, z_c - h / 2), P(1, z_c - h / 2), P(1, z_c + h / 2), P(-1, z_c + h / 2), mat_idx)
+
+
+def landing_door(bm, eid, level, stops, cx0, cx1, cy0, cy1, face, z0, dw):
+    """Puerta de descanso de ascensor: marco de aluminio + umbral + guia superior + cabezal con PANTALLA (piso y flechas)
+    + botonera de llamado (subir/bajar). Las 2 hojas automaticas (apertura central) se exportan aparte para animarlas."""
+    if face in ("E", "W"):
+        am = (cy0 + cy1) * 0.5
+        plane = (cx1 - 0.10) if face == "E" else (cx0 + 0.10)
+        outer = cx1 if face == "E" else cx0
+
+        def B(a0, a1, p0, p1, za, zb, mi):
+            add_box(bm, p0, p1, a0, a1, za, zb, mi)
+    else:
+        am = (cx0 + cx1) * 0.5
+        plane = (cy1 - 0.10) if face == "N" else (cy0 + 0.10)
+        outer = cy1 if face == "N" else cy0
+
+        def B(a0, a1, p0, p1, za, zb, mi):
+            add_box(bm, a0, a1, p0, p1, za, zb, mi)
+    sg = 1.0 if face in ("E", "N") else -1.0
+    # marco / umbral / guia de puerta automatica
+    B(am - dw * 0.53, am - dw * 0.48, plane - 0.06, plane + 0.06, z0 + 0.02, z0 + 2.22, 3)
+    B(am + dw * 0.48, am + dw * 0.53, plane - 0.06, plane + 0.06, z0 + 0.02, z0 + 2.22, 3)
+    B(am - dw * 0.53, am + dw * 0.53, plane - 0.06, plane + 0.06, z0 + 2.16, z0 + 2.22, 3)
+    B(am - dw * 0.53, am + dw * 0.53, plane - 0.06, plane + 0.06, z0, z0 + 0.03, 3)
+    B(am - dw * 0.60, am + dw * 0.60, plane - 0.04, plane + 0.04, z0 + 2.22, z0 + 2.28, 10)
+    # cabezal con pantalla indicadora de piso + flechas
+    h0, h1 = sorted((outer, outer + 0.05 * sg))
+    B(am - 0.36, am + 0.36, h0, h1, z0 + 2.30, z0 + 2.58, 3)
+    if face in ("E", "W"):
+        qx, qy = outer, am
+    else:
+        qx, qy = am, outer
+    sign_quad(bm, face, qx, qy, z0 + 2.44, 0.64, 0.22, 0.052 * 1.0, DISP_MAT[eid])
+    # botonera de llamado (subir / bajar)
+    idx = stops[eid].index(level)
+    up, down = idx < len(stops[eid]) - 1, idx > 0
+    p0, p1 = sorted((outer, outer + 0.03 * sg))
+    b0, b1 = sorted((outer + 0.03 * sg, outer + 0.045 * sg))
+    B(am + dw * 0.62, am + dw * 0.80, p0, p1, z0 + 0.95, z0 + 1.38, 10)
+    if up:
+        B(am + dw * 0.67, am + dw * 0.75, b0, b1, z0 + 1.20, z0 + 1.28, 68)
+    if down:
+        B(am + dw * 0.67, am + dw * 0.75, b0, b1, z0 + 1.04, z0 + 1.12, 68)
+    LEAVES.append({"eid": eid, "level": level, "face": face, "am": am, "plane": plane, "z0": z0, "dw": dw})
+
+
+def export_elevators(mats, col, npt, cores, stops, MI):
+    """Exporta ascensores.glb (cabinas con interior, hojas de puertas de descanso y de cabina) + ascensores.json (manifiesto)."""
+    levz = {"SS": npt["SS"], "PB": npt["PB"], "EP": npt["EP"], "P14": npt["TERRAZA_P14"]}
+    for i in range(1, 14):
+        levz[f"P{i}"] = npt[f"P{i}"]
+    objs = []
+    cname_of = {"A": "ascensor_a", "B": "ascensor_b", "S": "ascensor_servicio"}
+    man = {"version": "V135", "levels_z": levz, "elevators": {}}
+
+    def finish(name, bm, loc):
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        used = sorted({p.material_index for p in me.polygons})
+        remap = {}
+        for ni, oi in enumerate(used):
+            me.materials.append(mats[oi])
+            remap[oi] = ni
+        for p in me.polygons:
+            p.material_index = remap.get(p.material_index, 0)
+        ob = bpy.data.objects.new(name, me)
+        ob.location = loc
+        col.objects.link(ob)
+        objs.append(ob)
+        return ob
+
+    def g(x, y, z):                      # local (X,Y,Z) -> glTF (x, z, -y)
+        return [round(x, 4), round(z, 4), round(-y, 4)]
+
+    for eid in ("A", "B", "S"):
+        core = cores[cname_of[eid]]
+        cx0, cx1 = core["x_range"]
+        cy0, cy1 = core["y_range"]
+        cxc, cyc = (cx0 + cx1) * 0.5, (cy0 + cy1) * 0.5
+        recs = [r for r in LEAVES if r["eid"] == eid]
+        face = recs[0]["face"]
+        dwl = recs[0]["dw"]
+        if eid == "S":
+            Wc, Dc = 1.70, 1.72
+        else:
+            Wc, Dc = 1.40, 1.50
+        dcab = {"S": cyc - Dc / 2, "N": cyc + Dc / 2, "E": cxc + Dc / 2, "W": cxc - Dc / 2}[face]
+
+        def mapb(u0, u1, v0, v1):
+            if face == "S":
+                return (cxc + u0, cxc + u1, dcab + v0, dcab + v1)
+            if face == "N":
+                return (cxc + u0, cxc + u1, dcab - v1, dcab - v0)
+            if face == "E":
+                return (dcab - v1, dcab - v0, cyc + u0, cyc + u1)
+            return (dcab + v0, dcab + v1, cyc + u0, cyc + u1)
+
+        wall_m = MI["bsteel"] if eid == "S" else MI["walnut"]
+        floor_m = 15 if eid == "S" else 8
+        # ---------------- CABINA ----------------
+        bm = bmesh.new()
+
+        def cb(u0, u1, v0, v1, z0, z1, mi):
+            x0, x1, y0, y1 = mapb(u0, u1, v0, v1)
+            add_box(bm, x0 - cxc, x1 - cxc, y0 - cyc, y1 - cyc, z0, z1, mi)
+        Hh = 2.20
+        cb(-Wc / 2, Wc / 2, 0, Dc, -0.05, 0.0, floor_m)                       # piso
+        cb(-Wc / 2, Wc / 2, Dc - 0.03, Dc, 0, Hh, wall_m)                     # fondo
+        cb(-Wc / 2, -Wc / 2 + 0.03, 0, Dc, 0, Hh, wall_m)                     # lateral izq
+        cb(Wc / 2 - 0.03, Wc / 2, 0, Dc, 0, Hh, wall_m)                       # lateral der
+        cb(-Wc / 2, -dwl / 2, 0, 0.04, 0, Hh, wall_m)                         # frente izq
+        cb(dwl / 2, Wc / 2, 0, 0.04, 0, Hh, wall_m)                           # frente der
+        cb(-Wc / 2, Wc / 2, 0, 0.04, 2.05, Hh, wall_m)                        # dintel
+        cb(-dwl / 2 - 0.03, -dwl / 2, 0, 0.05, 0, 2.05, 3)                    # marco aluminio
+        cb(dwl / 2, dwl / 2 + 0.03, 0, 0.05, 0, 2.05, 3)
+        cb(-Wc / 2, Wc / 2, 0, Dc, Hh, Hh + 0.05, 7)                          # cielorraso
+        cb(-Wc / 2 + 0.06, Wc / 2 - 0.06, 0.06, Dc - 0.06, Hh - 0.02, Hh, 68)  # luminaria LED
+        # pasamanos (3 lados en servicio, fondo en A/B)
+        cb(-0.55, 0.55, Dc - 0.075, Dc - 0.03, 0.88, 0.92, 10)
+        cb(-0.55, -0.50, Dc - 0.075, Dc - 0.03, 0.80, 0.88, 10)
+        cb(0.50, 0.55, Dc - 0.075, Dc - 0.03, 0.80, 0.88, 10)
+        if eid == "S":
+            for sgn in (-1, 1):
+                cb(sgn * (Wc / 2 - 0.075), sgn * (Wc / 2 - 0.03), 0.35, Dc - 0.20, 0.88, 0.92, 10)
+        # columna de pulsadores (COP) en lateral derecho junto a la puerta
+        n_st = len(stops[eid])
+        rows = (n_st + 1) // 2
+        cb(Wc / 2 - 0.04, Wc / 2 - 0.03, 0.14, 0.50, 0.80, 0.90 + rows * 0.062 + 0.06, 10)
+        for k in range(n_st):
+            colk, rowk = k % 2, k // 2
+            vv = 0.22 + colk * 0.18
+            zz = 0.90 + rowk * 0.062
+            cb(Wc / 2 - 0.048, Wc / 2 - 0.04, vv, vv + 0.04, zz, zz + 0.04, 68)
+        # alarma / apertura
+        cb(Wc / 2 - 0.048, Wc / 2 - 0.04, 0.22, 0.30, 0.82, 0.86, 54)
+        if eid != "S":
+            # espejo + PANTALLA LED (clima, hora, pronostico, piso y direccion) en el fondo
+            cb(-0.55, 0.55, Dc - 0.032, Dc - 0.03, 0.30, 1.05, 18)
+            if face == "S":
+                bx_, by_ = cxc, dcab + Dc - 0.031
+            elif face == "N":
+                bx_, by_ = cxc, dcab - Dc + 0.031
+            elif face == "E":
+                bx_, by_ = dcab - Dc + 0.031, cyc
+            else:
+                bx_, by_ = dcab + Dc - 0.031, cyc
+            cb(-0.40, 0.40, Dc - 0.032, Dc - 0.028, 1.34, 2.06, 69)            # marco de la pantalla (negro)
+            sign_quad(bm, face, bx_ - cxc, by_ - cyc, 1.70, 0.74, 0.66, 0.0, MI["cabd"][eid])
+        cab = finish(f"CAB_{eid}", bm, (cxc, cyc, 0.0))
+        # ---------------- HOJAS ----------------
+        hw = dwl * 0.24
+        def leaf(name, along, plane_c, z0, mi, thick=0.05, hgt=2.12):
+            bml = bmesh.new()
+            if face in ("S", "N"):
+                add_box(bml, -hw, hw, -thick / 2, thick / 2, 0, hgt, mi)
+                loc = (along, plane_c, z0)
+            else:
+                add_box(bml, -thick / 2, thick / 2, -hw, hw, 0, hgt, mi)
+                loc = (plane_c, along, z0)
+            return finish(name, bml, loc)
+        lm = MI["bsteel"] if eid == "S" else 10
+        am0 = cxc if face in ("S", "N") else cyc
+        cab_leaf_plane = dcab + (0.05 if face in ("S", "W") else -0.05)
+        for sdl, sn in ((-1, "L"), (1, "R")):
+            leaf(f"CD_{eid}_{sn}", am0 + sdl * dwl * 0.245, cab_leaf_plane, 0.0, lm)
+        for r in recs:
+            for sdl, sn in ((-1, "L"), (1, "R")):
+                leaf(f"LD_{eid}_{r['level']}_{sn}", r["am"] + sdl * dwl * 0.245, r["plane"], r["z0"], lm, 0.06, 2.14)
+        # manifiesto
+        out_dir = {"S": (0, -1), "N": (0, 1), "E": (1, 0), "W": (-1, 0)}[face]
+        if face in ("S", "N"):
+            slideL, slideR = [-1, 0, 0], [1, 0, 0]
+        else:
+            slideL, slideR = [0, 0, 1], [0, 0, -1]          # y local -> -z glTF
+        man["elevators"][eid] = {
+            "face": face, "dw": dwl, "dist": round(dwl * 0.5 - 0.02, 3),
+            "stops": [{"level": lv, "z": levz[lv]} for lv in stops[eid]],
+            "cab": f"CAB_{eid}", "cabLeaves": [f"CD_{eid}_L", f"CD_{eid}_R"],
+            "slide": {"L": slideL, "R": slideR},
+            "outDirGltf": [out_dir[0], 0, -out_dir[1]],
+            "cabCenterGltf": g(cxc, cyc, 0.0),
+            "dispMat": f"M_Display{eid}", "cabDispMat": f"M_CabDisplay{eid}" if eid != "S" else None,
+            "hasCabDisplay": eid != "S", "metal": eid == "S",
+        }
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in objs:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    outp = ASSETS / "ascensores.glb"
+    bpy.ops.export_scene.gltf(filepath=str(outp), export_format="GLB", use_selection=True, export_yup=True,
+                              export_apply=True, export_normals=True, export_materials="EXPORT")
+    (ASSETS / "ascensores.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    for ob in objs:
+        ob.hide_render = True
+    print(f"[V135] ascensores.glb: {len(objs)} objetos, {outp.stat().st_size / 1024:.1f} KB")
+
+
+def main():

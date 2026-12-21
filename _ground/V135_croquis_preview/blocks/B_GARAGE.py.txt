@@ -1,0 +1,57 @@
+
+    # ======================= V135: SENALETICA DE COCHERAS (SS / PB / EP) =======================
+    LV_Z = {"SS": npt["SS"], "PB": npt["PB"], "EP": npt["EP"]}
+    NIV_SIGN = {"SS": "nivel_ss", "PB": "nivel_pb", "EP": "nivel_ep"}
+    cols_sorted = sorted(cols_ha, key=lambda c: (c["center"][0], c["center"][1]))
+    for lv_k, z_l in LV_Z.items():
+        zf = z_l + 0.02
+        for ic, col_c in enumerate(cols_sorted):
+            cx0_, cx1_ = col_c["x_range"]
+            cy0_, cy1_ = col_c["y_range"]
+            xc_, yc_ = (cx0_ + cx1_) * 0.5, (cy0_ + cy1_) * 0.5
+            wy_ = min(0.62, (cy1_ - cy0_) - 0.06)
+            # flechas de circulacion en caras Este/Oeste de las columnas
+            if xc_ > 6.0 and ic % 2 == 0:
+                sign_quad(bm_t, "W", cx0_, yc_, zf + 2.02, wy_, wy_ * 0.375, 0.006, SIGNS["salida_der"])
+            if xc_ > 16.0 and ic % 2 == 1:
+                sign_quad(bm_t, "E", cx1_, yc_, zf + 2.02, wy_, wy_ * 0.375, 0.006, SIGNS["hall_izq"])
+            if xc_ < 12.0 and ic % 3 == 0:
+                sign_quad(bm_t, "W", cx0_, yc_, zf + 2.02, wy_, wy_ * 0.375, 0.006, SIGNS["hall_der"])
+            # matafuegos con cartel en algunas columnas (cara Sur o Norte segun posicion)
+            if (ic + {"SS": 0, "PB": 1, "EP": 2}[lv_k]) % 3 == 0:
+                fc = "S" if yc_ > 9.0 else "N"
+                yface = cy0_ if fc == "S" else cy1_
+                sgf = -1.0 if fc == "S" else 1.0
+                add_cyl_fast(bm_t, xc_, yface + sgf * 0.09, zf + 0.82, zf + 1.30, 0.075, 8, 54)           # cuerpo
+                add_box(bm_t, xc_ - 0.03, xc_ + 0.03, yface + sgf * 0.05 - 0.03, yface + sgf * 0.05 + 0.03, zf + 1.30, zf + 1.40, 3)   # valvula
+                add_box(bm_t, xc_ - 0.08, xc_ + 0.08, yface - (0.0 if fc == "N" else 0.02), yface + (0.02 if fc == "N" else 0.0), zf + 1.12, zf + 1.16, 3)  # fleje
+                sign_quad(bm_t, fc, xc_, yface, zf + 1.82, 0.34, 0.127, 0.006, SIGNS["matafuego"])
+        # estacion de baldes de arena (incendio) junto al nucleo de servicio
+        bx_, by_ = 13.18, 5.20
+        for k_b in range(3):
+            add_frustum_rect(bm_t, bx_ + 0.12, by_ + 0.36 * k_b + 0.18, 0.30, 0.30, 0.24, 0.24, zf + 0.30, zf + 0.62, 54)
+        add_box(bm_t, 13.05, 13.45, 5.00, 6.20, zf + 0.20, zf + 0.30, 3)                                  # estante
+        sign_quad(bm_t, "E", 12.941, 5.60, zf + 1.45, 0.60, 0.225, 0.006, SIGNS["balde"])
+        # cartel de nivel en el nucleo escalera/ascensor
+        sign_quad(bm_t, "E", 12.941, 4.70, zf + 2.05, 0.80, 0.30, 0.006, SIGNS[NIV_SIGN[lv_k]])
+        # plazas con CARGA ELECTRICA PARA VEHICULOS (EV): 3 por nivel, las mas cercanas al hall/ascensores
+        stalls = []
+        for f_c in coch_doc["features"]:
+            if f_c["properties"].get("nivel") != lv_k:
+                continue
+            rg = f_c["geometry"]["coordinates"][0]
+            sx0, sx1, sy0, sy1 = poly_bbox([(p[0], p[1]) for p in rg[:-1]])
+            stalls.append(((sx0 + sx1) * 0.5, (sy0 + sy1) * 0.5, sx0, sx1, sy0, sy1))
+        stalls.sort(key=lambda s_: math.hypot(s_[0] - 19.0, s_[1] - 9.0))
+        for (scx, scy, sx0, sx1, sy0, sy1) in stalls[:3]:
+            add_poly(bm_t, [(sx0 + 0.12, sy0 + 0.12), (sx1 - 0.12, sy0 + 0.12), (sx1 - 0.12, sy1 - 0.12), (sx0 + 0.12, sy1 - 0.12)], zf, zf + 0.012, M_EVGREEN)
+            if (sx1 - sx0) >= (sy1 - sy0):                                  # plaza larga en X: cargador en el extremo Oeste
+                px_, py_ = sx0 + 0.20, scy
+                add_box(bm_t, px_ - 0.09, px_ + 0.09, py_ - 0.13, py_ + 0.13, zf, zf + 1.30, 48)
+                add_box(bm_t, px_ - 0.07, px_ + 0.07, py_ - 0.11, py_ + 0.11, zf + 1.05, zf + 1.22, 68)
+                sign_quad(bm_t, "E", px_ + 0.09, py_, zf + 1.80, 0.50, 0.25, 0.01, SIGNS["ev"])
+            else:                                                           # plaza larga en Y: cargador en el extremo Sur
+                px_, py_ = scx, sy0 + 0.20
+                add_box(bm_t, px_ - 0.13, px_ + 0.13, py_ - 0.09, py_ + 0.09, zf, zf + 1.30, 48)
+                add_box(bm_t, px_ - 0.11, px_ + 0.11, py_ - 0.07, py_ + 0.07, zf + 1.05, zf + 1.22, 68)
+                sign_quad(bm_t, "N", px_, py_ + 0.09, zf + 1.80, 0.50, 0.25, 0.01, SIGNS["ev"])

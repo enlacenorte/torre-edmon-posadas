@@ -1,0 +1,35 @@
+
+    # ======================= V135: JARDIN VERTICAL en el muro medianero con el edificio lindero (Sur, Y=0) =======================
+    vg_rng = random.Random(1357)
+    vx0, vx1, vz0, vz1 = 28.70, 38.30, 0.70, 9.90
+    add_box(bm_t, vx0 - 0.10, vx1 + 0.10, 0.0, 0.55, vz0 - 0.70, vz0 - 0.02, 24)          # jardinera inferior (piedra)
+    add_box(bm_t, vx0 - 0.06, vx1 + 0.06, 0.04, 0.50, vz0 - 0.04, vz0 - 0.02, M_SOIL)     # tierra
+    add_box(bm_t, vx0, vx1, 0.0, 0.10, vz0, vz1, M_VGBASE)                                  # panel vegetal (bastidor + riego)
+    add_box(bm_t, vx0 - 0.05, vx1 + 0.05, 0.0, 0.14, vz1, vz1 + 0.08, 3)                    # remate aluminio
+    cell = 0.40
+    n_cx = int((vx1 - vx0) / cell)
+    n_cz = int((vz1 - vz0) / cell)
+    for icx in range(n_cx):
+        for icz in range(n_cz):
+            px = vx0 + (icx + 0.5) * cell + vg_rng.uniform(-0.08, 0.08)
+            pz = vz0 + (icz + 0.5) * cell + vg_rng.uniform(-0.08, 0.08)
+            pr = vg_rng.random()
+            if pr < 0.55:                                   # hojas grandes (tipo Monstera / Alocasia) escalonadas en profundidad
+                lw, lh = vg_rng.uniform(0.34, 0.56), vg_rng.uniform(0.30, 0.50)
+                y_l = 0.12 + vg_rng.uniform(0.0, 0.26)
+                add_box(bm_t, px - lw / 2, px + lw / 2, y_l, y_l + 0.025, pz - lh / 2, pz + lh / 2, M_LEAFB if vg_rng.random() < 0.55 else M_LEAFB2)
+                add_box(bm_t, px - 0.012, px + 0.012, 0.10, y_l, pz - 0.02, pz + 0.02, M_FERN)              # peciolo
+            elif pr < 0.85:                                 # helechos: frondas radiales
+                for kf in range(6):
+                    ang_f = (kf / 6.0) * math.pi * 2
+                    p_end = Vector((px + math.cos(ang_f) * 0.34, 0.12 + 0.30 + vg_rng.uniform(0, 0.12), pz + math.sin(ang_f) * 0.34 - 0.04))
+                    add_strut_fast(bm_t, Vector((px, 0.12, pz)), p_end, 0.014, M_FERN)
+            else:                                           # flores silvestres
+                fm = M_FLR[vg_rng.randrange(len(M_FLR))]
+                y_f = 0.18 + vg_rng.uniform(0.0, 0.25)
+                add_strut_fast(bm_t, Vector((px, 0.10, pz - 0.10)), Vector((px, y_f, pz)), 0.008, M_FERN)
+                add_box(bm_t, px - 0.045, px + 0.045, y_f, y_f + 0.05, pz - 0.045, pz + 0.045, fm)
+    # plantas colgantes en la jardinera
+    for kp in range(14):
+        px = vx0 + 0.3 + kp * ((vx1 - vx0 - 0.6) / 13.0)
+        add_box(bm_t, px - 0.22, px + 0.22, 0.12, 0.50, vz0 - 0.02, vz0 + vg_rng.uniform(0.30, 0.60), M_LEAFB)

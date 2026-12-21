@@ -1,0 +1,17 @@
+    # V135: AREA TECNICA SUR = VACIO (sin piso, sin balcon). Solo plataformas perimetrales del ANCHO de cada equipo A/A,
+    # en voladizo sobre ménsulas, bajo las ventanas de los muros laterales (P1..P13).
+    for i_ac in range(1, 14):
+        zac = npt[f"P{i_ac}"]
+        for side_ac in (0, 1):
+            xw = btx0 if side_ac == 0 else btx1
+            sg_ac = 1.0 if side_ac == 0 else -1.0
+            xa_, xb_ = sorted((xw, xw + sg_ac * 0.52))
+            for (ya_, yb_) in ((0.72, 1.50), (1.52, 2.30)):
+                add_box(bm_t, xa_, xb_, ya_, yb_, zac - 0.07, zac, 55)                               # plataforma metalica
+                add_box(bm_t, xa_, xb_, ya_, ya_ + 0.04, zac, zac + 0.03, 55)
+                add_box(bm_t, xa_, xb_, ya_ + 0.02, yb_ - 0.02, zac, zac + 0.76, 56)                     # equipo A/A
+                xf_ = xb_ if sg_ac > 0 else xa_
+                add_box(bm_t, min(xf_, xf_ + sg_ac * 0.01), max(xf_, xf_ + sg_ac * 0.01), ya_ + 0.10, yb_ - 0.10, zac + 0.10, zac + 0.68, 55)   # rejilla
+                for yy_ in (ya_ + 0.06, yb_ - 0.06):
+                    add_strut_fast(bm_t, Vector((xw, yy_, zac - 0.62)), Vector((xw + sg_ac * 0.50, yy_, zac - 0.07)), 0.022, 55)  # ménsula
+                    add_box(bm_t, min(xw, xw + sg_ac * 0.50), max(xw, xw + sg_ac * 0.50), yy_ - 0.015, yy_ + 0.015, zac - 0.10, zac - 0.07, 55)

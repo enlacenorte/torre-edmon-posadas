@@ -763,29 +763,230 @@ def build_anfiteatro_real(bm_e, anfi, terrain_z):
     add_box(bm_e, ex - 5.8, ex + 1.65, ey - 1.05, ey + 1.05, z_deck + 2.4, z_deck + 2.85, 39)
 
 
-def core_door(bm, cx0, cx1, cy0, cy1, face, z0, dw):
-    """Puerta de ascensor de UNA sola cara (N/S/E/W): 2 hojas de acero + marco aluminio + botonera con LED."""
+SIGN_DIR = MAESTRO / "assets_src" / "signs"
+LEAVES = []          # hojas de puertas de ascensor: se exportan aparte (ascensores.glb) y se animan en el visor
+FACE_N = {"S": (0, -1), "N": (0, 1), "E": (1, 0), "W": (-1, 0)}
+FACE_R = {"S": (1, 0), "N": (-1, 0), "E": (0, 1), "W": (0, -1)}
+EL_ID = {"ascensor_a": "A", "ascensor_b": "B", "ascensor_servicio": "S"}
+DISP_MAT = {}        # id ascensor -> indice de material de pantalla (lo completa main)
+LV_ORDER = ["SS", "PB", "EP"] + [f"P{i}" for i in range(1, 14)] + ["P14"]
+
+
+def add_uv_quad(bm, p0, p1, p2, p3, mat_idx):
+    vs = [bm.verts.new(p) for p in (p0, p1, p2, p3)]
+    f = bm.faces.new(vs)
+    f.material_index = mat_idx
+    uvl = bm.loops.layers.uv.verify()
+    for lp, uv in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        lp[uvl].uv = uv
+    return f
+
+
+def sign_quad(bm, face, cx, cy, z_c, w, h, off, mat_idx):
+    """Cartel/pantalla vertical que MIRA hacia `face` (normal saliente). u crece de izquierda a derecha para quien lo mira."""
+    n, r = FACE_N[face], FACE_R[face]
+    bx, by = cx + n[0] * off, cy + n[1] * off
+
+    def P(s, z):
+        return (bx + r[0] * s * w / 2, by + r[1] * s * w / 2, z)
+    return add_uv_quad(bm, P(-1, z_c - h / 2), P(1, z_c - h / 2), P(1, z_c + h / 2), P(-1, z_c + h / 2), mat_idx)
+
+
+def landing_door(bm, eid, level, stops, cx0, cx1, cy0, cy1, face, z0, dw):
+    """Puerta de descanso de ascensor: marco de aluminio + umbral + guia superior + cabezal con PANTALLA (piso y flechas)
+    + botonera de llamado (subir/bajar). Las 2 hojas automaticas (apertura central) se exportan aparte para animarlas."""
     if face in ("E", "W"):
         am = (cy0 + cy1) * 0.5
         plane = (cx1 - 0.10) if face == "E" else (cx0 + 0.10)
-        outer, sgn = (cx1, 1.0) if face == "E" else (cx0, -1.0)
+        outer = cx1 if face == "E" else cx0
+
         def B(a0, a1, p0, p1, za, zb, mi):
             add_box(bm, p0, p1, a0, a1, za, zb, mi)
     else:
         am = (cx0 + cx1) * 0.5
         plane = (cy1 - 0.10) if face == "N" else (cy0 + 0.10)
-        outer, sgn = (cy1, 1.0) if face == "N" else (cy0, -1.0)
+        outer = cy1 if face == "N" else cy0
+
         def B(a0, a1, p0, p1, za, zb, mi):
             add_box(bm, a0, a1, p0, p1, za, zb, mi)
-    B(am - dw * 0.48, am - 0.01, plane - 0.035, plane + 0.035, z0 + 0.03, z0 + 2.16, 10)
-    B(am + 0.01, am + dw * 0.48, plane - 0.035, plane + 0.035, z0 + 0.03, z0 + 2.16, 10)
+    sg = 1.0 if face in ("E", "N") else -1.0
+    # marco / umbral / guia de puerta automatica
     B(am - dw * 0.53, am - dw * 0.48, plane - 0.06, plane + 0.06, z0 + 0.02, z0 + 2.22, 3)
     B(am + dw * 0.48, am + dw * 0.53, plane - 0.06, plane + 0.06, z0 + 0.02, z0 + 2.22, 3)
     B(am - dw * 0.53, am + dw * 0.53, plane - 0.06, plane + 0.06, z0 + 2.16, z0 + 2.22, 3)
-    p0, p1 = sorted((outer, outer + 0.03 * sgn))
-    l0, l1 = sorted((outer + 0.025 * sgn, outer + 0.045 * sgn))
-    B(am + dw * 0.58, am + dw * 0.72, p0, p1, z0 + 1.00, z0 + 1.26, 10)
-    B(am + dw * 0.62, am + dw * 0.68, l0, l1, z0 + 1.10, z0 + 1.16, 68)
+    B(am - dw * 0.53, am + dw * 0.53, plane - 0.06, plane + 0.06, z0, z0 + 0.03, 3)
+    B(am - dw * 0.60, am + dw * 0.60, plane - 0.04, plane + 0.04, z0 + 2.22, z0 + 2.28, 10)
+    # cabezal con pantalla indicadora de piso + flechas
+    h0, h1 = sorted((outer, outer + 0.05 * sg))
+    B(am - 0.36, am + 0.36, h0, h1, z0 + 2.30, z0 + 2.58, 3)
+    if face in ("E", "W"):
+        qx, qy = outer, am
+    else:
+        qx, qy = am, outer
+    sign_quad(bm, face, qx, qy, z0 + 2.44, 0.64, 0.22, 0.052 * 1.0, DISP_MAT[eid])
+    # botonera de llamado (subir / bajar)
+    idx = stops[eid].index(level)
+    up, down = idx < len(stops[eid]) - 1, idx > 0
+    p0, p1 = sorted((outer, outer + 0.03 * sg))
+    b0, b1 = sorted((outer + 0.03 * sg, outer + 0.045 * sg))
+    B(am + dw * 0.62, am + dw * 0.80, p0, p1, z0 + 0.95, z0 + 1.38, 10)
+    if up:
+        B(am + dw * 0.67, am + dw * 0.75, b0, b1, z0 + 1.20, z0 + 1.28, 68)
+    if down:
+        B(am + dw * 0.67, am + dw * 0.75, b0, b1, z0 + 1.04, z0 + 1.12, 68)
+    LEAVES.append({"eid": eid, "level": level, "face": face, "am": am, "plane": plane, "z0": z0, "dw": dw})
+
+
+def export_elevators(mats, col, npt, cores, stops, MI):
+    """Exporta ascensores.glb (cabinas con interior, hojas de puertas de descanso y de cabina) + ascensores.json (manifiesto)."""
+    levz = {"SS": npt["SS"], "PB": npt["PB"], "EP": npt["EP"], "P14": npt["TERRAZA_P14"]}
+    for i in range(1, 14):
+        levz[f"P{i}"] = npt[f"P{i}"]
+    objs = []
+    cname_of = {"A": "ascensor_a", "B": "ascensor_b", "S": "ascensor_servicio"}
+    man = {"version": "V135", "levels_z": levz, "elevators": {}}
+
+    def finish(name, bm, loc):
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        used = sorted({p.material_index for p in me.polygons})
+        remap = {}
+        for ni, oi in enumerate(used):
+            me.materials.append(mats[oi])
+            remap[oi] = ni
+        for p in me.polygons:
+            p.material_index = remap.get(p.material_index, 0)
+        ob = bpy.data.objects.new(name, me)
+        ob.location = loc
+        col.objects.link(ob)
+        objs.append(ob)
+        return ob
+
+    def g(x, y, z):                      # local (X,Y,Z) -> glTF (x, z, -y)
+        return [round(x, 4), round(z, 4), round(-y, 4)]
+
+    for eid in ("A", "B", "S"):
+        core = cores[cname_of[eid]]
+        cx0, cx1 = core["x_range"]
+        cy0, cy1 = core["y_range"]
+        cxc, cyc = (cx0 + cx1) * 0.5, (cy0 + cy1) * 0.5
+        recs = [r for r in LEAVES if r["eid"] == eid]
+        face = recs[0]["face"]
+        dwl = recs[0]["dw"]
+        if eid == "S":
+            Wc, Dc = 1.70, 1.72
+        else:
+            Wc, Dc = 1.40, 1.50
+        dcab = {"S": cyc - Dc / 2, "N": cyc + Dc / 2, "E": cxc + Dc / 2, "W": cxc - Dc / 2}[face]
+
+        def mapb(u0, u1, v0, v1):
+            if face == "S":
+                return (cxc + u0, cxc + u1, dcab + v0, dcab + v1)
+            if face == "N":
+                return (cxc + u0, cxc + u1, dcab - v1, dcab - v0)
+            if face == "E":
+                return (dcab - v1, dcab - v0, cyc + u0, cyc + u1)
+            return (dcab + v0, dcab + v1, cyc + u0, cyc + u1)
+
+        wall_m = MI["bsteel"] if eid == "S" else MI["walnut"]
+        floor_m = 15 if eid == "S" else 8
+        # ---------------- CABINA ----------------
+        bm = bmesh.new()
+
+        def cb(u0, u1, v0, v1, z0, z1, mi):
+            x0, x1, y0, y1 = mapb(u0, u1, v0, v1)
+            add_box(bm, x0 - cxc, x1 - cxc, y0 - cyc, y1 - cyc, z0, z1, mi)
+        Hh = 2.20
+        cb(-Wc / 2, Wc / 2, 0, Dc, -0.05, 0.0, floor_m)                       # piso
+        cb(-Wc / 2, Wc / 2, Dc - 0.03, Dc, 0, Hh, wall_m)                     # fondo
+        cb(-Wc / 2, -Wc / 2 + 0.03, 0, Dc, 0, Hh, wall_m)                     # lateral izq
+        cb(Wc / 2 - 0.03, Wc / 2, 0, Dc, 0, Hh, wall_m)                       # lateral der
+        cb(-Wc / 2, -dwl / 2, 0, 0.04, 0, Hh, wall_m)                         # frente izq
+        cb(dwl / 2, Wc / 2, 0, 0.04, 0, Hh, wall_m)                           # frente der
+        cb(-Wc / 2, Wc / 2, 0, 0.04, 2.05, Hh, wall_m)                        # dintel
+        cb(-dwl / 2 - 0.03, -dwl / 2, 0, 0.05, 0, 2.05, 3)                    # marco aluminio
+        cb(dwl / 2, dwl / 2 + 0.03, 0, 0.05, 0, 2.05, 3)
+        cb(-Wc / 2, Wc / 2, 0, Dc, Hh, Hh + 0.05, 7)                          # cielorraso
+        cb(-Wc / 2 + 0.06, Wc / 2 - 0.06, 0.06, Dc - 0.06, Hh - 0.02, Hh, 68)  # luminaria LED
+        # pasamanos (3 lados en servicio, fondo en A/B)
+        cb(-0.55, 0.55, Dc - 0.075, Dc - 0.03, 0.88, 0.92, 10)
+        cb(-0.55, -0.50, Dc - 0.075, Dc - 0.03, 0.80, 0.88, 10)
+        cb(0.50, 0.55, Dc - 0.075, Dc - 0.03, 0.80, 0.88, 10)
+        if eid == "S":
+            for sgn in (-1, 1):
+                cb(sgn * (Wc / 2 - 0.075), sgn * (Wc / 2 - 0.03), 0.35, Dc - 0.20, 0.88, 0.92, 10)
+        # columna de pulsadores (COP) en lateral derecho junto a la puerta
+        n_st = len(stops[eid])
+        rows = (n_st + 1) // 2
+        cb(Wc / 2 - 0.04, Wc / 2 - 0.03, 0.14, 0.50, 0.80, 0.90 + rows * 0.062 + 0.06, 10)
+        for k in range(n_st):
+            colk, rowk = k % 2, k // 2
+            vv = 0.22 + colk * 0.18
+            zz = 0.90 + rowk * 0.062
+            cb(Wc / 2 - 0.048, Wc / 2 - 0.04, vv, vv + 0.04, zz, zz + 0.04, 68)
+        # alarma / apertura
+        cb(Wc / 2 - 0.048, Wc / 2 - 0.04, 0.22, 0.30, 0.82, 0.86, 54)
+        if eid != "S":
+            # espejo + PANTALLA LED (clima, hora, pronostico, piso y direccion) en el fondo
+            cb(-0.55, 0.55, Dc - 0.032, Dc - 0.03, 0.30, 1.05, 18)
+            if face == "S":
+                bx_, by_ = cxc, dcab + Dc - 0.031
+            elif face == "N":
+                bx_, by_ = cxc, dcab - Dc + 0.031
+            elif face == "E":
+                bx_, by_ = dcab - Dc + 0.031, cyc
+            else:
+                bx_, by_ = dcab + Dc - 0.031, cyc
+            cb(-0.40, 0.40, Dc - 0.032, Dc - 0.028, 1.34, 2.06, 69)            # marco de la pantalla (negro)
+            sign_quad(bm, face, bx_ - cxc, by_ - cyc, 1.70, 0.74, 0.66, 0.0, MI["cabd"][eid])
+        cab = finish(f"CAB_{eid}", bm, (cxc, cyc, 0.0))
+        # ---------------- HOJAS ----------------
+        hw = dwl * 0.24
+        def leaf(name, along, plane_c, z0, mi, thick=0.05, hgt=2.12):
+            bml = bmesh.new()
+            if face in ("S", "N"):
+                add_box(bml, -hw, hw, -thick / 2, thick / 2, 0, hgt, mi)
+                loc = (along, plane_c, z0)
+            else:
+                add_box(bml, -thick / 2, thick / 2, -hw, hw, 0, hgt, mi)
+                loc = (plane_c, along, z0)
+            return finish(name, bml, loc)
+        lm = MI["bsteel"] if eid == "S" else 10
+        am0 = cxc if face in ("S", "N") else cyc
+        cab_leaf_plane = dcab + (0.05 if face in ("S", "W") else -0.05)
+        for sdl, sn in ((-1, "L"), (1, "R")):
+            leaf(f"CD_{eid}_{sn}", am0 + sdl * dwl * 0.245, cab_leaf_plane, 0.0, lm)
+        for r in recs:
+            for sdl, sn in ((-1, "L"), (1, "R")):
+                leaf(f"LD_{eid}_{r['level']}_{sn}", r["am"] + sdl * dwl * 0.245, r["plane"], r["z0"], lm, 0.06, 2.14)
+        # manifiesto
+        out_dir = {"S": (0, -1), "N": (0, 1), "E": (1, 0), "W": (-1, 0)}[face]
+        if face in ("S", "N"):
+            slideL, slideR = [-1, 0, 0], [1, 0, 0]
+        else:
+            slideL, slideR = [0, 0, 1], [0, 0, -1]          # y local -> -z glTF
+        man["elevators"][eid] = {
+            "face": face, "dw": dwl, "dist": round(dwl * 0.5 - 0.02, 3),
+            "stops": [{"level": lv, "z": levz[lv]} for lv in stops[eid]],
+            "cab": f"CAB_{eid}", "cabLeaves": [f"CD_{eid}_L", f"CD_{eid}_R"],
+            "slide": {"L": slideL, "R": slideR},
+            "outDirGltf": [out_dir[0], 0, -out_dir[1]],
+            "cabCenterGltf": g(cxc, cyc, 0.0),
+            "dispMat": f"M_Display{eid}", "cabDispMat": f"M_CabDisplay{eid}" if eid != "S" else None,
+            "hasCabDisplay": eid != "S", "metal": eid == "S",
+        }
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in objs:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    outp = ASSETS / "ascensores.glb"
+    bpy.ops.export_scene.gltf(filepath=str(outp), export_format="GLB", use_selection=True, export_yup=True,
+                              export_apply=True, export_normals=True, export_materials="EXPORT")
+    (ASSETS / "ascensores.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    for ob in objs:
+        ob.hide_render = True
+    print(f"[V135] ascensores.glb: {len(objs)} objetos, {outp.stat().st_size / 1024:.1f} KB")
 
 
 def main():
@@ -873,20 +1074,20 @@ def main():
         make_mat("M_IvoryPlaster", "#EDE6DB", 0.0, 0.72),          # 0
         make_mat("M_ConcreteHA", "#B8B5AE", 0.0, 0.78),            # 1
         make_mat("M_OakCeiling", "#A98F71", 0.0, 0.56),            # 2
-        make_mat("M_AluarA40Black", "#C3C7CA", 0.35, 0.45),        # 3 CARPINTERIA = ALUMINIO ANODIZADO NATURAL (nombre legacy)
+        make_mat("M_AluarA40Black", "#C3C7CA", 0.0, 0.55),        # 3 CARPINTERIA = ALUMINIO ANODIZADO NATURAL (nombre legacy)
         make_mat("M_GlassRail", "#CCE6F0", 0.0, 0.06, alpha=0.22), # 4
         make_mat("M_WindowGlass", "#8BA9BA", 0.1, 0.08, alpha=0.40), # 5
         make_mat("M_InteriorFloor", "#C8B397", 0.0, 0.52),         # 6
         make_mat("M_InteriorWall", "#F5F2EC", 0.0, 0.80),          # 7
         make_mat("M_CounterStone", "#D6D1C7", 0.0, 0.36),          # 8
         make_mat("M_WoodDoor", "#8B6A4C", 0.0, 0.48),              # 9
-        make_mat("M_SteelAppliance", "#AEB4BA", 0.82, 0.28),       # 10
+        make_mat("M_SteelAppliance", "#AEB4BA", 0.25, 0.35),       # 10
         make_mat("M_GrillHearth", "#2E2B29", 0.0, 0.88),           # 11
         make_mat("M_PoolDeck", "#DFD7C8", 0.0, 0.66),              # 12
         make_mat("M_PoolWater", "#278CA6", 0.0, 0.06, alpha=0.78), # 13
         make_mat("M_PoolTile", "#1A5F78", 0.0, 0.30),              # 14
         make_mat("M_GymRubber", "#2A2D31", 0.0, 0.88),             # 15
-        make_mat("M_GymFrame", "#C3C7CA", 0.35, 0.45),             # 16 aluminio
+        make_mat("M_GymFrame", "#C3C7CA", 0.0, 0.55),             # 16 aluminio
         make_mat("M_GymAccent", "#A98F71", 0.25, 0.45),            # 17
         make_mat("M_GymMirror", "#C8D8E4", 0.92, 0.04),            # 18
         make_mat("M_ParkingLine", "#E2C36B", 0.0, 0.75),           # 19
@@ -935,11 +1136,47 @@ def main():
         make_mat("M_BeachSand", "#E4D3B3", 0.0, 0.90),             # 62: Playa San Jose Encarnacion
         make_mat("M_SkylineLight", "#D7DFE6", 0.05, 0.65),         # 63: torres skyline Encarnacion
         make_mat("M_SkylineGlass", "#6C88A1", 0.30, 0.25),         # 64: fachadas vidriadas Encarnacion
-        make_mat("M_ChampagneAlum", "#C8BCA8", 0.75, 0.32),        # 65: carpinteria champagne hall doble altura
+        make_mat("M_ChampagneAlum", "#C3C7CA", 0.0, 0.55),        # 65: carpinteria champagne hall doble altura
         make_mat("M_SanRoqueGreenRoof", "#2B6A45", 0.15, 0.56),    # 66: techo verde canonico Parroquia San Roque (Candado #7)
         make_mat("M_CivicCream", "#EAE2D3", 0.0, 0.68),            # 67: mamposteria clara Palacio Legislativo / Museo Cambas / San Roque
         make_mat("M_ParkLampWarm", "#FFE9B8", 0.0, 0.18),          # 68: cabezal luminico calido farolas Parque Paraguayo
     ]
+
+    # ---- V135: materiales nuevos (indices 69+) ----
+    def add_mat(m):
+        mats.append(m)
+        return len(mats) - 1
+
+    def tex_mat(name, png):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        bs = nt.nodes.get("Principled BSDF")
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = bpy.data.images.load(str(SIGN_DIR / png))
+        nt.links.new(tn.outputs["Color"], bs.inputs["Base Color"])
+        bs.inputs["Roughness"].default_value = 0.55
+        return m
+
+    M_LED = add_mat(make_mat("M_LedPanel", "#0B0F14", 0.0, 0.3))                 # 69
+    M_WALNUT = add_mat(make_mat("M_WalnutWood", "#6E4A2E", 0.0, 0.5))            # 70 revestimiento madera cabinas A/B
+    M_BSTEEL = add_mat(make_mat("M_BrushedSteel", "#B9BEC4", 0.0, 0.38))         # 71 revestimiento metalico servicio
+    M_DISPL = {k: add_mat(make_mat(f"M_Display{k}", "#04070B", 0.0, 0.4)) for k in "ABS"}
+    M_CABD = {k: add_mat(make_mat(f"M_CabDisplay{k}", "#04070B", 0.0, 0.4)) for k in "AB"}
+    DISP_MAT.update(M_DISPL)
+    M_LEAFB = add_mat(make_mat("M_LeafBig", "#2F6B3A", 0.0, 0.8))
+    M_LEAFB2 = add_mat(make_mat("M_LeafBig2", "#3F8247", 0.0, 0.8))
+    M_FERN = add_mat(make_mat("M_Fern", "#4C8A3A", 0.0, 0.8))
+    M_FLR = [add_mat(make_mat("M_FlowerRed", "#C8383A", 0.0, 0.7)), add_mat(make_mat("M_FlowerYellow", "#E8C23A", 0.0, 0.7)),
+             add_mat(make_mat("M_FlowerViolet", "#8A5BC4", 0.0, 0.7)), add_mat(make_mat("M_FlowerWhite", "#F2F0E8", 0.0, 0.7))]
+    M_VGBASE = add_mat(make_mat("M_VerticalGardenBase", "#26352A", 0.0, 0.9))
+    M_SOIL = add_mat(make_mat("M_Soil", "#4A3B2C", 0.0, 0.95))
+    M_EVGREEN = add_mat(make_mat("M_EVGreen", "#19A05A", 0.0, 0.7))
+    M_FIRE = 54
+    SIGNS = {n: add_mat(tex_mat("M_Sign_" + n, n + ".png")) for n in
+             ("salida_der", "salida_izq", "hall_der", "hall_izq", "entrada", "ingreso_egreso", "ev", "matafuego", "balde",
+              "nivel_ss", "nivel_pb", "nivel_ep")}
+    MI = {"walnut": M_WALNUT, "bsteel": M_BSTEEL, "cabd": M_CABD}
 
     # =========================================================================
     # GLB 1: TORRE EDMON INTEGRAL V130 (100% CROQUIS + BASAMENTO GEOJSON VECTORIZADO)
@@ -1040,7 +1277,17 @@ def main():
                 add_box(bm_t, x0 - 0.08, x1 + 0.08, y0 - 0.14, y0 + 0.06, zp0, zp1 + 0.18, 58)
                 add_box(bm_t, x0 - 0.08, x1 + 0.08, y1 - 0.06, y1 + 0.14, zp0, zp1 + 0.18, 58)
                 add_box(bm_t, x0 - 0.08, x1 + 0.08, y0 - 0.14, y1 + 0.14, zp1, zp1 + 0.24, 58)
-                add_box(bm_t, x0 + 0.04, x1 - 0.04, y0 + 0.04, y1 - 0.04, zp0 + 0.04, zp1, mat_i)
+                # V135: PORTON TIPO REJA (transparente): se ve el trafico de frente; sirve para ingreso y egreso por aproximacion
+                xm_g = (x0 + x1) * 0.5
+                for zr_ in (zp0 + 0.05, zp1 - 0.10, (zp0 + zp1) * 0.5 - 0.03):
+                    add_box(bm_t, xm_g - 0.03, xm_g + 0.03, y0 + 0.04, y1 - 0.04, zr_, zr_ + 0.07, 34)
+                n_b = max(6, int(round((y1 - y0 - 0.08) / 0.13)))
+                for kb in range(n_b + 1):
+                    yb = y0 + 0.04 + (y1 - y0 - 0.08) * kb / n_b
+                    add_box(bm_t, xm_g - 0.018, xm_g + 0.018, yb - 0.014, yb + 0.014, zp0 + 0.05, zp1 - 0.03, 34)
+                sw_g = min(1.7, (y1 - y0))
+                sign_quad(bm_t, "E", x1 + 0.08, (y0 + y1) * 0.5, zp1 + 0.12, sw_g, sw_g * 0.375, 0.005, SIGNS["ingreso_egreso"])
+                sign_quad(bm_t, "W", x0 - 0.08, (y0 + y1) * 0.5, zp1 + 0.12, sw_g, sw_g * 0.375, 0.005, SIGNS["ingreso_egreso"])
             elif tp == "escalera_frente":
                 # PIN #1, #2 & #3 V132 (EXACTO FRENTE 1.JPG y FRENTE 3.JPG!):
                 # Escaleras en DEGRADE en la VEREDA (X=38.50..40.55) emergiendo progresivamente de la pendiente de la vereda hacia el Norte!
@@ -1065,6 +1312,65 @@ def main():
     build_level_from_geojson(ss_doc)
     build_level_from_geojson(pb_doc)
     build_level_from_geojson(ep_doc)
+
+    # ======================= V135: SENALETICA DE COCHERAS (SS / PB / EP) =======================
+    LV_Z = {"SS": npt["SS"], "PB": npt["PB"], "EP": npt["EP"]}
+    NIV_SIGN = {"SS": "nivel_ss", "PB": "nivel_pb", "EP": "nivel_ep"}
+    cols_sorted = sorted(cols_ha, key=lambda c: (c["center"][0], c["center"][1]))
+    for lv_k, z_l in LV_Z.items():
+        zf = z_l + 0.02
+        for ic, col_c in enumerate(cols_sorted):
+            cx0_, cx1_ = col_c["x_range"]
+            cy0_, cy1_ = col_c["y_range"]
+            xc_, yc_ = (cx0_ + cx1_) * 0.5, (cy0_ + cy1_) * 0.5
+            wy_ = min(0.62, (cy1_ - cy0_) - 0.06)
+            if xc_ > 25.0:                       # columnas de fachada exterior (fuera del garaje / hall): sin senaletica
+                continue
+            # flechas de circulacion en caras Este/Oeste de las columnas
+            if xc_ > 6.0 and ic % 2 == 0:
+                sign_quad(bm_t, "W", cx0_, yc_, zf + 2.02, wy_, wy_ * 0.375, 0.006, SIGNS["salida_der"])
+            if xc_ > 16.0 and ic % 2 == 1:
+                sign_quad(bm_t, "E", cx1_, yc_, zf + 2.02, wy_, wy_ * 0.375, 0.006, SIGNS["hall_izq"])
+            if xc_ < 12.0 and ic % 3 == 0:
+                sign_quad(bm_t, "W", cx0_, yc_, zf + 2.02, wy_, wy_ * 0.375, 0.006, SIGNS["hall_der"])
+            # matafuegos con cartel en algunas columnas (cara Sur o Norte segun posicion)
+            if (ic + {"SS": 0, "PB": 1, "EP": 2}[lv_k]) % 3 == 0:
+                fc = "S" if yc_ > 9.0 else "N"
+                yface = cy0_ if fc == "S" else cy1_
+                sgf = -1.0 if fc == "S" else 1.0
+                add_cyl_fast(bm_t, xc_, yface + sgf * 0.09, zf + 0.82, zf + 1.30, 0.075, 8, 54)           # cuerpo
+                add_box(bm_t, xc_ - 0.03, xc_ + 0.03, yface + sgf * 0.05 - 0.03, yface + sgf * 0.05 + 0.03, zf + 1.30, zf + 1.40, 3)   # valvula
+                add_box(bm_t, xc_ - 0.08, xc_ + 0.08, yface - (0.0 if fc == "N" else 0.02), yface + (0.02 if fc == "N" else 0.0), zf + 1.12, zf + 1.16, 3)  # fleje
+                sign_quad(bm_t, fc, xc_, yface, zf + 1.82, 0.34, 0.127, 0.006, SIGNS["matafuego"])
+        # estacion de baldes de arena (incendio) junto al nucleo de servicio
+        bx_, by_ = 13.18, 5.20
+        for k_b in range(3):
+            add_frustum_rect(bm_t, bx_ + 0.12, by_ + 0.36 * k_b + 0.18, 0.30, 0.30, 0.24, 0.24, zf + 0.30, zf + 0.62, 54)
+        add_box(bm_t, 13.05, 13.45, 5.00, 6.20, zf + 0.20, zf + 0.30, 3)                                  # estante
+        sign_quad(bm_t, "E", 12.941, 5.60, zf + 1.45, 0.60, 0.225, 0.006, SIGNS["balde"])
+        # cartel de nivel en el nucleo escalera/ascensor
+        sign_quad(bm_t, "E", 12.941, 4.70, zf + 2.05, 0.80, 0.30, 0.006, SIGNS[NIV_SIGN[lv_k]])
+        # plazas con CARGA ELECTRICA PARA VEHICULOS (EV): 3 por nivel, las mas cercanas al hall/ascensores
+        stalls = []
+        for f_c in coch_doc["features"]:
+            if f_c["properties"].get("nivel") != lv_k:
+                continue
+            rg = f_c["geometry"]["coordinates"][0]
+            sx0, sx1, sy0, sy1 = poly_bbox([(p[0], p[1]) for p in rg[:-1]])
+            stalls.append(((sx0 + sx1) * 0.5, (sy0 + sy1) * 0.5, sx0, sx1, sy0, sy1))
+        stalls.sort(key=lambda s_: math.hypot(s_[0] - 19.0, s_[1] - 9.0))
+        for (scx, scy, sx0, sx1, sy0, sy1) in stalls[:3]:
+            add_poly(bm_t, [(sx0 + 0.12, sy0 + 0.12), (sx1 - 0.12, sy0 + 0.12), (sx1 - 0.12, sy1 - 0.12), (sx0 + 0.12, sy1 - 0.12)], zf, zf + 0.012, M_EVGREEN)
+            if (sx1 - sx0) >= (sy1 - sy0):                                  # plaza larga en X: cargador en el extremo Oeste
+                px_, py_ = sx0 + 0.20, scy
+                add_box(bm_t, px_ - 0.09, px_ + 0.09, py_ - 0.13, py_ + 0.13, zf, zf + 1.30, 48)
+                add_box(bm_t, px_ - 0.07, px_ + 0.07, py_ - 0.11, py_ + 0.11, zf + 1.05, zf + 1.22, 68)
+                sign_quad(bm_t, "E", px_ + 0.09, py_, zf + 1.80, 0.50, 0.25, 0.01, SIGNS["ev"])
+            else:                                                           # plaza larga en Y: cargador en el extremo Sur
+                px_, py_ = scx, sy0 + 0.20
+                add_box(bm_t, px_ - 0.13, px_ + 0.13, py_ - 0.09, py_ + 0.09, zf, zf + 1.30, 48)
+                add_box(bm_t, px_ - 0.11, px_ + 0.11, py_ - 0.07, py_ + 0.07, zf + 1.05, zf + 1.22, 68)
+                sign_quad(bm_t, "N", px_, py_ + 0.09, zf + 1.80, 0.50, 0.25, 0.01, SIGNS["ev"])
 
     # PIN #3 V132: FRENTE CONTINUO ALINEADO EN L.M. X=38.50 (FRENTE 1.JPG & FRENTE 3.JPG):
     # 1) Cerramiento frontal vidriado transparente azulado con 6 parantes negros (Y=3.65..10.95, Z=-0.05..2.52)
@@ -1173,6 +1479,11 @@ def main():
         add_box(bm_t, col["x_range"][0], col["x_range"][1], col["y_range"][0], col["y_range"][1], npt["SS"], npt["TECHO_P13"], 1)
 
     core_doors_errata = errata["vertical_cores_plumb_doors"]
+
+    def _lvl_door(cn_, lv_):
+        v_ = core_doors_errata[cn_].get(lv_ if lv_ in ("SS", "PB", "EP", "P14") else "P1_P13", "CLOSED")
+        return None if (not v_ or v_ == "CLOSED") else v_
+    STOPS = {EL_ID[c_]: [lv_ for lv_ in LV_ORDER if _lvl_door(c_, lv_)] for c_ in ("ascensor_a", "ascensor_b", "ascensor_servicio")}
     for cname, cinfo in cores.items():
         cx0, cx1, cy0, cy1 = cinfo["x_range"][0], cinfo["x_range"][1], cinfo["y_range"][0], cinfo["y_range"][1]
         z_top = npt["TANQUE_TECHO"] if cname in ("escalera_presurizada", "ascensor_servicio") else npt["REMATE_CUBIERTA"]
@@ -1195,7 +1506,7 @@ def main():
                 ym_c = (cy0 + cy1) * 0.5
                 xd_c = (cx1 - 0.10) if df_b == "E" else (cx0 + 0.10)
                 if cname != "escalera_presurizada":
-                    core_door(bm_t, cx0, cx1, cy0, cy1, df_b, z_lo, dw_b)
+                    landing_door(bm_t, EL_ID[cname], lvl_k, STOPS, cx0, cx1, cy0, cy1, df_b, z_lo, dw_b)
                 else:
                     add_box(bm_t, xd_c - 0.035, xd_c + 0.035, ym_c - dw_b * 0.48, ym_c - 0.01, z_lo + 0.03, z_lo + 2.16, 3)
                     add_box(bm_t, xd_c - 0.035, xd_c + 0.035, ym_c + 0.01, ym_c + dw_b * 0.48, z_lo + 0.03, z_lo + 2.16, 3)
@@ -1210,7 +1521,7 @@ def main():
             ym = (cy0 + cy1) * 0.5
             xd = (cx1 - 0.10) if df == "E" else (cx0 + 0.10)
             if cname != "escalera_presurizada":
-                core_door(bm_t, cx0, cx1, cy0, cy1, df, zi, dw)
+                landing_door(bm_t, EL_ID[cname], f"P{i}", STOPS, cx0, cx1, cy0, cy1, df, zi, dw)
             else:
                 add_box(bm_t, xd - 0.035, xd + 0.035, ym - 0.48, ym + 0.48, zi + 0.03, zi + 2.16, 3)
                 add_box(bm_t, xd - 0.08, xd - 0.03, ym - 0.36, ym + 0.36, zi + 0.96, zi + 1.04, 10)
@@ -1225,18 +1536,35 @@ def main():
             ym = (cy0 + cy1) * 0.5
             zt0 = npt["TERRAZA_P14"]
             if cname == "ascensor_servicio":
-                xd = cx1 - 0.08
-                add_box(bm_t, xd - 0.035, xd + 0.035, ym - 0.58, ym - 0.01, zt0 + 0.03, zt0 + 2.16, 10)
-                add_box(bm_t, xd - 0.035, xd + 0.035, ym + 0.01, ym + 0.58, zt0 + 0.03, zt0 + 2.16, 10)
-                add_box(bm_t, xd - 0.06, xd + 0.06, ym - 0.62, ym - 0.58, zt0, zt0 + 2.22, 3)
-                add_box(bm_t, xd - 0.06, xd + 0.06, ym + 0.58, ym + 0.62, zt0, zt0 + 2.22, 3)
-                add_box(bm_t, xd - 0.06, xd + 0.06, ym - 0.62, ym + 0.62, zt0 + 2.16, zt0 + 2.22, 3)
+                landing_door(bm_t, "S", "P14", STOPS, cx0, cx1, cy0, cy1, p14f, zt0, 1.20)
             elif cname == "escalera_presurizada":
                 xd = cx0 + 0.08
                 add_box(bm_t, xd - 0.035, xd + 0.035, ym - 0.48, ym + 0.48, zt0 + 0.03, zt0 + 2.16, 3)
                 add_box(bm_t, xd - 0.08, xd - 0.03, ym - 0.36, ym + 0.36, zt0 + 0.96, zt0 + 1.04, 10)
                 add_box(bm_t, xd - 0.08, xd - 0.02, ym - 0.24, ym + 0.24, zt0 + 2.26, zt0 + 2.44, 57)
         add_box(bm_t, cx0, cx1, cy0, cy1, z_top - 0.24, z_top, 0)
+
+    # V135: SALAS DE MAQUINAS de la terraza (7-terraza.pdf): A y B = salas ciegas hasta el remate +50,13; nucleo central hasta el tanque +55,67
+    z_tz0 = npt["TERRAZA_P14"]
+    for cn_mr in ("ascensor_a", "ascensor_b"):
+        mx0, mx1 = cores[cn_mr]["x_range"]
+        my0, my1 = cores[cn_mr]["y_range"]
+        for k_l in range(9):                                       # rejilla de ventilacion (cara Sur)
+            zl_ = z_tz0 + 1.55 + k_l * 0.15
+            add_box(bm_t, mx0 + 0.30, mx1 - 0.30, my0 - 0.05, my0, zl_, zl_ + 0.07, 3)
+        add_box(bm_t, mx0 + 0.26, mx0 + 0.30, my0 - 0.06, my0 + 0.01, z_tz0 + 1.50, z_tz0 + 2.90, 3)
+        add_box(bm_t, mx1 - 0.30, mx1 - 0.26, my0 - 0.06, my0 + 0.01, z_tz0 + 1.50, z_tz0 + 2.90, 3)
+        xm_ = (mx0 + mx1) * 0.5                                    # puerta de servicio de la sala (cara Norte)
+        add_box(bm_t, xm_ - 0.50, xm_ + 0.50, my1, my1 + 0.03, z_tz0, z_tz0 + 2.10, 3)
+        add_box(bm_t, xm_ - 0.44, xm_ + 0.44, my1 + 0.03, my1 + 0.06, z_tz0 + 0.04, z_tz0 + 2.04, 10)
+        add_box(bm_t, xm_ + 0.30, xm_ + 0.36, my1 + 0.06, my1 + 0.10, z_tz0 + 0.95, z_tz0 + 1.05, 3)
+    cs_x0, cs_x1 = cores["ascensor_servicio"]["x_range"][0], cores["escalera_presurizada"]["x_range"][1]
+    cs_y1 = cores["escalera_presurizada"]["y_range"][1]
+    for k_l in range(12):                                          # ventilacion sala de maquinas / tanque (cara Norte, sobre el remate)
+        zl_ = npt["REMATE_CUBIERTA"] + 1.25 + k_l * 0.16
+        add_box(bm_t, cs_x0 + 0.40, cs_x1 - 0.40, cs_y1, cs_y1 + 0.05, zl_, zl_ + 0.08, 3)
+    for k_x in (cs_x0 + 0.36, cs_x1 - 0.40):
+        add_box(bm_t, k_x, k_x + 0.04, cs_y1 - 0.01, cs_y1 + 0.06, npt["REMATE_CUBIERTA"] + 1.20, npt["REMATE_CUBIERTA"] + 3.20, 3)
 
     esc = cores["escalera_presurizada"]
     ex0, ex1, ey0, ey1 = esc["x_range"][0] + 0.24, esc["x_range"][1] - 0.24, esc["y_range"][0] + 0.24, esc["y_range"][1] - 0.24
@@ -1267,15 +1595,23 @@ def main():
         add_box(bm_t, x_bal_a_beg, x_max, y_gl, y_be, z_fl - 0.40, z_fl, 0)
         add_box(bm_t, x_bal_b_end, x_bal_a_beg, y_gl - 0.40, y_gl + 0.04, z_fl - 0.40, z_fl, 0)
 
-    for i_bt in range(2, 14):
-        zbt = npt[f"P{i_bt}"]
-        add_box(bm_t, btx0, btx1, y_s, bty1, zbt - 0.32, zbt, 0)                 # losa balcon tecnico
-        add_box(bm_t, btx0, btx1, y_s + 0.02, bty1, zbt, zbt + 0.03, 12)         # solado
-        add_box(bm_t, btx0, btx1, y_s + 0.01, y_s + 0.04, zbt, zbt + rail_h, 4)  # baranda de vidrio Sur
-        add_box(bm_t, btx0, btx1, y_s, y_s + 0.09, zbt, zbt + 0.07, 3)           # zocalo aluminio
-        for acx in (btx0 + 0.55, btx1 - 1.55):                                    # 2 condensadoras A/A
-            add_box(bm_t, acx, acx + 0.95, 0.55, 0.95, zbt + 0.03, zbt + 0.78, 56)
-            add_box(bm_t, acx + 0.05, acx + 0.90, 0.40, 0.56, zbt + 0.10, zbt + 0.70, 55)
+    # V135: AREA TECNICA SUR = VACIO (sin piso, sin balcon). Solo plataformas perimetrales del ANCHO de cada equipo A/A,
+    # en voladizo sobre ménsulas, bajo las ventanas de los muros laterales (P1..P13).
+    for i_ac in range(1, 14):
+        zac = npt[f"P{i_ac}"]
+        for side_ac in (0, 1):
+            xw = btx0 if side_ac == 0 else btx1
+            sg_ac = 1.0 if side_ac == 0 else -1.0
+            xa_, xb_ = sorted((xw, xw + sg_ac * 0.52))
+            for (ya_, yb_) in ((0.72, 1.50), (1.52, 2.30)):
+                add_box(bm_t, xa_, xb_, ya_, yb_, zac - 0.07, zac, 55)                               # plataforma metalica
+                add_box(bm_t, xa_, xb_, ya_, ya_ + 0.04, zac, zac + 0.03, 55)
+                add_box(bm_t, xa_, xb_, ya_ + 0.02, yb_ - 0.02, zac, zac + 0.76, 56)                     # equipo A/A
+                xf_ = xb_ if sg_ac > 0 else xa_
+                add_box(bm_t, min(xf_, xf_ + sg_ac * 0.01), max(xf_, xf_ + sg_ac * 0.01), ya_ + 0.10, yb_ - 0.10, zac + 0.10, zac + 0.68, 55)   # rejilla
+                for yy_ in (ya_ + 0.06, yb_ - 0.06):
+                    add_strut_fast(bm_t, Vector((xw, yy_, zac - 0.62)), Vector((xw + sg_ac * 0.50, yy_, zac - 0.07)), 0.022, 55)  # ménsula
+                    add_box(bm_t, min(xw, xw + sg_ac * 0.50), max(xw, xw + sg_ac * 0.50), yy_ - 0.015, yy_ + 0.015, zac - 0.10, zac - 0.07, 55)
 
     for i in range(1, 14):
         is_p1 = (i == 1)
@@ -1490,8 +1826,8 @@ def main():
 
                 # Columna Horno & Microondas contra tabique lavadero (X_A=14.55..15.85, Y=10.05..10.68)
                 add_box_u(is_a, 14.55, 15.85, 10.05, 10.68, z0 + 0.03, z0 + 2.42, 9)
-                add_box_u(is_a, 15.00, 15.72, 10.66, 10.71, z0 + 0.80, z0 + 1.40, 44)  # horno empotrado
-                add_box_u(is_a, 15.00, 15.72, 10.66, 10.71, z0 + 1.46, z0 + 1.88, 44)  # microondas empotrado
+                add_box_u(is_a, 15.24, 15.80, 10.66, 10.71, z0 + 0.80, z0 + 1.40, 44)  # horno empotrado (fuera del ancho de la mesada)
+                add_box_u(is_a, 15.24, 15.80, 10.66, 10.71, z0 + 1.46, z0 + 1.88, 44)  # microondas empotrado
 
                 # Columna despensero en nicho SE (X_A=17.24..17.94, Y=10.13..10.92, junto a barra desayunadora)
                 add_box_u(is_a, 17.24, 17.94, 10.13, 10.92, z0 + 0.03, z0 + 2.42, 52)
@@ -1634,52 +1970,70 @@ def main():
             add_box_u(is_a, 17.58, 18.30, 14.68, 16.62, z0, z0 + 0.86, 9)
             for sy_eb in (15.20, 16.10):
                 add_cyl_u(is_a, 18.66, sy_eb, z0, z0 + 0.66, 0.18, 8, 35)
-            # PIN #6: DISTRIBUCION ALEATORIA DETERMINISTA EN CADA BALCON (P1-P13, A y B):
-            # muebles de relax, sillones, mesas circulares y rectangulares de distintos tamanos y macetas con plantas!
-            brng = random.Random(12200 + i * 31 + (0 if is_a else 1))
-            # Comedor exterior de balcon (varia mesa rectangular / circular segun piso y unidad)
-            if brng.random() < 0.55:
-                mw = brng.uniform(1.85, 2.30)
-                md = brng.uniform(0.92, 1.08)
-                mcx = brng.uniform(20.65, 21.15)
-                add_box_u(is_a, mcx - mw * 0.5, mcx + mw * 0.5, 15.82 - md * 0.5, 15.82 + md * 0.5, z0 + 0.72, z0 + 0.78, 52)
-                add_box_u(is_a, mcx - mw * 0.42, mcx + mw * 0.42, 15.82 - md * 0.40, 15.82 + md * 0.40, z0, z0 + 0.72, 3)
-                for sx_ec in (mcx - mw * 0.26, mcx + mw * 0.26):
-                    for sy_ec in (15.82 - md * 0.5 - 0.34, 15.82 + md * 0.5 + 0.34):
-                        add_box_u(is_a, sx_ec - 0.20, sx_ec + 0.20, sy_ec - 0.18, sy_ec + 0.18, z0, z0 + 0.46, 35)
-            else:
-                mr = brng.uniform(0.62, 0.78)
-                mcx = brng.uniform(20.55, 21.20)
-                add_cyl_u(is_a, mcx, 15.82, z0 + 0.72, z0 + 0.78, mr, 12, 52)
-                add_cyl_u(is_a, mcx, 15.82, z0, z0 + 0.72, 0.08, 8, 3)
-                for ang_s in (0.4, 1.97, 3.54, 5.11):
-                    scx = mcx + math.cos(ang_s) * (mr + 0.34)
-                    scy = 15.82 + math.sin(ang_s) * (mr + 0.34)
-                    add_box_u(is_a, scx - 0.20, scx + 0.20, scy - 0.18, scy + 0.18, z0, z0 + 0.46, 49)
+            # V135: amoblamiento de balcon ALEATORIO y distinto en cada balcon (A/B x P1..P13); varios quedan SIN muebles
+            brng = random.Random(7919 * i + (0 if is_a else 104729) + 13)
+            r_empty = brng.random()
+            zones = [(19.9, 15.9), (22.7, 15.9), (25.6, 15.9)]      # centros (X_A, Y) de 3 zonas del balcon (despues de la barra)
 
-            # Living exterior de relax + 2 poltronas modernas + mesa circular o rectangular aleatoria
-            add_box_u(is_a, 24.55, 26.95, 14.66, 15.44, z0, z0 + 0.42, 35)
-            add_box_u(is_a, 24.55, 26.95, 14.66, 14.86, z0 + 0.42, z0 + 0.78, 35)
-            if brng.random() < 0.5:
-                tr_m = brng.uniform(0.36, 0.50)
-                add_cyl_u(is_a, 25.75, 15.92, z0 + 0.32, z0 + 0.37, tr_m, 12, 52)
-                add_cyl_u(is_a, 25.75, 15.92, z0, z0 + 0.32, 0.06, 8, 3)
-            else:
-                mw_l = brng.uniform(0.95, 1.28)
-                add_box_u(is_a, 25.75 - mw_l * 0.5, 25.75 + mw_l * 0.5, 15.64, 16.22, z0 + 0.30, z0 + 0.36, 52)
-                add_box_u(is_a, 25.75 - mw_l * 0.42, 25.75 + mw_l * 0.42, 15.72, 16.14, z0, z0 + 0.30, 3)
-            for cx0, cx1 in [(24.80, 25.58), (26.02, 26.80)]:
-                for lx_c in (cx0 + 0.03, cx1 - 0.07):
-                    for ly_c in (16.44, 17.04):
-                        add_box_u(is_a, lx_c, lx_c + 0.04, ly_c, ly_c + 0.04, z0, z0 + 0.34, 3)
-                add_box_u(is_a, cx0 + 0.02, cx1 - 0.02, 16.42, 17.10, z0 + 0.28, z0 + 0.34, 3)
-                add_box_u(is_a, cx0, cx0 + 0.07, 16.42, 17.10, z0 + 0.34, z0 + 0.62, 52)
-                add_box_u(is_a, cx1 - 0.07, cx1, 16.42, 17.10, z0 + 0.34, z0 + 0.62, 52)
-                add_box_u(is_a, cx0 + 0.07, cx1 - 0.07, 16.44, 17.04, z0 + 0.34, z0 + 0.48, 49)
-                add_box_u(is_a, cx0 + 0.07, cx1 - 0.07, 16.92, 17.10, z0 + 0.46, z0 + 0.84, 49)
-            # Macetas aleatorias con plantas tropicales en cada balcon (3-4 por unidad)
-            plant_slots = [(27.65, 16.82), (27.65, 14.82), (23.75, 16.85), (19.05, 16.82), (22.95, 14.80)]
-            for px_pl, py_pl in brng.sample(plant_slots, k=brng.randint(3, 4)):
+            def chair(cx_, cy_, mi_=35):
+                add_box_u(is_a, cx_ - 0.20, cx_ + 0.20, cy_ - 0.19, cy_ + 0.19, z0, z0 + 0.46, mi_)
+
+            def dining(zx, zy, rnd):
+                if rnd:
+                    rr = brng.uniform(0.50, 0.68)
+                    add_cyl_u(is_a, zx, zy, z0 + 0.72, z0 + 0.76, rr, 12, 52)
+                    add_cyl_u(is_a, zx, zy, z0, z0 + 0.72, 0.07, 8, 3)
+                    for ang in (0.5, 2.1, 3.7, 5.3)[:brng.choice((2, 3, 4))]:
+                        chair(zx + math.cos(ang) * (rr + 0.30), zy + math.sin(ang) * (rr + 0.30), 49)
+                else:
+                    hw_, hd_ = brng.uniform(0.75, 0.95), brng.uniform(0.38, 0.48)
+                    add_box_u(is_a, zx - hw_, zx + hw_, zy - hd_, zy + hd_, z0 + 0.72, z0 + 0.76, 52)
+                    add_box_u(is_a, zx - hw_ + 0.1, zx + hw_ - 0.1, zy - hd_ + 0.08, zy + hd_ - 0.08, z0, z0 + 0.72, 3)
+                    for sx_ in (-0.4, 0.4):
+                        if brng.random() < 0.85:
+                            chair(zx + sx_, zy - hd_ - 0.28)
+                        if brng.random() < 0.85:
+                            chair(zx + sx_, zy + hd_ + 0.28)
+
+            def lounge(zx, zy):
+                add_box_u(is_a, zx - 0.55, zx - 0.05, zy - 0.50, zy + 0.10, z0, z0 + 0.42, 49)
+                add_box_u(is_a, zx - 0.55, zx - 0.05, zy + 0.10, zy + 0.18, z0 + 0.42, z0 + 0.82, 49)
+                add_box_u(is_a, zx + 0.05, zx + 0.55, zy - 0.50, zy + 0.10, z0, z0 + 0.42, 49)
+                add_box_u(is_a, zx + 0.05, zx + 0.55, zy + 0.10, zy + 0.18, z0 + 0.42, z0 + 0.82, 49)
+                add_cyl_u(is_a, zx, zy - 0.2, z0 + 0.34, z0 + 0.38, 0.28, 10, 52)
+                add_cyl_u(is_a, zx, zy - 0.2, z0, z0 + 0.34, 0.05, 8, 3)
+
+            def sunbeds(zx, zy):
+                for sx_ in (-0.5, 0.5):
+                    add_box_u(is_a, zx + sx_ - 0.30, zx + sx_ + 0.30, zy - 0.95, zy + 0.40, z0 + 0.20, z0 + 0.34, 35)
+                    add_box_u(is_a, zx + sx_ - 0.30, zx + sx_ + 0.30, zy + 0.30, zy + 0.46, z0 + 0.34, z0 + 0.80, 35)
+
+            def sofa(zx, zy):
+                add_box_u(is_a, zx - 1.0, zx + 1.0, 16.35, 17.0, z0, z0 + 0.42, 35)
+                add_box_u(is_a, zx - 1.0, zx + 1.0, 16.85, 17.0, z0 + 0.42, z0 + 0.84, 35)
+                add_box_u(is_a, zx - 0.45, zx + 0.45, 15.55, 16.05, z0 + 0.30, z0 + 0.36, 52)
+                add_box_u(is_a, zx - 0.35, zx + 0.35, 15.65, 15.95, z0, z0 + 0.30, 3)
+
+            def bistro(zx, zy):
+                add_cyl_u(is_a, zx, zy, z0 + 0.70, z0 + 0.73, 0.34, 10, 52)
+                add_cyl_u(is_a, zx, zy, z0, z0 + 0.70, 0.04, 8, 3)
+                chair(zx - 0.52, zy, 35)
+                chair(zx + 0.52, zy, 35)
+
+            if r_empty > 0.24:                                      # ~24% de los balcones quedan sin amoblar
+                kinds = [dining, lounge, sunbeds, sofa, bistro, None, None]
+                for (zx, zy) in zones:
+                    k_ = brng.choice(kinds)
+                    if k_ is None:
+                        continue
+                    jx, jy = brng.uniform(-0.25, 0.25), brng.uniform(-0.15, 0.15)
+                    if k_ is dining:
+                        dining(zx + jx, zy + jy, brng.random() < 0.5)
+                    else:
+                        k_(zx + jx, zy + jy)
+            plant_slots = [(27.65, 16.82), (27.65, 14.82), (23.75, 16.85), (19.05, 16.82), (22.95, 14.80), (18.95, 14.80), (26.3, 16.85)]
+            n_pl = 0 if r_empty < 0.10 else brng.randint(0, 4)
+            for px_pl, py_pl in brng.sample(plant_slots, k=n_pl):
                 pr_p = brng.uniform(0.18, 0.26)
                 ph_p = brng.uniform(0.36, 0.56)
                 add_cyl_u(is_a, px_pl, py_pl, z0, z0 + ph_p, pr_p, 8, 48 if brng.random() < 0.6 else 42)
@@ -1831,7 +2185,43 @@ def main():
         add_box(bm_t, bx - 0.05, bx + 0.05, 5.05, 5.15, zg + 0.12, zg + 0.95, 16)
         add_box(bm_t, bx - 0.05, bx + 0.05, 5.65, 5.75, zg + 0.12, zg + 1.08, 16)
 
+
+    # ======================= V135: JARDIN VERTICAL en el muro medianero con el edificio lindero (Sur, Y=0) =======================
+    vg_rng = random.Random(1357)
+    vx0, vx1, vz0, vz1 = 28.70, 38.30, 0.70, 9.90
+    add_box(bm_t, vx0 - 0.10, vx1 + 0.10, 0.0, 0.55, vz0 - 0.70, vz0 - 0.02, 24)          # jardinera inferior (piedra)
+    add_box(bm_t, vx0 - 0.06, vx1 + 0.06, 0.04, 0.50, vz0 - 0.04, vz0 - 0.02, M_SOIL)     # tierra
+    add_box(bm_t, vx0, vx1, 0.0, 0.10, vz0, vz1, M_VGBASE)                                  # panel vegetal (bastidor + riego)
+    add_box(bm_t, vx0 - 0.05, vx1 + 0.05, 0.0, 0.14, vz1, vz1 + 0.08, 3)                    # remate aluminio
+    cell = 0.40
+    n_cx = int((vx1 - vx0) / cell)
+    n_cz = int((vz1 - vz0) / cell)
+    for icx in range(n_cx):
+        for icz in range(n_cz):
+            px = vx0 + (icx + 0.5) * cell + vg_rng.uniform(-0.08, 0.08)
+            pz = vz0 + (icz + 0.5) * cell + vg_rng.uniform(-0.08, 0.08)
+            pr = vg_rng.random()
+            if pr < 0.55:                                   # hojas grandes (tipo Monstera / Alocasia) escalonadas en profundidad
+                lw, lh = vg_rng.uniform(0.34, 0.56), vg_rng.uniform(0.30, 0.50)
+                y_l = 0.12 + vg_rng.uniform(0.0, 0.26)
+                add_box(bm_t, px - lw / 2, px + lw / 2, y_l, y_l + 0.025, pz - lh / 2, pz + lh / 2, M_LEAFB if vg_rng.random() < 0.55 else M_LEAFB2)
+                add_box(bm_t, px - 0.012, px + 0.012, 0.10, y_l, pz - 0.02, pz + 0.02, M_FERN)              # peciolo
+            elif pr < 0.85:                                 # helechos: frondas radiales
+                for kf in range(6):
+                    ang_f = (kf / 6.0) * math.pi * 2
+                    p_end = Vector((px + math.cos(ang_f) * 0.34, 0.12 + 0.30 + vg_rng.uniform(0, 0.12), pz + math.sin(ang_f) * 0.34 - 0.04))
+                    add_strut_fast(bm_t, Vector((px, 0.12, pz)), p_end, 0.014, M_FERN)
+            else:                                           # flores silvestres
+                fm = M_FLR[vg_rng.randrange(len(M_FLR))]
+                y_f = 0.18 + vg_rng.uniform(0.0, 0.25)
+                add_strut_fast(bm_t, Vector((px, 0.10, pz - 0.10)), Vector((px, y_f, pz)), 0.008, M_FERN)
+                add_box(bm_t, px - 0.045, px + 0.045, y_f, y_f + 0.05, pz - 0.045, pz + 0.045, fm)
+    # plantas colgantes en la jardinera
+    for kp in range(14):
+        px = vx0 + 0.3 + kp * ((vx1 - vx0 - 0.6) / 13.0)
+        add_box(bm_t, px - 0.22, px + 0.22, 0.12, 0.50, vz0 - 0.02, vz0 + vg_rng.uniform(0.30, 0.60), M_LEAFB)
     finish_and_export("SM_Torre_Edmon_Integral_V134", bm_t, mats, col_all, "v112_torre_integral.glb")
+    export_elevators(mats, col_all, npt, cores, STOPS, MI)
     # =========================================================================
     # GLB 2: ENTORNO SUPERIOR V130 (RECALIBRADO A L.M.=38.50 Y LIMITE NORTE Y=20.85!)
     # =========================================================================
@@ -1919,7 +2309,7 @@ def main():
         (43.7, 68.5, z_arr, 2.20, 1.60),
     ]:
         lz_c = max(lz, terrain_z(lx, ly) + 0.18)
-        add_box(bm_e, lx - hw, lx + hw, ly - hd, ly + hd, lz_c - 1.20, lz_c + 0.12, 24)
+        add_box(bm_e, lx - hw, lx + hw, ly - hd, ly + hd, min(lz_c - 1.20, min(terrain_z(lx - hw, ly - hd), terrain_z(lx + hw, ly - hd), terrain_z(lx - hw, ly + hd), terrain_z(lx + hw, ly + hd)) - 0.50), lz_c + 0.12, 24)
     for p0, p1 in flights:
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         L = math.hypot(dx, dy)
@@ -1933,15 +2323,14 @@ def main():
             mx_s, my_s = (a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5
             zs_lin = p0[2] + (p1[2] - p0[2]) * ((t0 + t1) * 0.5)
             zs = max(zs_lin, terrain_z(mx_s, my_s) + 0.14)
-            add_poly(bm_e, [(a[0]-nxr, a[1]-nyr), (b[0]-nxr, b[1]-nyr), (b[0]+nxr, b[1]+nyr), (a[0]+nxr, a[1]+nyr)], zs - 1.10, zs + 0.12, 24)
+            zb_s = min(zs - 1.10, terrain_z(mx_s - nxr, my_s - nyr), terrain_z(mx_s + nxr, my_s + nyr), terrain_z(mx_s, my_s)) - 0.45
+            add_poly(bm_e, [(a[0]-nxr, a[1]-nyr), (b[0]-nxr, b[1]-nyr), (b[0]+nxr, b[1]+nyr), (a[0]+nxr, a[1]+nyr)], zb_s, zs + 0.12, 24)
             if s % 4 == 0 or s == n_st - 1:
                 rail_l.append(Vector((mx_s - nxr, my_s - nyr, zs + 1.02)))
                 rail_r.append(Vector((mx_s + nxr, my_s + nyr, zs + 1.02)))
-                add_cyl_fast(bm_e, mx_s - nxr, my_s - nyr, zs + 0.08, zs + 1.02, 0.035, 6, 34)
-                add_cyl_fast(bm_e, mx_s + nxr, my_s + nyr, zs + 0.08, zs + 1.02, 0.035, 6, 34)
+                add_cyl_fast(bm_e, mx_s - nxr, my_s - nyr, zs + 0.08, zs + 1.02, 0.045, 6, 9)   # poste de madera (un solo lado)
         for k_r in range(len(rail_l) - 1):
-            add_strut_fast(bm_e, rail_l[k_r], rail_l[k_r + 1], 0.04, 34)
-            add_strut_fast(bm_e, rail_r[k_r], rail_r[k_r + 1], 0.04, 34)
+            add_strut_fast(bm_e, rail_l[k_r], rail_l[k_r + 1], 0.055, 9)                      # pasamanos de madera, un solo lado
 
     # Vecinos Norte (Chalet Norte + 6 viviendas pequenas) reubicados desde limite Norte real Y=20.95 y L.M.=38.50!
     z_g = -2.10
@@ -2884,6 +3273,28 @@ def main():
         (33.0, 60.0, 3.8, 11.2), (51.5, 62.0, 3.7, 11.0), (28.5, 43.5, 4.0, 12.0),
     ]:
         add_tree(tx, ty, rc=rc, ht=ht)
+    # V135: la escalera queda DISIMULADA entre arboles y vegetacion (copas que la sobrevuelan + cinturon de arbustos y helechos)
+    st_rng = random.Random(4242)
+    for (p0_, p1_, _z) in [((44.8, 35.2), (48.2, 44.8), 0), ((48.2, 47.0), (41.2, 56.4), 0), ((41.2, 58.6), (43.7, 68.0), 0)]:
+        dx_, dy_ = p1_[0] - p0_[0], p1_[1] - p0_[1]
+        L_ = math.hypot(dx_, dy_)
+        nx_, ny_ = -dy_ / L_, dx_ / L_
+        n_t = int(L_ / 3.4) + 1
+        for kt in range(n_t):
+            t_ = (kt + st_rng.uniform(0.1, 0.9)) / n_t
+            for sg_ in (-1, 1):
+                off_ = sg_ * st_rng.uniform(2.9, 4.6)
+                tx_, ty_ = p0_[0] + dx_ * t_ + nx_ * off_, p0_[1] + dy_ * t_ + ny_ * off_
+                add_tree(tx_, ty_, rc=st_rng.uniform(3.0, 3.8), ht=st_rng.uniform(8.5, 11.0))
+        n_s = int(L_ / 0.9)
+        for ks in range(n_s):
+            t_ = ks / n_s
+            for sg_ in (-1, 1):
+                off_ = sg_ * st_rng.uniform(1.75, 2.9)
+                sx_, sy_ = p0_[0] + dx_ * t_ + nx_ * off_, p0_[1] + dy_ * t_ + ny_ * off_
+                zt_ = terrain_z(sx_, sy_)
+                hh_ = st_rng.uniform(0.9, 2.3)
+                add_cyl_fast(bm_e, sx_, sy_, zt_ - 0.30, zt_ + hh_, st_rng.uniform(0.55, 1.1), 7, 47 if st_rng.random() < 0.6 else 30)
 
     # Barranca Norte directa detras de Paseo Rocha (X=-44..34, Y=36.5..68)
     for _ in range(55):

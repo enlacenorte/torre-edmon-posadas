@@ -1,0 +1,22 @@
+    # V135: SALAS DE MAQUINAS de la terraza (7-terraza.pdf): A y B = salas ciegas hasta el remate +50,13; nucleo central hasta el tanque +55,67
+    z_tz0 = npt["TERRAZA_P14"]
+    for cn_mr in ("ascensor_a", "ascensor_b"):
+        mx0, mx1 = cores[cn_mr]["x_range"]
+        my0, my1 = cores[cn_mr]["y_range"]
+        for k_l in range(9):                                       # rejilla de ventilacion (cara Sur)
+            zl_ = z_tz0 + 1.55 + k_l * 0.15
+            add_box(bm_t, mx0 + 0.30, mx1 - 0.30, my0 - 0.05, my0, zl_, zl_ + 0.07, 3)
+        add_box(bm_t, mx0 + 0.26, mx0 + 0.30, my0 - 0.06, my0 + 0.01, z_tz0 + 1.50, z_tz0 + 2.90, 3)
+        add_box(bm_t, mx1 - 0.30, mx1 - 0.26, my0 - 0.06, my0 + 0.01, z_tz0 + 1.50, z_tz0 + 2.90, 3)
+        xm_ = (mx0 + mx1) * 0.5                                    # puerta de servicio de la sala (cara Norte)
+        add_box(bm_t, xm_ - 0.50, xm_ + 0.50, my1, my1 + 0.03, z_tz0, z_tz0 + 2.10, 3)
+        add_box(bm_t, xm_ - 0.44, xm_ + 0.44, my1 + 0.03, my1 + 0.06, z_tz0 + 0.04, z_tz0 + 2.04, 10)
+        add_box(bm_t, xm_ + 0.30, xm_ + 0.36, my1 + 0.06, my1 + 0.10, z_tz0 + 0.95, z_tz0 + 1.05, 3)
+    cs_x0, cs_x1 = cores["ascensor_servicio"]["x_range"][0], cores["escalera_presurizada"]["x_range"][1]
+    cs_y1 = cores["escalera_presurizada"]["y_range"][1]
+    for k_l in range(12):                                          # ventilacion sala de maquinas / tanque (cara Norte, sobre el remate)
+        zl_ = npt["REMATE_CUBIERTA"] + 1.25 + k_l * 0.16
+        add_box(bm_t, cs_x0 + 0.40, cs_x1 - 0.40, cs_y1, cs_y1 + 0.05, zl_, zl_ + 0.08, 3)
+    for k_x in (cs_x0 + 0.36, cs_x1 - 0.40):
+        add_box(bm_t, k_x, k_x + 0.04, cs_y1 - 0.01, cs_y1 + 0.06, npt["REMATE_CUBIERTA"] + 1.20, npt["REMATE_CUBIERTA"] + 3.20, 3)
+

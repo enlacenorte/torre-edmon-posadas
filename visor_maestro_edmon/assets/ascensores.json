@@ -1,0 +1,326 @@
+{
+ "version": "V135",
+ "levels_z": {
+  "SS": -2.8,
+  "PB": 0.0,
+  "EP": 2.8,
+  "P14": 47.01,
+  "P1": 5.72,
+  "P2": 8.78,
+  "P3": 11.84,
+  "P4": 14.9,
+  "P5": 17.96,
+  "P6": 21.02,
+  "P7": 24.08,
+  "P8": 27.14,
+  "P9": 30.2,
+  "P10": 33.26,
+  "P11": 36.32,
+  "P12": 39.38,
+  "P13": 42.44
+ },
+ "elevators": {
+  "A": {
+   "face": "S",
+   "dw": 1.0,
+   "dist": 0.48,
+   "stops": [
+    {
+     "level": "PB",
+     "z": 0.0
+    },
+    {
+     "level": "P1",
+     "z": 5.72
+    },
+    {
+     "level": "P2",
+     "z": 8.78
+    },
+    {
+     "level": "P3",
+     "z": 11.84
+    },
+    {
+     "level": "P4",
+     "z": 14.9
+    },
+    {
+     "level": "P5",
+     "z": 17.96
+    },
+    {
+     "level": "P6",
+     "z": 21.02
+    },
+    {
+     "level": "P7",
+     "z": 24.08
+    },
+    {
+     "level": "P8",
+     "z": 27.14
+    },
+    {
+     "level": "P9",
+     "z": 30.2
+    },
+    {
+     "level": "P10",
+     "z": 33.26
+    },
+    {
+     "level": "P11",
+     "z": 36.32
+    },
+    {
+     "level": "P12",
+     "z": 39.38
+    },
+    {
+     "level": "P13",
+     "z": 42.44
+    }
+   ],
+   "cab": "CAB_A",
+   "cabLeaves": [
+    "CD_A_L",
+    "CD_A_R"
+   ],
+   "slide": {
+    "L": [
+     -1,
+     0,
+     0
+    ],
+    "R": [
+     1,
+     0,
+     0
+    ]
+   },
+   "outDirGltf": [
+    0,
+    0,
+    1
+   ],
+   "cabCenterGltf": [
+    20.065,
+    0.0,
+    -8.979
+   ],
+   "dispMat": "M_DisplayA",
+   "cabDispMat": "M_CabDisplayA",
+   "hasCabDisplay": true,
+   "metal": false
+  },
+  "B": {
+   "face": "S",
+   "dw": 1.0,
+   "dist": 0.48,
+   "stops": [
+    {
+     "level": "SS",
+     "z": -2.8
+    },
+    {
+     "level": "PB",
+     "z": 0.0
+    },
+    {
+     "level": "EP",
+     "z": 2.8
+    },
+    {
+     "level": "P1",
+     "z": 5.72
+    },
+    {
+     "level": "P2",
+     "z": 8.78
+    },
+    {
+     "level": "P3",
+     "z": 11.84
+    },
+    {
+     "level": "P4",
+     "z": 14.9
+    },
+    {
+     "level": "P5",
+     "z": 17.96
+    },
+    {
+     "level": "P6",
+     "z": 21.02
+    },
+    {
+     "level": "P7",
+     "z": 24.08
+    },
+    {
+     "level": "P8",
+     "z": 27.14
+    },
+    {
+     "level": "P9",
+     "z": 30.2
+    },
+    {
+     "level": "P10",
+     "z": 33.26
+    },
+    {
+     "level": "P11",
+     "z": 36.32
+    },
+    {
+     "level": "P12",
+     "z": 39.38
+    },
+    {
+     "level": "P13",
+     "z": 42.44
+    }
+   ],
+   "cab": "CAB_B",
+   "cabLeaves": [
+    "CD_B_L",
+    "CD_B_R"
+   ],
+   "slide": {
+    "L": [
+     -1,
+     0,
+     0
+    ],
+    "R": [
+     1,
+     0,
+     0
+    ]
+   },
+   "outDirGltf": [
+    0,
+    0,
+    1
+   ],
+   "cabCenterGltf": [
+    8.8385,
+    0.0,
+    -8.979
+   ],
+   "dispMat": "M_DisplayB",
+   "cabDispMat": "M_CabDisplayB",
+   "hasCabDisplay": true,
+   "metal": false
+  },
+  "S": {
+   "face": "E",
+   "dw": 1.2,
+   "dist": 0.58,
+   "stops": [
+    {
+     "level": "SS",
+     "z": -2.8
+    },
+    {
+     "level": "PB",
+     "z": 0.0
+    },
+    {
+     "level": "EP",
+     "z": 2.8
+    },
+    {
+     "level": "P1",
+     "z": 5.72
+    },
+    {
+     "level": "P2",
+     "z": 8.78
+    },
+    {
+     "level": "P3",
+     "z": 11.84
+    },
+    {
+     "level": "P4",
+     "z": 14.9
+    },
+    {
+     "level": "P5",
+     "z": 17.96
+    },
+    {
+     "level": "P6",
+     "z": 21.02
+    },
+    {
+     "level": "P7",
+     "z": 24.08
+    },
+    {
+     "level": "P8",
+     "z": 27.14
+    },
+    {
+     "level": "P9",
+     "z": 30.2
+    },
+    {
+     "level": "P10",
+     "z": 33.26
+    },
+    {
+     "level": "P11",
+     "z": 36.32
+    },
+    {
+     "level": "P12",
+     "z": 39.38
+    },
+    {
+     "level": "P13",
+     "z": 42.44
+    },
+    {
+     "level": "P14",
+     "z": 47.01
+    }
+   ],
+   "cab": "CAB_S",
+   "cabLeaves": [
+    "CD_S_L",
+    "CD_S_R"
+   ],
+   "slide": {
+    "L": [
+     0,
+     0,
+     1
+    ],
+    "R": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "outDirGltf": [
+    1,
+    0,
+    0
+   ],
+   "cabCenterGltf": [
+    11.798,
+    0.0,
+    -5.477
+   ],
+   "dispMat": "M_DisplayS",
+   "cabDispMat": null,
+   "hasCabDisplay": false,
+   "metal": true
+  }
+ }
+}
