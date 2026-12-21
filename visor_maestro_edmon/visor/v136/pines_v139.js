@@ -1,6 +1,7 @@
 // PINs V139 del usuario (21/12/2026). Se aplican en tiempo de ejecución sobre el visor Three.js.
 // Coordenadas de entrada en canon (X, Y, Z = NPT) -> glTF (x=X, y=Z, z=-Y).
 import * as THREE from 'three';
+import { retirarTriangulos } from './puertas.js';
 
 const c2g = (X, Y, Z) => new THREE.Vector3(X, Z, -Y);
 
@@ -65,7 +66,7 @@ function texLetras(texto, sub = '') {
   });
 }
 
-export function aplicarPinesV139({ scene, hall }) {
+export function aplicarPinesV139({ scene, hall, entorno }) {
   const G = new THREE.Group();
   G.name = 'Pines_V139';
   const bloqueos = [];
@@ -199,6 +200,20 @@ export function aplicarPinesV139({ scene, hall }) {
       strip.position.copy(c2g(cx + off, cy - 0.04, 26.36));
       G.add(strip);
     }
+  }
+
+  // PIN #5 [Entorno] — angostar Paseo Rocha (sector peatonal ~1.6 m, no pasa vehículo)
+  const veredaMat = new THREE.MeshStandardMaterial({ color: 0x9b9f9a, roughness: 0.85 });
+  const cespedR = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.92 });
+  // Franja de vereda/verde a cada lado dejando paso peatonal central de ~1.6 m en Y=31.58
+  G.add(caja(14, 46, 26.8, 30.78, -2.14, -2.06, cespedR, false));
+  G.add(caja(14, 46, 32.38, 36.2, -2.14, -2.06, veredaMat, false));
+
+  // PIN #13 [Entorno] — recortar fondo del edificio vecino Sur (Y < -0.2) para no obstruir área técnica de Torre Edmon
+  if (entorno) {
+    retirarTriangulos(entorno, [
+      { tag: 'vecino_sur_recorte', mat: null, caja: [9.5, 25.5, -10.5, -0.2, 0.2, 55.0] },
+    ]);
   }
 
   scene.add(G);

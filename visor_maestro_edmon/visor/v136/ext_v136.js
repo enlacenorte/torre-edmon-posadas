@@ -80,7 +80,7 @@ export function iniciarV136(api) {
       const hall = vestirHall({ scene, mats: { ...materialesPorNombre(asc), ...parches.mats }, nucleoA: V.datos.nucleos.ascensor_a });
       bloqueosFijos.push(...hall.bloqueos);
       const nDet = mejorarMateriales([torre, entorno, asc, parches.grupo, hall.grupo], renderer);
-      const pines = aplicarPinesV139({ scene, hall });
+      const pines = aplicarPinesV139({ scene, hall, entorno });
       bloqueosFijos.push(...pines.bloqueos);
       console.info('[V137] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
     } catch (e) { console.warn('[V137] detalle falló', e); }
