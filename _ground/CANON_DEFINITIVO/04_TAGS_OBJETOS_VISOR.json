@@ -1,0 +1,59 @@
+{
+  "version": "TAGS_V2_2026_12_21",
+  "updated_at": "2026-12-21T12:55:00-03:00",
+  "descripcion": "Tags canonicos del visor 3D armonizados con croquis 21/12/2026. Cada tag describe un elemento puntual (alcance=puntual, zona por radio) o todos los elementos con el mismo material (alcance=material). Leer ANTES de generar prompts de imagen o video.",
+  "total": 4,
+  "tags": [
+    {
+      "id": "TAG-001",
+      "nombre": "Carpinteria de aluminio de aberturas",
+      "alcance": "material",
+      "materiales": [
+        "M_AluarA40Black"
+      ],
+      "texto": "CANON: toda la carpinteria de aluminio de las aberturas (ventanas y puertas-ventana) es color ALUMINIO natural (satinado/anodizado, gris plata claro). PROHIBIDO negro, antracita o bronce oscuro.",
+      "visual": {
+        "color": "#c3c7ca",
+        "metalness": 0.35,
+        "roughness": 0.45
+      },
+      "origen": "canon_usuario",
+      "timestamp": "2026-12-21T00:00:00.000Z"
+    },
+    {
+      "id": "TAG-002",
+      "nombre": "Barandas de perfil de vidrio",
+      "alcance": "material",
+      "materiales": [
+        "M_GlassRailing",
+        "Baranda_Vidrio"
+      ],
+      "texto": "CANON: las barandas de todos los balcones y la terraza son de perfil de vidrio (cristal laminado puro transparente h=1,11 m). PROHIBIDO barrotes metalicos o parantes oscuros.",
+      "visual": {
+        "color": "#d9ecf2",
+        "metalness": 0.05,
+        "roughness": 0.05
+      },
+      "origen": "canon_usuario_2026_12_21",
+      "timestamp": "2026-12-21T12:55:00.000Z"
+    },
+    {
+      "id": "TAG-003",
+      "nombre": "Parrilla de balcon con espacio posterior",
+      "alcance": "puntual",
+      "materiales": [],
+      "texto": "CANON V135: la parrilla del balcon (boca 0,68 m) NO esta al final del balcon; se ubica junto a la salida de cocina y a continuacion hay un espacio de balcon continuo hacia el exterior.",
+      "origen": "croquis_2026_12_21",
+      "timestamp": "2026-12-21T12:55:00.000Z"
+    },
+    {
+      "id": "TAG-004",
+      "nombre": "Cocina heladera dos puertas y mesada continua",
+      "alcance": "puntual",
+      "materiales": [],
+      "texto": "CANON V135: en la cocina hay una heladera de DOS PUERTAS de espalda a la pared exterior y junto a ella se extiende la mesada de cocina continua.",
+      "origen": "croquis_2026_12_21",
+      "timestamp": "2026-12-21T12:55:00.000Z"
+    }
+  ]
+}
