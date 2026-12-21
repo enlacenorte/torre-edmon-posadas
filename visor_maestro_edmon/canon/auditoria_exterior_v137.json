@@ -1,0 +1,129 @@
+{
+ "transformacion_declarada": {
+  "az_mas_Y_deg": 6.85,
+  "dx_anchor": 7.57,
+  "dy_anchor": 8.16,
+  "lote_en_modelo_xy": [
+   22.025,
+   16.810000000000002
+  ]
+ },
+ "puntos": {
+  "P1_lote_torre": {
+   "lat": -27.35351,
+   "lon": -55.8940528,
+   "modelo_esperado_xy": [
+    22.02,
+    16.81
+   ],
+   "modelo_real_xy": [
+    14.46,
+    8.65
+   ],
+   "error_m": 11.13,
+   "error_dx_dy": [
+    -7.57,
+    -8.16
+   ],
+   "modelo_implica_latlon": [
+    -27.353575,
+    -55.8941386
+   ]
+  },
+  "P2_escenario_anfiteatro": {
+   "lat": -27.353534727777777,
+   "lon": -55.89327633333333,
+   "modelo_esperado_xy": [
+    98.63,
+    23.25
+   ],
+   "modelo_real_xy": [
+    101.52,
+    15.85
+   ],
+   "error_m": 7.95,
+   "error_dx_dy": [
+    2.89,
+    -7.41
+   ],
+   "modelo_implica_latlon": [
+    -27.3536042,
+    -55.8932562
+   ]
+  },
+  "P3_legislatura_palacio": {
+   "lat": -27.355966157894738,
+   "lon": -55.8937903,
+   "modelo_esperado_xy": [
+    80.27,
+    -250.31
+   ],
+   "modelo_real_xy": [
+    94.13,
+    -262.09
+   ],
+   "error_m": 18.19,
+   "error_dx_dy": [
+    13.86,
+    -11.78
+   ],
+   "modelo_implica_latlon": [
+    -27.3560866,
+    -55.8936654
+   ]
+  },
+  "P3b_escalinata_legislatura_(frente_norte_estimado)": {
+   "lat": -27.3557774,
+   "lon": -55.8939281,
+   "modelo_esperado_xy": [
+    64.24,
+    -231.17
+   ]
+  }
+ },
+ "pares": [
+  {
+   "a": "P1_lote_torre",
+   "b": "P2_escenario_anfiteatro",
+   "dist_real_m": 76.9,
+   "rumbo_real_deg": 92.0,
+   "dist_modelo_m": 87.4,
+   "rumbo_modelo_deg": 92.1,
+   "dif_dist_m": 10.5,
+   "dif_rumbo_deg": 0.1
+  },
+  {
+   "a": "P1_lote_torre",
+   "b": "P3_legislatura_palacio",
+   "dist_real_m": 273.4,
+   "rumbo_real_deg": 174.5,
+   "dist_modelo_m": 282.2,
+   "rumbo_modelo_deg": 170.5,
+   "dif_dist_m": 8.8,
+   "dif_rumbo_deg": -4.0
+  },
+  {
+   "a": "P2_escenario_anfiteatro",
+   "b": "P3_legislatura_palacio",
+   "dist_real_m": 274.2,
+   "rumbo_real_deg": 190.7,
+   "dist_modelo_m": 278.0,
+   "rumbo_modelo_deg": 188.4,
+   "dif_dist_m": 3.9,
+   "dif_rumbo_deg": -2.3
+  }
+ ],
+ "ajuste_3_puntos": {
+  "escala": 1.0273,
+  "rotacion_E_N_a_XY_deg": 9.92,
+  "traslacion": [
+   19.14,
+   7.46
+  ],
+  "residuos_m": {
+   "P1_lote_torre": 4.84,
+   "P2_escenario_anfiteatro": 4.82,
+   "P3_legislatura_palacio": 1.36
+  }
+ }
+}
