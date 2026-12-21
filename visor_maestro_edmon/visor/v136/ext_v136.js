@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Mundo } from './colision.js';
 import { parchearPuertas, materialesPorNombre } from './puertas.js';
 import { mejorarMateriales, vestirHall, crearRellenos } from './detalle_v137.js';
+import { aplicarPinesV139 } from './pines_v139.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
 import { crearBarra } from './barra.js';
@@ -79,6 +80,8 @@ export function iniciarV136(api) {
       const hall = vestirHall({ scene, mats: { ...materialesPorNombre(asc), ...parches.mats }, nucleoA: V.datos.nucleos.ascensor_a });
       bloqueosFijos.push(...hall.bloqueos);
       const nDet = mejorarMateriales([torre, entorno, asc, parches.grupo, hall.grupo], renderer);
+      const pines = aplicarPinesV139({ scene, hall });
+      bloqueosFijos.push(...pines.bloqueos);
       console.info('[V137] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
     } catch (e) { console.warn('[V137] detalle falló', e); }
     // 4) materiales: anisotropía y reflejos
