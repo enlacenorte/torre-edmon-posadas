@@ -180,13 +180,16 @@ export function parchearPuertas({ torre, datos, scene }) {
   const nuc = datos.nucleos, cortes = [];
   const defCorte = (eid, nucleo, cara, key, zLo, zHi) => {
     const c = nuc[nucleo], t = 0.22, [cx0, cx1] = c.x, [cy0, cy1] = c.y;
-    const caja = cara === 'N' ? [cx0 - 0.003, cx1 + 0.003, cy1 - t - 0.003, cy1 + 0.003, zLo - 0.003, zHi + 0.003] : [cx0 - 0.003, cx1 + 0.003, cy0 - 0.003, cy0 + t + 0.003, zLo - 0.003, zHi + 0.003];
+    const caja = cara === 'N' ? [cx0 - 0.003, cx1 + 0.003, cy1 - t - 0.003, cy1 + 0.003, zLo - 0.003, zHi + 0.003]
+      : cara === 'W' ? [cx0 - 0.003, cx0 + t + 0.003, cy0 - 0.003, cy1 + 0.003, zLo - 0.003, zHi + 0.003]
+      : cara === 'E' ? [cx1 - t - 0.003, cx1 + 0.003, cy0 - 0.003, cy1 + 0.003, zLo - 0.003, zHi + 0.003]
+      : [cx0 - 0.003, cx1 + 0.003, cy0 - 0.003, cy0 + t + 0.003, zLo - 0.003, zHi + 0.003];
     R(`corte_${eid}_${key}`, 'M_ConcreteHA', caja);
     cortes.push({ eid, nucleo, cara, key, zLo, zHi, cx0, cx1, cy0, cy1, tag: `corte_${eid}_${key}` });
   };
   defCorte('B', 'ascensor_b', 'N', 'PBN', N.PB, N.EP);
-  defCorte('A', 'ascensor_a', 'S', 'SS', N.SS, N.PB);
-  defCorte('A', 'ascensor_a', 'S', 'EP', N.EP, N.P1);
+  // V138 (croquis PLANTA BAJA / SS / EP): en SS, PB y EP las puertas de A y B se enfrentan sobre el hall (A cara Oeste, B cara Este).
+  for (const [lv, a, b] of [['SS', N.SS, N.PB], ['PB', N.PB, N.EP], ['EP', N.EP, N.P1]]) { defCorte('A', 'ascensor_a', 'W', lv, a, b); defCorte('B', 'ascensor_b', 'E', lv, a, b); }
 
   // V137: tabique huerfano dentro del hueco de A/B (Y~8,46) que tapaba la puerta Sur en todos los pisos
   // V137: puerta peatonal de vidrio del frente (calle Roque Gonzalez, X=38,5): estaba horneada cerrada y bloqueaba la salida
@@ -306,7 +309,15 @@ export function parchearPuertas({ torre, datos, scene }) {
   for (const c of cortes) {
     const r = rr[c.tag];
     if (!r.n) { informe['corteSinCoincidencia_' + c.tag] = true; continue; }
-    const dw = 1.0, am = (c.cx0 + c.cx1) / 2, t = 0.22, h = c.zHi - c.zLo, mHA = r.material || MAT_HA;
+    const dw = 1.0, t = 0.22, mHA = r.material || MAT_HA;
+    if (c.cara === 'W' || c.cara === 'E') {
+      const amy = (c.cy0 + c.cy1) / 2, xa = c.cara === 'W' ? c.cx0 : c.cx1 - t, xb = c.cara === 'W' ? c.cx0 + t : c.cx1;
+      add(cajaCanon(xa, xb, c.cy0, amy - dw / 2, c.zLo, c.zHi, mHA)); add(cajaCanon(xa, xb, amy + dw / 2, c.cy1, c.zLo, c.zHi, mHA));
+      add(cajaCanon(xa, xb, amy - dw / 2, amy + dw / 2, c.zLo + 2.22, c.zHi, mHA));
+      nuevas.push({ ...c, dw, am: amy, plane: c.cara === 'W' ? c.cx0 + 0.10 : c.cx1 - 0.10, outer: c.cara === 'W' ? c.cx0 : c.cx1 });
+      continue;
+    }
+    const am = (c.cx0 + c.cx1) / 2;
     const y0 = c.cara === 'N' ? c.cy1 - t : c.cy0, y1 = c.cara === 'N' ? c.cy1 : c.cy0 + t;
     add(cajaCanon(c.cx0, am - dw / 2, y0, y1, c.zLo, c.zHi, mHA)); add(cajaCanon(am + dw / 2, c.cx1, y0, y1, c.zLo, c.zHi, mHA));
     add(cajaCanon(am - dw / 2, am + dw / 2, y0, y1, c.zLo + 2.22, c.zHi, mHA));

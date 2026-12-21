@@ -12,7 +12,7 @@ const wmoText = (c) => {
 };
 const etiqueta = (eid, s) => {
   if (s.key === 'PBN') return eid === 'B' ? 'PB · Cochera' : 'PB · Hall de entrada';
-  if (s.level === 'PB') return eid === 'B' ? 'PB · Hall' : 'PB · Palier de servicio';
+  if (s.level === 'PB') return 'PB · Hall de entrada';
   if (s.level === 'SS') return 'SS · Subsuelo'; if (s.level === 'EP') return 'EP · Entrepiso';
   if (s.level === 'P1') return 'P1 · 2° Piso'; if (s.level === 'P14') return 'T · Terraza';
   return s.level;
@@ -65,25 +65,30 @@ export function crearAscensores(api) {
   }
 
   // ------------------------------------------------------------------ construcción de elementos nuevos
-  function hojaPiso(nombre, x, z0, planeCanon, mat) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.48, 2.14, 0.06), mat);
-    m.position.set(x, z0 + 1.07, -planeCanon); m.name = nombre; m.castShadow = true; return m;
+  const lateral = (c) => c === 'W' || c === 'E';
+  /** Hoja de puerta de piso. a = coordenada canon a lo largo del muro; planeCanon = Y (caras N/S) o X (caras W/E) del plano de la puerta. */
+  function hojaPiso(nombre, a, z0, planeCanon, mat, cara) {
+    const lat = lateral(cara);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(lat ? 0.06 : 0.48, 2.14, lat ? 0.48 : 0.06), mat);
+    if (lat) m.position.set(planeCanon, z0 + 1.07, -a); else m.position.set(a, z0 + 1.07, -planeCanon);
+    m.name = nombre; m.castShadow = true; return m;
   }
-  function pantallaPared(cx, cy, zc, w, h, cara, mat) {
+  function pantallaPared(px, py, zc, w, h, cara, mat) {
     const g = new THREE.PlaneGeometry(w, h), uv = g.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i)); // textura de canvas sin flipY
     const m = new THREE.Mesh(g, mat);
-    m.position.set(cx, zc, -cy); if (cara === 'N') m.rotation.y = Math.PI; return m; // plano +z mira al Sur; N mira al Norte (-z)
+    m.position.set(px, zc, -py); m.rotation.y = cara === 'N' ? Math.PI : cara === 'W' ? -Math.PI / 2 : cara === 'E' ? Math.PI / 2 : 0; return m; // plano +z mira al Sur
   }
   function decorarPuertaPiso(grupo, d, mats, dispMat) {
-    const { am, plane, outer, cara, zLo, dw } = d, sg = cara === 'N' ? 1 : -1, A = mats.M_AluarA40Black;
-    const P = (a0, a1, p0, p1, za, zb, mt) => grupo.add(cajaCanon(a0, a1, Math.min(p0, p1), Math.max(p0, p1), za, zb, mt));
+    const { am, plane, outer, cara, zLo, dw } = d, sg = (cara === 'N' || cara === 'E') ? 1 : -1, A = mats.M_AluarA40Black, lat = lateral(cara);
+    // a = eje a lo largo del muro; p = eje perpendicular (profundidad). Para W/E se intercambian X e Y canon.
+    const P = (a0, a1, p0, p1, za, zb, mt) => grupo.add(lat ? cajaCanon(Math.min(p0, p1), Math.max(p0, p1), a0, a1, za, zb, mt) : cajaCanon(a0, a1, Math.min(p0, p1), Math.max(p0, p1), za, zb, mt));
     P(am - dw * 0.53, am - dw * 0.48, plane - 0.06, plane + 0.06, zLo + 0.02, zLo + 2.22, A);
     P(am + dw * 0.48, am + dw * 0.53, plane - 0.06, plane + 0.06, zLo + 0.02, zLo + 2.22, A);
     P(am - dw * 0.53, am + dw * 0.53, plane - 0.06, plane + 0.06, zLo + 2.16, zLo + 2.22, A);
     P(am - dw * 0.53, am + dw * 0.53, plane - 0.06, plane + 0.06, zLo, zLo + 0.03, A);
     P(am - 0.36, am + 0.36, outer, outer + 0.05 * sg, zLo + 2.30, zLo + 2.58, A);
-    if (dispMat) grupo.add(pantallaPared(am, outer + 0.052 * sg, zLo + 2.44, 0.64, 0.22, cara, dispMat));
+    if (dispMat) grupo.add(lat ? pantallaPared(outer + 0.052 * sg, am, zLo + 2.44, 0.64, 0.22, cara, dispMat) : pantallaPared(am, outer + 0.052 * sg, zLo + 2.44, 0.64, 0.22, cara, dispMat));
     P(am + dw * 0.62, am + dw * 0.80, outer, outer + 0.03 * sg, zLo + 0.95, zLo + 1.38, mats.M_SteelAppliance);
     P(am + dw * 0.67, am + dw * 0.75, outer + 0.03 * sg, outer + 0.045 * sg, zLo + 1.20, zLo + 1.28, mats.M_ParkLampWarm || A);
     P(am + dw * 0.67, am + dw * 0.75, outer + 0.03 * sg, outer + 0.045 * sg, zLo + 1.04, zLo + 1.12, mats.M_ParkLampWarm || A);
@@ -114,6 +119,36 @@ export function crearAscensores(api) {
     return r;
   }
 
+  /** V138: cabina con puerta lateral (A Oeste / B Este): retira la pared lateral de nogal, rehace jambas y dintel, y (B) pasa el panel de botones a la pared opuesta. */
+  function cabinaLateral(cab, mats, sx, mover) {
+    const reglas = [], L = (tag, mat, caja, pred) => reglas.push({ tag, mat, caja, pred });
+    const lim = 0.665;
+    L('lat', 'M_WalnutWood', sx < 0 ? [-0.72, -0.60, -0.76, 0.76, -0.01, 2.3] : [0.60, 0.72, -0.76, 0.76, -0.01, 2.3], (v) => {
+      const xs = [v[0], v[3], v[6]], ys = [v[1], v[4], v[7]];
+      if (!xs.every((x) => (sx < 0 ? x <= -lim : x >= lim))) return false;
+      const xsp = Math.max(...xs) - Math.min(...xs), ysp = Math.max(...ys) - Math.min(...ys);
+      return ysp > 1.0 || xsp > 0.02;
+    });
+    if (mover) {
+      L('panel', 'M_SteelAppliance', [0.64, 0.69, -0.63, -0.23, 0.78, 1.41]);
+      L('rojo', 'M_FireRed', [0.64, 0.68, -0.60, -0.40, 0.80, 0.90]);
+      L('lamp', 'M_ParkLampWarm', [0.645, 0.69, -0.60, -0.40, 0.80, 1.45]);
+    }
+    const r = retirarTriangulos(cab, reglas);
+    const mw = r.lat.material || mats.M_WalnutWood, al = mats.M_AluarA40Black;
+    const G = new THREE.Group(); G.name = 'CAB_lateral'; cab.add(G);
+    const x0 = sx < 0 ? -0.70 : 0.67, x1 = x0 + 0.03;
+    const bx = (xa, xb, ya, yb, za, zb, mt) => { const m = cajaCanon(xa, xb, ya, yb, za, zb, mt); G.add(m); return m; };
+    bx(x0, x1, -0.75, -0.50, 0, 2.2, mw); bx(x0, x1, 0.50, 0.75, 0, 2.2, mw); bx(x0, x1, -0.75, 0.75, 2.05, 2.2, mw);
+    const fx0 = sx < 0 ? -0.70 : 0.64, fx1 = fx0 + 0.06;
+    bx(fx0, fx1, -0.53, -0.50, 0, 2.05, al); bx(fx0, fx1, 0.50, 0.53, 0, 2.05, al); bx(fx0, fx1, -0.53, 0.53, 2.02, 2.05, al);
+    if (mover) { // panel de botones en la pared Oeste, junto a la puerta Sur
+      const m = bx(-0.668, -0.655, -0.61, -0.25, 0.80, 1.39, mats.M_SteelAppliance);
+      for (let i = 0; i < 3; i++) bx(-0.655, -0.650, -0.55 + i * 0.12, -0.49 + i * 0.12, 0.90 + (i % 2) * 0.2, 0.96 + (i % 2) * 0.2, mats.M_ParkLampWarm || al);
+    }
+    return r;
+  }
+
   // ------------------------------------------------------------------ inicialización
   async function iniciar(man, ascRoot, parches, torreMats) {
     const byName = {}; ascRoot.traverse((n) => { if (n.name) byName[n.name] = n; });
@@ -123,10 +158,12 @@ export function crearAscensores(api) {
     const nucleoDe = { A: 'ascensor_a', B: 'ascensor_b', S: 'ascensor_servicio' };
     const nuevas = (parches && parches.nuevasAperturas) || [];
     for (const [eid, M] of Object.entries(man.elevators)) {
-      const stops = M.stops.map((s) => ({ key: s.level, level: s.level, z: s.z, face: M.face }));
+      // V138: en SS/PB/EP las puertas de A (Oeste) y B (Este) reemplazan a las del Sur (croquis); los demas niveles siguen al Sur
+      const extrasE = nuevas.filter((q) => q.eid === eid), claves = new Set(extrasE.map((q) => q.key));
+      const stops = M.stops.map((s) => ({ key: s.level, level: s.level, z: s.z, face: M.face })).filter((s) => !claves.has(s.key));
       const E = { eid, man: M, stops, stopByKey: {}, state: { z: 0, target: null, targetKey: null, phase: 'idle', door: 0, dir: 0, dwell: 3 + Math.random() * 4, queue: [], openKey: null }, landing: {}, curKey: 'PB', curLevel: 'PB', key: '', occupied: false };
       // extras: A en SS/EP, B puerta Norte en PB
-      for (const n of nuevas.filter((q) => q.eid === eid)) {
+      for (const n of extrasE) {
         const lv = n.key === 'PBN' ? 'PB' : n.key;
         stops.push({ key: n.key, level: lv, z: n.zLo, face: n.cara, extra: n });
       }
@@ -144,12 +181,22 @@ export function crearAscensores(api) {
           if (L && R) E.landing[s.key] = { L, R, bL: L.position.clone(), bR: R.position.clone(), sL: E.slideL, sR: E.slideR, face: M.face };
         } else {
           const n = s.extra, steel = mats.M_SteelAppliance;
-          const L = hojaPiso(`LD_${eid}_${s.key}_L`, n.am - n.dw * 0.245, n.zLo, n.plane, steel), R = hojaPiso(`LD_${eid}_${s.key}_R`, n.am + n.dw * 0.245, n.zLo, n.plane, steel);
+          const L = hojaPiso(`LD_${eid}_${s.key}_L`, n.am - n.dw * 0.245, n.zLo, n.plane, steel, n.cara), R = hojaPiso(`LD_${eid}_${s.key}_R`, n.am + n.dw * 0.245, n.zLo, n.plane, steel, n.cara);
           decor.add(L, R); decorarPuertaPiso(decor, n, mats, dispMat);
-          E.landing[s.key] = { L, R, bL: L.position.clone(), bR: R.position.clone(), sL: new THREE.Vector3(-1, 0, 0), sR: new THREE.Vector3(1, 0, 0), face: n.cara };
+          const lat = lateral(n.cara);
+          E.landing[s.key] = { L, R, bL: L.position.clone(), bR: R.position.clone(), sL: lat ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(-1, 0, 0), sR: lat ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(1, 0, 0), face: n.cara };
         }
       }
       // segunda puerta de cabina de B
+      const lado = extrasE.find((q) => lateral(q.cara));
+      if (lado) {
+        const c = M.cabCenterGltf, sx = lado.cara === 'W' ? -1 : 1; E.ladoCara = lado.cara;
+        cabinaLateral(cab, mats, sx, eid === 'B');
+        const steel = mats.M_SteelAppliance;
+        const mk = (n, sz) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.12, 0.48), steel); m.position.set(c[0] + sx * 0.685, 1.06, c[2] + sz * M.dw * 0.245); m.name = n; m.castShadow = true; decor.add(m); return m; };
+        E.cabLeaves3 = [mk(`CD_${eid}3_L`, 1), mk(`CD_${eid}3_R`, -1)]; E.cabLeaves3Base = E.cabLeaves3.map((m) => m.position.clone());
+        E.slide3L = new THREE.Vector3(0, 0, 1); E.slide3R = new THREE.Vector3(0, 0, -1);
+      }
       if (E.stopByKey.PBN) {
         const c = M.cabCenterGltf; E.back = true;
         const info = cabinaDoble(cab, mats, c, M.cabDispMat);
