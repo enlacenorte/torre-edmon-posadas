@@ -234,10 +234,15 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
   G.add(caja(14, 46, 26.8, 30.78, -2.14, -2.06, cespedR, false));
   G.add(caja(14, 46, 32.38, 36.2, -2.14, -2.06, veredaMat, false));
 
+  // PIN #1 V142 [PB] — tabique completo cerrando la abertura en (9.763, 10.963, 0.032)
+  G.add(caja(9.66, 9.88, 9.80, 12.15, 0.0, 3.32, new THREE.MeshStandardMaterial({ color: 0xe6e0d6, roughness: 0.85 })));
+
   // PIN #13 [Entorno] — recortar fondo del edificio vecino Sur (Y < -0.2) para no obstruir área técnica de Torre Edmon
+  // PIN #2 V142 [Entorno] — remover estructura gris irregular sobre escenario del anfiteatro (105.064, 16.735, -9.54)
   if (entorno) {
     retirarTriangulos(entorno, [
       { tag: 'vecino_sur_recorte', mat: null, caja: [9.5, 25.5, -10.5, -0.2, 0.2, 55.0] },
+      { tag: 'anfi_gris_irregular', mat: null, caja: [98.0, 112.0, 9.5, 24.0, -9.2, 5.0] },
     ]);
   }
 
