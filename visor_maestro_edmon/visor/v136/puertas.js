@@ -198,6 +198,8 @@ export function parchearPuertas({ torre, datos, scene }) {
   // V137: puerta peatonal de vidrio del frente (calle Roque Gonzalez, X=38,5): estaba horneada cerrada y bloqueaba la salida
   R('ped_L', 'M_WindowGlass', [38.46, 38.54, 12.12, 12.86, -0.03, 2.60]);
   R('ped_R', 'M_WindowGlass', [38.46, 38.54, 12.88, 13.63, -0.03, 2.60]);
+  // V145 PIN #2: se retira el muro alto junto a la escalera del frente (se reemplaza por uno bajo con baranda en entorno_v145.js)
+  R('muro_escalera_frente', 'M_PorticoSand', [38.49, 40.61, 14.69, 14.93, -1.66, 0.86]);
     R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
   R('tabique_huerfano_B', 'M_InteriorWall', [8.70, 9.20, 8.40, 8.52, 5.0, 46.5]);
   const rr = retirarTriangulos(torre, reglas);

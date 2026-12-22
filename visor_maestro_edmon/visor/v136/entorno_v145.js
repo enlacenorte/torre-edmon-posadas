@@ -1,7 +1,6 @@
 // V145 — correcciones de entorno pedidas por el usuario (PIN #1 escalera a la costanera, PIN #2 muro de la escalera del frente).
 // Todo se aplica en tiempo de ejecución sobre el GLB (Blender desinstalado). Coordenadas canon (X, Y, Z) -> glTF (x=X, y=Z, z=-Y).
 import * as THREE from 'three';
-import { retirarTriangulos } from './puertas.js';
 
 const c2g = (X, Y, Z) => new THREE.Vector3(X, Z, -Y);
 const rnd = (() => { let s = 1234567; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
@@ -130,8 +129,7 @@ export function aplicarEntornoV145({ scene, torre, entorno, mats = {} }) {
   for (const [s, lat] of [[3.6, 0.9], [8.2, 1.0]]) { const q = enEje(s, lat), z = zTop(s) + 2.7; for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.0 + rnd() * 0.4, 0), copaMat); c.position.copy(c2g(q.x + (rnd() - 0.5) * 1.6, q.y + (rnd() - 0.5) * 1.6, z + rnd() * 0.5)); G.add(c); } }
 
   // ============ PIN #2: muro de la escalera del frente — más bajo y con barandas ============
-  const quitado = torre ? retirarTriangulos(torre, [{ tag: 'muro_escalera_frente', mat: 'M_PorticoSand', caja: [38.49, 40.61, 14.69, 14.93, -1.66, 0.86] }]) : {};
-  informe.muroRetirado = quitado.muro_escalera_frente ? quitado.muro_escalera_frente.n : 0;
+  informe.muroRetirado = 'regla muro_escalera_frente en puertas.js (antes de construir la colisión)';
   const zEsc = (x) => -0.05 - 0.655 * (x - 38.5); // pisada de la escalera del frente
   const matPortico = mats.M_PorticoSand || new THREE.MeshStandardMaterial({ color: 0xcdbd9a, roughness: 0.85 });
   const perfil = new THREE.Shape();

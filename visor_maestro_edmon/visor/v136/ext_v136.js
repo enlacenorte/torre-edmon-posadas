@@ -6,6 +6,7 @@ import { parchearPuertas, materialesPorNombre } from './puertas.js';
 import { mejorarMateriales, vestirHall, crearRellenos } from './detalle_v137.js';
 import { aplicarPinesV139 } from './pines_v139.js';
 import { amoblarP1 } from './amoblado_p1.js';
+import { aplicarEntornoV145 } from './entorno_v145.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
 import { crearBarra } from './barra.js';
@@ -84,6 +85,7 @@ export function iniciarV136(api) {
       const pines = aplicarPinesV139({ scene, hall, entorno, torre, parches: parches, relleno });
       bloqueosFijos.push(...pines.bloqueos);
       amoblarP1({ scene });
+      aplicarEntornoV145({ scene, torre, entorno, mats: parches.mats });
       console.info('[V137] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
     } catch (e) { console.warn('[V137] detalle falló', e); }
     // 4) materiales: anisotropía y reflejos
