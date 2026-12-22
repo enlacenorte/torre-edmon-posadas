@@ -8,7 +8,7 @@ s = 32.78
 Hm, Wm = mod.shape
 ys, xs = np.mgrid[0:Hm, 0:Wm]
 X = X0 + xs / SC; Y = Y1 - ys / SC
-px = 702 + (20.065 - X) * s; py = 535 + (Y - 8.979) * s
+px = 702 + (20.065 + 0.1 - X) * 32.0; py = 535 + (Y - 8.979 + 0.1) * 33.2
 mapx = px.astype(np.float32); mapy = py.astype(np.float32)
 cw = cv2.remap(cro.astype(np.uint8) * 255, mapx, mapy, cv2.INTER_NEAREST, borderValue=0) > 0
 cw = cv2.dilate(cw.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
@@ -26,3 +26,4 @@ for x in range(5, 41, 5): cv2.putText(crop, str(x), (int((x - 5) * SC) + 2, 12),
 for y in range(3, 18, 2): cv2.putText(crop, str(y), (2, int((17 - y) * SC) - 2), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 1)
 Image.fromarray(crop).save(OUTD + r"\diff_pb.png")
 print("ok", crop.shape, "rojo", int((cw & ~mod).sum()), "azul", int((mod & ~cw).sum()))
+
