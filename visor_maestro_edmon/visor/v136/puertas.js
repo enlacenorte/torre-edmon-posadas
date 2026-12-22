@@ -189,7 +189,8 @@ export function parchearPuertas({ torre, datos, scene }) {
   };
   defCorte('B', 'ascensor_b', 'N', 'PBN', N.PB, N.EP);
   // V138 (croquis PLANTA BAJA / SS / EP): en SS, PB y EP las puertas de A y B se enfrentan sobre el hall (A cara Oeste, B cara Este).
-  for (const [lv, a, b] of [['SS', N.SS, N.PB], ['PB', N.PB, N.EP], ['EP', N.EP, N.P1]]) { if (lv !== 'EP') defCorte('A', 'ascensor_a', 'W', lv, a, b); defCorte('B', 'ascensor_b', 'E', lv, a, b); }
+  // V138/V139: en SS A=Oeste y B=Este; en PB A=ESTE (confirmado por usuario 21/12/2026: se ve al entrar al hall) y B=Este.
+  for (const [lv, a, b] of [['SS', N.SS, N.PB], ['PB', N.PB, N.EP], ['EP', N.EP, N.P1]]) { if (lv !== 'EP') defCorte('A', 'ascensor_a', lv === 'PB' ? 'E' : 'W', lv, a, b); defCorte('B', 'ascensor_b', 'E', lv, a, b); }
   // EP: delante de A (lado Oeste) esta el vacio del lobby de doble altura (croquis EP) -> A sirve EP por la cara Sur (palier)
   defCorte('A', 'ascensor_a', 'S', 'EP', N.EP, N.P1);
 

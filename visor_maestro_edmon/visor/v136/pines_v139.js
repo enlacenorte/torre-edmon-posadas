@@ -135,20 +135,7 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
   G.add(caja(bx - 2.6, bx - 2.54, by - 1.1, by + 1.1, bz + 0.04, bz + 1.15, vidrio, false));
   G.add(caja(bx + 2.54, bx + 2.6, by - 1.1, by + 1.1, bz + 0.04, bz + 1.15, vidrio, false));
 
-  // PIN #8 [Entorno] — letras metálicas en relieve "TORRE EDMON" sobre el pórtico de entrada (38.82, 11.816, 2.805)
-  const cartelG = new THREE.Group();
-  cartelG.position.copy(c2g(38.90, 11.816, 2.86));
-  cartelG.rotation.y = Math.PI / 2;
-  const fondoC = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.62, 0.08), oscuro);
-  const txtC = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.25, 0.56),
-    new THREE.MeshStandardMaterial({ map: texLetras('TORRE EDMON'), transparent: true, metalness: 0.85, roughness: 0.2 })
-  );
-  txtC.position.z = 0.05;
-  const luzC = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.02, 0.03), ledMat);
-  luzC.position.set(0, -0.32, 0.05);
-  cartelG.add(fondoC, txtC, luzC);
-  G.add(cartelG);
+  // PIN #8 suprimido por usuario (21/12/2026) — cartel sobre el portico removido
 
   // PIN #9 [Entorno] — pedestal de portero visor con botonera (38.753, 10.695, -0.05)
   const intG = new THREE.Group();
@@ -179,18 +166,13 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
     G.add(cg);
   }
 
-  // PIN #11 [Remate / Tanque] — gran logo TORRE EDMON con marco resaltado e iluminación LED (15.479, 6.85, 53.708)
+  // PIN #11 [Remate / Tanque] — solo marco en relieve e iluminación LED (cartel de texto removido por usuario 21/12/2026)
   const logoG = new THREE.Group();
   logoG.position.copy(c2g(15.479, 6.85, 53.708));
   const lMarco = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.75, 0.22), oscuro);
   const lBorde = new THREE.Mesh(new THREE.BoxGeometry(6.62, 1.96, 0.10), ledMat);
   lBorde.position.z = -0.06;
-  const lFace = new THREE.Mesh(
-    new THREE.PlaneGeometry(6.1, 1.55),
-    new THREE.MeshStandardMaterial({ map: texLetras('TORRE EDMON', 'POSADAS · COSTANERA'), transparent: true, emissive: 0xffe4b8, emissiveIntensity: 0.45, roughness: 0.3 })
-  );
-  lFace.position.z = 0.12;
-  logoG.add(lBorde, lMarco, lFace);
+  logoG.add(lBorde, lMarco);
   G.add(logoG);
 
   // PIN #12 & PIN #14 — tira LED vertical doble en ambas cornisas (Z=5.72..47.01)
