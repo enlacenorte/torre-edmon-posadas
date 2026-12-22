@@ -1414,7 +1414,9 @@
     (function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
-      if (camMode === 'orbit') {
+      const controlRecorrido = !!(V && V.recorridoTick && V.recorridoTick(dt));
+      if (controlRecorrido) { /* V145: el recorrido por puntos controla la cámara */ }
+      else if (camMode === 'orbit') {
         // Allow smooth WASD / Arrow lateral pan displacement in Orbit & Dollhouse P10 views
         const panSpd = (casaOn() ? 11.0 : 18.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1.0);
         camera.getWorldDirection(fwd);
