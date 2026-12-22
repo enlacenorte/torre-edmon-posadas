@@ -7,6 +7,7 @@ import { mejorarMateriales, vestirHall, crearRellenos } from './detalle_v137.js'
 import { aplicarPinesV139 } from './pines_v139.js';
 import { amoblarP1 } from './amoblado_p1.js';
 import { aplicarEntornoV145 } from './entorno_v145.js';
+import { poblarCocheras } from './cocheras_v145.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
 import { crearBarra } from './barra.js';
@@ -86,6 +87,7 @@ export function iniciarV136(api) {
       bloqueosFijos.push(...pines.bloqueos);
       amoblarP1({ scene });
       aplicarEntornoV145({ scene, torre, entorno, mats: parches.mats });
+      console.info('[V145] cocheras', poblarCocheras({ scene }).conteo);
       console.info('[V137] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
     } catch (e) { console.warn('[V137] detalle falló', e); }
     // 4) materiales: anisotropía y reflejos
@@ -246,7 +248,7 @@ export function iniciarV136(api) {
       <label><input type="checkbox" id="v-colision" checked> Detección de colisiones</label>
       <div style="font-size:11px;color:var(--muted)">Las puertas, portones y ascensores se abren solos al acercarte. Dentro del ascensor aparece la botonera. La pileta y el vacío de la terraza están bloqueados.</div>`);
     const casa = seccion('Casa de muñeca', `
-      <select id="v-casa-nivel">${niveles.filter((l) => /^P(\d+)$/.test(l) && l !== 'P14').map((l) => `<option value="${l}">${l === 'P1' ? '2° Piso (P1) · distinta' : l + ' · Planta tipo'}</option>`).join('')}</select>
+      <select id="v-casa-nivel">${niveles.filter((l) => (/^P(\d+)$/.test(l) && l !== 'P14') || l === 'SS' || l === 'PB' || l === 'EP').map((l) => `<option value="${l}">${{ SS: 'SS −2,80 · 22 cocheras y accesos', PB: 'PB ±0,00 · 17 cocheras, hall y accesos', EP: 'EP +2,80 · 16 cocheras y gym', P1: '2° Piso (P1) · distinta' }[l] || (l + ' · Planta tipo')}</option>`).join('')}</select>
       <div class="fila"><button id="v-casa-on">Ver planta</button><button id="v-casa-off">Salir</button></div>`);
     const grab = seccion('Grabación · clips y video→video (720p)', `
       <div class="fila"><button id="v-rec">● Grabar clip</button><button id="v-tray">⏺ Grabar trayecto</button></div>
