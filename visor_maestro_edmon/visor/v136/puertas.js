@@ -198,8 +198,7 @@ export function parchearPuertas({ torre, datos, scene }) {
   // V137: puerta peatonal de vidrio del frente (calle Roque Gonzalez, X=38,5): estaba horneada cerrada y bloqueaba la salida
   R('ped_L', 'M_WindowGlass', [38.46, 38.54, 12.12, 12.86, -0.03, 2.60]);
   R('ped_R', 'M_WindowGlass', [38.46, 38.54, 12.88, 13.63, -0.03, 2.60]);
-  R('ped_mango', 'M_AluarA40Black', [38.41, 38.59, 12.74, 13.00, 0.82, 1.80]);
-  R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
+    R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
   R('tabique_huerfano_B', 'M_InteriorWall', [8.70, 9.20, 8.40, 8.52, 5.0, 46.5]);
   const rr = retirarTriangulos(torre, reglas);
   Object.assign(informe, { retirados: Object.fromEntries(Object.entries(rr).filter(([, v]) => v.n).map(([k, v]) => [k, v.n])) });
