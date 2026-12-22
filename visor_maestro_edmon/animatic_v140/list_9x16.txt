@@ -1,0 +1,17 @@
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_0.png'
+duration 5
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_1.png'
+duration 7
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_2.png'
+duration 7
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_3.png'
+duration 6
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_4.png'
+duration 11
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_5.png'
+duration 10
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_6.png'
+duration 7
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_7.png'
+duration 7
+file 'c:/Proyecto Antigravity Edmon/visor_maestro_edmon/animatic_v140/slate_9x16_7.png'
