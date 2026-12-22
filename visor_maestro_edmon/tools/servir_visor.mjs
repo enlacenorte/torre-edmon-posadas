@@ -198,11 +198,14 @@ const server = http.createServer((req, res) => {
   if (req.method === "POST" && urlPath === "/api/save-clip") {
     const q = new URL(req.url, "http://localhost").searchParams;
     const name = String(q.get("name") || "clip.webm").replace(/[^a-zA-Z0-9_.-]/g, "_").slice(0, 96);
+    const dirSeq = String(q.get("dir") || "").replace(/[^a-zA-Z0-9_.-]/g, "_").slice(0, 64);
     const chunks = [];
     req.on("data", (c) => chunks.push(c));
     req.on("end", () => {
       try {
-        const fullPath = path.join(DESKTOP_DIR, name);
+        const baseDir = dirSeq ? path.join(DESKTOP_DIR, dirSeq) : DESKTOP_DIR;
+        if (dirSeq) fs.mkdirSync(baseDir, { recursive: true });
+        const fullPath = path.join(baseDir, name);
         fs.writeFileSync(fullPath, Buffer.concat(chunks));
         console.log(`[CLIP] Guardado en Escritorio: ${fullPath}`);
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
