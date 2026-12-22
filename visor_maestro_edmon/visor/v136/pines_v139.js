@@ -279,6 +279,11 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   const nHall = revestirHall([torre, parches && parches.grupo, relleno], marmol);
   scene.add(revestirHall.salida);
 
+  // V145 [Hall PB]: tabique en L entre el lobby y las cocheras vecinas (PLANTA BAJA.pdf, registrado contra los núcleos A/B/servicio; coincide con los pines del usuario x≈11,4 e y≈10,9)
+  const marmolMuro = (x0, x1, y0, y1) => { const m = caja(x0, x1, y0, y1, 0.04, 3.32, marmol); m.userData.sinColision = false; G.add(m); return m; };
+  marmolMuro(11.32, 11.52, 10.20, 14.42);
+  marmolMuro(9.92, 11.52, 10.20, 10.40);
+
   scene.add(G);
   return { grupo: G, bloqueos, informe: { triangulosMarmol: nHall } };
 }
