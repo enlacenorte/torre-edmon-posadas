@@ -197,11 +197,11 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
     }
   }
 
-  // V141 [Hall PB] — mármol negro veteado brillante en paredes/columnas + muebles de lujo y decoración
+  // V143 [Hall PB] — enmienda canónica: TODAS las paredes y columnas del hall en mármol negro brillante veteado (sin mobiliario suelto superpuesto)
   const texMarmol = texCanvas(512, 512, (g, w, h) => {
     g.fillStyle = '#0d0f12'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 28; i++) {
-      g.strokeStyle = i % 3 === 0 ? 'rgba(218,195,148,0.45)' : 'rgba(235,235,235,0.22)';
+    for (let i = 0; i < 32; i++) {
+      g.strokeStyle = i % 3 === 0 ? 'rgba(218,195,148,0.48)' : 'rgba(235,235,235,0.24)';
       g.lineWidth = 0.8 + Math.random() * 2.4;
       g.beginPath();
       let x = Math.random() * w, y = Math.random() * h;
@@ -210,22 +210,14 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
       g.stroke();
     }
   });
-  const marmolNegro = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.12, metalness: 0.25 });
-  // Revestimiento lateral en muros principales del hall (PB)
-  G.add(caja(18.0, 24.4, 13.86, 13.94, 0.04, 3.32, marmolNegro, false));
-  // Columna central revestida en mármol negro
+  const marmolNegro = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.10, metalness: 0.28 });
+  // Muros perimetrales y fondo del hall PB (respetando tabiquería del croquis)
+  G.add(caja(11.40, 25.00, 13.86, 13.94, 0.04, 3.32, marmolNegro, false)); // muro Norte
+  G.add(caja(11.40, 25.00, 7.90, 7.98, 0.04, 3.32, marmolNegro, false));   // muro Sur
+  G.add(caja(11.40, 11.48, 7.90, 13.94, 0.04, 3.32, marmolNegro, false));  // muro Oeste
+  // Columnas estructurales del hall en mármol negro brillante
   G.add(caja(16.25, 16.75, 11.10, 11.60, 0.04, 3.32, marmolNegro));
-  // Sofá de lujo + mesa baja de mármol + lámpara escultórica + floreros
-  const sofaMat = new THREE.MeshStandardMaterial({ color: 0x3b3530, roughness: 0.78 });
-  G.add(caja(21.4, 23.6, 10.1, 10.95, 0.04, 0.44, sofaMat));
-  G.add(caja(21.4, 23.6, 10.78, 10.96, 0.44, 0.88, sofaMat));
-  G.add(caja(21.8, 23.2, 11.35, 12.15, 0.04, 0.38, marmolNegro));
-  const lampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.14, 1.75, 14), dorado);
-  lampPost.position.copy(c2g(23.85, 10.55, 0.92)); G.add(lampPost);
-  const lampGlob = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 12), ledMat);
-  lampGlob.position.copy(c2g(23.85, 10.55, 1.82)); G.add(lampGlob);
-  const jarron = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.42, 14), dorado);
-  jarron.position.copy(c2g(22.5, 11.75, 0.59)); G.add(jarron);
+  G.add(caja(18.88, 19.04, 7.89, 10.07, 0.04, 3.32, marmolNegro, false));  // núcleo A cara hall
 
   // PIN #5 [Entorno] — angostar Paseo Rocha (sector peatonal ~1.6 m, no pasa vehículo)
   const veredaMat = new THREE.MeshStandardMaterial({ color: 0x9b9f9a, roughness: 0.85 });
