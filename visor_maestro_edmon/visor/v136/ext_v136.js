@@ -8,6 +8,7 @@ import { aplicarPinesV139 } from './pines_v139.js';
 import { amoblarP1 } from './amoblado_p1.js';
 import { aplicarEntornoV145 } from './entorno_v145.js';
 import { poblarCocheras } from './cocheras_v145.js';
+import { crearRecorrido } from './recorrido_v145.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
 import { crearBarra } from './barra.js';
@@ -20,7 +21,7 @@ export function iniciarV136(api) {
   const W = { activo: false, x: 0, z: 0, feet: 0, X: 0, Y: 0, colisiones: true };
   const mundo = new Mundo();
   let torre = null, entorno = null, asc = null, parches = null, ascM = null, rec = null;
-  let nivelesZ = {}, casaZ = null, casaActiva = false;
+  let nivelesZ = {}, casaZ = null, casaActiva = false, recorrido = null;
   const bloqueosFijos = [];
   let sombrasSucias = true, ultimaSombra = 0, ultimoCentroSombra = [1e9, 1e9];
   let modoClic = false, down = [0, 0];
@@ -295,14 +296,17 @@ export function iniciarV136(api) {
       const pases = grab.querySelector('#v-pases').value.split(',');
       await rec.renderizarPases(rec.G.trayecto, pases, api.getTag(), aplicarPose, (dt) => simular(dt));
     });
+    // V145: recorridos de cámara por puntos (Caminar y Vuelo) con velocidad, zoom y paneos
+    recorrido = crearRecorrido({ scene, camera, renderer, statusEl, aside, api, W, simular, onResize: api.onResize, controls, V, rec, guardarBlob: (b, n) => rec.guardar(b, n) });
   }
 
   function reubicar() { if (!W.activo) { irA('PB', 'Hall de entrada'); return; } colocarCamina(W.x, W.z, W.feet, api.getLook().yaw); }
   function poseActual() {
-    return { p: camera.position.toArray(), q: camera.quaternion.toArray(), W: { x: W.x, z: W.z, feet: W.feet, activo: W.activo }, modo: api.getMode() };
+    return { p: camera.position.toArray(), q: camera.quaternion.toArray(), fov: camera.fov, W: { x: W.x, z: W.z, feet: W.feet, activo: W.activo }, modo: api.getMode() };
   }
   function aplicarPose(f) {
     camera.position.fromArray(f.p); camera.quaternion.fromArray(f.q); camera.updateMatrixWorld(true);
+    if (f.fov && Math.abs(camera.fov - f.fov) > 1e-3) { camera.fov = f.fov; camera.updateProjectionMatrix(); }
     if (f.W) { W.x = f.W.x; W.z = f.W.z; W.feet = f.W.feet; W.activo = f.W.activo; actualizarW(); }
   }
   function simular(dt) {
@@ -338,6 +342,7 @@ export function iniciarV136(api) {
   Object.assign(V, {
     _debug: { W, mundo, get asc() { return ascM; }, get parches() { return parches; }, mover, sueloEn },
     alCargar, cuadro, paso, alCambiarModo, casaMuneca, despuesDeRenderizar, pedirSombras, colocarCamina, irA,
+    recorridoTick: (dt) => (recorrido ? recorrido.tick(dt) : false),
     caminando: () => W.activo && V.listo && mundo.n > 0,
   });
   Object.defineProperties(V, { casaActiva: { get: () => casaActiva }, casaZ: { get: () => casaZ } });
