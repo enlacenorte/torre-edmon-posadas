@@ -5,6 +5,7 @@ import { Mundo } from './colision.js';
 import { parchearPuertas, materialesPorNombre } from './puertas.js';
 import { mejorarMateriales, vestirHall, crearRellenos } from './detalle_v137.js';
 import { aplicarPinesV139 } from './pines_v139.js';
+import { amoblarP1 } from './amoblado_p1.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
 import { crearBarra } from './barra.js';
@@ -80,8 +81,9 @@ export function iniciarV136(api) {
       const hall = vestirHall({ scene, mats: { ...materialesPorNombre(asc), ...parches.mats }, nucleoA: V.datos.nucleos.ascensor_a });
       bloqueosFijos.push(...hall.bloqueos);
       const nDet = mejorarMateriales([torre, entorno, asc, parches.grupo, hall.grupo], renderer);
-      const pines = aplicarPinesV139({ scene, hall, entorno });
+      const pines = aplicarPinesV139({ scene, hall, entorno, torre, parches: parches, relleno });
       bloqueosFijos.push(...pines.bloqueos);
+      amoblarP1({ scene });
       console.info('[V137] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
     } catch (e) { console.warn('[V137] detalle falló', e); }
     // 4) materiales: anisotropía y reflejos
@@ -209,7 +211,18 @@ export function iniciarV136(api) {
   function casaMuneca(zPiso) {
     casaZ = (zPiso === null || zPiso === undefined) ? null : zPiso; casaActiva = casaZ !== null;
     const planos = casaActiva ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), casaZ + 2.52), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(casaZ - 0.38))] : [];
-    for (const raiz of [torre, parches && parches.grupo, asc, scene.getObjectByName('Ascensores_extras_V136')]) raiz && raiz.traverse((n) => {
+    // V144: se recortan TODOS los objetos de la escena (rellenos, hall, pines, mobiliario, reposeras, tiras LED), no solo la torre,
+    // para que cada casa de muñeca quede aislada y no se vean objetos de otros pisos
+    const aplicar = (n) => {
+      if (!n.isMesh || !n.material) return;
+      for (const m of (Array.isArray(n.material) ? n.material : [n.material])) {
+        if (m === skyMat) continue;
+        m.clippingPlanes = planos; m.clipShadows = casaActiva; m.side = casaActiva ? THREE.DoubleSide : THREE.FrontSide; m.needsUpdate = true;
+      }
+    };
+    for (const hijo of scene.children) { if (hijo === entorno || hijo.isLight || hijo.userData.noClip) continue; hijo.traverse(aplicar); }
+    const _omitido = [torre, parches && parches.grupo, asc, scene.getObjectByName('Ascensores_extras_V136')];
+    for (const raiz of []) raiz && raiz.traverse((n) => {
       if (n.isMesh && n.material) for (const m of (Array.isArray(n.material) ? n.material : [n.material])) { m.clippingPlanes = planos; m.clipShadows = casaActiva; m.side = casaActiva ? THREE.DoubleSide : THREE.FrontSide; m.needsUpdate = true; }
     });
     if (entorno) entorno.visible = !casaActiva;
