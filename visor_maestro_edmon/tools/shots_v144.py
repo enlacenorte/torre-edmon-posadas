@@ -8,10 +8,9 @@ JS_SNAP = """([px,py,pz,tx,ty,tz,casa])=>{
   E.renderer.render(E.scene, cam);
   return E.renderer.domElement.toDataURL('image/png'); }"""
 VISTAS = [
-  ("p1_casa", [14.5, 5.72+17, -9+9, 14.5, 5.72, -10, 5.72]),
-  ("p10_casa", [14.5, 33.26+17, -9+9, 14.5, 33.26, -10, 33.26]),
-  ("hall_A_N", [16.0, 1.7, -12.5, 20.0, 1.4, -10.2, None]),
-  ("costanera", [40.0, 3.0, -22.0, 48.0, -4.0, -32.0, None]),
+  ("p1_arriba", [14.5, 5.72+24, -7.5, 14.5, 5.72, -7.49, 5.72]),
+  ("hall_amplio", [24.5, 2.0, -9.0, 14.0, 1.2, -11.0, None]),
+  ("terraplen", [62.0, -3.0, -31.0, 47.0, -5.0, -31.0, None]),
 ]
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--use-gl=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"])
@@ -27,3 +26,4 @@ with sync_playwright() as p:
         fp=os.path.join(OUT, f"v144_{nom}.png"); open(fp,"wb").write(base64.b64decode(d.split(",",1)[1])); print("OK", fp, flush=True)
     print("MENSAJES:", errs[:12])
     b.close()
+

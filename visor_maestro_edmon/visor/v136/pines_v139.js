@@ -259,15 +259,19 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   terraplen.receiveShadow = true; terraplen.userData.sinColision = true; G.add(terraplen);
 
   // PIN #5 [Hall PB]: TODAS las paredes y columnas del hall en mármol negro brillante veteado (reasigna triángulos reales, respeta tabiquería)
-  const texMarmol = texCanvas(512, 512, (g, w, h) => {
-    g.fillStyle = '#0b0d10'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 40; i++) {
-      g.strokeStyle = i % 3 === 0 ? 'rgba(222,196,146,0.55)' : 'rgba(240,240,240,0.26)';
-      g.lineWidth = 0.7 + Math.random() * 2.2;
-      g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y);
-      for (let s = 0; s < 9; s++) { x += (Math.random() - 0.35) * 90; y += (Math.random() - 0.5) * 70; g.lineTo(x, y); }
+  const texMarmol = texCanvas(1024, 1024, (g, w, h) => {
+    const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#07080a'); bg.addColorStop(0.5, '#101215'); bg.addColorStop(1, '#08090b');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    const vena = (x, y, ang, largo, ancho, col) => {
+      g.strokeStyle = col; g.lineWidth = ancho; g.beginPath(); g.moveTo(x, y);
+      for (let s = 0; s < largo; s++) { ang += (Math.random() - 0.5) * 0.5; x += Math.cos(ang) * 22; y += Math.sin(ang) * 22; g.lineTo(x, y); }
       g.stroke();
-    }
+    };
+    g.shadowColor = 'rgba(230,205,150,0.55)'; g.shadowBlur = 6;
+    for (let i = 0; i < 14; i++) vena(Math.random() * w, Math.random() * h, -0.6 + Math.random() * 1.2, 40 + Math.random() * 30, 1.2 + Math.random() * 2.2, 'rgba(214,184,128,0.75)');
+    g.shadowBlur = 3; g.shadowColor = 'rgba(255,255,255,0.35)';
+    for (let i = 0; i < 50; i++) vena(Math.random() * w, Math.random() * h, -0.9 + Math.random() * 1.8, 25 + Math.random() * 40, 0.4 + Math.random() * 1.0, 'rgba(235,235,235,0.22)');
   });
   texMarmol.wrapS = texMarmol.wrapT = THREE.RepeatWrapping;
   const marmol = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.08, metalness: 0.3, envMapIntensity: 1.6 });
