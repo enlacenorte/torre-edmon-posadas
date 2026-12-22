@@ -66,7 +66,52 @@ function texLetras(texto, sub = '') {
   });
 }
 
-export function aplicarPinesV139({ scene, hall, entorno }) {
+/** Reasigna al mármol negro los triángulos de PARED (normal ~horizontal) cuya cara mira al interior del hall PB. */
+function revestirHall(raices, marmol) {
+  const HALL = { x: [7.7, 25.4], y: [7.9, 13.95], z: [0.0, 5.6] };
+  const NUCLEOS = [[18.9, 21.25, 7.8, 10.15], [7.65, 10.0, 7.8, 10.15]]; // A y B (interior de cabina/hueco)
+  const MATS = new Set(['M_InteriorWall', 'M_ConcreteHA', 'M_IvoryPlaster', 'M_CeramicWhite', 'M_PorticoSand']);
+  const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
+  let total = 0;
+  const meshes = [];
+  for (const r of raices) r && r.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.index && m.material && MATS.has(m.material.name)) meshes.push(m); });
+  for (const m of meshes) {
+    m.updateWorldMatrix(true, false);
+    const g = m.geometry, p = g.attributes.position, ix = g.index.array;
+    const keep = [], mover = [];
+    for (let t = 0; t < ix.length; t += 3) {
+      for (let j = 0; j < 3; j++) v[j].fromBufferAttribute(p, ix[t + j]).applyMatrix4(m.matrixWorld);
+      e1.subVectors(v[1], v[0]); e2.subVectors(v[2], v[0]); n.crossVectors(e1, e2).normalize();
+      let ok = false;
+      if (Math.abs(n.y) < 0.25) { // pared (y glTF = arriba)
+        const cx = (v[0].x + v[1].x + v[2].x) / 3, cy = -(v[0].z + v[1].z + v[2].z) / 3, cz = (v[0].y + v[1].y + v[2].y) / 3;
+        const px = cx + n.x * 0.12, py = cy - n.z * 0.12; // punto 12 cm delante de la cara (canon)
+        const dentro = px > HALL.x[0] && px < HALL.x[1] && py > HALL.y[0] && py < HALL.y[1] && cz > HALL.z[0] && cz < HALL.z[1];
+        const enNucleo = NUCLEOS.some((q) => px > q[0] && px < q[1] && py > q[2] && py < q[3]);
+        ok = dentro && !enNucleo;
+      }
+      (ok ? mover : keep).push(ix[t], ix[t + 1], ix[t + 2]);
+    }
+    if (!mover.length) continue;
+    // nueva malla solo con los triángulos movidos, en coordenadas de mundo, con UV planares (2 m por repetición)
+    const pos = [], uv = [];
+    for (let t = 0; t < mover.length; t += 3) {
+      for (let j = 0; j < 3; j++) v[j].fromBufferAttribute(p, mover[t + j]).applyMatrix4(m.matrixWorld);
+      e1.subVectors(v[1], v[0]); e2.subVectors(v[2], v[0]); n.crossVectors(e1, e2).normalize();
+      for (let j = 0; j < 3; j++) { pos.push(v[j].x, v[j].y, v[j].z); const u = Math.abs(n.x) > Math.abs(n.z) ? -v[j].z : v[j].x; uv.push(u / 2.0, v[j].y / 2.0); }
+    }
+    const ng = new THREE.BufferGeometry();
+    ng.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ng.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); ng.computeVertexNormals();
+    const nm = new THREE.Mesh(ng, marmol); nm.name = 'MarmolHall'; nm.receiveShadow = true; nm.userData.sinColision = true;
+    g.setIndex(new THREE.BufferAttribute(new (ix.constructor)(keep), 1)); g.computeBoundingSphere();
+    total += mover.length / 3;
+    revestirHall.salida.add(nm);
+  }
+  return total;
+}
+revestirHall.salida = new THREE.Group(); revestirHall.salida.name = 'Marmol_Hall_V144';
+
+export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno }) {
   const G = new THREE.Group();
   G.name = 'Pines_V139';
   const bloqueos = [];
@@ -92,6 +137,7 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
   const tela = new THREE.MeshStandardMaterial({ color: 0xefe9dc, roughness: 0.85 });
 
   // V144 PIN #2 [P1]: césped en toda la terraza del 2° piso (bloque V144 al final)
+  const cespedMat = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.92, metalness: 0.0 });
 
   // PIN #3 V140 [PB] — césped en toda la superficie (19.591, 17.118, 1.70)
   const cespedPB = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.06, 4.4), cespedMat);
@@ -196,6 +242,39 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
     ]);
   }
 
+  // ===================== V144 =====================
+  // PIN #2 [P1]: césped sobre toda la losa de la terraza del 2° piso (piso medido en NPT +5,70; x 0..16.7, y 17.1..20.3)
+  const cespedTex = cespedMat.map; cespedTex.wrapS = cespedTex.wrapT = THREE.RepeatWrapping; cespedTex.repeat.set(5, 1.5);
+  const cespedP1 = new THREE.Mesh(new THREE.BoxGeometry(16.8, 0.07, 3.2), cespedMat);
+  cespedP1.position.copy(c2g(8.4, 18.7, 5.735)); cespedP1.receiveShadow = true; G.add(cespedP1);
+
+  // PIN #4 [Entorno]: terraplén (relleno de terreno) bajo la plataforma mirador y bajo la escalera que baja a la costanera
+  const terrMat = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.95, color: 0xb9c7a0 });
+  terrMat.map.wrapS = terrMat.map.wrapT = THREE.RepeatWrapping; terrMat.map.repeat.set(0.35, 0.35);
+  const perfil = new THREE.Shape();
+  perfil.moveTo(43.0, -2.16); perfil.lineTo(49.0, -2.16); perfil.lineTo(51.6, -5.0); perfil.lineTo(55.0, -7.6); perfil.lineTo(58.0, -9.0); perfil.lineTo(58.0, -9.6); perfil.lineTo(43.0, -9.6); perfil.closePath();
+  const geoT = new THREE.ExtrudeGeometry(perfil, { depth: 11.0, bevelEnabled: false });
+  const terraplen = new THREE.Mesh(geoT, terrMat);
+  terraplen.position.z = -36.5; // y canon 25.5 .. 36.5
+  terraplen.receiveShadow = true; terraplen.userData.sinColision = true; G.add(terraplen);
+
+  // PIN #5 [Hall PB]: TODAS las paredes y columnas del hall en mármol negro brillante veteado (reasigna triángulos reales, respeta tabiquería)
+  const texMarmol = texCanvas(512, 512, (g, w, h) => {
+    g.fillStyle = '#0b0d10'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40; i++) {
+      g.strokeStyle = i % 3 === 0 ? 'rgba(222,196,146,0.55)' : 'rgba(240,240,240,0.26)';
+      g.lineWidth = 0.7 + Math.random() * 2.2;
+      g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y);
+      for (let s = 0; s < 9; s++) { x += (Math.random() - 0.35) * 90; y += (Math.random() - 0.5) * 70; g.lineTo(x, y); }
+      g.stroke();
+    }
+  });
+  texMarmol.wrapS = texMarmol.wrapT = THREE.RepeatWrapping;
+  const marmol = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.08, metalness: 0.3, envMapIntensity: 1.6 });
+  marmol.name = 'M_MarmolNegroHall';
+  const nHall = revestirHall([torre, parches && parches.grupo, relleno], marmol);
+  scene.add(revestirHall.salida);
+
   scene.add(G);
-  return { grupo: G, bloqueos };
+  return { grupo: G, bloqueos, informe: { triangulosMarmol: nHall } };
 }
