@@ -91,12 +91,25 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
   const madera = new THREE.MeshStandardMaterial({ color: 0x8b6239, roughness: 0.65 });
   const tela = new THREE.MeshStandardMaterial({ color: 0xefe9dc, roughness: 0.85 });
 
-  // PIN #3 [P1] — agregar césped en (11.964, 19.131, 5.72)
+  // PIN #3 [P1] — agregar césped en (11.964, 19.131, 5.72) y cubrir superficie PIN #2 V140 (6.852, 18.802, 5.72)
   const cespedMat = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.92, metalness: 0.0 });
   const cesped = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.06, 3.6), cespedMat);
   cesped.position.copy(c2g(11.964, 19.131, 5.73));
   cesped.receiveShadow = true;
   G.add(cesped);
+  const cespedP1b = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.06, 4.2), cespedMat);
+  cespedP1b.position.copy(c2g(6.852, 18.802, 5.73));
+  cespedP1b.receiveShadow = true;
+  G.add(cespedP1b);
+
+  // PIN #3 V140 [PB] — césped en toda la superficie (19.591, 17.118, 1.70)
+  const cespedPB = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.06, 4.4), cespedMat);
+  cespedPB.position.copy(c2g(19.591, 17.118, 1.70));
+  cespedPB.receiveShadow = true;
+  G.add(cespedPB);
+
+  // PIN #4 V140 [PB] — tapar puerta con pared en (11.422, 11.41, 0.04)
+  G.add(caja(11.33, 11.51, 10.65, 12.15, 0.0, 2.42, new THREE.MeshStandardMaterial({ color: 0xe6e0d6, roughness: 0.85 })));
 
   // PIN #4 [PB] — gran cuadro moderno con marco en relieve e iluminación en (20.654, 13.94, 1.909)
   const qG = new THREE.Group();
@@ -151,11 +164,11 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
   intG.add(pie, cab, visor, bot);
   G.add(intG);
 
-  // PIN #10 [Terraza P14] — dos camastros solares en (25.265, 14.79, 47.01)
+  // PIN #10 [Terraza P14] — dos camastros solares movidos hacia adentro de la azotea (PIN #1 V140)
   const zT = 47.01;
   for (const dy of [-0.58, 0.58]) {
     const cg = new THREE.Group();
-    cg.position.copy(c2g(25.265, 14.79 + dy, zT));
+    cg.position.copy(c2g(22.4, 12.6 + dy, zT));
     const base = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.22, 0.72), madera);
     base.position.y = 0.22; base.castShadow = true;
     const colchon = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.09, 0.68), tela);
