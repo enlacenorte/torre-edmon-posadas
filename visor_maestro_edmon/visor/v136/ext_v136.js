@@ -221,10 +221,6 @@ export function iniciarV136(api) {
       }
     };
     for (const hijo of scene.children) { if (hijo === entorno || hijo.isLight || hijo.userData.noClip) continue; hijo.traverse(aplicar); }
-    const _omitido = [torre, parches && parches.grupo, asc, scene.getObjectByName('Ascensores_extras_V136')];
-    for (const raiz of []) raiz && raiz.traverse((n) => {
-      if (n.isMesh && n.material) for (const m of (Array.isArray(n.material) ? n.material : [n.material])) { m.clippingPlanes = planos; m.clipShadows = casaActiva; m.side = casaActiva ? THREE.DoubleSide : THREE.FrontSide; m.needsUpdate = true; }
-    });
     if (entorno) entorno.visible = !casaActiva;
     scene.fog.density = casaActiva ? 0 : nieblaBase;
     if (casaActiva) statusEl.textContent = `Casa de muñeca activa (nivel NPT ${casaZ.toFixed(2)} m). Arrastrá, WASD o cambiá a Vuelo/Caminata.`;
