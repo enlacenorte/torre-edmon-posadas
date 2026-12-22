@@ -91,16 +91,7 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
   const madera = new THREE.MeshStandardMaterial({ color: 0x8b6239, roughness: 0.65 });
   const tela = new THREE.MeshStandardMaterial({ color: 0xefe9dc, roughness: 0.85 });
 
-  // PIN #3 [P1] — agregar césped en (11.964, 19.131, 5.72) y cubrir superficie PIN #2 V140 (6.852, 18.802, 5.72)
-  const cespedMat = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.92, metalness: 0.0 });
-  const cesped = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.06, 3.6), cespedMat);
-  cesped.position.copy(c2g(11.964, 19.131, 5.73));
-  cesped.receiveShadow = true;
-  G.add(cesped);
-  const cespedP1b = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.06, 4.2), cespedMat);
-  cespedP1b.position.copy(c2g(6.852, 18.802, 5.73));
-  cespedP1b.receiveShadow = true;
-  G.add(cespedP1b);
+  // V144 PIN #2 [P1]: césped en toda la terraza del 2° piso (bloque V144 al final)
 
   // PIN #3 V140 [PB] — césped en toda la superficie (19.591, 17.118, 1.70)
   const cespedPB = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.06, 4.4), cespedMat);
@@ -140,13 +131,7 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
     G.add(poste, banda);
   }
 
-  // PIN #7 [Entorno] — balcón mirador con barandas hacia la costanera (45.326, 30.701, -2.062)
-  const bx = 45.326, by = 30.701, bz = -2.062;
-  G.add(caja(bx - 2.6, bx + 2.6, by - 1.1, by + 1.1, bz - 0.18, bz + 0.04, new THREE.MeshStandardMaterial({ color: 0x9ea2a6, roughness: 0.7 })));
-  G.add(caja(bx - 2.6, bx + 2.6, by + 1.04, by + 1.10, bz + 0.04, bz + 0.12, alu));
-  G.add(caja(bx - 2.6, bx + 2.6, by + 1.05, by + 1.09, bz + 0.12, bz + 1.15, vidrio, false));
-  G.add(caja(bx - 2.6, bx - 2.54, by - 1.1, by + 1.1, bz + 0.04, bz + 1.15, vidrio, false));
-  G.add(caja(bx + 2.54, bx + 2.6, by - 1.1, by + 1.1, bz + 0.04, bz + 1.15, vidrio, false));
+  // V144 PIN #3: balcón mirador del entorno removido por el usuario
 
   // PIN #8 suprimido por usuario (21/12/2026) — cartel sobre el portico removido
 
@@ -179,14 +164,7 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
     G.add(cg);
   }
 
-  // PIN #11 [Remate / Tanque] — solo marco en relieve e iluminación LED (cartel de texto removido por usuario 21/12/2026)
-  const logoG = new THREE.Group();
-  logoG.position.copy(c2g(15.479, 6.85, 53.708));
-  const lMarco = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.75, 0.22), oscuro);
-  const lBorde = new THREE.Mesh(new THREE.BoxGeometry(6.62, 1.96, 0.10), ledMat);
-  lBorde.position.z = -0.06;
-  logoG.add(lBorde, lMarco);
-  G.add(logoG);
+  // V144 PIN #1: cartel/marco del remate removido por el usuario
 
   // PIN #12 & PIN #14 — tira LED vertical doble en ambas cornisas (Z=5.72..47.01)
   for (const [cx, cy] of [[28.494, 0.292], [0.446, 0.305]]) {
@@ -197,27 +175,7 @@ export function aplicarPinesV139({ scene, hall, entorno }) {
     }
   }
 
-  // V143 [Hall PB] — enmienda canónica: TODAS las paredes y columnas del hall en mármol negro brillante veteado (sin mobiliario suelto superpuesto)
-  const texMarmol = texCanvas(512, 512, (g, w, h) => {
-    g.fillStyle = '#0d0f12'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 32; i++) {
-      g.strokeStyle = i % 3 === 0 ? 'rgba(218,195,148,0.48)' : 'rgba(235,235,235,0.24)';
-      g.lineWidth = 0.8 + Math.random() * 2.4;
-      g.beginPath();
-      let x = Math.random() * w, y = Math.random() * h;
-      g.moveTo(x, y);
-      for (let s = 0; s < 8; s++) { x += (Math.random() - 0.35) * 90; y += (Math.random() - 0.5) * 70; g.lineTo(x, y); }
-      g.stroke();
-    }
-  });
-  const marmolNegro = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.10, metalness: 0.28 });
-  // Muros perimetrales y fondo del hall PB (respetando tabiquería del croquis)
-  G.add(caja(11.40, 25.00, 13.86, 13.94, 0.04, 3.32, marmolNegro, false)); // muro Norte
-  G.add(caja(11.40, 25.00, 7.90, 7.98, 0.04, 3.32, marmolNegro, false));   // muro Sur
-  G.add(caja(11.40, 11.48, 7.90, 13.94, 0.04, 3.32, marmolNegro, false));  // muro Oeste
-  // Columnas estructurales del hall en mármol negro brillante
-  G.add(caja(16.25, 16.75, 11.10, 11.60, 0.04, 3.32, marmolNegro));
-  G.add(caja(18.88, 19.04, 7.89, 10.07, 0.04, 3.32, marmolNegro, false));  // núcleo A cara hall
+  // V144 PIN #5: revestimiento real del hall (bloque V144 al final)
 
   // PIN #5 [Entorno] — angostar Paseo Rocha (sector peatonal ~1.6 m, no pasa vehículo)
   const veredaMat = new THREE.MeshStandardMaterial({ color: 0x9b9f9a, roughness: 0.85 });
