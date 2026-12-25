@@ -403,9 +403,9 @@ export function iniciarV136(api) {
     });
     casa.querySelector('#v-casa-off').addEventListener('click', () => casaMuneca(null));
 
-    rec = crearGrabador({ renderer, scene, camera, statusEl });
+    rec = crearGrabador({ renderer, scene, camera, statusEl, aplicarPose, simular: (dt) => simular(dt) });
     const bRec = grab.querySelector('#v-rec'), bTr = grab.querySelector('#v-tray'), file = grab.querySelector('#v-file');
-    bRec.addEventListener('click', () => { if (rec.G.grabando) { rec.detenerClip(); bRec.textContent = 'Grabar clip'; bRec.classList.remove('on'); } else { rec.iniciarClip(api.getTag()); bRec.textContent = 'Detener clip'; bRec.classList.add('on'); } });
+    bRec.addEventListener('click', async () => { if (rec.G.grabando) { bRec.textContent = 'Codificando…'; bRec.disabled = true; await rec.detenerClip(); bRec.disabled = false; bRec.textContent = 'Grabar clip'; bRec.classList.remove('on'); } else { rec.iniciarClip(api.getTag()); bRec.textContent = 'Detener clip'; bRec.classList.add('on'); } });
     bTr.addEventListener('click', () => {
       if (rec.G.grabandoTrayecto) { const t = rec.detenerTrayecto(); bTr.textContent = 'Grabar trayecto'; bTr.classList.remove('on'); rec.guardar(new Blob([JSON.stringify(t)], { type: 'application/json' }), `Torre_Edmon_trayecto_${Date.now()}.json`); }
       else { rec.iniciarTrayecto(); bTr.textContent = 'Detener trayecto'; bTr.classList.add('on'); }
