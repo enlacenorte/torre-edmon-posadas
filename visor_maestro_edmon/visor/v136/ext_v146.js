@@ -149,58 +149,20 @@ export function aplicarV146({ scene, torre, entorno, mats = {} }) {
   // ===== PIN #16 [P6]: bordes externos de los balcones (cantos de losa) en beige oscuro, todo el edificio =====
   informe.bordesBalcon = reasignar([torre], IVORY, (cx, cy, cz, nx, ny, nz, b) => Math.abs(nz) < 0.35 && (b[5] - b[2]) <= 0.46 && (b[5] - b[2]) >= 0.2 && cy > 14.45 && b[2] >= 5.0 && b[0] >= -0.2 && b[3] <= 29, beigeOscuro, G);
 
-  // ===== PIN #16 [SS]: cochera del subsuelo — piso de hormigón, techo y paredes negros, columnas blancas, señalización =====
+  // ===== V152 [SS / PB / EP]: recorte de terreno en SS + armonización completa de los 3 niveles de cochera sobre base canónica PB =====
+  // Se conserva el recorte exacto del terreno de barranca en SS (sin repintar SS en negro ni columnas amarillas) para que SS, PB y EP
+  // compartan idéntica materialidad arquitectónica: piso/techo/columnas M_ConcreteHA y muros M_IvoryPlaster/M_InteriorWall como PB.
   const rectsSS = [[-4.62, 28.37, 0.0, 20.87], [-4.62, 9.40, -8.27, 0.0]];
   informe.terrenoSS = recortarTerreno([entorno, torre], 'M_BarrancaGrass', rectsSS, 0.1, G);
-  const enSS = (b) => b[0] >= -4.75 && b[3] <= 28.5 && b[1] >= -8.4 && b[4] <= 21.0;
-  informe.techoSS = reasignar([torre], new Set(['M_ConcreteHA']), (cx, cy, cz, nx, ny, nz, b) => nz < -0.9 && b[2] >= -0.33 && b[5] <= -0.27 && enSS(b), negro, G);
-  informe.paredesSS = reasignar([torre], new Set(['M_IvoryPlaster', 'M_InteriorWall']), (cx, cy, cz, nx, ny, nz, b) => Math.abs(nz) < 0.5 && b[2] >= -3.0 && b[5] <= -0.2 && enSS(b), negro, G);
-  // el piso del subsuelo: hormigón alisado claro con juntas (sobre la losa existente), solo dentro del subsuelo
-  const matPiso = new THREE.MeshStandardMaterial({ map: texHormigon(), roughness: 0.9, metalness: 0.0 }); matPiso.map.repeat.set(1, 1);
-  informe.pisoSS = reasignar([torre], new Set(['M_ConcreteHA']), (cx, cy, cz, nx, ny, nz, b) => nz > 0.9 && b[2] >= -2.83 && b[5] <= -2.77 && enSS(b), matPiso, G);
-  // columnas: se detectan en el modelo (prismas de la losa -2,80 al remate) y se enfundan en blanco solo dentro del subsuelo
-  const cols = [];
-  {
-    const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
-    torre.traverse((m) => {
-      if (!m.isMesh || !m.material || m.material.name !== 'M_ConcreteHA' || !m.geometry.index) return;
-      m.updateWorldMatrix(true, false); const p = m.geometry.attributes.position, ix = m.geometry.index.array;
-      for (let t = 0; t < ix.length; t += 3) {
-        const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
-        for (let j = 0; j < 3; j++) { v[j].fromBufferAttribute(p, ix[t + j]).applyMatrix4(m.matrixWorld); const c = [v[j].x, -v[j].z, v[j].y]; for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], c[k]); mx[k] = Math.max(mx[k], c[k]); } }
-        if (mx[2] - mn[2] < 40 || mn[2] > -2.7 || mx[0] - mn[0] > 1.2 || mx[1] - mn[1] > 1.2 || !enSS([mn[0], mn[1], 0, mx[0], mx[1], 0])) continue;
-        let cl = cols.find((q) => mn[0] <= q[1] + 0.03 && mx[0] >= q[0] - 0.03 && mn[1] <= q[3] + 0.03 && mx[1] >= q[2] - 0.03);
-        if (cl) { cl[0] = Math.min(cl[0], mn[0]); cl[1] = Math.max(cl[1], mx[0]); cl[2] = Math.min(cl[2], mn[1]); cl[3] = Math.max(cl[3], mx[1]); } else cols.push([mn[0], mx[0], mn[1], mx[1]]);
-      }
-    });
-  }
-  const zS0 = -2.8, zS1 = -0.3;
-  for (const [x0, x1, y0, y1] of cols) {
-    const w = x1 - x0 + 0.04, d = y1 - y0 + 0.04, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    const fun = new THREE.Mesh(new THREE.BoxGeometry(w, zS1 - zS0, d), blanco); fun.position.copy(c2g(cx, cy, (zS0 + zS1) / 2)); fun.userData.sinColision = true; fun.receiveShadow = true; G.add(fun);
-    for (const [zb, zt, mt] of [[zS0, zS0 + 0.25, negro], [zS0 + 0.25, zS0 + 0.50, amarillo]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w + 0.01, zt - zb, d + 0.01), mt); b.position.copy(c2g(cx, cy, (zb + zt) / 2)); b.userData.sinColision = true; G.add(b); }
-  }
-  informe.columnasSS = cols.length;
-  // señalización: cartelería de nivel en columnas, salidas y ascensores, luminarias de techo
-  const verde = '#0b7a3b';
-  const cartel = (txt, w, h, x, y, z, ang, fg, bg, borde) => { const m = rotulo(txt, w, h, fg, bg, borde); m.position.copy(c2g(x, y, z)); m.rotation.y = ang; m.userData.sinColision = true; G.add(m); return m; };
-  cartel('SALIDA\nESCALERA', 1.0, 0.42, 14.87, 5.47, -0.85, -Math.PI / 2, '#ffffff', verde, '#ffffff');
-  cartel('ASCENSORES\nA · B', 1.1, 0.42, 18.95, 8.98, -0.85, -Math.PI / 2, '#ffffff', '#1d3557', '#ffffff');
-  cartel('ASCENSORES\nA · B', 1.1, 0.42, 9.95, 8.98, -0.85, Math.PI / 2, '#ffffff', '#1d3557', '#ffffff');
-  cols.slice(0, 40).forEach(([x0, x1, y0, y1], i) => {
-    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; if (i % 2) return;
-    cartel('SS −2,80\nCOCHERAS', 0.5, 0.3, cx, cy, -1.25, 0, '#101214', '#f2c200', null).position.z = -(y0 - 0.025);
-  });
-  const lumi = mat(0xffffff, 0.4, 0, { emissive: 0xffffff, emissiveIntensity: 1.6 });
-  for (const yL of [2.4, 7.0, 12.2, 17.0]) for (let xL = -3.0; xL <= 27.0; xL += 3.0) { const l = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.04, 0.12), lumi); l.position.copy(c2g(xL, yL, -0.33)); l.userData.sinColision = true; G.add(l); }
-  // luces puntuales suaves dentro del subsuelo para distinguir las paredes/techo negros y columnas blancas
-  for (const [lx, ly] of [[2.5, 4.0], [2.5, 14.0], [14.0, 13.0], [23.0, 14.0]]) {
-    const pl = new THREE.PointLight(0xfff4e4, 2.2, 18, 1.5); pl.position.copy(c2g(lx, ly, -0.55)); G.add(pl);
-  }
-  // flechas de circulación sobre el piso del subsuelo (pasillo central y de acceso a la rampa)
-  const flechaMat = new THREE.MeshBasicMaterial({ color: 0xf4efe2 });
-  const flecha = (x, y, ang) => { const s = new THREE.Shape(); s.moveTo(0.7, 0); s.lineTo(0.15, 0.32); s.lineTo(0.15, 0.1); s.lineTo(-0.7, 0.1); s.lineTo(-0.7, -0.1); s.lineTo(0.15, -0.1); s.lineTo(0.15, -0.32); s.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), flechaMat); m.rotation.x = -Math.PI / 2; m.rotation.z = ang; m.position.copy(c2g(x, y, -2.77)); m.userData.sinColision = true; G.add(m); };
-  for (const [x, y, a] of [[4.2, 10.2, 0], [7.8, 10.2, 0], [12.0, 12.4, 0], [16.5, 12.4, 0], [21.0, 12.4, 0], [25.0, 12.4, 0], [4.2, 14.5, Math.PI], [7.8, 14.5, Math.PI]]) flecha(x, y, a);
+  // Armonizar cielorraso del sector cocheras de EP (caras inferiores nz<-0.85 en Z=5.34..5.76) a M_ConcreteHA igual que PB y SS
+  const matHormigonCanon = mats.M_ConcreteHA || mat(0xaca69c, 0.88);
+  informe.techoEP_armonizado = reasignar([torre], IVORY, (cx, cy, cz, nx, ny, nz, b) => {
+    if (nz > -0.85 || b[2] < 5.34 || b[5] > 5.76) return false;
+    if (b[0] < -4.75 || b[3] > 28.5 || b[1] < -8.4 || b[4] > 21.0) return false;
+    const enHall = cx >= 11.2 && cx <= 25.6 && cy >= 7.8 && cy <= 14.2;
+    const enGym = cx >= 20.5 && cy <= 8.0;
+    return !enHall && !enGym;
+  }, matHormigonCanon, G);
 
   // ===== PIN #7 [Entorno]: continuidad del muro bajo junto a la vereda =====
   {

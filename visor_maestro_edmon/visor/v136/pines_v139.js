@@ -75,7 +75,10 @@ function revestirHall(raices, marmol) {
       if (Math.abs(n.y) < 0.25) {
         const cx = (v[0].x + v[1].x + v[2].x) / 3, cy = -(v[0].z + v[1].z + v[2].z) / 3, cz = (v[0].y + v[1].y + v[2].y) / 3;
         const px = cx + n.x * 0.12, py = cy - n.z * 0.12;
-        const dentro = px > HALL.x[0] && px < HALL.x[1] && py > HALL.y[0] && py < HALL.y[1] && cz > HALL.z[0] && cz < HALL.z[1];
+        // V152: mármol negro estrictamente en Hall PB doble altura (X>=11.30, Z<5.6) y vestíbulo PB Ascensor B (Z<2.62), sin filtrar a cochera EP!
+        const enHallDoble = px >= 11.30 && px < HALL.x[1] && py > HALL.y[0] && py < HALL.y[1] && cz > HALL.z[0] && cz < HALL.z[1];
+        const enVestibuloB = px > HALL.x[0] && px < 11.38 && py > HALL.y[0] && py < 10.42 && cz > HALL.z[0] && cz < 2.62;
+        const dentro = enHallDoble || enVestibuloB;
         const enNucleo = NUCLEOS.some((q) => px > q[0] && px < q[1] && py > q[2] && py < q[3]);
         ok = dentro && !enNucleo;
       }
@@ -195,31 +198,21 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   const pR2 = caja(14, 46, 32.38, 36.2, -2.14, -2.06, veredaMat, false); pR2.userData.sinColision = true;
   G.add(pR1, pR2);
 
-  // V150 [Anfiteatro Manuel Antonio Ramírez]:
-  // Limpiar manchas grises y polígonos flotantes confusos sobre el escenario CONSERVANDO el piso real M_AnfiStageFloor (-9.60..-9.54)!
+  // V152 [Anfiteatro Manuel Antonio Ramírez]:
+  // Retirar la mancha beige superpuesta M_AnfiStageFloor (Z=-9.60..-9.54) y las losas/polígonos flotantes confusos
+  // para dejar expuesta e intacta la losa original completa del escenario M_AnfiConcrete (Z=-9.60) en su diseño, forma y tamaño original.
   if (entorno) {
     retirarTriangulos(entorno, [
       { tag: 'vecino_sur_recorte', mat: null, caja: [9.5, 25.5, -10.5, -0.2, 0.2, 55.0] },
-      // Retirar losa/visera gris flotante irregular de M_AnfiSlate (Z=-8.75) que generaba manchas y polígonos confusos sobre el escenario
+      // Retirar parche/mancha M_AnfiStageFloor que flotaba 6 cm encima de la losa original M_AnfiConcrete del escenario
+      { tag: 'anfi_mancha_escenario', mat: 'M_AnfiStageFloor', caja: [88.5, 122.0, 11.0, 32.5, -9.65, -9.45] },
+      // Retirar losa/visera gris flotante irregular de M_AnfiSlate (Z=-8.75) sobre el escenario
       { tag: 'anfi_losa_slate_sup', mat: 'M_AnfiSlate', caja: [76.0, 126.0, 4.0, 35.0, -9.45, 2.0] },
       // Retirar cualquier polígono suelto gris que sobresalga sobre la cubierta del escenario (-9.52..0.0)
       { tag: 'anfi_poligonos_confusos', mat: 'M_AnfiConcrete', caja: [87.0, 123.0, 11.0, 33.0, -9.52, -4.0] },
       // Retirar bote low-poly espurio frente a la barranca (X=24..31, Y=126..133)
       { tag: 'bote_espurio', mat: null, caja: [23.0, 32.0, 125.0, 134.0, -18.5, -13.0] },
     ]);
-    // Dar acabado limpio y uniforme de hormigón claro al deck del escenario (M_AnfiStageFloor) sin Z-fighting
-    entorno.traverse((n) => {
-      if (!n.isMesh || !n.material) return;
-      if (n.material.name === 'M_AnfiStageFloor') {
-        n.material.color.set('#bcb6aa');
-        n.material.roughness = 0.86;
-        n.material.metalness = 0.02;
-        n.material.polygonOffset = true;
-        n.material.polygonOffsetFactor = -2;
-        n.material.polygonOffsetUnits = -2;
-        n.material.needsUpdate = true;
-      }
-    });
   }
 
   // V150 [P1]: franja de césped Norte del 2° piso SOLO donde no solapa con ext_v146 (X=10.0..16.8, evitando Z-fighting!)
@@ -291,6 +284,11 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   };
   marmolMuro(11.32, 11.52, 10.06, 14.42, 5.40);
   marmolMuro(9.90, 11.52, 10.06, 10.40, 2.55);
+  // V152: cara Oeste del tabique del Hall en nivel EP (+2,80..5,40) en hormigón claro hacia cochera EP (el lado Este del Hall sigue en mármol negro!)
+  const matHormEP = (parches && parches.mats && parches.mats.M_ConcreteHA) || new THREE.MeshStandardMaterial({ color: 0xaca69c, roughness: 0.88 });
+  const tapaEP = caja(11.295, 11.322, 10.06, 14.42, 2.80, 5.40, matHormEP, false);
+  tapaEP.userData.sinColision = true;
+  G.add(tapaEP);
 
   scene.add(G);
   return { grupo: G, marmolGrupo: revestirHall.salida, bloqueos, informe: { triangulosMarmol: nHall } };

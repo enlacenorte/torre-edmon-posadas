@@ -419,6 +419,287 @@ function crearChalet(cx, cy, zBase, wX, dY, pisos, matPared, matTeja, matAlu, ma
   return C;
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// V152: Reconstrucción armónica de la trama de la Costanera frente al Anfiteatro y su curva Este
+// Elimina: (a) bloque rectangular oscuro elevado +40 cm que enterraba el cantero central, (b) pliegue en moño/pinch
+// de triángulos invertidos en la curva (X=148..173, Y=0..22), (c) bache de vereda interior y (d) ribera dentada.
+// ---------------------------------------------------------------------------------------------------------------------
+function repararCostaneraAnfiteatro({ entorno, mats, G }) {
+  if (!entorno) return { ok: false };
+
+  // Bordes exactos de cordón hacia calzada de ambas veredas limpias (COMP 0 y COMP 1; cOut extendido 1 tramo en cada punta para proyección perpendicular exacta)
+  const ptsIn = [
+    [44.73, 70.57], [55.41, 66.16], [64.82, 62.11], [73.94, 57.89],
+    [82.66, 53.61], [91.11, 49.14], [100.52, 43.60], [112.59, 35.72], [125.56, 26.83],
+    [135.49, 19.88], [141.50, 15.10], [145.77, 11.10], [149.74, 5.80], [152.76, 1.00],
+    [158.66, -11.28], [170.06, -38.69],
+  ].map(([x, y]) => new THREE.Vector3(x, 0, y));
+
+  const ptsOut = [
+    [39.28, 92.72], [47.59, 89.07], [54.31, 85.98], [63.50, 81.96], [69.16, 79.33],
+    [76.57, 75.82], [85.04, 71.69], [93.69, 67.01], [102.71, 61.34], [112.07, 55.04],
+    [120.54, 49.33], [127.57, 44.79], [133.61, 40.92], [139.04, 37.24], [144.05, 33.57],
+    [148.51, 30.06], [152.39, 26.82], [157.92, 21.54], [163.30, 15.88], [168.80, 9.17],
+    [171.65, 4.66], [174.63, -0.74], [178.17, -8.12], [182.67, -18.70], [187.73, -31.30],
+    [192.53, -43.48],
+  ].map(([x, y]) => new THREE.Vector3(x, 0, y));
+
+  const cIn = new THREE.CatmullRomCurve3(ptsIn, false, 'centripetal', 0.5);
+  const cOut = new THREE.CatmullRomCurve3(ptsOut, false, 'centripetal', 0.5);
+  const outDense = cOut.getSpacedPoints(360);
+
+  // Construir N+1 estaciones transversales perfectamente perpendiculares entre la vereda interior y la ribereña
+  const N = 96;
+  const inPts = cIn.getSpacedPoints(N);
+  const st = [];
+  let hintOut = 0;
+  for (let i = 0; i <= N; i++) {
+    const pI = inPts[i];
+    // Buscar el punto más cercano en la curva exterior de forma monótona para garantizar cero torsión
+    let bestJ = hintOut, bestD = 1e9;
+    const jMax = Math.min(outDense.length - 1, hintOut + 28);
+    for (let j = Math.max(0, hintOut - 3); j <= jMax; j++) {
+      const d = Math.hypot(outDense[j].x - pI.x, outDense[j].z - pI.z);
+      if (d < bestD) { bestD = d; bestJ = j; }
+    }
+    hintOut = bestJ;
+    const pO = outDense[bestJ];
+    const dx = pO.x - pI.x, dy = pO.z - pI.z;
+    const w = Math.hypot(dx, dy);
+    st.push({ ix: pI.x, iy: pI.z, ox: pO.x, oy: pO.z, nx: dx / w, ny: dy / w, w, s: 0 });
+  }
+  // Suavizar 2 pasadas sobre (ox, oy) para eliminar cualquier micro-ondulación entre ambos cordones
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 1; i < N; i++) {
+      st[i].ox = 0.25 * st[i - 1].ox + 0.5 * st[i].ox + 0.25 * st[i + 1].ox;
+      st[i].oy = 0.25 * st[i - 1].oy + 0.5 * st[i].oy + 0.25 * st[i + 1].oy;
+      const dx = st[i].ox - st[i].ix, dy = st[i].oy - st[i].iy;
+      const w = Math.hypot(dx, dy);
+      st[i].w = w; st[i].nx = dx / w; st[i].ny = dy / w;
+    }
+  }
+  // Calcular longitud de arco acumulada sobre el eje central
+  let sAcc = 0;
+  for (let i = 0; i <= N; i++) {
+    st[i].cx = 0.5 * (st[i].ix + st[i].ox);
+    st[i].cy = 0.5 * (st[i].iy + st[i].oy);
+    if (i > 0) sAcc += Math.hypot(st[i].cx - st[i - 1].cx, st[i].cy - st[i - 1].cy);
+    st[i].s = sAcc;
+  }
+
+  // Proyección rápida de un punto canon (X, Y) sobre la polilínea central (devuelve { idx, uDesdeIn, w, dist })
+  const proyCentro = (X, Y) => {
+    let bestI = 0, bestD = 1e9;
+    for (let i = 0; i <= N; i++) {
+      const d = Math.hypot(X - st[i].cx, Y - st[i].cy);
+      if (d < bestD) { bestD = d; bestI = i; }
+    }
+    const q = st[bestI];
+    const u = (X - q.ix) * q.nx + (Y - q.iy) * q.ny;
+    return { idx: bestI, u, w: q.w, dist: bestD };
+  };
+
+  // 1) Aplanar in-place el bache +40 cm de la vereda interior M_PromenadeStone frente al Anfiteatro (Z=-15.24 -> -15.64)
+  //    y deprimir los vértices de M_BarrancaGrass bajo la vereda/calzada (-15.85) y bajo el talud de ribera (-18.50) para cero afloramientos verdes.
+  let vertsVeredaPlanos = 0, vertsCespedDep = 0;
+  const Vp = new THREE.Vector3();
+  entorno.traverse((m) => {
+    if (!m.isMesh || !m.geometry || !m.material) return;
+    const nm = m.material.name;
+    if (nm !== 'M_PromenadeStone' && nm !== 'M_BarrancaGrass') return;
+    m.updateWorldMatrix(true, false);
+    const invM = new THREE.Matrix4().copy(m.matrixWorld).invert();
+    const pos = m.geometry.attributes.position;
+    let mod = false;
+    for (let i = 0; i < pos.count; i++) {
+      Vp.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      const X = Vp.x, Y = -Vp.z, Z = Vp.y;
+      if (nm === 'M_PromenadeStone') {
+        if (X >= 84 && X <= 142 && Y >= 14 && Y <= 56 && Z > -15.62 && Z < -15.10) {
+          Vp.y = -15.64;
+          Vp.applyMatrix4(invM);
+          pos.setXYZ(i, Vp.x, Vp.y, Vp.z);
+          mod = true; vertsVeredaPlanos++;
+        }
+      } else if (X >= 36 && X <= 216 && Y >= -45 && Y <= 112 && Z < -14.5) {
+        const p = proyCentro(X, Y);
+        if (p.idx >= 1 && p.idx <= N - 1) {
+          if (p.u >= -6.4 && p.u <= p.w + 2.2 && Z > -15.84) {
+            Vp.y = -15.86;
+            Vp.applyMatrix4(invM);
+            pos.setXYZ(i, Vp.x, Vp.y, Vp.z);
+            mod = true; vertsCespedDep++;
+          } else if (p.u >= p.w + 6.8 && p.u <= p.w + 25.0 && Z > -18.45) {
+            Vp.y = -18.55;
+            Vp.applyMatrix4(invM);
+            pos.setXYZ(i, Vp.x, Vp.y, Vp.z);
+            mod = true; vertsCespedDep++;
+          }
+        }
+      }
+    }
+    if (mod) { pos.needsUpdate = true; m.geometry.computeVertexNormals(); m.geometry.computeBoundingSphere(); }
+  });
+
+  // 2) Retirar triángulos deformados de calzada, cantero, rayas viales y talud dentado dentro del corredor curvo
+  // Nota: retirarTriangulos pasa pred(v) donde v = Float64Array(9) [X0,Y0,Z0, X1,Y1,Z1, X2,Y2,Z2] en canon.
+  const centroV = (v) => [(v[0] + v[3] + v[6]) / 3, (v[1] + v[4] + v[7]) / 3, Math.max(v[2], v[5], v[8]) - Math.min(v[2], v[5], v[8])];
+  const rr = retirarTriangulos(entorno, [
+    {
+      tag: 'cost_asfalto_deforme',
+      mat: 'M_RoadAsphalt',
+      caja: [40.0, 189.0, -39.0, 92.0, -16.20, -15.05],
+      pred: (v) => {
+        const [cx, cy] = centroV(v);
+        const p = proyCentro(cx, cy);
+        return p.idx >= 1 && p.idx <= N - 1 && p.u >= -2.5 && p.u <= p.w + 2.5;
+      },
+    },
+    {
+      tag: 'cost_cantero_deforme',
+      mat: 'M_CostaneraMedian',
+      caja: [40.0, 189.0, -39.0, 92.0, -16.10, -15.10],
+      pred: (v) => {
+        const [cx, cy] = centroV(v);
+        const p = proyCentro(cx, cy);
+        return p.idx >= 1 && p.idx <= N - 1 && p.u >= -1.2 && p.u <= p.w + 1.2;
+      },
+    },
+    {
+      tag: 'cost_rayas_deformes',
+      mat: 'M_CeramicWhite',
+      caja: [40.0, 189.0, -39.0, 92.0, -15.74, -15.18],
+      pred: (v) => {
+        const [cx, cy, dz] = centroV(v);
+        if (dz > 0.22) return false; // preservar postes/faroles altos
+        const p = proyCentro(cx, cy);
+        return p.idx >= 1 && p.idx <= N - 1 && p.u >= -0.8 && p.u <= p.w + 0.8;
+      },
+    },
+    {
+      tag: 'cost_talud_dentado',
+      mat: 'M_BasaltTalud',
+      caja: [40.0, 212.0, -45.0, 108.0, -19.50, -15.90],
+      pred: (v) => {
+        const [cx, cy] = centroV(v);
+        const p = proyCentro(cx, cy);
+        return p.idx >= 2 && p.idx <= N - 2 && p.u >= p.w + 4.5 && p.u <= p.w + 22.0;
+      },
+    },
+  ]);
+
+  // Helper: construir una cinta/franja sólida 3D suave a lo largo de st[i0..i1] con offsets laterales (uA, uB) y alturas (zA_top, zB_top)
+  const construirCinta = (i0, i1, fnUA, fnUB, zATop, zBTop, thick, mat, name, colision = true) => {
+    const pos = [], uv = [];
+    const pt = (i, u, z) => c2g(st[i].ix + st[i].nx * u, st[i].iy + st[i].ny * u, z);
+    const pushQ = (a, b, c, d, sA, sB, u0, u1) => {
+      pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z, a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z);
+      uv.push(sA * 0.25, u0 * 0.25, sB * 0.25, u0 * 0.25, sB * 0.25, u1 * 0.25, sA * 0.25, u0 * 0.25, sB * 0.25, u1 * 0.25, sA * 0.25, u1 * 0.25);
+    };
+    for (let i = i0; i < i1; i++) {
+      const uA0 = fnUA(st[i]), uB0 = fnUB(st[i]), uA1 = fnUA(st[i + 1]), uB1 = fnUB(st[i + 1]);
+      // Top (+Y glTF): p0A -> p0B -> p1B -> p1A (verificar CCW desde arriba: en glTF (x, -y) normal +Y requiere cruzar adecuadamente)
+      const t0A = pt(i, uA0, zATop), t0B = pt(i, uB0, zBTop), t1B = pt(i + 1, uB1, zBTop), t1A = pt(i + 1, uA1, zATop);
+      // Orientar normal hacia arriba (+Y en glTF)
+      const e1 = new THREE.Vector3().subVectors(t1A, t0A), e2 = new THREE.Vector3().subVectors(t0B, t0A);
+      if (new THREE.Vector3().crossVectors(e1, e2).y >= 0) {
+        pushQ(t0A, t1A, t1B, t0B, st[i].s, st[i + 1].s, uA0, uB0);
+      } else {
+        pushQ(t0A, t0B, t1B, t1A, st[i].s, st[i + 1].s, uA0, uB0);
+      }
+      if (thick > 0) {
+        const b0A = pt(i, uA0, zATop - thick), b0B = pt(i, uB0, zBTop - thick), b1B = pt(i + 1, uB1, zBTop - thick), b1A = pt(i + 1, uA1, zATop - thick);
+        pushQ(t0A, b0A, b1A, t1A, st[i].s, st[i + 1].s, 0, thick);
+        pushQ(t1B, b1B, b0B, t0B, st[i + 1].s, st[i].s, 0, thick);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat);
+    m.name = name;
+    m.receiveShadow = true;
+    m.castShadow = false;
+    if (!colision) m.userData.sinColision = true;
+    G.add(m);
+    return m;
+  };
+
+  // Reutilizar exactamente los materiales canónicos de la Costanera en entorno
+  const buscarMat = (nombre, fallback) => {
+    let found = mats[nombre] || null;
+    if (!found) entorno.traverse((m) => { if (!found && m.isMesh && m.material && m.material.name === nombre) found = m.material; });
+    return found || fallback;
+  };
+  const matAsf = buscarMat('M_RoadAsphalt', new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.90 }));
+  const matMed = buscarMat('M_CostaneraMedian', new THREE.MeshStandardMaterial({ color: 0x7b9868, roughness: 0.92 }));
+  const matCord = buscarMat('M_PromenadeStone', new THREE.MeshStandardMaterial({ color: 0xc8c2b7, roughness: 0.86 }));
+  const matBlanco = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.65, polygonOffset: true, polygonOffsetFactor: -2 });
+  const matTalud = buscarMat('M_BasaltTalud', new THREE.MeshStandardMaterial({ color: 0x7a7e82, roughness: 0.92 }));
+
+  // 3) Calzada asfáltica continua perfectamente nivelada a Z = -15.68 (empalmada bajo ambos cordones -0.45..W+0.45)
+  construirCinta(0, N, () => -0.45, (q) => q.w + 0.45, -15.68, -15.68, 0.22, matAsf, 'Costanera_Calzada_V152', true);
+
+  // 4) Cantero central verde armónico y de ancho constante (4.80 m) a Z = -15.56 con cordones limpios a ambos lados
+  const halfMed = 2.40;
+  construirCinta(0, N, (q) => q.w * 0.5 - halfMed, (q) => q.w * 0.5 + halfMed, -15.56, -15.56, 0.14, matMed, 'Costanera_Cantero_V152', true);
+  construirCinta(0, N, (q) => q.w * 0.5 - halfMed - 0.16, (q) => q.w * 0.5 - halfMed + 0.02, -15.555, -15.555, 0.14, matCord, 'Costanera_CordonIn_V152', false);
+  construirCinta(0, N, (q) => q.w * 0.5 + halfMed - 0.02, (q) => q.w * 0.5 + halfMed + 0.16, -15.555, -15.555, 0.14, matCord, 'Costanera_CordonOut_V152', false);
+
+  // 5) Líneas viales discontinuas blancas (3.0 m cada 6.5 m) perfectamente centradas en ambos carriles
+  const dashPos = [];
+  const addDash = (cx, cy, tx, ty, nx, ny, len, hw, z) => {
+    const hl = len * 0.5;
+    const p0 = c2g(cx - tx * hl - nx * hw, cy - ty * hl - ny * hw, z);
+    const p1 = c2g(cx + tx * hl - nx * hw, cy + ty * hl - ny * hw, z);
+    const p2 = c2g(cx + tx * hl + nx * hw, cy + ty * hl + ny * hw, z);
+    const p3 = c2g(cx - tx * hl + nx * hw, cy - ty * hl + ny * hw, z);
+    const e1 = new THREE.Vector3().subVectors(p1, p0), e2 = new THREE.Vector3().subVectors(p3, p0);
+    if (new THREE.Vector3().crossVectors(e1, e2).y >= 0) {
+      dashPos.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p0.x, p0.y, p0.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z);
+    } else {
+      dashPos.push(p0.x, p0.y, p0.z, p3.x, p3.y, p3.z, p2.x, p2.y, p2.z, p0.x, p0.y, p0.z, p2.x, p2.y, p2.z, p1.x, p1.y, p1.z);
+    }
+  };
+  const pasoDash = 6.6;
+  for (let sCur = 3.0; sCur < sAcc - 3.0; sCur += pasoDash) {
+    let k = 0;
+    while (k < N - 1 && st[k + 1].s < sCur) k++;
+    const seg = Math.max(1e-4, st[k + 1].s - st[k].s);
+    const f = Math.max(0, Math.min(1, (sCur - st[k].s) / seg));
+    const ix = st[k].ix + (st[k + 1].ix - st[k].ix) * f;
+    const iy = st[k].iy + (st[k + 1].iy - st[k].iy) * f;
+    const nx = st[k].nx + (st[k + 1].nx - st[k].nx) * f;
+    const ny = st[k].ny + (st[k + 1].ny - st[k].ny) * f;
+    const nl = Math.hypot(nx, ny); const unx = nx / nl, uny = ny / nl;
+    const tx = st[k + 1].cx - st[k].cx, ty = st[k + 1].cy - st[k].cy;
+    const tl = Math.hypot(tx, ty); const utx = tx / tl, uty = ty / tl;
+    const w = st[k].w + (st[k + 1].w - st[k].w) * f;
+    // Centro de carril interior y centro de carril exterior
+    const uIn = (w * 0.5 - halfMed) * 0.5;
+    const uOut = (w * 0.5 + halfMed + w) * 0.5;
+    addDash(ix + unx * uIn, iy + uny * uIn, utx, uty, unx, uny, 2.9, 0.095, -15.655);
+    addDash(ix + unx * uOut, iy + uny * uOut, utx, uty, unx, uny, 2.9, 0.095, -15.655);
+  }
+  const gDash = new THREE.BufferGeometry();
+  gDash.setAttribute('position', new THREE.Float32BufferAttribute(dashPos, 3));
+  gDash.computeVertexNormals();
+  const mDash = new THREE.Mesh(gDash, matBlanco);
+  mDash.name = 'Costanera_Rayas_V152'; mDash.userData.sinColision = true;
+  G.add(mDash);
+
+  // 6) Talud ribereño de basalto suave (sin dientes de sierra contra el nivel del río Z = -17.70)
+  construirCinta(0, N, (q) => q.w + 6.4, (q) => q.w + 17.5, -16.05, -18.40, 0, matTalud, 'Costanera_TaludRibera_V152', false);
+
+  return {
+    estaciones: N + 1,
+    largoM: +sAcc.toFixed(1),
+    vertsVeredaPlanos,
+    retiradosCostanera: Object.fromEntries(Object.entries(rr).filter(([, v]) => v.n).map(([k, v]) => [k, v.n])),
+  };
+}
+
 export function aplicarV151Parque({ scene, entorno, mats = {} }) {
   const G = new THREE.Group();
   G.name = 'Parque_Paraguayo_V151';
@@ -610,6 +891,11 @@ export function aplicarV151Parque({ scene, entorno, mats = {} }) {
     G.add(crearArbolCopa(138.9, cy + 4.4, -1.24, 2.8 + (idx % 2) * 0.7, 1.85, R, matTronco, idx % 3 === 0 ? matLapachoRosa : copasVerde[idx % copasVerde.length], 3));
   });
   informe.chaletsEste = chalets.length;
+
+  // ===================================================================================================================
+  // 7) V152: REPARACIÓN ARMÓNICA DE LA TRAMA DE LA COSTANERA FRENTE AL ANFITEATRO Y CURVA ESTE
+  // ===================================================================================================================
+  informe.costanera = repararCostaneraAnfiteatro({ entorno, mats, G });
 
   scene.add(G);
   return { grupo: G, bloqueos, informe };

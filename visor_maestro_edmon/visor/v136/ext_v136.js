@@ -219,7 +219,7 @@ export function iniciarV136(api) {
     V.listo = true;
     restaurarSombrasGlobales();
     construirUI();
-    statusEl.textContent = 'Visor V151 listo · Parque Paraguayo (Monolito + Solano López), balcones técnicos, rampas transitables, ascensores A/B/S y exportador Lumion.';
+    statusEl.textContent = 'Visor V152 listo · Anfiteatro y Costanera armonizados, cocheras SS/PB/EP unificadas, Parque Paraguayo, rampas transitables y exportador Lumion.';
     if (api.getMode() === 'walk') entrarCaminata();
   }
 

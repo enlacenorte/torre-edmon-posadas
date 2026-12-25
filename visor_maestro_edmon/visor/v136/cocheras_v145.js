@@ -160,16 +160,32 @@ export function poblarCocheras({ scene }) {
     conteo[lv] = { modulos: n, autos };
   }
 
-  // Iluminación LED de techo en sectores de cocheras PB (techo Z=2.55) y EP (techo Z=5.40)
+  // V152: iluminación LED arquitectónica armonizada e idéntica en los 3 niveles de cochera (SS, PB, EP)
+  // tomando como base canónica PB (±0,00 m), sin interferir con el Hall doble altura ni con el Gym de EP.
   const geoLed = new THREE.BoxGeometry(1.2, 0.035, 0.12);
-  for (const [zCeil, xs, ys] of [
-    [2.53, [-2.0, 2.5, 6.5], [1.5, 7.0, 12.5, 17.5]],
-    [5.38, [-2.0, 2.5, 6.5, 15.0], [1.5, 7.0, 12.5, 17.5]],
-  ]) {
+  const grillaLeds = [
+    [-0.32, [-2.0, 2.5, 6.5, 11.5, 16.5, 21.5, 26.0], [2.0, 7.2, 12.4, 17.4], () => true],
+    [2.53,  [-2.0, 2.5, 6.5, 11.5, 16.5, 21.5, 26.0], [2.0, 7.2, 12.4, 17.4], (x, y) => !(x > 10.2 && x < 26.2 && y > 7.6 && y < 14.4)],
+    [5.38,  [-2.0, 2.5, 6.5, 11.5, 16.5, 21.5, 26.0], [2.0, 7.2, 12.4, 17.4], (x, y) => !(x > 10.2 && x < 26.2 && y > 7.6 && y < 14.4) && !(x > 20.0 && y < 8.4)],
+  ];
+  for (const [zCeil, xs, ys, ok] of grillaLeds) {
     for (const xL of xs) for (const yL of ys) {
+      if (!ok(xL, yL)) continue;
       const l = new THREE.Mesh(geoLed, MAT_LUMI_COCH);
       l.position.set(xL, zCeil, -yL); l.userData.sinColision = true;
       raiz.add(l);
+    }
+  }
+  // Relleno lumínico neutro y uniforme en las 3 plantas para que SS, PB y EP tengan exactamente la misma lectura arquitectónica
+  for (const [zLuz, pts] of [
+    [-0.55, [[2.5, 6.0], [2.5, 15.5], [14.5, 14.0], [23.5, 15.5]]],
+    [2.30,  [[2.5, 6.0], [2.5, 15.5], [14.5, 16.8], [23.5, 16.8]]],
+    [5.15,  [[2.5, 6.0], [2.5, 15.5], [14.5, 16.8], [23.5, 16.8]]],
+  ]) {
+    for (const [lx, ly] of pts) {
+      const pl = new THREE.PointLight(0xfff6ea, 1.55, 19, 1.5);
+      pl.position.set(lx, zLuz, -ly);
+      raiz.add(pl);
     }
   }
 
