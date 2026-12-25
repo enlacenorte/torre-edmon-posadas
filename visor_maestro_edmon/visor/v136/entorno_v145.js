@@ -31,7 +31,7 @@ function reasignar(raices, nombresMat, pred, material, salida) {
     }
     const ng = new THREE.BufferGeometry();
     ng.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ng.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); ng.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    const nm = new THREE.Mesh(ng, material); nm.receiveShadow = true; nm.castShadow = true; nm.userData.sinColision = true;
+    const nm = new THREE.Mesh(ng, material); nm.receiveShadow = true; nm.castShadow = true;
     g.setIndex(new THREE.BufferAttribute(new (ix.constructor)(keep), 1)); g.computeBoundingSphere();
     total += mover.length / 3; salida.add(nm);
   }
@@ -64,7 +64,7 @@ export function aplicarEntornoV145({ scene, torre, entorno, mats = {} }) {
   };
   informe.escalonesGris = reasignar([entorno, torre], new Set(['M_PromenadeStone']), (x, y, z) => enEscalera(x, y, z), gris, G);
   // postes de madera existentes: se conservan. Pasamanos continuo de madera sobre los postes (un solo lado)
-  const pasamanos = (a, b, r, mt) => { const d = b.clone().sub(a), L = d.length(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 10), mt); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.castShadow = true; G.add(m); };
+  const pasamanos = (a, b, r, mt) => { const d = b.clone().sub(a), L = d.length(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 10), mt); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.castShadow = true; m.userData.sinColision = true; G.add(m); };
   for (let k = 0; k < 7; k++) {
     const p0 = c2g(RX + 0.52 * k, RY + 1.48 * k, -1.21 - 0.71 * k), p1 = c2g(RX + 0.52 * (k + 1), RY + 1.48 * (k + 1), -1.21 - 0.71 * (k + 1));
     pasamanos(p0.clone().add(new THREE.Vector3(0, 0.02, 0)), p1.clone().add(new THREE.Vector3(0, 0.02, 0)), 0.04, madera);
@@ -80,7 +80,7 @@ export function aplicarEntornoV145({ scene, torre, entorno, mats = {} }) {
   // rellanos de acople: arriba a ras de la explanada (z -2.10) y abajo a ras del terreno (z -6.65)
   const losa = (s0, s1, z0, z1) => {
     const L = s1 - s0, m = new THREE.Mesh(new THREE.BoxGeometry(L, z1 - z0, 3.1), gris);
-    m.rotation.y = phi; m.userData.sinColision = true; m.castShadow = true; m.receiveShadow = true;
+    m.rotation.y = phi; m.castShadow = true; m.receiveShadow = true;
     const cs = (s0 + s1) / 2, cl = 2.8 - 1.55, cx = RX + AX * cs + WX * cl, cy = RY + AY * cs + WY * cl;
     m.position.copy(c2g(cx, cy, (z0 + z1) / 2)); return m;
   };
@@ -100,7 +100,7 @@ export function aplicarEntornoV145({ scene, torre, entorno, mats = {} }) {
     for (let i = 0; i < n; i++) {
       const h = new THREE.Mesh(hojaGeo, rnd() > 0.5 ? hojaMat : hojaMat2); const a = rnd() * Math.PI * 2, inc = 0.5 + rnd() * 0.6;
       h.scale.setScalar(esc * (0.8 + rnd() * 0.6)); h.rotation.set(-inc, a, 0, 'YXZ'); h.position.set(Math.cos(a) * 0.12 * esc, 0.35 * esc, Math.sin(a) * 0.12 * esc);
-      h.castShadow = true; g.add(h);
+      h.castShadow = true; h.userData.sinColision = true; g.add(h);
     }
     G.add(g);
   };
@@ -108,7 +108,7 @@ export function aplicarEntornoV145({ scene, torre, entorno, mats = {} }) {
     const g = new THREE.Group(); g.position.copy(c2g(cx, cy, cz));
     for (let i = 0; i < 11; i++) {
       const f = new THREE.Mesh(new THREE.ConeGeometry(0.05 * esc, 0.9 * esc, 4), heleMat); const a = (i / 11) * Math.PI * 2 + rnd() * 0.4;
-      f.position.set(Math.cos(a) * 0.18 * esc, 0.38 * esc, Math.sin(a) * 0.18 * esc); f.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); g.add(f);
+      f.position.set(Math.cos(a) * 0.18 * esc, 0.38 * esc, Math.sin(a) * 0.18 * esc); f.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); f.userData.sinColision = true; g.add(f);
     }
     G.add(g);
   };
@@ -121,12 +121,12 @@ export function aplicarEntornoV145({ scene, torre, entorno, mats = {} }) {
     }
   }
   const arbol = (cx, cy, cz, alto) => {
-    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, alto, 8), troncoMat); t.position.copy(c2g(cx, cy, cz + alto / 2)); t.castShadow = true; G.add(t);
-    for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05 + rnd() * 0.5, 0), copaMat); c.position.copy(c2g(cx + (rnd() - 0.5) * 1.2, cy + (rnd() - 0.5) * 1.2, cz + alto + 0.2 + rnd() * 0.8)); c.castShadow = true; G.add(c); }
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, alto, 8), troncoMat); t.position.copy(c2g(cx, cy, cz + alto / 2)); t.castShadow = true; t.userData.sinColision = true; G.add(t);
+    for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05 + rnd() * 0.5, 0), copaMat); c.position.copy(c2g(cx + (rnd() - 0.5) * 1.2, cy + (rnd() - 0.5) * 1.2, cz + alto + 0.2 + rnd() * 0.8)); c.castShadow = true; c.userData.sinColision = true; G.add(c); }
   };
   for (const [s, lat] of [[2.3, 3.6], [4.2, -1.6], [6.0, 3.8], [7.8, -1.7], [9.6, 3.6]]) { const q = enEje(s, lat), z = zTop(Math.min(s, S_FIN)) - 0.4; arbol(q.x, q.y, z, 3.6 + rnd() * 1.2); }
   // copas que cierran el paso sobre dos tramos de la escalera (sin tapar la vista cenital completa)
-  for (const [s, lat] of [[3.6, 0.9], [8.2, 1.0]]) { const q = enEje(s, lat), z = zTop(s) + 2.7; for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.0 + rnd() * 0.4, 0), copaMat); c.position.copy(c2g(q.x + (rnd() - 0.5) * 1.6, q.y + (rnd() - 0.5) * 1.6, z + rnd() * 0.5)); G.add(c); } }
+  for (const [s, lat] of [[3.6, 0.9], [8.2, 1.0]]) { const q = enEje(s, lat), z = zTop(s) + 2.7; for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.0 + rnd() * 0.4, 0), copaMat); c.position.copy(c2g(q.x + (rnd() - 0.5) * 1.6, q.y + (rnd() - 0.5) * 1.6, z + rnd() * 0.5)); c.userData.sinColision = true; G.add(c); } }
 
   // ============ PIN #2: muro de la escalera del frente — más bajo y con barandas ============
   informe.muroRetirado = 'regla muro_escalera_frente en puertas.js (antes de construir la colisión)';
@@ -139,7 +139,7 @@ export function aplicarEntornoV145({ scene, torre, entorno, mats = {} }) {
   // baranda de aluminio sobre el muro: postes + pasamanos paralelo a la escalera (h = 0.95 m sobre la pisada)
   const yb = 14.81;
   for (const x of [38.58, 39.28, 39.98, 40.54]) {
-    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5 + 0.0, 10), alu); p.position.copy(c2g(x, yb, zEsc(x) + 0.5 + 0.25)); p.castShadow = true; G.add(p);
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 10), alu); p.position.copy(c2g(x, yb, zEsc(x) + 0.5 + 0.25)); p.castShadow = true; p.userData.sinColision = true; G.add(p);
   }
   pasamanos(c2g(38.5, yb, zEsc(38.5) + 0.97), c2g(40.6, yb, zEsc(40.6) + 0.97), 0.03, alu);
   pasamanos(c2g(38.5, yb, zEsc(38.5) + 0.72), c2g(40.6, yb, zEsc(40.6) + 0.72), 0.018, alu);

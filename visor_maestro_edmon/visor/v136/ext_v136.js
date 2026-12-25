@@ -1,5 +1,6 @@
-// Extensión V136 del visor: caminata libre con colisiones, puertas/ascensores por proximidad, casa de muñeca por nivel,
-// grabación de clips/trayectos (V2V) y mejoras de rendimiento y realismo. Coordenadas glTF salvo "canon".
+﻿// Extensión V150 del visor: caminata libre con colisiones post-parches, puertas/ascensores por proximidad,
+// casa de muñeca por nivel sin corromper DoubleSide, grabación de clips/trayectos (V2V) y exportación Lumion.
+// Coordenadas glTF salvo "canon".
 import * as THREE from 'three';
 import { Mundo } from './colision.js';
 import { parchearPuertas, materialesPorNombre } from './puertas.js';
@@ -7,48 +8,82 @@ import { mejorarMateriales, vestirHall, crearRellenos } from './detalle_v137.js'
 import { aplicarPinesV139 } from './pines_v139.js';
 import { amoblarP1 } from './amoblado_p1.js';
 import { aplicarEntornoV145 } from './entorno_v145.js';
+import { aplicarV146 } from './ext_v146.js';
 import { poblarCocheras } from './cocheras_v145.js';
 import { crearRecorrido } from './recorrido_v145.js';
 import { crearAscensores } from './ascensores.js';
 import { crearGrabador } from './grabacion.js';
 import { crearBarra } from './barra.js';
+import { crearExportadorLumion } from './lumion_export.js';
 
-const R_CUERPO = 0.25, OJOS = 1.62, ESCALON = 0.45, CAIDA = 0.7;
+// V150: radio más cómodo (0.23 m) y escalón/caída generosos para transiciones limpias en escaleras, rampas y ascensores
+const R_CUERPO = 0.23, OJOS = 1.62, ESCALON = 0.50, CAIDA = 0.90;
 
 export function iniciarV136(api) {
   const { scene, camera, renderer, controls, sun, hemi, statusEl, aside, skyMat } = api;
   const V = { datos: null, listo: false };
   const W = { activo: false, x: 0, z: 0, feet: 0, X: 0, Y: 0, colisiones: true };
   const mundo = new Mundo();
-  let torre = null, entorno = null, asc = null, parches = null, ascM = null, rec = null;
+  let torre = null, entorno = null, asc = null, parches = null, relleno = null, ascM = null, rec = null;
   let nivelesZ = {}, casaZ = null, casaActiva = false, recorrido = null;
   const bloqueosFijos = [];
-  let sombrasSucias = true, ultimaSombra = 0, ultimoCentroSombra = [1e9, 1e9];
+  let sombrasSucias = true, ultimaSombra = 0, ultimoCentroSombra = [1e9, 1e9], sombraWalkActiva = false;
   let modoClic = false, down = [0, 0];
+  let envRT = null;
   const luzInterior = new THREE.PointLight(0xfff0dd, 0, 11, 2); luzInterior.castShadow = false; scene.add(luzInterior);
-  const hemiBase = hemi.intensity;
-  const nieblaBase = scene.fog.density;
+  const getHemiBase = () => (api.getHemiBase ? api.getHemiBase() : hemi.intensity);
+  const getNieblaBase = () => (api.getFogBase ? api.getFogBase() : (scene.fog ? scene.fog.density : 0));
 
-  // ------------------------------------------------------------------ rendimiento y realismo
-  renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  try {
-    const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 20), skyMat));
-    scene.environment = pmrem.fromScene(envScene, 0.02).texture; scene.environmentIntensity = 0.55; hemi.intensity = hemiBase * 0.7;
-  } catch (e) { console.warn('entorno PMREM', e); }
-  const pr = { max: Math.min(window.devicePixelRatio || 1, 1.5), actual: 0, ema: 16 };
-  pr.actual = pr.max; renderer.setPixelRatio(pr.actual);
-  function ajustarResolucion(dt) {
-    pr.ema = pr.ema * 0.95 + dt * 1000 * 0.05;
-    if (pr.ema > 24 && pr.actual > 0.7) { pr.actual = Math.max(0.7, pr.actual - 0.1); renderer.setPixelRatio(pr.actual); api.onResize(); pr.ema = 18; }
-    else if (pr.ema < 12 && pr.actual < pr.max) { pr.actual = Math.min(pr.max, pr.actual + 0.1); renderer.setPixelRatio(pr.actual); api.onResize(); pr.ema = 16; }
+  // ------------------------------------------------------------------ rendimiento, IBL y sombras
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+
+  function hornearIBL() {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envGeo = new THREE.SphereGeometry(50, 28, 18);
+    const sunDiscGeo = new THREE.SphereGeometry(4.5, 16, 12);
+    const sunDiscMat = new THREE.MeshBasicMaterial({ color: sun.color.clone().multiplyScalar(2.6) });
+    try {
+      const envScene = new THREE.Scene();
+      envScene.add(new THREE.Mesh(envGeo, skyMat));
+      const sd = (api.getSunDir ? api.getSunDir() : new THREE.Vector3(120, 165, -90).normalize());
+      const sunDisc = new THREE.Mesh(sunDiscGeo, sunDiscMat);
+      sunDisc.position.copy(sd).multiplyScalar(42);
+      envScene.add(sunDisc);
+      const prev = envRT;
+      envRT = pmrem.fromScene(envScene, 0.025);
+      scene.environment = envRT.texture;
+      scene.environmentIntensity = W.activo ? 0.24 : 0.58;
+      if (prev) prev.dispose();
+    } catch (e) {
+      console.warn('entorno PMREM', e);
+    } finally {
+      envGeo.dispose(); sunDiscGeo.dispose(); sunDiscMat.dispose(); pmrem.dispose();
+    }
   }
+  hornearIBL();
+
   const pedirSombras = () => { sombrasSucias = true; };
+
+  function restaurarSombrasGlobales() {
+    const d = 140;
+    sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
+    sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
+    sun.shadow.camera.updateProjectionMatrix();
+    const sd = api.getSunDir ? api.getSunDir() : new THREE.Vector3(120, 165, -90).normalize();
+    sun.target.position.set(14.5, 18, -8.65);
+    sun.position.set(14.5 + sd.x * 225, 18 + sd.y * 225, -8.65 + sd.z * 225);
+    sun.target.updateMatrixWorld();
+    sombraWalkActiva = false;
+    ultimoCentroSombra = [1e9, 1e9];
+    pedirSombras();
+  }
 
   // ------------------------------------------------------------------ carga de modelos
   const FILTRO_COLISION = (m) => {
     const n = (m.material && m.material.name) || '';
-    if (/PoolWater|Water|Foliage|Leaf|Crown|Tree|Canopy|Hedge|Sky|Cloud/i.test(n)) return false;
+    if (/PoolWater|RiverParana|Water|Foliage|Leaf|Crown|Tree|Canopy|Hedge|Sky|Cloud/i.test(n)) return false;
     if (m.userData && m.userData.sinColision) return false;
     return true;
   };
@@ -59,52 +94,114 @@ export function iniciarV136(api) {
       V.datos = await (await fetch(`../canon/puertas_animadas_v136.json?rev=${api.rev}`)).json();
     } catch (e) { statusEl.textContent = 'No se pudo cargar puertas_animadas_v136.json'; return; }
     nivelesZ = V.datos.niveles; nivelesZ.P14 = V.datos.terraza.z;
-    // 1) parches y puertas animadas
+
+    // 1) Parches, puertas animadas y cierre de ranuras
     const t0 = performance.now();
     parches = parchearPuertas({ torre, datos: V.datos, scene });
-    console.info('[V136] parches', parches.informe, `${(performance.now() - t0).toFixed(0)} ms`);
-    let relleno = null; // V137: cierre de ranuras detectadas en la auditoría de malla
+    console.info('[V150] parches', parches.informe, `${(performance.now() - t0).toFixed(0)} ms`);
+    relleno = null;
     try {
       const rj = await (await fetch(`../canon/rellenos_v137.json?rev=${api.rev}`)).json();
       relleno = crearRellenos({ datos: V.datos, rellenos: rj, mats: parches.mats }); scene.add(relleno);
-      console.info('[V137] rellenos', relleno.userData.informe);
-    } catch (e) { console.warn('[V137] rellenos', e); }
-    // 2) ascensores (datos + extras)
+      console.info('[V150] rellenos', relleno.userData.informe);
+    } catch (e) { console.warn('[V150] rellenos', e); }
+
+    // 2) Ascensores A, B y Servicio
     let man; try { man = await (await fetch(`../assets/ascensores.json?rev=${api.rev}`)).json(); } catch (e) { man = null; }
     ascM = crearAscensores({ scene, statusEl, datos: V.datos, caminando: () => W.activo, colocarCamina });
     if (man && asc) await ascM.iniciar(man, asc, parches, parches.mats);
-    // 3) colisión (torre + parches + entorno cercano)
-    const mesh = []; for (const raiz of [torre, parches.grupo, entorno, relleno]) raiz && raiz.traverse((n) => { if (n.isMesh) mesh.push(n); });
-    const t1 = performance.now();
-    const info = mundo.construir(mesh, FILTRO_COLISION, [14.5, -8], 260);
-    console.info('[V136] colisión', info, `${(performance.now() - t1).toFixed(0)} ms`);
-    for (const z of V.datos.terraza.no_ir) bloqueosFijos.push({ x0: z.x[0], x1: z.x[1], z0: -z.y[1], z1: -z.y[0], yMin: V.datos.terraza.z - 2.5, yMax: V.datos.terraza.z + 4, activo: () => true });
-    // 3b) V137: vestido del hall + texturas procedurales triplanares
+
+    // 3) Detalle visual, Hall PB, pines V139/V150, mobiliario P1, entorno V145, subsuelo/fachadas V146 y cocheras
+    let hall = null, pines = null, ent145 = null, v146 = null, coch = null;
     try {
-      const hall = vestirHall({ scene, mats: { ...materialesPorNombre(asc), ...parches.mats }, nucleoA: V.datos.nucleos.ascensor_a });
+      hall = vestirHall({ scene, mats: { ...materialesPorNombre(asc), ...parches.mats }, nucleoA: V.datos.nucleos.ascensor_a });
       bloqueosFijos.push(...hall.bloqueos);
       const nDet = mejorarMateriales([torre, entorno, asc, parches.grupo, hall.grupo], renderer);
-      const pines = aplicarPinesV139({ scene, hall, entorno, torre, parches: parches, relleno });
+      pines = aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno });
       bloqueosFijos.push(...pines.bloqueos);
       amoblarP1({ scene });
-      aplicarEntornoV145({ scene, torre, entorno, mats: parches.mats });
-      console.info('[V145] cocheras', poblarCocheras({ scene }).conteo);
-      console.info('[V137] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
-    } catch (e) { console.warn('[V137] detalle falló', e); }
-    // 4) materiales: anisotropía y reflejos
+      ent145 = aplicarEntornoV145({ scene, torre, entorno, mats: parches.mats });
+      try {
+        v146 = aplicarV146({ scene, torre, entorno, mats: parches.mats });
+        bloqueosFijos.push(...v146.bloqueos);
+        console.info('[V146] pines', v146.informe);
+        window.__v146 = v146.informe;
+      } catch (e) {
+        console.warn('[V146] falló', e);
+        window.__v146 = { error: String(e && e.stack || e) };
+      }
+      coch = poblarCocheras({ scene });
+      if (coch && Array.isArray(coch.bloqueos)) bloqueosFijos.push(...coch.bloqueos);
+      console.info('[V150] cocheras', coch.conteo);
+      console.info('[V150] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
+    } catch (e) { console.warn('[V150] detalle falló', e); }
+
+    // 4) Colisión construida DESPUÉS de todos los recortes (terrenoSS, anfiteatro, escaleras, mármol hall)
+    const mesh = [];
+    const raicesCol = [
+      torre,
+      parches && parches.grupo,
+      entorno,
+      relleno,
+      pines && pines.marmolGrupo,
+      ent145 && ent145.grupo,
+      v146 && v146.grupo,
+    ];
+    for (const raiz of raicesCol) raiz && raiz.traverse((n) => { if (n.isMesh) mesh.push(n); });
+    const t1 = performance.now();
+    const info = mundo.construir(mesh, FILTRO_COLISION, [14.5, -8], 260);
+    console.info('[V150] colisión', info, `${(performance.now() - t1).toFixed(0)} ms`);
+    for (const z of V.datos.terraza.no_ir) {
+      bloqueosFijos.push({ x0: z.x[0], x1: z.x[1], z0: -z.y[1], z1: -z.y[0], yMin: V.datos.terraza.z - 2.5, yMax: V.datos.terraza.z + 4, activo: () => true });
+    }
+
+    // Registrar los nuevos grupos dinámicos para selección de Pines y Tags
+    if (api.registrarPickables) {
+      api.registrarPickables(
+        parches && parches.grupo,
+        relleno,
+        hall && hall.grupo,
+        pines && pines.grupo,
+        pines && pines.marmolGrupo,
+        ent145 && ent145.grupo,
+        v146 && v146.grupo,
+        coch && coch.grupo,
+      );
+    }
+
+    // 5) Materiales: anisotropía, reflejos y optimización de sombras (sin castShadow en vidrios, agua y entorno lejano)
     const aniso = renderer.capabilities.getMaxAnisotropy();
+    const centro = new THREE.Vector3(14.5, 0, -8.65);
+    const bs = new THREE.Sphere();
     for (const raiz of [torre, entorno, asc]) raiz && raiz.traverse((n) => {
       if (!n.isMesh || !n.material) return;
-      for (const m of (Array.isArray(n.material) ? n.material : [n.material])) {
+      const matsArr = Array.isArray(n.material) ? n.material : [n.material];
+      let noSombra = false;
+      for (const m of matsArr) {
         if (m.map) m.map.anisotropy = aniso;
-        if (/Glass/i.test(m.name)) { m.envMapIntensity = 1.6; m.roughness = Math.min(m.roughness ?? 0.1, 0.08); }
-        else if (/Aluar|Steel|Metal/i.test(m.name)) m.envMapIntensity = 1.2;
+        if (/Glass/i.test(m.name)) {
+          m.envMapIntensity = 1.65; m.roughness = Math.min(m.roughness ?? 0.1, 0.08);
+          noSombra = true;
+        } else if (/RiverParana|PoolWater|Water/i.test(m.name)) {
+          noSombra = true;
+        } else if (/Aluar|Steel|Metal/i.test(m.name)) {
+          m.envMapIntensity = 1.25;
+        }
+      }
+      if (noSombra) n.castShadow = false;
+      else if (raiz === entorno && n.geometry) {
+        if (!n.geometry.boundingSphere) n.geometry.computeBoundingSphere();
+        bs.copy(n.geometry.boundingSphere).applyMatrix4(n.matrixWorld);
+        if (bs.center.distanceTo(centro) - bs.radius > 110) n.castShadow = false;
       }
     });
+    if (api.aplicarAgua) api.aplicarAgua([torre, entorno]);
     for (const raiz of [torre, entorno]) raiz && raiz.traverse((n) => { n.matrixAutoUpdate = false; n.updateMatrix(); });
-    V.listo = true; pedirSombras();
+
+    V.listo = true;
+    restaurarSombrasGlobales();
     construirUI();
-    statusEl.textContent = 'V136 listo · caminata libre con colisiones, puertas por proximidad, casa de muñeca por nivel y grabación de clips.';
+    statusEl.textContent = 'Visor V150 listo · caminata fluida, ascensores A/B/S, cocheras SS/PB/EP, iluminación Posadas y exportador Lumion.';
     if (api.getMode() === 'walk') entrarCaminata();
   }
 
@@ -126,22 +223,22 @@ export function iniciarV136(api) {
   }
   function mover(dx, dz, dt) {
     const dist = Math.hypot(dx, dz); if (dist < 1e-6) return;
-    const n = Math.max(1, Math.ceil(dist / 0.12)), sx = dx / n, sz = dz / n;
+    const n = Math.max(1, Math.ceil(dist / 0.11)), sx = dx / n, sz = dz / n;
     for (let i = 0; i < n; i++) {
       const pos = [W.x + sx, W.z + sz];
       if (W.colisiones) {
-        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + 1.7, R_CUERPO);
+        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + 1.72, R_CUERPO);
         for (const b of bloqueosActivos()) empujarRect(pos, b, W.feet);
-        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + 1.7, R_CUERPO);
+        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + 1.72, R_CUERPO);
         const g = sueloEn(pos[0], pos[1], W.feet, W.feet - CAIDA);
-        if (g === -Infinity) { // sin suelo: intento deslizar por cada eje
+        if (g === -Infinity) {
           const gx = sueloEn(pos[0], W.z, W.feet, W.feet - CAIDA), gz = sueloEn(W.x, pos[1], W.feet, W.feet - CAIDA);
           if (gx > -Infinity && Math.abs(pos[0] - W.x) > 1e-4) { W.x = pos[0]; W.alvo = gx; }
           else if (gz > -Infinity && Math.abs(pos[1] - W.z) > 1e-4) { W.z = pos[1]; W.alvo = gz; }
           continue;
         }
         W.x = pos[0]; W.z = pos[1]; W.alvo = g;
-        W.feet += Math.max(-0.2, Math.min(0.2, (g - W.feet))) * 0.55; // asciende/desciende escalones sin saltos
+        W.feet += Math.max(-0.24, Math.min(0.24, (g - W.feet))) * 0.62;
       } else { W.x = pos[0]; W.z = pos[1]; }
     }
   }
@@ -152,22 +249,23 @@ export function iniciarV136(api) {
     const v = new THREE.Vector3();
     if (keys.has('KeyW') || keys.has('ArrowUp')) v.add(f); if (keys.has('KeyS') || keys.has('ArrowDown')) v.sub(f);
     if (keys.has('KeyD') || keys.has('ArrowRight')) v.add(r); if (keys.has('KeyA') || keys.has('ArrowLeft')) v.sub(r);
-    if (v.lengthSq() > 0) { v.normalize().multiplyScalar(2.3 * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1) * dt); mover(v.x, v.z, dt); }
-    // sin movimiento: asentar sobre el suelo (rampas, ascensor que se mueve)
+    if (v.lengthSq() > 0) { v.normalize().multiplyScalar(2.45 * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.15 : 1) * dt); mover(v.x, v.z, dt); }
     if (W.colisiones) {
       const g = sueloEn(W.x, W.z, W.feet, W.feet - 6);
-      if (g > -Infinity) { const en = ascM && ascM.plataforma(W.x, W.z, W.feet) > -Infinity; W.feet = en ? g : W.feet + (g - W.feet) * Math.min(1, dt * 14); }
+      if (g > -Infinity) { const en = ascM && ascM.plataforma(W.x, W.z, W.feet) > -Infinity; W.feet = en ? g : W.feet + (g - W.feet) * Math.min(1, dt * 15); }
     }
     actualizarW(); camera.position.set(W.x, W.feet + OJOS, W.z);
   }
   function actualizarW() { W.X = W.x; W.Y = -W.z; }
 
   function ubicarValido(x, z, hint) {
-    const cand = [[0, 0]]; for (let r = 0.5; r <= 3; r += 0.5) for (let a = 0; a < 8; a++) cand.push([Math.cos((a * Math.PI) / 4) * r, Math.sin((a * Math.PI) / 4) * r]);
+    const cand = [[0, 0]];
+    for (let r = 0.45; r <= 3; r += 0.45) for (let a = 0; a < 8; a++) cand.push([Math.cos((a * Math.PI) / 4) * r, Math.sin((a * Math.PI) / 4) * r]);
     for (const [ox, oz] of cand) {
-      const pos = [x + ox, z + oz]; mundo.paredes(pos, hint + ESCALON + 0.05, hint + 1.7, R_CUERPO);
+      const pos = [x + ox, z + oz];
+      mundo.paredes(pos, hint + ESCALON + 0.05, hint + 1.72, R_CUERPO);
       const g = mundo.suelo(pos[0], pos[1], hint + 0.9, hint - 1.3);
-      if (g > -Infinity && Math.hypot(pos[0] - (x + ox), pos[1] - (z + oz)) < 0.2) return { x: pos[0], z: pos[1], feet: g };
+      if (g > -Infinity && Math.hypot(pos[0] - (x + ox), pos[1] - (z + oz)) < 0.22) return { x: pos[0], z: pos[1], feet: g };
     }
     return null;
   }
@@ -181,13 +279,16 @@ export function iniciarV136(api) {
     camera.position.set(W.x, W.feet + OJOS, W.z); pedirSombras();
   }
   function entrarCaminata() {
-    // si la cámara actual está sobre suelo válido, usarla; si no, hall de entrada
-    const g = mundo.suelo(camera.position.x, camera.position.z, camera.position.y - 1.2, camera.position.y - 4);
-    if (g > -Infinity && camera.position.y - g < 3 && W.colisiones) { colocarCamina(camera.position.x, camera.position.z, g, api.getLook().yaw); return; }
+    const g = mundo.suelo(camera.position.x, camera.position.z, camera.position.y - 1.1, camera.position.y - 4);
+    if (g > -Infinity && camera.position.y - g < 3.1 && W.colisiones) { colocarCamina(camera.position.x, camera.position.z, g, api.getLook().yaw); return; }
     irA('PB', 'Hall de entrada');
   }
   function alCambiarModo(m) {
-    if (m !== 'walk') { W.activo = false; return; }
+    if (m !== 'walk') {
+      W.activo = false;
+      if (sombraWalkActiva) restaurarSombrasGlobales();
+      return;
+    }
     if (!V.listo || !mundo.n) { W.activo = false; return; }
     if (W.enColocacion) { W.activo = true; return; }
     entrarCaminata();
@@ -196,7 +297,7 @@ export function iniciarV136(api) {
   // puntos de partida
   const PUNTOS = {
     SS: [['Cocheras oeste', 4.2, 18.2], ['Rampa de acceso norte', 32.0, 19.2], ['Centro del nivel', 14.4, 12.0]],
-    PB: [['Hall de entrada', 24.2, 10.2], ['Palier de servicio y escalera', 13.9, 7.4], ['Cocheras PB', 3.2, 17.5], ['Frente · vereda y portones', 37.5, 8.0]],
+    PB: [['Hall de entrada', 24.2, 10.2], ['Vestíbulo Ascensor B', 10.9, 9.0], ['Palier de servicio y escalera', 13.9, 7.4], ['Cocheras PB', 3.2, 17.5], ['Frente · vereda y portones', 37.5, 8.0]],
     EP: [['Gym', 25.0, 4.5], ['Cocheras y motos', 3.5, 16.5], ['Palier de servicio', 13.9, 7.0]],
     P1: [['Palier de ascensores', 14.0, 6.2], ['Unidad C (oeste)', 6.0, 10.0], ['Unidad B (este-norte)', 24.0, 11.0]],
     TIPO: [['Palier de ascensores', 14.0, 6.2], ['Depto A · living', 25.8, 11.4], ['Depto A · master suite', 24.2, 3.5], ['Depto B · living', 3.1, 11.4], ['Depto B · master suite', 4.7, 3.5], ['Balcón A', 24.0, 15.8], ['Balcón B', 5.0, 15.8]],
@@ -207,27 +308,29 @@ export function iniciarV136(api) {
   function irA(lv, nombre) {
     const lista = PUNTOS[clavePuntos(lv)] || PUNTOS.TIPO; const p = lista.find((q) => q[0] === nombre) || lista[0];
     const hint = lv === 'CALLE' ? 0 : nivelesZ[lv];
-    const yaw = (lv === 'CALLE' || nombre.startsWith('Frente')) ? Math.PI / 2 : 0; // calle: mirar al edificio (oeste)
+    const yaw = (lv === 'CALLE' || nombre.startsWith('Frente') || nombre.includes('Ascensor B')) ? Math.PI / 2 : 0;
     colocarCamina(p[1], -p[2], hint, yaw);
     statusEl.textContent = `Caminata libre · ${lv === 'CALLE' ? 'Exterior' : lv} · ${p[0]} (WASD, arrastrar para mirar, Shift corre).`;
   }
 
-  // ------------------------------------------------------------------ casa de muñeca por nivel
+  // ------------------------------------------------------------------ casa de muñeca por nivel (preserva origSide!)
   function casaMuneca(zPiso) {
     casaZ = (zPiso === null || zPiso === undefined) ? null : zPiso; casaActiva = casaZ !== null;
-    const planos = casaActiva ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), casaZ + 2.52), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(casaZ - 0.38))] : [];
-    // V144: se recortan TODOS los objetos de la escena (rellenos, hall, pines, mobiliario, reposeras, tiras LED), no solo la torre,
-    // para que cada casa de muñeca quede aislada y no se vean objetos de otros pisos
+    const planos = casaActiva ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), casaZ + 2.45), new THREE.Plane(new THREE.Vector3(0, 1, 0), -(casaZ - 0.38))] : [];
     const aplicar = (n) => {
       if (!n.isMesh || !n.material) return;
       for (const m of (Array.isArray(n.material) ? n.material : [n.material])) {
         if (m === skyMat) continue;
-        m.clippingPlanes = planos; m.clipShadows = casaActiva; m.side = casaActiva ? THREE.DoubleSide : THREE.FrontSide; m.needsUpdate = true;
+        if (m.userData.origSide === undefined) m.userData.origSide = m.side;
+        m.clippingPlanes = planos;
+        m.clipShadows = casaActiva;
+        m.side = casaActiva ? THREE.DoubleSide : m.userData.origSide;
+        m.needsUpdate = true;
       }
     };
     for (const hijo of scene.children) { if (hijo === entorno || hijo.isLight || hijo.userData.noClip) continue; hijo.traverse(aplicar); }
     if (entorno) entorno.visible = !casaActiva;
-    scene.fog.density = casaActiva ? 0 : nieblaBase;
+    if (scene.fog) scene.fog.density = casaActiva ? 0 : getNieblaBase();
     if (casaActiva) statusEl.textContent = `Casa de muñeca activa (nivel NPT ${casaZ.toFixed(2)} m). Arrastrá, WASD o cambiá a Vuelo/Caminata.`;
     pedirSombras();
   }
@@ -240,21 +343,21 @@ export function iniciarV136(api) {
     const niveles = ['SS', 'PB', 'EP', 'P1', ...Array.from({ length: 12 }, (_, i) => 'P' + (i + 2)), 'P14'];
     const rotulo = (l) => ({ SS: 'SS · Subsuelo −2,80', PB: 'PB · ±0,00', EP: 'EP · Entrepiso +2,80', P1: '2° Piso (P1) · 3 unidades', P14: 'Terraza P14' }[l] || `${l} · Planta tipo`);
     const css = document.createElement('style');
-    css.textContent = '.v136-sec select,.v136-sec button{width:100%;margin:3px 0;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--panel2,#1b2531);color:inherit;font:inherit;cursor:pointer}.v136-sec button.on{background:#a8321f;border-color:#d9503a}.v136-sec .fila{display:grid;grid-template-columns:1fr 1fr;gap:6px}.v136-sec label{display:flex;gap:6px;align-items:center;font-size:12px;margin:3px 0}';
+    css.textContent = '.v136-sec select,.v136-sec button{width:100%;margin:3px 0;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--panel2,#1b2531);color:inherit;font:inherit;cursor:pointer;min-height:38px}.v136-sec button.on{background:#a8321f;border-color:#d9503a}.v136-sec .fila{display:grid;grid-template-columns:1fr 1fr;gap:6px}.v136-sec label{display:flex;gap:6px;align-items:center;font-size:12px;margin:3px 0}';
     document.head.appendChild(css);
     const cam = seccion('Caminata libre (con colisiones)', `
       <select id="v-nivel">${[...niveles, 'CALLE'].map((l) => `<option value="${l}">${l === 'CALLE' ? 'Exterior · calle y vereda' : rotulo(l)}</option>`).join('')}</select>
       <select id="v-punto"></select>
       <div class="fila"><button id="v-ir" class="primary">Caminar desde aquí</button><button id="v-clic">Elegir punto con clic</button></div>
       <label><input type="checkbox" id="v-colision" checked> Detección de colisiones</label>
-      <div style="font-size:11px;color:var(--muted)">Las puertas, portones y ascensores se abren solos al acercarte. Dentro del ascensor aparece la botonera. La pileta y el vacío de la terraza están bloqueados.</div>`);
+      <div style="font-size:11px;color:var(--muted)">Las puertas, portones y ascensores se abren al acercarte. Dentro de la cabina aparece la botonera sin interferir con WASD.</div>`);
     const casa = seccion('Casa de muñeca', `
-      <select id="v-casa-nivel">${niveles.filter((l) => (/^P(\d+)$/.test(l) && l !== 'P14') || l === 'SS' || l === 'PB' || l === 'EP').map((l) => `<option value="${l}">${{ SS: 'SS −2,80 · 22 cocheras y accesos', PB: 'PB ±0,00 · 17 cocheras, hall y accesos', EP: 'EP +2,80 · 16 cocheras y gym', P1: '2° Piso (P1) · distinta' }[l] || (l + ' · Planta tipo')}</option>`).join('')}</select>
+      <select id="v-casa-nivel">${niveles.filter((l) => (/^P(\d+)$/.test(l) && l !== 'P14') || l === 'SS' || l === 'PB' || l === 'EP').map((l) => `<option value="${l}">${{ SS: 'SS −2,80 · 22 cocheras y accesos', PB: 'PB ±0,00 · 17 cocheras, hall y accesos', EP: 'EP +2,80 · 16 cocheras y gym', P1: '2° Piso (P1) · 3 unidades' }[l] || (l + ' · Planta tipo')}</option>`).join('')}</select>
       <div class="fila"><button id="v-casa-on">Ver planta</button><button id="v-casa-off">Salir</button></div>`);
-    const grab = seccion('Grabación · clips y video→video (720p)', `
-      <div class="fila"><button id="v-rec">● Grabar clip</button><button id="v-tray">⏺ Grabar trayecto</button></div>
+    const grab = seccion('Grabación · clips y video a video (720p)', `
+      <div class="fila"><button id="v-rec">Grabar clip</button><button id="v-tray">Grabar trayecto</button></div>
       <select id="v-pases"><option value="color">Pase: color</option><option value="color,arcilla,profundidad,normales">Pases: color + arcilla + profundidad + normales</option><option value="arcilla">Pase: arcilla</option><option value="profundidad">Pase: profundidad</option><option value="normales">Pase: normales</option></select>
-      <div class="fila"><button id="v-play">▶ Renderizar trayecto</button><button id="v-cargar">Cargar trayecto…</button></div>
+      <div class="fila"><button id="v-play">Renderizar trayecto</button><button id="v-cargar">Cargar trayecto…</button></div>
       <input id="v-file" type="file" accept=".json" style="display:none">`);
     const ref = aside.querySelector('#cams-ext') ? aside.querySelector('#cams-ext').parentElement : null;
     if (ref) { aside.insertBefore(cam, ref); aside.insertBefore(casa, ref); aside.insertBefore(grab, ref); } else { aside.append(cam, casa, grab); }
@@ -269,9 +372,8 @@ export function iniciarV136(api) {
     renderer.domElement.addEventListener('pointerup', (e) => {
       if (!modoClic || e.button !== 0 || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
       const hit = api.pickAt(e); if (!hit) return;
-      const p = hit.point; let hint = p.y;
-      if (hit.face && hit.face.normal.y < 0.5) { hint = p.y; }
-      modoClic = false; bClic.classList.remove('on'); colocarCamina(p.x, p.z, hint, api.getLook().yaw);
+      const p = hit.point;
+      modoClic = false; bClic.classList.remove('on'); colocarCamina(p.x, p.z, p.y, api.getLook().yaw);
       statusEl.textContent = `Caminata libre desde X=${p.x.toFixed(2)} Y=${(-p.z).toFixed(2)} Z=${p.y.toFixed(2)}.`;
     });
     crearBarra({ W, nivelesZ, getMode: api.getMode, reubicar, aside });
@@ -282,13 +384,13 @@ export function iniciarV136(api) {
       camera.position.set(14.455, z + 22.2, -27.5); controls.target.set(14.455, z + 0.7, -8.65); controls.update();
     });
     casa.querySelector('#v-casa-off').addEventListener('click', () => casaMuneca(null));
-    // grabación
+
     rec = crearGrabador({ renderer, scene, camera, statusEl });
     const bRec = grab.querySelector('#v-rec'), bTr = grab.querySelector('#v-tray'), file = grab.querySelector('#v-file');
-    bRec.addEventListener('click', () => { if (rec.G.grabando) { rec.detenerClip(); bRec.textContent = '● Grabar clip'; bRec.classList.remove('on'); } else { rec.iniciarClip(api.getTag()); bRec.textContent = '■ Detener clip'; bRec.classList.add('on'); } });
+    bRec.addEventListener('click', () => { if (rec.G.grabando) { rec.detenerClip(); bRec.textContent = 'Grabar clip'; bRec.classList.remove('on'); } else { rec.iniciarClip(api.getTag()); bRec.textContent = 'Detener clip'; bRec.classList.add('on'); } });
     bTr.addEventListener('click', () => {
-      if (rec.G.grabandoTrayecto) { const t = rec.detenerTrayecto(); bTr.textContent = '⏺ Grabar trayecto'; bTr.classList.remove('on'); rec.guardar(new Blob([JSON.stringify(t)], { type: 'application/json' }), `Torre_Edmon_trayecto_${Date.now()}.json`); }
-      else { rec.iniciarTrayecto(); bTr.textContent = '■ Detener trayecto'; bTr.classList.add('on'); }
+      if (rec.G.grabandoTrayecto) { const t = rec.detenerTrayecto(); bTr.textContent = 'Grabar trayecto'; bTr.classList.remove('on'); rec.guardar(new Blob([JSON.stringify(t)], { type: 'application/json' }), `Torre_Edmon_trayecto_${Date.now()}.json`); }
+      else { rec.iniciarTrayecto(); bTr.textContent = 'Detener trayecto'; bTr.classList.add('on'); }
     });
     grab.querySelector('#v-cargar').addEventListener('click', () => file.click());
     file.addEventListener('change', async () => { const f = file.files[0]; if (!f) return; try { rec.G.trayecto = JSON.parse(await f.text()); statusEl.textContent = `Trayecto cargado: ${rec.G.trayecto.cuadros.length} cuadros.`; } catch (e) { statusEl.textContent = 'Archivo de trayecto inválido.'; } });
@@ -296,8 +398,8 @@ export function iniciarV136(api) {
       const pases = grab.querySelector('#v-pases').value.split(',');
       await rec.renderizarPases(rec.G.trayecto, pases, api.getTag(), aplicarPose, (dt) => simular(dt));
     });
-    // V145: recorridos de cámara por puntos (Caminar y Vuelo) con velocidad, zoom y paneos
     recorrido = crearRecorrido({ scene, camera, renderer, statusEl, aside, api, W, simular, onResize: api.onResize, controls, V, rec, guardarBlob: (b, n) => rec.guardar(b, n) });
+    crearExportadorLumion({ scene, statusEl, aside, V, nivelesZ, getContext: () => ({ torre, entorno, asc, parches, relleno, ascM }) });
   }
 
   function reubicar() { if (!W.activo) { irA('PB', 'Hall de entrada'); return; } colocarCamina(W.x, W.z, W.feet, api.getLook().yaw); }
@@ -321,27 +423,38 @@ export function iniciarV136(api) {
     if (!V.listo) { renderer.shadowMap.needsUpdate = true; return; }
     if (!rec || !rec.G.reproduciendo) simular(dt);
     if (ascM) ascM.refrescarPopup();
-    ajustarResolucion(dt);
-    // iluminación interior y sombras de alta resolución alrededor del caminante
+    const hBase = getHemiBase();
     if (W.activo) {
-      const adentro = mundo.techo(W.x, W.z, W.feet + 1.0, 3.4) < Infinity;
-      luzInterior.position.set(W.x, W.feet + 2.1, W.z); luzInterior.intensity = adentro ? 4.5 : 0;
-      hemi.intensity = adentro ? hemiBase * 0.5 : hemiBase * 0.7;
-      scene.environmentIntensity = adentro ? 0.2 : 0.55;
+      const adentro = mundo.techo(W.x, W.z, W.feet + 1.0, 3.8) < Infinity;
+      luzInterior.position.set(W.x, W.feet + 2.1, W.z); luzInterior.intensity = adentro ? 4.2 : 0;
+      hemi.intensity = adentro ? hBase * 0.55 : hBase * 0.78;
+      scene.environmentIntensity = adentro ? 0.24 : 0.58;
       if (Math.hypot(W.x - ultimoCentroSombra[0], W.z - ultimoCentroSombra[1]) > 6) {
         const d = 46; sun.shadow.camera.left = -d; sun.shadow.camera.right = d; sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d; sun.shadow.camera.updateProjectionMatrix();
-        sun.target.position.set(W.x, W.feet, W.z); sun.position.set(W.x + 120, W.feet + 165, W.z - 90); sun.target.updateMatrixWorld();
-        ultimoCentroSombra = [W.x, W.z]; pedirSombras();
+        const sd = api.getSunDir ? api.getSunDir() : new THREE.Vector3(120, 165, -90).normalize();
+        sun.target.position.set(W.x, W.feet, W.z);
+        sun.position.set(W.x + sd.x * 200, W.feet + sd.y * 200, W.z + sd.z * 200);
+        sun.target.updateMatrixWorld();
+        ultimoCentroSombra = [W.x, W.z]; sombraWalkActiva = true; pedirSombras();
       }
-    } else if (luzInterior.intensity) { luzInterior.intensity = 0; hemi.intensity = hemiBase * 0.7; scene.environmentIntensity = 0.55; }
+    } else {
+      if (luzInterior.intensity) { luzInterior.intensity = 0; hemi.intensity = hBase * 0.78; scene.environmentIntensity = 0.58; }
+      if (sombraWalkActiva) restaurarSombrasGlobales();
+    }
     const ahora = performance.now();
     if (sombrasSucias && ahora - ultimaSombra > 220) { renderer.shadowMap.needsUpdate = true; sombrasSucias = false; ultimaSombra = ahora; }
   }
   function despuesDeRenderizar() { if (rec) rec.alCuadro(poseActual); }
+  function alCambiarSol() {
+    hornearIBL();
+    if (W.activo) { ultimoCentroSombra = [1e9, 1e9]; }
+    else { restaurarSombrasGlobales(); }
+    pedirSombras();
+  }
 
   Object.assign(V, {
     _debug: { W, mundo, get asc() { return ascM; }, get parches() { return parches; }, mover, sueloEn },
-    alCargar, cuadro, paso, alCambiarModo, casaMuneca, despuesDeRenderizar, pedirSombras, colocarCamina, irA,
+    alCargar, cuadro, paso, alCambiarModo, casaMuneca, despuesDeRenderizar, pedirSombras, colocarCamina, irA, alCambiarSol,
     recorridoTick: (dt) => (recorrido ? recorrido.tick(dt) : false),
     caminando: () => W.activo && V.listo && mundo.n > 0,
   });

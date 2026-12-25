@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Torre Edmón · Visor Integral V135</title>
+  <title>Torre Edmón · Visor 3D Integral V150</title>
   <style>
     :root {
       --bg: #121417;
@@ -29,8 +29,13 @@
     body.collapsed aside { display: none; }
     @media (max-width: 768px) {
       body { grid-template-columns: 1fr; grid-template-rows: 46vh 54vh; }
+      body.collapsed { grid-template-rows: 1fr; }
       aside { max-height: 46vh; border-right: none; border-bottom: 1px solid var(--border); padding: 12px; }
       #toggle-ui { display: none; }
+    }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     aside {
       background: var(--panel);
@@ -269,8 +274,8 @@
 <body>
   <aside>
     <div>
-      <h1>Torre Edmón · V135</h1>
-      <div class="sub">27°21'11.4"S 55°53'38.2"W · Pórtico 414, Hall PB + Cartel LED, Ascensores A/B/S, Palacio Sur, Encarnación e Isla del Medio</div>
+      <h1>Torre Edmón · V150</h1>
+      <div class="sub">27°21'11.4"S 55°53'38.2"W · Costanera Posadas, Anfiteatro, Hall PB mármol negro, Ascensores A/B/S, Cocheras SS/PB/EP y Exportador Lumion</div>
     </div>
 
     <div>
@@ -295,6 +300,15 @@
         <span>Velocidad</span>
         <input id="speed" type="range" min="0.4" max="3.0" step="0.1" value="1.0" />
         <span id="speed-val">1.0×</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Iluminación Posadas</div>
+      <div class="mode-row" id="sun-presets">
+        <button class="active" data-sun="atardecer">Atardecer</button>
+        <button data-sun="mediodia">Mediodía</button>
+        <button data-sun="manana">Mañana</button>
       </div>
     </div>
 
@@ -328,7 +342,7 @@
       <div class="pins-footer" id="tags-footer" style="display:none; grid-template-columns: 1fr;"><button class="primary" id="btn-copy-tags">Copiar reporte de tags</button></div>
     </div>
 
-    <div id="status">Cargando modelo integral V135 + extensión V136…</div>
+    <div id="status">Cargando modelo integral V150 (torre, entorno y ascensores)…</div>
 
     <div class="meta-box">
       <strong>Órbita / Caja de Muñeca:</strong> Izq. rotar · Der. desplazar · WASD mover · Rueda zoom.<br />
@@ -388,50 +402,94 @@
     const statusEl = document.getElementById('status');
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.06;
     renderer.localClippingEnabled = true;
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xd8e5f0, 0.000048);
+    scene.fog = new THREE.FogExp2(0xe4d5c3, 0.000052);
 
-    // Atmospheric gradient sky dome (16 km radius so Puente 3.11km, Encarnacion 2.76km & Isla del Medio 5.77km read crisp)
+    // Atmospheric gradient sky dome (16 km radius) with solar glow & AgX/sRGB output
+    const SUN_PRESETS = {
+      atardecer: {
+        // Golden Hour Posadas: sol 262° OSO, elev 20° (baña fachada Oeste/Norte y refleja sobre el Paraná)
+        dir: new THREE.Vector3(-0.92, 0.34, 0.16).normalize(),
+        sunCol: 0xffd7a4, sunInt: 2.65,
+        hemiSky: 0xf4dfca, hemiGround: 0x4c463e, hemiInt: 0.78,
+        fillCol: 0x9bb8d9, fillInt: 0.52,
+        top: 0x3b6598, horizon: 0xebd1b5, bottom: 0x8e9ca8,
+        fogCol: 0xe4d5c3, fogDen: 0.000052,
+      },
+      mediodia: {
+        dir: new THREE.Vector3(0.52, 0.78, -0.35).normalize(),
+        sunCol: 0xfff5e4, sunInt: 2.40,
+        hemiSky: 0xf2f7fc, hemiGround: 0x4f5a49, hemiInt: 0.85,
+        fillCol: 0xbcd3e8, fillInt: 0.55,
+        top: 0x4d7fb4, horizon: 0xdbe6ef, bottom: 0x9fb2bd,
+        fogCol: 0xd8e5f0, fogDen: 0.000046,
+      },
+      manana: {
+        dir: new THREE.Vector3(0.84, 0.42, -0.34).normalize(),
+        sunCol: 0xffe4bc, sunInt: 2.50,
+        hemiSky: 0xeaf2fb, hemiGround: 0x4d5548, hemiInt: 0.80,
+        fillCol: 0xa9c4de, fillInt: 0.50,
+        top: 0x4374a8, horizon: 0xe6dfd6, bottom: 0x95a8b5,
+        fogCol: 0xe1e4e8, fogDen: 0.000048,
+      },
+    };
+    let activeSunKey = 'atardecer';
+    let currentSunDir = SUN_PRESETS.atardecer.dir.clone();
+    let currentHemiBase = SUN_PRESETS.atardecer.hemiInt;
+    let currentFogBase = SUN_PRESETS.atardecer.fogDen;
+
     const skyGeo = new THREE.SphereGeometry(16000, 32, 20);
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
-        topColor: { value: new THREE.Color(0x5282b5) },
-        horizonColor: { value: new THREE.Color(0xdbe6ef) },
-        bottomColor: { value: new THREE.Color(0x9fb2bd) },
+        topColor: { value: new THREE.Color(SUN_PRESETS.atardecer.top) },
+        horizonColor: { value: new THREE.Color(SUN_PRESETS.atardecer.horizon) },
+        bottomColor: { value: new THREE.Color(SUN_PRESETS.atardecer.bottom) },
+        sunDir: { value: currentSunDir.clone() },
+        sunColor: { value: new THREE.Color(SUN_PRESETS.atardecer.sunCol) },
       },
       vertexShader: `varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: `
         uniform vec3 topColor; uniform vec3 horizonColor; uniform vec3 bottomColor;
+        uniform vec3 sunDir; uniform vec3 sunColor;
         varying vec3 vPos;
         void main(){
-          float h = normalize(vPos).y;
+          vec3 dir = normalize(vPos);
+          float h = dir.y;
           vec3 col = h >= 0.0 ? mix(horizonColor, topColor, pow(h, 0.55)) : mix(horizonColor, bottomColor, pow(-h, 0.6));
+          float sd = max(dot(dir, normalize(sunDir)), 0.0);
+          col += sunColor * (pow(sd, 24.0) * 0.22 + pow(sd, 220.0) * 0.65) * smoothstep(-0.05, 0.12, h);
           gl_FragColor = vec4(col, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
         }
       `,
     });
-    scene.add(new THREE.Mesh(skyGeo, skyMat));
+    const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+    skyMesh.name = 'SkyDome';
+    skyMesh.userData.noClip = true;
+    scene.add(skyMesh);
 
     const camera = new THREE.PerspectiveCamera(44, host.clientWidth / host.clientHeight, 0.15, 18000);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
 
-    const hemi = new THREE.HemisphereLight(0xf2f7fc, 0x4f5a49, 0.85);
+    const hemi = new THREE.HemisphereLight(SUN_PRESETS.atardecer.hemiSky, SUN_PRESETS.atardecer.hemiGround, SUN_PRESETS.atardecer.hemiInt);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xfff4e0, 2.35);
-    sun.position.set(120, 165, -90);
+    const sun = new THREE.DirectionalLight(SUN_PRESETS.atardecer.sunCol, SUN_PRESETS.atardecer.sunInt);
+    sun.position.set(14.5 + currentSunDir.x * 225, 18 + currentSunDir.y * 225, -8.65 + currentSunDir.z * 225);
+    sun.target.position.set(14.5, 18, -8.65);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.camera.near = 10;
@@ -441,13 +499,72 @@
     sun.shadow.camera.right = d;
     sun.shadow.camera.top = d;
     sun.shadow.camera.bottom = -d;
-    sun.shadow.bias = -0.0005;
+    sun.shadow.bias = -0.0003;
+    sun.shadow.normalBias = 0.035;
     scene.add(sun);
     scene.add(sun.target);
 
-    const fill = new THREE.DirectionalLight(0xbcd3e8, 0.55);
+    const fill = new THREE.DirectionalLight(SUN_PRESETS.atardecer.fillCol, SUN_PRESETS.atardecer.fillInt);
     fill.position.set(-90, 60, 110);
     scene.add(fill);
+
+    const uWaterTime = { value: 0 };
+    function aplicarAgua(raices) {
+      const hechos = new Set();
+      for (const r of raices) r && r.traverse((n) => {
+        if (!n.isMesh || !n.material) return;
+        for (const m of (Array.isArray(n.material) ? n.material : [n.material])) {
+          if (hechos.has(m) || !/RiverParana|PoolWater/i.test(m.name || '')) continue;
+          hechos.add(m);
+          const esRio = /RiverParana/i.test(m.name);
+          m.roughness = esRio ? 0.14 : 0.08;
+          m.metalness = esRio ? 0.18 : 0.10;
+          m.envMapIntensity = 1.65;
+          m.onBeforeCompile = (sh) => {
+            sh.uniforms.uWaterTime = uWaterTime;
+            sh.uniforms.uWaveScale = { value: esRio ? 0.16 : 2.2 };
+            sh.uniforms.uWaveAmp = { value: esRio ? 0.055 : 0.035 };
+            sh.vertexShader = sh.vertexShader
+              .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+              .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+            sh.fragmentShader = sh.fragmentShader
+              .replace('#include <common>', '#include <common>\nvarying vec3 vWPos; uniform float uWaterTime, uWaveScale, uWaveAmp;')
+              .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+              {
+                vec2 wp = vWPos.xz * uWaveScale;
+                float w1 = sin(wp.x * 1.4 + uWaterTime * 1.15 + cos(wp.y * 0.9 - uWaterTime * 0.7));
+                float w2 = cos(wp.y * 1.8 - uWaterTime * 0.95 + sin(wp.x * 1.1 + uWaterTime * 0.6));
+                normal = normalize(normal + vec3(w1 * uWaveAmp, 0.0, w2 * uWaveAmp));
+              }`);
+          };
+          m.customProgramCacheKey = () => 'v150_water_' + m.name;
+          m.needsUpdate = true;
+        }
+      });
+    }
+
+    function applySunPreset(key) {
+      const p = SUN_PRESETS[key] || SUN_PRESETS.atardecer;
+      activeSunKey = key;
+      currentSunDir.copy(p.dir);
+      currentHemiBase = p.hemiInt;
+      currentFogBase = p.fogDen;
+      sun.color.setHex(p.sunCol); sun.intensity = p.sunInt;
+      hemi.color.setHex(p.hemiSky); hemi.groundColor.setHex(p.hemiGround); hemi.intensity = p.hemiInt * 0.78;
+      fill.color.setHex(p.fillCol); fill.intensity = p.fillInt;
+      skyMat.uniforms.topColor.value.setHex(p.top);
+      skyMat.uniforms.horizonColor.value.setHex(p.horizon);
+      skyMat.uniforms.bottomColor.value.setHex(p.bottom);
+      skyMat.uniforms.sunDir.value.copy(p.dir);
+      skyMat.uniforms.sunColor.value.setHex(p.sunCol);
+      scene.fog.color.setHex(p.fogCol);
+      if (!casaOn()) scene.fog.density = p.fogDen;
+      document.querySelectorAll('#sun-presets [data-sun]').forEach((b) => b.classList.toggle('active', b.dataset.sun === key));
+      if (V && V.alCambiarSol) V.alCambiarSol();
+    }
+    document.querySelectorAll('#sun-presets [data-sun]').forEach((b) => {
+      b.addEventListener('click', () => applySunPreset(b.dataset.sun));
+    });
 
     // glTF Y-up: x = X_m, y = Z_m, z = -Y_m
     const extPresets = [
@@ -464,7 +581,7 @@
       { id: 'hall_recepcion_led', name: 'PB · Hall Recepción (Y 7,90–14,06 m)', pos: [24.2, 1.75, -10.2], target: [20.4, 1.45, -13.8], mode: 'walk' },
       { id: 'hall_servicio_pb', name: 'PB · Palier Servicio, Ascensores y Salida', pos: [13.9, 1.72, -7.4], target: [13.9, 1.35, -4.4], mode: 'walk' },
       { id: 'p10_living_balcon', name: 'P10 · Living, Comedor e Isla Balcón', pos: [25.8, 34.91, -11.4], target: [18.0, 34.5, -14.2], mode: 'walk' },
-      { id: 'p10_cocina_barra', name: 'P10 · Cocina 2,66 m, Horno y HE', pos: [17.0, 34.91, -10.8], target: [15.5, 34.3, -13.6], mode: 'walk' },
+      { id: 'p10_cocina_barra', name: 'P10 · Cocina lineal, Heladera 2 puertas y Barra', pos: [17.0, 34.91, -10.8], target: [15.5, 34.3, -13.6], mode: 'walk' },
       { id: 'p10_master_suite', name: 'P10 · Dormitorio Master Suite', pos: [24.2, 34.91, -3.5], target: [27.5, 34.6, -3.5], mode: 'walk' },
       { id: 'p14_gym_interior', name: 'P14 · Gym Interior (Vista Río)', pos: [21.5, 48.66, -2.5], target: [24.8, 48.3, -6.2], mode: 'walk' },
       { id: 'ss_cocheras', name: 'SS −2,80 · 22 Cocheras, Salas e Incendio', pos: [4.2, -1.05, -18.2], target: [16.0, -1.65, -12.2], mode: 'walk' },
@@ -529,13 +646,24 @@
     populateCams(extPresets, document.getElementById('cams-ext'));
     populateCams(intPresets, document.getElementById('cams-int'));
 
+    const BUILD_REV = 'v150_20261224';
+    function registrarPickables(...raices) {
+      for (const r of raices) {
+        if (!r) continue;
+        r.traverse((n) => {
+          if (n.isMesh && !pickables.includes(n)) pickables.push(n);
+        });
+      }
+    }
     V = iniciarV136({
-      scene, camera, renderer, controls, sun, hemi, statusEl, skyMat, aside: document.querySelector('aside'), rev: 'v136_20261221',
+      scene, camera, renderer, controls, sun, hemi, statusEl, skyMat, aside: document.querySelector('aside'), rev: BUILD_REV,
       getMode: () => camMode, setMode, getTag: () => currentTag,
       getLook: () => ({ yaw, pitch }), setLook: (y, p) => { yaw = y; pitch = p || 0; },
       pickAt: (e) => pickAt(e), onResize: () => onResize(),
+      registrarPickables, aplicarAgua,
+      getSunDir: () => currentSunDir, getHemiBase: () => currentHemiBase, getFogBase: () => currentFogBase,
     });
-    window.__edmon = { V, scene, camera, renderer, THREE };
+    window.__edmon = { V, scene, camera, controls, renderer, THREE, applySunPreset };
     document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
     document.getElementById('btn-reset').addEventListener('click', () => {
       const firstBtn = document.getElementById('cams-ext').firstChild;
@@ -562,6 +690,8 @@
     // =========================================================================
     const pickables = [];
     const pinGroup = new THREE.Group();
+    pinGroup.name = 'PinGroup';
+    pinGroup.userData.noClip = true;
     scene.add(pinGroup);
     const pinObjects = new Map();
     let pins = [];
@@ -589,8 +719,8 @@
       const X = Number(pt.x.toFixed(3));
       const Y = Number((-pt.z).toFixed(3));
       const Z = Number(pt.y.toFixed(3));
-      // Inverse of ll2xy (osm_anchor_v111: dx=2.87, dy=8.16, az=6.85 deg NNE)
-      const u = X - 14.455 - 2.87;
+      // Inverse of ll2xy (osm_anchor_v138: dx=7.57, dy=8.16, az=6.85 deg NNE)
+      const u = X - 14.455 - 7.57;
       const v = Y - 8.65 - 8.16;
       const dE = u * COS_AZ + v * SIN_AZ;
       const dN = -u * SIN_AZ + v * COS_AZ;
@@ -1081,8 +1211,13 @@
         if (v) {
           if (!mesh.userData.__origMat) mesh.userData.__origMat = { color: m.color.getHex(), metalness: m.metalness, roughness: m.roughness };
           m.color.set(v.color);
-          if (v.metalness !== undefined) m.metalness = v.metalness;
-          if (v.roughness !== undefined) m.roughness = v.roughness;
+          if (m.name === 'M_AluarA40Black') {
+            m.metalness = Math.max(v.metalness ?? 0.62, 0.62);
+            m.roughness = Math.min(v.roughness ?? 0.32, 0.32);
+          } else {
+            if (v.metalness !== undefined) m.metalness = v.metalness;
+            if (v.roughness !== undefined) m.roughness = v.roughness;
+          }
           m.needsUpdate = true;
         } else if (mesh.userData.__origMat) {
           const o = mesh.userData.__origMat;
@@ -1340,34 +1475,30 @@
       if (tagMode) { tagMode = false; updateTagModeUI(); }
     });
 
-    // Save high-quality JPG directly to user's Windows Desktop (includes visible numbered 3D pins!)
+    // Save high-quality JPG (Desktop via local API when local, direct download on Vercel)
     document.getElementById('btn-photo').addEventListener('click', async () => {
-      statusEl.textContent = 'Guardando foto JPG en el Escritorio…';
+      statusEl.textContent = HAS_LOCAL_PIN_API ? 'Guardando foto JPG en el Escritorio…' : 'Preparando descarga JPG…';
       renderer.render(scene, camera);
       const dataUrl = renderer.domElement.toDataURL('image/jpeg', 0.95);
-      try {
-        const r = await fetch('/api/save-photo', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ dataUrl, tag: currentTag }),
-        });
-        const j = await r.json();
-        if (j.ok) {
-          statusEl.textContent = `JPG guardado en Escritorio: ${j.file}`;
-        } else {
-          throw new Error(j.error || 'Error');
-        }
-      } catch {
-        const a = document.createElement('a');
-        a.download = `Torre_Edmon_${currentTag}.jpg`;
-        a.href = dataUrl;
-        a.click();
-        statusEl.textContent = `JPG descargado (fallback): Torre_Edmon_${currentTag}.jpg`;
+      if (HAS_LOCAL_PIN_API) {
+        try {
+          const r = await fetch('/api/save-photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ dataUrl, tag: currentTag }),
+          });
+          const j = await r.json();
+          if (j.ok) { statusEl.textContent = `JPG guardado en Escritorio: ${j.file}`; return; }
+        } catch {}
       }
+      const a = document.createElement('a');
+      a.download = `Torre_Edmon_${currentTag}.jpg`;
+      a.href = dataUrl;
+      a.click();
+      statusEl.textContent = `JPG descargado: Torre_Edmon_${currentTag}.jpg`;
     });
 
-    // Load unified integral V135 GLBs with explicit cache-busting query string (?rev=v135_20261221b)
-    const BUILD_REV = 'v136_20261221';
+    // Load unified integral V135/V150 GLBs with explicit cache-busting query string
     const loader = new GLTFLoader();
     let loaded = 0;
     const files = [
@@ -1409,11 +1540,14 @@
     }
     window.addEventListener('resize', onResize);
 
-    const clock = new THREE.Clock();
+    let lastFrameMs = performance.now();
     const fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-    (function animate() {
+    (function animate(now) {
       requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      const tNow = typeof now === 'number' ? now : performance.now();
+      const dt = Math.min(Math.max((tNow - lastFrameMs) / 1000, 0), 0.05);
+      lastFrameMs = tNow;
+      uWaterTime.value += dt;
       const controlRecorrido = !!(V && V.recorridoTick && V.recorridoTick(dt));
       if (controlRecorrido) { /* V145: el recorrido por puntos controla la cámara */ }
       else if (camMode === 'orbit') {

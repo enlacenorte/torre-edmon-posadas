@@ -1,4 +1,7 @@
-// PINs V139 del usuario (21/12/2026). Se aplican en tiempo de ejecución sobre el visor Three.js.
+// PINs V139 / V150 del usuario. Se aplican en tiempo de ejecución sobre el visor Three.js.
+// V150: escenario del Anfiteatro limpio (se conserva M_AnfiStageFloor intacto y se retira M_AnfiSlate flotante a Z=-8.75),
+// tabique de mármol negro del Hall PB subido hasta la altura real del techo doble altura (5,40 m) y brazo al Ascensor B a 2,55 m,
+// y eliminado el solape de césped P1 con ext_v146.js.
 // Coordenadas de entrada en canon (X, Y, Z = NPT) -> glTF (x=X, y=Z, z=-Y).
 import * as THREE from 'three';
 import { retirarTriangulos } from './puertas.js';
@@ -51,25 +54,11 @@ function texCuadro() {
   });
 }
 
-function texLetras(texto, sub = '') {
-  return texCanvas(1024, 220, (g, w, h) => {
-    g.clearRect(0, 0, w, h);
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#d7dce0';
-    g.font = 'bold 104px Georgia, serif';
-    g.fillText(texto, w / 2, sub ? h * 0.43 : h * 0.52);
-    if (sub) {
-      g.fillStyle = '#c9a66b';
-      g.font = '600 34px system-ui, sans-serif';
-      g.fillText(sub, w / 2, h * 0.78);
-    }
-  });
-}
-
-/** Reasigna al mármol negro los triángulos de PARED (normal ~horizontal) cuya cara mira al interior del hall PB. */
+/** Reasigna al mármol negro los triángulos de PARED (normal ~horizontal) cuya cara mira al interior del hall PB y al vestíbulo del Ascensor B. */
 function revestirHall(raices, marmol) {
+  revestirHall.salida.clear();
   const HALL = { x: [7.7, 25.4], y: [7.9, 13.95], z: [0.0, 5.6] };
-  const NUCLEOS = [[18.9, 21.25, 7.8, 10.15], [7.65, 10.0, 7.8, 10.15]]; // A y B (interior de cabina/hueco)
+  const NUCLEOS = [[18.9, 21.25, 7.8, 10.15], [7.65, 10.0, 7.8, 10.15]];
   const MATS = new Set(['M_InteriorWall', 'M_ConcreteHA', 'M_IvoryPlaster', 'M_CeramicWhite', 'M_PorticoSand']);
   const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
   let total = 0;
@@ -83,9 +72,9 @@ function revestirHall(raices, marmol) {
       for (let j = 0; j < 3; j++) v[j].fromBufferAttribute(p, ix[t + j]).applyMatrix4(m.matrixWorld);
       e1.subVectors(v[1], v[0]); e2.subVectors(v[2], v[0]); n.crossVectors(e1, e2).normalize();
       let ok = false;
-      if (Math.abs(n.y) < 0.25) { // pared (y glTF = arriba)
+      if (Math.abs(n.y) < 0.25) {
         const cx = (v[0].x + v[1].x + v[2].x) / 3, cy = -(v[0].z + v[1].z + v[2].z) / 3, cz = (v[0].y + v[1].y + v[2].y) / 3;
-        const px = cx + n.x * 0.12, py = cy - n.z * 0.12; // punto 12 cm delante de la cara (canon)
+        const px = cx + n.x * 0.12, py = cy - n.z * 0.12;
         const dentro = px > HALL.x[0] && px < HALL.x[1] && py > HALL.y[0] && py < HALL.y[1] && cz > HALL.z[0] && cz < HALL.z[1];
         const enNucleo = NUCLEOS.some((q) => px > q[0] && px < q[1] && py > q[2] && py < q[3]);
         ok = dentro && !enNucleo;
@@ -93,7 +82,6 @@ function revestirHall(raices, marmol) {
       (ok ? mover : keep).push(ix[t], ix[t + 1], ix[t + 2]);
     }
     if (!mover.length) continue;
-    // nueva malla solo con los triángulos movidos, en coordenadas de mundo, con UV planares (2 m por repetición)
     const pos = [], uv = [];
     for (let t = 0; t < mover.length; t += 3) {
       for (let j = 0; j < 3; j++) v[j].fromBufferAttribute(p, mover[t + j]).applyMatrix4(m.matrixWorld);
@@ -102,7 +90,7 @@ function revestirHall(raices, marmol) {
     }
     const ng = new THREE.BufferGeometry();
     ng.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ng.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); ng.computeVertexNormals();
-    const nm = new THREE.Mesh(ng, marmol); nm.name = 'MarmolHall'; nm.receiveShadow = true; nm.userData.sinColision = true;
+    const nm = new THREE.Mesh(ng, marmol); nm.name = 'MarmolHall'; nm.receiveShadow = true;
     g.setIndex(new THREE.BufferAttribute(new (ix.constructor)(keep), 1)); g.computeBoundingSphere();
     total += mover.length / 3;
     revestirHall.salida.add(nm);
@@ -116,41 +104,25 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   G.name = 'Pines_V139';
   const bloqueos = [];
 
-  // PIN #1 [PB] — remover maceta/obstáculo que traba la circulación cerca de (11.411, 10.777, 0.04)
-  if (hall && hall.grupo) {
-    const p1 = c2g(11.411, 10.777, 0.04);
-    const quitar = [];
-    hall.grupo.traverse((n) => {
-      if (!n.isMesh) return;
-      const d = Math.hypot(n.position.x - p1.x, n.position.z - p1.z);
-      if (d < 1.5 && n.position.y < 2.2) quitar.push(n);
-    });
-    for (const n of quitar) n.visible = false;
-  }
-
-  const alu = new THREE.MeshStandardMaterial({ color: 0xc3c7ca, metalness: 0.75, roughness: 0.28 });
+  const alu = new THREE.MeshStandardMaterial({ color: 0xc3c7ca, metalness: 0.72, roughness: 0.28 });
   const oscuro = new THREE.MeshStandardMaterial({ color: 0x22262b, metalness: 0.65, roughness: 0.35 });
   const dorado = new THREE.MeshStandardMaterial({ color: 0xc9a66b, metalness: 0.8, roughness: 0.25 });
   const ledMat = new THREE.MeshStandardMaterial({ color: 0xfff0d4, emissive: 0xffd599, emissiveIntensity: 2.2, roughness: 0.2 });
-  const vidrio = new THREE.MeshStandardMaterial({ color: 0xcde3ec, transparent: true, opacity: 0.38, roughness: 0.08, metalness: 0.1 });
   const madera = new THREE.MeshStandardMaterial({ color: 0x8b6239, roughness: 0.65 });
   const tela = new THREE.MeshStandardMaterial({ color: 0xefe9dc, roughness: 0.85 });
 
-  // V144 PIN #2 [P1]: césped en toda la terraza del 2° piso (bloque V144 al final)
   const cespedMat = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.92, metalness: 0.0 });
+  cespedMat.map.wrapS = cespedMat.map.wrapT = THREE.RepeatWrapping; cespedMat.map.repeat.set(3, 1.5);
 
-  // PIN #3 V140 [PB] — césped en toda la superficie (19.591, 17.118, 1.70)
+  // PIN #3 V140 [PB] — césped sobre losa exterior Norte PB
   const cespedPB = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.06, 4.4), cespedMat);
   cespedPB.position.copy(c2g(19.591, 17.118, 1.70));
-  cespedPB.receiveShadow = true;
+  cespedPB.receiveShadow = true; cespedPB.userData.sinColision = true;
   G.add(cespedPB);
 
-  // PIN #4 V140 [PB] — tapar puerta con pared en (11.422, 11.41, 0.04)
-  G.add(caja(11.33, 11.51, 10.65, 12.15, 0.0, 2.42, new THREE.MeshStandardMaterial({ color: 0xe6e0d6, roughness: 0.85 })));
-
-  // PIN #4 [PB] — gran cuadro moderno con marco en relieve e iluminación en (20.654, 13.94, 1.909)
+  // PIN #4 [PB] — gran cuadro moderno con marco en relieve e iluminación en pared Norte del hall
   const qG = new THREE.Group();
-  qG.position.copy(c2g(20.654, 13.90, 1.909));
+  qG.position.copy(c2g(20.654, 13.90, 1.95));
   const marco = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.55, 0.08), oscuro);
   const lienzo = new THREE.Mesh(
     new THREE.PlaneGeometry(2.38, 1.33),
@@ -161,9 +133,8 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   barraLuz.position.set(0, 0.88, 0.14);
   const tiraLuz = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.015, 0.02), ledMat);
   tiraLuz.position.set(0, 0.85, 0.14);
-  const luzCuadro = new THREE.PointLight(0xffdfb0, 2.4, 4.5, 2);
-  luzCuadro.position.set(0, 0.72, 0.35);
-  qG.add(marco, lienzo, barraLuz, tiraLuz, luzCuadro);
+  qG.add(marco, lienzo, barraLuz, tiraLuz);
+  qG.traverse((o) => { if (o.isMesh) o.userData.sinColision = true; });
   G.add(qG);
 
   // PIN #6 [Entorno] — postes bloqueadores de tránsito vehicular en calle (45.523, 26.607, -1.845)
@@ -171,15 +142,11 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
     const px = 45.523 + i * 1.15;
     const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.92, 16), oscuro);
     poste.position.copy(c2g(px, 26.607, -1.845 + 0.46));
-    poste.castShadow = true;
+    poste.castShadow = true; poste.userData.sinColision = true;
     const banda = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.09, 16), ledMat);
-    banda.position.copy(c2g(px, 26.607, -1.845 + 0.78));
+    banda.position.copy(c2g(px, 26.607, -1.845 + 0.78)); banda.userData.sinColision = true;
     G.add(poste, banda);
   }
-
-  // V144 PIN #3: balcón mirador del entorno removido por el usuario
-
-  // PIN #8 suprimido por usuario (21/12/2026) — cartel sobre el portico removido
 
   // PIN #9 [Entorno] — pedestal de portero visor con botonera (38.753, 10.695, -0.05)
   const intG = new THREE.Group();
@@ -193,9 +160,10 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   const bot = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.10, 0.08), ledMat);
   bot.position.set(0.06, 1.13, 0); bot.rotation.z = -0.3;
   intG.add(pie, cab, visor, bot);
+  intG.traverse((o) => { if (o.isMesh) o.userData.sinColision = true; });
   G.add(intG);
 
-  // PIN #10 [Terraza P14] — dos camastros solares movidos hacia adentro de la azotea (PIN #1 V140)
+  // PIN #10 [Terraza P14] — dos camastros solares en solárium Este
   const zT = 47.01;
   for (const dy of [-0.58, 0.58]) {
     const cg = new THREE.Group();
@@ -207,83 +175,123 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
     const resp = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.08, 0.68), tela);
     resp.position.set(-0.68, 0.56, 0); resp.rotation.z = 0.48;
     cg.add(base, colchon, resp);
+    cg.traverse((o) => { if (o.isMesh) o.userData.sinColision = true; });
     G.add(cg);
   }
-
-  // V144 PIN #1: cartel/marco del remate removido por el usuario
 
   // PIN #12 & PIN #14 — tira LED vertical doble en ambas cornisas (Z=5.72..47.01)
   for (const [cx, cy] of [[28.494, 0.292], [0.446, 0.305]]) {
     for (const off of [-0.07, 0.07]) {
       const strip = new THREE.Mesh(new THREE.BoxGeometry(0.055, 41.3, 0.055), ledMat);
-      strip.position.copy(c2g(cx + off, cy - 0.04, 26.36));
+      strip.position.copy(c2g(cx + off, cy - 0.04, 26.36)); strip.userData.sinColision = true;
       G.add(strip);
     }
   }
 
-  // V144 PIN #5: revestimiento real del hall (bloque V144 al final)
-
   // PIN #5 [Entorno] — angostar Paseo Rocha (sector peatonal ~1.6 m, no pasa vehículo)
   const veredaMat = new THREE.MeshStandardMaterial({ color: 0x9b9f9a, roughness: 0.85 });
   const cespedR = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.92 });
-  // Franja de vereda/verde a cada lado dejando paso peatonal central de ~1.6 m en Y=31.58
-  G.add(caja(14, 46, 26.8, 30.78, -2.14, -2.06, cespedR, false));
-  G.add(caja(14, 46, 32.38, 36.2, -2.14, -2.06, veredaMat, false));
+  const pR1 = caja(14, 46, 26.8, 30.78, -2.14, -2.06, cespedR, false); pR1.userData.sinColision = true;
+  const pR2 = caja(14, 46, 32.38, 36.2, -2.14, -2.06, veredaMat, false); pR2.userData.sinColision = true;
+  G.add(pR1, pR2);
 
-  // PIN #1 V142 [PB] — tabique completo cerrando la abertura en (9.763, 10.963, 0.032)
-  G.add(caja(9.66, 9.88, 9.80, 12.15, 0.0, 3.32, new THREE.MeshStandardMaterial({ color: 0xe6e0d6, roughness: 0.85 })));
-
-  // PIN #13 [Entorno] — recortar fondo del edificio vecino Sur (Y < -0.2) para no obstruir área técnica de Torre Edmon
-  // PIN #2 V142 [Entorno] — remover estructura gris irregular sobre escenario del anfiteatro (105.064, 16.735, -9.54)
+  // V150 [Anfiteatro Manuel Antonio Ramírez]:
+  // Limpiar manchas grises y polígonos flotantes confusos sobre el escenario CONSERVANDO el piso real M_AnfiStageFloor (-9.60..-9.54)!
   if (entorno) {
     retirarTriangulos(entorno, [
       { tag: 'vecino_sur_recorte', mat: null, caja: [9.5, 25.5, -10.5, -0.2, 0.2, 55.0] },
-      { tag: 'anfi_gris_irregular', mat: null, caja: [98.0, 112.0, 9.5, 24.0, -9.2, 5.0] },
+      // Retirar losa/visera gris flotante irregular de M_AnfiSlate (Z=-8.75) que generaba manchas y polígonos confusos sobre el escenario
+      { tag: 'anfi_losa_slate_sup', mat: 'M_AnfiSlate', caja: [76.0, 126.0, 4.0, 35.0, -9.45, 2.0] },
+      // Retirar cualquier polígono suelto gris que sobresalga sobre la cubierta del escenario (-9.52..0.0)
+      { tag: 'anfi_poligonos_confusos', mat: 'M_AnfiConcrete', caja: [87.0, 123.0, 11.0, 33.0, -9.52, -4.0] },
+      // Retirar bote low-poly espurio frente a la barranca (X=24..31, Y=126..133)
+      { tag: 'bote_espurio', mat: null, caja: [23.0, 32.0, 125.0, 134.0, -18.5, -13.0] },
     ]);
+    // Dar acabado limpio y uniforme de hormigón claro al deck del escenario (M_AnfiStageFloor) sin Z-fighting
+    entorno.traverse((n) => {
+      if (!n.isMesh || !n.material) return;
+      if (n.material.name === 'M_AnfiStageFloor') {
+        n.material.color.set('#bcb6aa');
+        n.material.roughness = 0.86;
+        n.material.metalness = 0.02;
+        n.material.polygonOffset = true;
+        n.material.polygonOffsetFactor = -2;
+        n.material.polygonOffsetUnits = -2;
+        n.material.needsUpdate = true;
+      }
+    });
   }
 
-  // ===================== V144 =====================
-  // PIN #2 [P1]: césped sobre toda la losa de la terraza del 2° piso (piso medido en NPT +5,70; x 0..16.7, y 17.1..20.3)
-  const cespedTex = cespedMat.map; cespedTex.wrapS = cespedTex.wrapT = THREE.RepeatWrapping; cespedTex.repeat.set(5, 1.5);
-  const cespedP1 = new THREE.Mesh(new THREE.BoxGeometry(16.8, 0.07, 3.2), cespedMat);
-  cespedP1.position.copy(c2g(8.4, 18.7, 5.735)); cespedP1.receiveShadow = true; G.add(cespedP1);
+  // V150 [P1]: franja de césped Norte del 2° piso SOLO donde no solapa con ext_v146 (X=10.0..16.8, evitando Z-fighting!)
+  const cespedP1 = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.06, 3.2), cespedMat);
+  cespedP1.position.copy(c2g(13.4, 18.7, 5.73)); cespedP1.receiveShadow = true; cespedP1.userData.sinColision = true;
+  G.add(cespedP1);
 
-  // PIN #4 [Entorno]: terraplén (relleno de terreno) bajo la plataforma mirador y bajo la escalera que baja a la costanera
+  // PIN #4 [Entorno]: terraplén bajo la plataforma mirador y escalera a Costanera
   const terrMat = new THREE.MeshStandardMaterial({ map: texCesped(), roughness: 0.95, color: 0xb9c7a0 });
   terrMat.map.wrapS = terrMat.map.wrapT = THREE.RepeatWrapping; terrMat.map.repeat.set(0.35, 0.35);
   const perfil = new THREE.Shape();
   perfil.moveTo(43.0, -2.16); perfil.lineTo(49.0, -2.16); perfil.lineTo(51.6, -5.0); perfil.lineTo(55.0, -7.6); perfil.lineTo(58.0, -9.0); perfil.lineTo(58.0, -9.6); perfil.lineTo(43.0, -9.6); perfil.closePath();
   const geoT = new THREE.ExtrudeGeometry(perfil, { depth: 11.0, bevelEnabled: false });
   const terraplen = new THREE.Mesh(geoT, terrMat);
-  terraplen.position.z = -36.5; // y canon 25.5 .. 36.5
+  terraplen.position.z = -36.5;
   terraplen.receiveShadow = true; terraplen.userData.sinColision = true; G.add(terraplen);
 
-  // PIN #5 [Hall PB]: TODAS las paredes y columnas del hall en mármol negro brillante veteado (reasigna triángulos reales, respeta tabiquería)
+  // PIN #5 [Hall PB]: TODAS las paredes y columnas del hall en mármol negro brillante veteado (Candado 3b)
   const texMarmol = texCanvas(1024, 1024, (g, w, h) => {
     const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#07080a'); bg.addColorStop(0.5, '#101215'); bg.addColorStop(1, '#08090b');
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     g.lineCap = 'round'; g.lineJoin = 'round';
+    let s = 20261221;
+    const rndM = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
     const vena = (x, y, ang, largo, ancho, col) => {
       g.strokeStyle = col; g.lineWidth = ancho; g.beginPath(); g.moveTo(x, y);
-      for (let s = 0; s < largo; s++) { ang += (Math.random() - 0.5) * 0.5; x += Math.cos(ang) * 22; y += Math.sin(ang) * 22; g.lineTo(x, y); }
+      for (let k = 0; k < largo; k++) { ang += (rndM() - 0.5) * 0.5; x += Math.cos(ang) * 22; y += Math.sin(ang) * 22; g.lineTo(x, y); }
       g.stroke();
     };
     g.shadowColor = 'rgba(230,205,150,0.55)'; g.shadowBlur = 6;
-    for (let i = 0; i < 14; i++) vena(Math.random() * w, Math.random() * h, -0.6 + Math.random() * 1.2, 40 + Math.random() * 30, 1.2 + Math.random() * 2.2, 'rgba(214,184,128,0.75)');
+    for (let i = 0; i < 14; i++) vena(rndM() * w, rndM() * h, -0.6 + rndM() * 1.2, 40 + rndM() * 30, 1.2 + rndM() * 2.2, 'rgba(214,184,128,0.75)');
     g.shadowBlur = 3; g.shadowColor = 'rgba(255,255,255,0.35)';
-    for (let i = 0; i < 50; i++) vena(Math.random() * w, Math.random() * h, -0.9 + Math.random() * 1.8, 25 + Math.random() * 40, 0.4 + Math.random() * 1.0, 'rgba(235,235,235,0.22)');
+    for (let i = 0; i < 50; i++) vena(rndM() * w, rndM() * h, -0.9 + rndM() * 1.8, 25 + rndM() * 40, 0.4 + rndM() * 1.0, 'rgba(235,235,235,0.22)');
   });
   texMarmol.wrapS = texMarmol.wrapT = THREE.RepeatWrapping;
-  const marmol = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.08, metalness: 0.3, envMapIntensity: 1.6 });
+  const marmol = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.10, metalness: 0.18, envMapIntensity: 1.5 });
   marmol.name = 'M_MarmolNegroHall';
   const nHall = revestirHall([torre, parches && parches.grupo, relleno], marmol);
   scene.add(revestirHall.salida);
 
-  // V145 [Hall PB]: tabique en L entre el lobby y las cocheras vecinas (PLANTA BAJA.pdf, registrado contra los núcleos A/B/servicio; coincide con los pines del usuario x≈11,4 e y≈10,9)
-  const marmolMuro = (x0, x1, y0, y1) => { const m = caja(x0, x1, y0, y1, 0.04, 3.32, marmol); m.userData.sinColision = false; G.add(m); return m; };
-  marmolMuro(11.32, 11.52, 10.20, 14.42);
-  marmolMuro(9.92, 11.52, 10.20, 10.40);
+  // V150 [Hall PB — Candado #3b]: revestir en mármol negro veteado las 4 columnas estructurales del Hall PB (Z=0.04..5.40 m)
+  // y retirar los 2 matafuegos flotantes de EP (Z=3.64..4.12 m) que quedaban colgando en el aire de la doble altura del Hall.
+  if (torre) {
+    retirarTriangulos(torre, [
+      { tag: 'hall_matafuegos_flotantes_ep', mat: 'M_FireRed', caja: [11.4, 25.3, 8.0, 14.0, 2.75, 5.40] },
+    ]);
+  }
+  const colsHall = [
+    [14.258, 14.569, 9.369, 10.081],   // columna central Sur del Hall
+    [14.328, 14.563, 13.579, 14.080],  // columna central Norte del Hall
+    [17.700, 17.967, 13.941, 14.080],  // pilastra Norte intermedia
+    [22.799, 23.161, 13.941, 14.080],  // pilastra Norte Este
+  ];
+  for (const [x0, x1, y0, y1] of colsHall) {
+    const colM = caja(x0, x1, y0, y1, 0.04, 5.40, marmol);
+    colM.userData.sinColision = true;
+    G.add(colM);
+  }
+
+  // V150 [Hall PB]: tabique en L en mármol negro con ALTURAS EXACTAS DE TECHO:
+  // - Tramo Norte (X=11.32..11.52, Y=10.06..14.42): sube hasta Z = 5.40 m (techo real doble altura del Hall, cero hueco arriba!)
+  // - Brazo del vestíbulo hacia Ascensor B (X=9.90..11.52, Y=10.06..10.40): llega a Z = 2.55 m (a ras de losa EP +2.80 m!)
+  const marmolMuro = (x0, x1, y0, y1, zTop) => {
+    const m = caja(x0, x1, y0, y1, 0.0, zTop, marmol);
+    m.userData.sinColision = true;
+    G.add(m);
+    bloqueos.push({ x0, x1, z0: -y1, z1: -y0, yMin: -0.6, yMax: zTop, activo: () => true });
+    return m;
+  };
+  marmolMuro(11.32, 11.52, 10.06, 14.42, 5.40);
+  marmolMuro(9.90, 11.52, 10.06, 10.40, 2.55);
 
   scene.add(G);
-  return { grupo: G, bloqueos, informe: { triangulosMarmol: nHall } };
+  return { grupo: G, marmolGrupo: revestirHall.salida, bloqueos, informe: { triangulosMarmol: nHall } };
 }

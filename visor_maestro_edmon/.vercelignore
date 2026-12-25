@@ -1,9 +1,12 @@
 capturas_qa
+animatic_v140
+assets_src
+ABRIR_VISOR_MAESTRO.cmd
 canon/*
 !canon/tags_objetos.json
+!canon/puertas_animadas_v136.json
+!canon/rellenos_v137.json
 tools
 *.blend
 *.log
-
-!canon/puertas_animadas_v136.json
-!canon/rellenos_v137.json
+*.mp4

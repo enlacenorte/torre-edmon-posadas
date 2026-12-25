@@ -63,9 +63,10 @@ export function crearRecorrido(deps) {
   function aplicar(p, dt) {
     camera.position.set(p.pos[0], p.pos[1], p.pos[2]);
     eul.set(p.pitch, p.yaw, 0, 'YXZ'); quat.setFromEuler(eul); camera.quaternion.copy(quat);
-    if (Math.abs(camera.fov - p.fov) > 1e-3) { camera.fov = p.fov; camera.updateProjectionMatrix(); }
+    const fov = Math.max(28, Math.min(62, p.fov));
+    if (Math.abs(camera.fov - fov) > 1e-3) { camera.fov = fov; camera.updateProjectionMatrix(); }
     camera.updateMatrixWorld(true);
-    if (p.modo === 'walk' && W.activo) { W.x = p.pos[0]; W.z = p.pos[2]; W.feet = p.pos[1] - 1.62; W.X = W.x; W.Y = -W.z; }
+    if (p.modo === 'walk') { W.x = p.pos[0]; W.z = p.pos[2]; W.feet = p.pos[1] - 1.62; W.X = W.x; W.Y = -W.z; }
   }
 
   // ------------------------------------------------------------------ reproducción en tiempo real
@@ -112,6 +113,11 @@ export function crearRecorrido(deps) {
     const dir = `Recorrido_${ts.getFullYear()}${pad(ts.getMonth() + 1)}${pad(ts.getDate())}_${pad(ts.getHours())}${pad(ts.getMinutes())}${pad(ts.getSeconds())}`;
     construirTiempos(); const n = Math.max(1, Math.round(duracion * fps));
     const sizeAnt = renderer.getSize(new THREE.Vector2()), prAnt = renderer.getPixelRatio(), aspAnt = camera.aspect, fov0 = camera.fov;
+    const trazVis = trazado.visible;
+    const pinGrp = scene.getObjectByName('PinGroup');
+    const pinVis = pinGrp ? pinGrp.visible : false;
+    trazado.visible = false;
+    if (pinGrp) pinGrp.visible = false;
     renderer.setPixelRatio(1); renderer.setSize(1280, 720, false); camera.aspect = 16 / 9; camera.updateProjectionMatrix();
     const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     let guardados = 0;
@@ -129,6 +135,8 @@ export function crearRecorrido(deps) {
       }
       statusEl.textContent = `Secuencia lista: ${guardados} imágenes 1280×720 en ${local ? 'Escritorio\\' + dir : 'Descargas'} (${fps} fps, ${duracion.toFixed(1)} s).`;
     } finally {
+      trazado.visible = trazVis;
+      if (pinGrp) pinGrp.visible = pinVis;
       renderer.setPixelRatio(prAnt); renderer.setSize(sizeAnt.x, sizeAnt.y, false); camera.aspect = aspAnt; camera.fov = fov0; camera.updateProjectionMatrix(); onResize();
       R.capturando = false; actualizarBotones();
     }
@@ -154,17 +162,17 @@ export function crearRecorrido(deps) {
   // ------------------------------------------------------------------ interfaz
   const sec = document.createElement('div'); sec.className = 'v136-sec'; sec.id = 'rc-sec';
   sec.innerHTML = `<div class="sec-title">Recorrido de cámara · puntos (Caminar y Vuelo)</div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Ubicá la cámara, pulsá «＋ Punto aquí» (o tecla <b>N</b>) y repetí. Cada punto guarda posición, dirección de mirada y zoom; los valores de velocidad, paneo, zoom y pausa rigen el tramo que <b>llega</b> a ese punto.</div>
-    <div class="fila"><button id="rc-add">＋ Punto aquí</button><button id="rc-upd">↻ Actualizar punto</button></div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Ubicá la cámara, pulsá «+ Punto aquí» (o tecla <b>N</b>) y repetí. Cada punto guarda posición, dirección de mirada y zoom (FOV rectilíneo 28–62°).</div>
+    <div class="fila"><button id="rc-add">+ Punto aquí</button><button id="rc-upd">Actualizar punto</button></div>
     <div id="rc-lista" style="display:grid;gap:6px;margin:6px 0"></div>
-    <div class="fila"><button id="rc-play" class="primary">▶ Reproducir</button><button id="rc-stop">■ Detener</button></div>
+    <div class="fila"><button id="rc-play" class="primary">Reproducir</button><button id="rc-stop">Detener</button></div>
     <div id="rc-tiempo" style="font-size:11px;color:var(--muted);text-align:center">0.0 / 0.0 s</div>
     <label><input type="checkbox" id="rc-bucle"> Repetir en bucle</label>
     <label><input type="checkbox" id="rc-suave" checked> Arranque y frenado suaves por tramo</label>
     <label><input type="checkbox" id="rc-traz" checked> Ver trazado en la escena</label>
-    <div class="fila"><select id="rc-fps"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select><button id="rc-seq">🖼 Secuencia PNG 720p</button></div>
-    <div class="fila"><button id="rc-tray">⇢ Enviar a «Renderizar trayecto»</button><button id="rc-clear">Vaciar</button></div>
-    <div class="fila"><button id="rc-save">💾 Guardar recorrido</button><button id="rc-load">📂 Cargar…</button></div>
+    <div class="fila"><select id="rc-fps"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select><button id="rc-seq">Secuencia PNG 720p</button></div>
+    <div class="fila"><button id="rc-tray">Enviar a trayecto</button><button id="rc-clear">Vaciar</button></div>
+    <div class="fila"><button id="rc-save">Guardar recorrido</button><button id="rc-load">Cargar…</button></div>
     <input id="rc-file" type="file" accept=".json" style="display:none">`;
   const ref = aside.querySelector('#cams-ext') ? aside.querySelector('#cams-ext').parentElement : null;
   if (ref) aside.insertBefore(sec, ref); else aside.appendChild(sec);
@@ -190,7 +198,7 @@ export function crearRecorrido(deps) {
         mkb('⧉', () => { R.pts.splice(i + 1, 0, JSON.parse(JSON.stringify(p))); refrescarLista(); dibujarTrazado(); }, 'Duplicar'),
         mkb('✕', () => { R.pts.splice(i, 1); R.sel = Math.min(R.sel, R.pts.length - 1); refrescarLista(); dibujarTrazado(); }, 'Borrar'));
       const g = document.createElement('div'); g.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:4px';
-      g.append(num('Vel m/s', p.vel, 0.05, 0.1, (v) => { p.vel = v; }), num('Paneo °/s', p.giro, 1, 1, (v) => { p.giro = v; }), num('FOV °', p.fov, 10, 1, (v) => { p.fov = v; }), num('Zoom °/s', p.zoomVel, 0.5, 0.5, (v) => { p.zoomVel = v; }), num('Pausa s', p.pausa, 0, 0.5, (v) => { p.pausa = v; }));
+      g.append(num('Vel m/s', p.vel, 0.05, 0.1, (v) => { p.vel = v; }), num('Paneo °/s', p.giro, 1, 1, (v) => { p.giro = v; }), num('FOV °', p.fov, 28, 1, (v) => { p.fov = Math.max(28, Math.min(62, v)); }), num('Zoom °/s', p.zoomVel, 0.5, 0.5, (v) => { p.zoomVel = v; }), num('Pausa s', p.pausa, 0, 0.5, (v) => { p.pausa = v; }));
       c.append(h, g); L.appendChild(c);
     });
     if (!R.pts.length) { const e = document.createElement('div'); e.style.cssText = 'font-size:11px;color:var(--muted)'; e.textContent = 'Sin puntos todavía.'; L.appendChild(e); }

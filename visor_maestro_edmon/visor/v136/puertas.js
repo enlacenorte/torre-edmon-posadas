@@ -1,5 +1,5 @@
-﻿// Parches de geometría y puertas animadas (V136). Todo en coordenadas glTF salvo donde se indica "canon" (X, Y, Z = NPT).
-// Se trabaja SOBRE la malla horneada del GLB (sin Blender): se retiran las hojas fijas y se las reemplaza por hojas móviles.
+﻿// Parches de geometría y puertas animadas (V150). Todo en coordenadas glTF salvo donde se indica "canon" (X, Y, Z = NPT).
+// Se trabaja SOBRE la malla horneada del GLB (sin Blender): se retiran las hojas/montantes/picaportes fijos y se reemplazan por hojas móviles completas.
 import * as THREE from 'three';
 
 const c2g = (X, Y, Z) => new THREE.Vector3(X, Z, -Y);
@@ -52,14 +52,19 @@ export function materialesPorNombre(...raices) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Puertas animadas
+// Puertas animadas (apertura suave y anticipada para caminatas sin golpes)
 // ---------------------------------------------------------------------------------------------------------------------
 class PuertaBase {
-  constructor(cx, cy, z, radio, alto = 1.6) { this.cx = cx; this.cy = cy; this.z = z; this.radio = radio; this.alto = alto; this.amt = 0; this.tgt = 0; this.vel = 1.6; }
+  constructor(cx, cy, z, radio, alto = 1.6) { this.cx = cx; this.cy = cy; this.z = z; this.radio = radio; this.alto = alto; this.amt = 0; this.tgt = 0; this.vel = 2.2; }
   cerca(W, histeresis) {
     if (!W || !W.activo) return false;
     const d = Math.hypot(W.X - this.cx, W.Y - this.cy);
-    return d < this.radio * (histeresis ? 1.3 : 1) && W.feet > this.z - this.alto && W.feet < this.z + this.alto;
+    return d < this.radio * (histeresis ? 1.32 : 1) && W.feet > this.z - this.alto && W.feet < this.z + this.alto;
+  }
+  set(a) {
+    this.amt = Math.max(0, Math.min(1, a));
+    this.tgt = this.amt;
+    this.aplicar(smooth(this.amt));
   }
   tick(dt, W) {
     const quiere = this.cerca(W, this.amt > 0.02);
@@ -71,28 +76,28 @@ class PuertaBase {
 }
 
 class PuertaBatiente extends PuertaBase {
-  constructor(pivote, theta, cx, cy, z) { super(cx, cy, z, 1.9, 1.5); this.p = pivote; this.theta = theta; this.signo = 1; this.vel = 1.8; this.p.rotation.y = theta; }
+  constructor(pivote, theta, cx, cy, z) { super(cx, cy, z, 2.25, 1.5); this.p = pivote; this.theta = theta; this.signo = 1; this.vel = 2.4; this.p.rotation.y = theta; }
   alAbrir(W) {
     const ux = Math.cos(this.theta), uy = Math.sin(this.theta);
     const s = ux * (W.Y - this.py) - uy * (W.X - this.px);
     this.signo = s >= 0 ? -1 : 1; // abre alejándose de quien llega
   }
-  aplicar(a) { this.p.rotation.y = this.theta + this.signo * a * 1.75; }
+  aplicar(a) { this.p.rotation.y = this.theta + this.signo * a * 1.72; }
 }
 
 class PuertaCorrediza extends PuertaBase {
-  constructor(hojas, cx, cy, z, radio, alto) { super(cx, cy, z, radio, alto); this.hojas = hojas; this.vel = 1.3; }
-  aplicar(a) { for (const h of this.hojas) { h.obj.position.copy(h.base).addScaledVector(h.dir, h.dist * a); if (h.sacar) h.obj.position.x = h.base.x + h.sacar * Math.min(1, a * 8); } }
+  constructor(hojas, cx, cy, z, radio, alto) { super(cx, cy, z, radio, alto); this.hojas = hojas; this.vel = 1.9; }
+  aplicar(a) { for (const h of this.hojas) { h.obj.position.copy(h.base).addScaledVector(h.dir, h.dist * a); if (h.sacar) h.obj.position.x = h.base.x + h.sacar * Math.min(1, a * 8); if (h.sacarZ) h.obj.position.z = h.base.z + h.sacarZ * Math.min(1, a * 8); } }
 }
 
 class Porton extends PuertaBase {
-  constructor(grupo, cx, cy, z, radio, alto) { super(cx, cy, z, radio, alto); this.g = grupo; this.vel = 0.7; }
+  constructor(grupo, cx, cy, z, radio, alto) { super(cx, cy, z, radio, alto); this.g = grupo; this.vel = 0.85; }
   aplicar(a) { this.g.scale.y = Math.max(0.04, 1 - a * 0.96); }
 }
 
 /**
  * Aplica todos los parches y crea las puertas animadas.
- * Devuelve {grupo, puertas, tick(dt,W), parchesAscensor:[...], informe}
+ * Devuelve {grupo, puertas, items, tick(dt,W), nuevasAperturas, mats, bloqueos, informe}
  */
 export function parchearPuertas({ torre, datos, scene }) {
   const grupo = new THREE.Group(); grupo.name = 'Parches_V136';
@@ -103,7 +108,7 @@ export function parchearPuertas({ torre, datos, scene }) {
   const R = (tag, mat, caja, pred) => { const r = { tag, mat, caja, pred }; reglas.push(r); regs[tag] = r; return r; };
   const N = datos.niveles, paso = datos.paso_piso;
 
-  // ---- 1) Puertas interiores de departamentos (P2..P13): hoja batiente cerrada por defecto -----------------------------
+  // ---- 1) Puertas interiores de departamentos (P2..P13): hoja batiente cerrada por defecto + picaporte solidario -----
   const interior = [];
   for (let i = 2; i <= 13; i++) {
     const z0 = N['P' + i];
@@ -113,12 +118,12 @@ export function parchearPuertas({ torre, datos, scene }) {
       if (L < 0.2) continue;
       const ang = Math.atan2(dy, dx) + (18 * Math.PI) / 180, lx1 = ax + Math.cos(ang) * (L - 0.05), ly1 = ay + Math.sin(ang) * (L - 0.05);
       const tag = `pi_${d.id}_${i}`;
-      const pad = 0.05;
-      R(tag, 'M_WoodDoor', [Math.min(ax, lx1) - pad, Math.max(ax, lx1) + pad, Math.min(ay, ly1) - pad, Math.max(ay, ly1) + pad, z0 + 0.035, z0 + d.h - 0.035], (v) => {
+      const pad = 0.06;
+      R(tag, 'M_WoodDoor', [Math.min(ax, lx1) - pad, Math.max(ax, lx1) + pad, Math.min(ay, ly1) - pad, Math.max(ay, ly1) + pad, z0 + 0.032, z0 + d.h - 0.032], (v) => {
         const sx = lx1 - ax, sy = ly1 - ay, l2 = sx * sx + sy * sy;
         for (let j = 0; j < 9; j += 3) {
           let t = ((v[j] - ax) * sx + (v[j + 1] - ay) * sy) / l2; t = Math.max(0, Math.min(1, t));
-          if (Math.hypot(v[j] - (ax + sx * t), v[j + 1] - (ay + sy * t)) > 0.03) return false;
+          if (Math.hypot(v[j] - (ax + sx * t), v[j + 1] - (ay + sy * t)) > 0.038) return false;
         }
         return true;
       });
@@ -126,57 +131,84 @@ export function parchearPuertas({ torre, datos, scene }) {
     }
   }
 
-  // ---- 1b) V137: puertas de servicio que estaban horneadas CERRADAS en la malla (escalera presurizada y vestibulo de servicio) ----
+  // ---- 1b) Puertas de servicio (escalera presurizada y vestíbulo de servicio) -----------------------------------------
   const SERV = [
     { id: 'ESC_OESTE', p0: [14.945, 4.99], p1: [14.945, 5.95], h: 2.2, caja: [14.89, 15.00, 4.96, 5.98], mat: 'M_AluarA40Black', hoja: MAT_ACERO, niveles: ['SS', 'PB', 'EP', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14'] },
     { id: 'ESC_PB_L', p0: [14.945, 4.75], p1: [14.945, 5.46], h: 2.16, caja: [14.86, 15.00, 4.74, 5.47], mat: null, hoja: MAT_ACERO, niveles: ['SS', 'PB', 'EP'] },
     { id: 'ESC_PB_R', p0: [14.945, 6.19], p1: [14.945, 5.48], h: 2.16, caja: [14.86, 15.00, 5.47, 6.20], mat: null, hoja: MAT_ACERO, niveles: ['SS', 'PB', 'EP'] },
     { id: 'VEST_SERV', p0: [13.17, 6.73], p1: [14.53, 6.73], h: 2.2, caja: [13.15, 14.55, 6.66, 6.80], mat: null, hoja: MAT_PUERTA, niveles: ['PB', 'EP'] },
   ];
-  for (const lv of ['SS', 'PB', 'EP']) R(`sv_barra_${lv}`, null, [14.85, 14.94, 4.92, 6.02, N[lv] + 0.94, N[lv] + 1.06]);
+  for (const lv of ['SS', 'PB', 'EP']) R(`sv_barra_${lv}`, null, [14.82, 14.98, 4.88, 6.06, N[lv] + 0.90, N[lv] + 1.12]);
   for (const sv of SERV) for (const lv of sv.niveles) {
     const z0 = lv === 'P14' ? datos.terraza.z : N[lv]; const tag = `sv_${sv.id}_${lv}`;
     R(tag, sv.mat, [sv.caja[0], sv.caja[1], sv.caja[2], sv.caja[3], z0 + 0.01, z0 + sv.h + 0.04]);
     interior.push({ d: { id: sv.id, p0: sv.p0, p1: sv.p1, h: sv.h, hoja: true }, z0, L: Math.hypot(sv.p1[0] - sv.p0[0], sv.p1[1] - sv.p0[1]), tag, mat: sv.hoja });
   }
 
-  // ---- 2) Corredizas del balcón (P1..P13): hojas de vidrio + parante central ---------------------------------------------
+  // ---- 2) Corredizas cocina -> balcón (P1..P13): hojas de vidrio + parante central retirado ---------------------------
   const bal = [];
   for (const lv of datos.balcon.niveles) {
-    const z0 = N[lv], yg = datos.balcon.y_gl, t3 = 0.003;
+    const z0 = N[lv], yg = datos.balcon.y_gl, t3 = 0.008;
     for (const [sx0, sx1] of datos.balcon.segmentos) {
       const mid = (sx0 + sx1) / 2, base = `bal_${lv}_${sx0}`;
-      R(base + '_a', 'M_WindowGlass', [sx0 + 0.04 - t3, mid + 0.04 + t3, yg - 0.06 - t3, yg - 0.02 + t3, z0 + 0.05 - t3, z0 + 2.37 + t3]);
-      R(base + '_b', 'M_WindowGlass', [mid - 0.04 - t3, sx1 - 0.04 + t3, yg - 0.01 - t3, yg + 0.02 + t3, z0 + 0.05 - t3, z0 + 2.37 + t3]);
-      R(base + '_m', 'M_AluarA40Black', [mid - 0.035 - t3, mid + 0.035 + t3, yg - 0.09 - t3, yg + 0.03 + t3, z0 - t3, z0 + 2.42 + t3]);
+      R(base + '_a', 'M_WindowGlass', [sx0 + 0.03 - t3, mid + 0.05 + t3, yg - 0.08 - t3, yg - 0.01 + t3, z0 + 0.04 - t3, z0 + 2.38 + t3]);
+      R(base + '_b', 'M_WindowGlass', [mid - 0.05 - t3, sx1 - 0.03 + t3, yg - 0.02 - t3, yg + 0.04 + t3, z0 + 0.04 - t3, z0 + 2.38 + t3]);
+      R(base + '_m', 'M_AluarA40Black', [mid - 0.055, mid + 0.055, yg - 0.12, yg + 0.06, z0 - 0.01, z0 + 2.43]);
       bal.push({ lv, z0, yg, sx0, sx1, mid, base });
     }
   }
 
-  // ---- 3) Portones reja de la calle ----------------------------------------------------------------------------------------
+  // ---- 2b) Puerta corrediza del estar -> balcón (P1..P13): retirar vidrio + montante central entre los 2 paños móviles!
+  const LIV = [
+    { id: 'A', x0: 17.89, x1: 28.20, panes: [[17.935, 19.565], [19.645, 21.275], [21.355, 22.985], [23.065, 24.695], [24.775, 26.405], [26.485, 28.105]], puertas: [1, 2], montanteMid: [21.24, 21.39] },
+    { id: 'B', x0: 0.74, x1: 11.04, panes: [[0.805, 2.425], [2.505, 4.135], [4.215, 5.835], [5.915, 7.545], [7.625, 9.255], [9.335, 10.965]], puertas: [3, 4], montanteMid: [7.52, 7.67] },
+  ];
+  const liv = [];
+  for (const lv of datos.balcon.niveles) for (const L of LIV) {
+    const z0 = N[lv], tag = `liv_${L.id}_${lv}`;
+    R(tag, 'M_WindowGlass', [L.x0, L.x1, 14.28, 14.43, z0 + 0.03, z0 + 2.41]);
+    // V150: retirar el montante vertical central horneado entre los dos paños corredizos para que no quede en el aire al abrirse
+    R(tag + '_midmull', 'M_AluarA40Black', [L.montanteMid[0], L.montanteMid[1], 14.26, 14.44, z0 - 0.01, z0 + 2.43]);
+    liv.push({ lv, z0, L, tag });
+  }
+
+  // ---- 3) Portones reja de la calle -----------------------------------------------------------------------------------
   const porto = [];
   for (const p of datos.portones) {
     const xm = (p.x0 + p.x1) / 2;
-    R('pt_' + p.id, null, [xm - 0.04, xm + 0.04, p.y0 + 0.03, p.y1 - 0.03, p.z0 + 0.04, p.z1 - 0.02]);
+    R('pt_' + p.id, null, [xm - 0.05, xm + 0.05, p.y0 + 0.02, p.y1 - 0.02, p.z0 + 0.03, p.z1 - 0.02]);
     porto.push({ p, xm });
   }
-
-  // ---- 3b) PIN #1: quitar los carteles "ingreso/egreso" sobre los tres accesos (frente Este, X≈38,7) ----------------------
   R('carteles_accesos', 'M_Sign_ingreso_egreso', [37.5, 40.0, -1, 25, -4, 8]);
 
-  // ---- 4) Vidrios de frente del hall (puerta automática corrediza) ------------------------------------------------
+  // ---- 4) Vidrios de frente del hall (puerta automática corrediza) — limpieza TOTAL de marcos/picaportes en el vano ---
   const hall = datos.vidrios_hall;
   const vp = hall.find((v) => v.id === 'PB_VIDRIO_HALL_PRINCIPAL'), vs = hall.find((v) => v.id === 'PB_VIDRIO_HALL_SERVICIO');
   const yi0 = vp.y0 + 0.32, yi1 = vp.y1 - 0.32, pw = (yi1 - yi0) / 4, ydL = yi0 + pw, ydR = yi0 + 3 * pw, ydM = yi0 + 2 * pw;
-  R('hall_vidrio', 'M_WindowGlass', [vp.x0 - 0.01, vp.x1 + 0.01, yi0 - 0.01, yi1 + 0.01, 0.03, 2.73]);
-  R('hall_marcos', null, [vp.x0 - 0.12, vp.x1 + 0.12, ydL + 0.036, ydR - 0.036, 0.04, 2.67]);
-  R('serv_vidrio', 'M_WindowGlass', [vs.x0 - 0.01, vs.x1 + 0.01, vs.y0 - 0.01, vs.y1 + 0.01, 0.03, vs.z1 + 0.01]);
+  R('hall_vidrio', 'M_WindowGlass', [vp.x0 - 0.03, vp.x1 + 0.03, yi0 - 0.04, yi1 + 0.04, 0.02, 2.74]);
+  // V150: retirar perfilería móvil, parantes centrales (Z=0.00..2.72) y manijas (X=25.30..25.56) dentro del vano abierto ydL..ydR
+  R('hall_perfileria', 'M_AluarA40Black', [vp.x0 - 0.18, vp.x1 + 0.18, ydL + 0.05, ydR - 0.05, -0.02, 2.73]);
+  R('hall_manijas', 'M_SteelAppliance', [vp.x0 - 0.22, vp.x1 + 0.22, ydL - 0.05, ydR + 0.05, 0.40, 2.30]);
+  R('hall_montante_central', 'M_AluarA40Black', [vp.x0 - 0.18, vp.x1 + 0.18, ydM - 0.10, ydM + 0.10, -0.08, 2.80]);
+  // Puerta corrediza de servicio PB (retirar vidrio, manija y montante dentro del paso [5.40, 7.20])
+  R('serv_vidrio', 'M_WindowGlass', [vs.x0 - 0.03, vs.x1 + 0.03, vs.y0 - 0.02, vs.y1 + 0.02, 0.02, vs.z1 + 0.02]);
   const dym = (vs.doors_y[0] + vs.doors_y[1]) / 2;
-  const ymu = vs.y0 + (vs.y1 - vs.y0) * (2 / 3);
-  R('serv_mull', null, [vs.x0 - 0.06, vs.x1 + 0.06, ymu - 0.04, ymu + 0.04, -0.01, vs.z1 + 0.01]);
-  R('serv_mango', null, [vs.x0 - 0.06, vs.x1 + 0.06, dym - 0.045, dym + 0.045, 0.85, 1.80]);
+  R('serv_mull', 'M_ChampagneAlum', [vs.x0 - 0.14, vs.x1 + 0.14, vs.doors_y[0] + 0.02, vs.doors_y[1] - 0.02, -0.02, vs.z1 + 0.02]);
+  R('serv_mango', 'M_SteelAppliance', [vs.x0 - 0.18, vs.x1 + 0.18, vs.doors_y[0] - 0.05, vs.doors_y[1] + 0.05, 0.40, 2.30]);
 
-  // ---- 5) Núcleos de ascensor: aberturas nuevas (B Norte en PB, A en SS y EP) -----------------------------------------------
+  // ---- 4b) Puerta peatonal del frente (X=38.5): retirar TODO el vidrio, parante central (Z=-0.05..2.61) y manijas fijas en el vano ----
+  R('ped_L', 'M_WindowGlass', [38.44, 38.56, 12.04, 12.88, -0.06, 2.63]);
+  R('ped_R', 'M_WindowGlass', [38.44, 38.56, 12.87, 13.70, -0.06, 2.63]);
+  R('ped_vano_fijos', null, [38.34, 38.66, 12.14, 13.62, -0.08, 2.66], (v) => {
+    // Retirar cualquier parante vertical / hoja / manija fija en el vano; conservar solo dintel superior (mnZ>=2.55) y umbral inferior (mxZ<=0.02)
+    const mnZ = Math.min(v[2], v[5], v[8]), mxZ = Math.max(v[2], v[5], v[8]);
+    if (mnZ >= 2.55 || mxZ <= 0.02) return false;
+    return mxZ - mnZ > 0.08 || (mnZ > 0.02 && mxZ < 2.56);
+  });
+
+  // ---- 5) Núcleos de ascensor A y B: puertas exactas por nivel + sellado de huecos viejos (CERO puertas fantasma) ---
+  // Ascensor A: SS=E, PB=E (Hall), EP=S, P1=S, P2..P13=E (frente Depto A). Cabina A = 2 puertas (S + E), pared Oeste sólida!
+  // Ascensor B: SS=E, PB=E (Hall de entrada) + N (Cochera), EP=E, P1..P13=S. Cabina B = S + E + N, pared Oeste sólida!
   const nuc = datos.nucleos, cortes = [];
   const defCorte = (eid, nucleo, cara, key, zLo, zHi) => {
     const c = nuc[nucleo], t = 0.22, [cx0, cx1] = c.x, [cy0, cy1] = c.y;
@@ -187,36 +219,62 @@ export function parchearPuertas({ torre, datos, scene }) {
     R(`corte_${eid}_${key}`, 'M_ConcreteHA', caja);
     cortes.push({ eid, nucleo, cara, key, zLo, zHi, cx0, cx1, cy0, cy1, tag: `corte_${eid}_${key}` });
   };
-  defCorte('B', 'ascensor_b', 'N', 'PBN', N.PB, N.EP);
-  // V138 (croquis PLANTA BAJA / SS / EP): en SS, PB y EP las puertas de A y B se enfrentan sobre el hall (A cara Oeste, B cara Este).
-  // V138/V139: en SS A=Oeste y B=Este; en PB A=ESTE (confirmado por usuario 21/12/2026: se ve al entrar al hall) y B=Este.
-  for (const [lv, a, b] of [['SS', N.SS, N.PB], ['PB', N.PB, N.EP], ['EP', N.EP, N.P1]]) { if (lv !== 'EP') defCorte('A', 'ascensor_a', lv === 'PB' ? 'E' : 'W', lv, a, b); defCorte('B', 'ascensor_b', 'E', lv, a, b); }
-  // EP: delante de A (lado Oeste) esta el vacio del lobby de doble altura (croquis EP) -> A sirve EP por la cara Sur (palier)
-  defCorte('A', 'ascensor_a', 'S', 'EP', N.EP, N.P1);
+  const limpiarSurViejo = (eid, prefix, x0, x1, zL) => {
+    R(`${prefix}_jamba`, 'M_AluarA40Black', [x0, x1, 7.82, 8.12, zL - 0.03, zL + 2.35]);
+    R(`${prefix}_botonera`, 'M_SteelAppliance', [x0 - 0.10, x1 + 0.35, 7.78, 8.12, zL + 0.75, zL + 2.38]);
+    R(`${prefix}_lampara`, 'M_ParkLampWarm', [x0 - 0.10, x1 + 0.35, 7.78, 8.12, zL + 0.75, zL + 1.65]);
+    R(`${prefix}_pantalla`, eid === 'A' ? 'M_DisplayA' : 'M_DisplayB', [x0 - 0.15, x1 + 0.35, 7.70, 8.12, zL + 2.10, zL + 2.80]);
+  };
 
-  // V137: tabique huerfano dentro del hueco de A/B (Y~8,46) que tapaba la puerta Sur en todos los pisos
-  // V137: puerta peatonal de vidrio del frente (calle Roque Gonzalez, X=38,5): estaba horneada cerrada y bloqueaba la salida
-  R('ped_L', 'M_WindowGlass', [38.46, 38.54, 12.12, 12.86, -0.03, 2.60]);
-  R('ped_R', 'M_WindowGlass', [38.46, 38.54, 12.88, 13.63, -0.03, 2.60]);
-  // V145 PIN #2: se retira el muro alto junto a la escalera del frente (se reemplaza por uno bajo con baranda en entorno_v145.js)
+  // Ascensor A: SS=E, PB=E (Hall), EP=S, P1=S (horneada), P2..P13=E
+  defCorte('A', 'ascensor_a', 'E', 'SS', N.SS, N.PB);
+  defCorte('A', 'ascensor_a', 'E', 'PB', N.PB, N.EP);
+  limpiarSurViejo('A', 'aS_PB', 19.48, 20.66, N.PB);
+  defCorte('A', 'ascensor_a', 'S', 'EP', N.EP, N.P1);
+  for (let i = 2; i <= 13; i++) {
+    const zL = N['P' + i];
+    defCorte('A', 'ascensor_a', 'E', 'P' + i, zL, zL + paso);
+    limpiarSurViejo('A', `aS_${i}`, 19.48, 20.66, zL);
+    R(`aE_revest_${i}`, 'M_InteriorWall', [20.90, 21.22, 8.00, 9.95, zL, zL + paso + 0.05]);
+  }
+
+  // Ascensor B: SS=E, PB=E (Hall de entrada!) + N (Cochera PB), EP=E, P1..P13=S (horneada)
+  defCorte('B', 'ascensor_b', 'N', 'PBN', N.PB, N.EP);
+  for (const [lv, a, b] of [['SS', N.SS, N.PB], ['PB', N.PB, N.EP], ['EP', N.EP, N.P1]]) {
+    defCorte('B', 'ascensor_b', 'E', lv, a, b);
+    // Retirar marco/botonera/pantalla Sur viejos de B en SS/PB/EP (el hueco Sur se sella abajo)
+    limpiarSurViejo('B', `bS_${lv}`, 8.25, 9.45, a);
+  }
+
+  // ---- 5b) V150: escalera presurizada — recortar escalones que sobresalían +14..+26 cm sobre PB, EP y P1 --------------
+  for (const [tag, zf] of [['esc_sobre_PB', N.PB], ['esc_sobre_EP', N.EP], ['esc_sobre_P1', N.P1]]) {
+    R(tag, 'M_ConcreteHA', [15.95, 16.90, 4.38, 6.56, zf + 0.015, zf + 0.36]);
+  }
+
+  // Otros retiros de limpieza PB / P1..P13
+  R('pb_bandeja_roja', 'M_FireRed', [13.10, 13.50, 5.20, 6.30, 0.28, 0.68]);
+  R('pb_soporte_balde', 'M_AluarA40Black', [13.00, 13.50, 4.95, 6.25, 0.18, 0.38]);
+  R('pb_cartel_balde', 'M_Sign_balde', [12.90, 13.00, 5.25, 5.95, 1.30, 1.65]);
   R('muro_escalera_frente', 'M_PorticoSand', [38.49, 40.61, 14.69, 14.93, -1.66, 0.86]);
-    R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
+  R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
   R('tabique_huerfano_B', 'M_InteriorWall', [8.70, 9.20, 8.40, 8.52, 5.0, 46.5]);
+
   const rr = retirarTriangulos(torre, reglas);
   Object.assign(informe, { retirados: Object.fromEntries(Object.entries(rr).filter(([, v]) => v.n).map(([k, v]) => [k, v.n])) });
-  informe.sinCoincidencia = Object.entries(rr).filter(([, v]) => !v.n).map(([k]) => k).filter((k) => !k.startsWith('bal_') && !k.startsWith('pi_'));
+  informe.sinCoincidencia = Object.entries(rr).filter(([, v]) => !v.n).map(([k]) => k).filter((k) => !k.startsWith('bal_') && !k.startsWith('pi_') && !k.startsWith('bS_') && !k.startsWith('aS_'));
   informe.sinCoincidenciaBalcon = Object.entries(rr).filter(([k, v]) => !v.n && k.startsWith('bal_')).length;
   informe.sinCoincidenciaInterior = Object.entries(rr).filter(([k, v]) => !v.n && k.startsWith('pi_')).length;
 
   const puertas = [];
   const add = (o) => { grupo.add(o); return o; };
-  // V137: las hojas animadas NO entran al mundo de colision (se movian en pantalla pero seguian bloqueando cerradas);
-  // cada puerta aporta un bloqueo rectangular que se desactiva cuando esta abierta.
   const bloqueos = [];
   const sinCol = (o) => { o.traverse((n) => { if (n.isMesh) n.userData.sinColision = true; }); return o; };
-  const bloq = (pu, x0, x1, y0, y1, z0, umbral) => { bloqueos.push({ x0, x1, z0: -y1, z1: -y0, yMin: z0 - 0.6, yMax: z0 + 1.2, activo: () => pu.amt < umbral }); };
+  const bloq = (pu, x0, x1, y0, y1, z0, umbral, yMaxExtra = 1.6) => {
+    bloqueos.push({ x0, x1, z0: -y1, z1: -y0, yMin: z0 - 0.6, yMax: z0 + yMaxExtra, activo: () => pu.amt < umbral });
+  };
 
-  // --- interiores batientes
+  // --- interiores batientes (hoja + picaporte metálico solidario al pivote -> nunca queda en el aire)
+  const picMat = MAT_ACERO || MAT_ALU;
   for (const it of interior) {
     if (!rr[it.tag].n) continue;
     const { d, z0, L } = it, [ax, ay] = d.p0;
@@ -224,56 +282,103 @@ export function parchearPuertas({ torre, datos, scene }) {
     const piv = new THREE.Group(); piv.position.copy(c2g(ax, ay, z0 + 0.04));
     const g = new THREE.BoxGeometry(len, h, 0.044); g.translate(len / 2, h / 2, 0);
     const m = new THREE.Mesh(g, it.mat || MAT_PUERTA); m.castShadow = true; m.receiveShadow = true; piv.add(m);
+    // Picaporte (ambas caras) parentado dentro del pivote para que rote con la hoja
+    const hx = Math.max(0.15, len - 0.11);
+    const eje = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.13), picMat); eje.position.set(hx, 0.96, 0); piv.add(eje);
+    for (const sz of [-0.068, 0.068]) {
+      const man = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.022, 0.018), picMat);
+      man.position.set(hx - 0.045, 0.96, sz); piv.add(man);
+    }
     add(piv);
     const pu = new PuertaBatiente(piv, th, (ax + d.p1[0]) / 2, (ay + d.p1[1]) / 2, z0);
     pu.px = ax; pu.py = ay; puertas.push(pu);
-    sinCol(piv); bloq(pu, Math.min(ax, d.p1[0]) - 0.07, Math.max(ax, d.p1[0]) + 0.07, Math.min(ay, d.p1[1]) - 0.07, Math.max(ay, d.p1[1]) + 0.07, z0, 0.5);
+    sinCol(piv); bloq(pu, Math.min(ax, d.p1[0]) - 0.06, Math.max(ax, d.p1[0]) + 0.06, Math.min(ay, d.p1[1]) - 0.06, Math.max(ay, d.p1[1]) + 0.06, z0, 0.35);
   }
 
-  // --- corredizas de balcón
+  // --- corredizas de cocina -> balcón (hoja móvil con marco perimetral y manija solidaria)
   for (const b of bal) {
     const a = rr[b.base + '_a'].n, bb = rr[b.base + '_b'].n; if (!a || !bb) continue;
     const mG = rr[b.base + '_a'].material, z1 = b.z0 + 0.05, z2 = b.z0 + 2.37;
     const hojaA = cajaCanon(b.sx0 + 0.04, b.mid + 0.04, b.yg - 0.06, b.yg - 0.02, z1, z2, mG);
-    const hojaB = cajaCanon(b.mid - 0.04, b.sx1 - 0.04, b.yg - 0.01, b.yg + 0.02, z1, z2, mG);
-    add(hojaA); add(hojaB);
+    add(hojaA);
+    // Hoja B móvil en grupo con marco de aluminio y manija solidaria
+    const grB = new THREE.Group();
+    const xB0 = b.mid - 0.04, xB1 = b.sx1 - 0.04, yB0 = b.yg - 0.01, yB1 = b.yg + 0.02;
+    grB.position.copy(c2g((xB0 + xB1) / 2, (yB0 + yB1) / 2, (z1 + z2) / 2));
+    const addLoc = (xa, xb, ya, yb, za, zb, mt) => { const mm = cajaCanon(xa, xb, ya, yb, za, zb, mt); mm.position.sub(grB.position); grB.add(mm); };
+    addLoc(xB0 + 0.03, xB1 - 0.03, yB0, yB1, z1 + 0.03, z2 - 0.03, mG);
+    addLoc(xB0, xB0 + 0.035, yB0 - 0.015, yB1 + 0.015, z1, z2, MAT_ALU);
+    addLoc(xB1 - 0.035, xB1, yB0 - 0.015, yB1 + 0.015, z1, z2, MAT_ALU);
+    addLoc(xB0, xB1, yB0 - 0.015, yB1 + 0.015, z1, z1 + 0.035, MAT_ALU);
+    addLoc(xB0, xB1, yB0 - 0.015, yB1 + 0.015, z2 - 0.035, z2, MAT_ALU);
+    addLoc(xB0 + 0.04, xB0 + 0.07, yB0 - 0.04, yB1 + 0.04, b.z0 + 0.95, b.z0 + 1.25, picMat);
+    add(grB);
     const dist = (b.sx1 - b.sx0) / 2 - 0.01;
-    const pu = new PuertaCorrediza([{ obj: hojaB, base: hojaB.position.clone(), dir: new THREE.Vector3(-1, 0, 0), dist }], b.mid, b.yg, b.z0, 1.9, 1.5);
+    const pu = new PuertaCorrediza([{ obj: grB, base: grB.position.clone(), dir: new THREE.Vector3(-1, 0, 0), dist }], b.mid, b.yg, b.z0, 2.3, 1.5);
     pu.balcon = true; puertas.push(pu);
-    sinCol(hojaB); bloq(pu, b.mid - 0.04, b.sx1 - 0.04, b.yg - 0.08, b.yg + 0.08, b.z0, 0.5);
+    sinCol(grB); bloq(pu, xB0, xB1, b.yg - 0.08, b.yg + 0.08, b.z0, 0.35);
+    sinCol(hojaA); bloq(pu, b.sx0 + 0.04, b.mid - 0.36, b.yg - 0.08, b.yg + 0.08, b.z0, 9);
+    bloq(pu, b.mid - 0.36, b.mid + 0.04, b.yg - 0.08, b.yg + 0.08, b.z0, 0.35);
   }
 
-  // --- portones
+  // --- paños corredizos del estar -> balcón (hojas con marco perimetral + manija solidaria; el montante central ya se retiró!)
+  for (const q of liv) {
+    const r = rr[q.tag]; if (!r.n) continue;
+    const mG = r.material, z1 = q.z0 + 0.05, z2 = q.z0 + 2.37;
+    q.L.panes.forEach(([a, b], k) => {
+      if (!q.L.puertas.includes(k)) {
+        const m = cajaCanon(a, b, 14.33, 14.38, z1, z2, mG); add(m);
+        return;
+      }
+      const dirX = (k === q.L.puertas[0]) ? -1 : 1;
+      const gr = new THREE.Group();
+      gr.position.copy(c2g((a + b) / 2, 14.355, (z1 + z2) / 2));
+      const loc = (xa, xb, ya, yb, za, zb, mt) => { const mm = cajaCanon(xa, xb, ya, yb, za, zb, mt); mm.position.sub(gr.position); gr.add(mm); };
+      loc(a + 0.035, b - 0.035, 14.33, 14.38, z1 + 0.04, z2 - 0.04, mG);
+      loc(a, a + 0.04, 14.31, 14.40, z1, z2, MAT_ALU);
+      loc(b - 0.04, b, 14.31, 14.40, z1, z2, MAT_ALU);
+      loc(a, b, 14.31, 14.40, z1, z1 + 0.045, MAT_ALU);
+      loc(a, b, 14.31, 14.40, z2 - 0.045, z2, MAT_ALU);
+      const hx = dirX < 0 ? b - 0.08 : a + 0.08;
+      loc(hx - 0.015, hx + 0.015, 14.28, 14.43, q.z0 + 0.92, q.z0 + 1.28, picMat);
+      add(gr); sinCol(gr);
+      const pu = new PuertaCorrediza([{ obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(dirX, 0, 0), dist: (b - a) - 0.06, sacarZ: -0.06 }], (a + b) / 2, 14.38, q.z0, 2.4, 1.5);
+      pu.balcon = true; pu.estar = true; puertas.push(pu);
+      bloq(pu, a, b, 14.30, 14.42, q.z0, 0.35);
+    });
+  }
+
+  // --- portones (V150: rango Y de bloqueo cubre vereda Z=0 y apertura rápida a 6,5 m)
   for (const { p, xm } of porto) {
     const r = rr['pt_' + p.id]; if (!r.n) continue;
     const g = new THREE.Group(); g.position.copy(c2g(xm, (p.y0 + p.y1) / 2, p.z1 - 0.03));
-    const dz = (p.z1 - 0.03);
     const rel = (y0, y1, z0, z1, x = 0.03, mt = r.material) => { const m = cajaCanon(xm - x, xm + x, y0, y1, z0, z1, mt); m.position.sub(g.position); g.add(m); };
     for (const zr of [p.z0 + 0.05, p.z1 - 0.10, (p.z0 + p.z1) / 2 - 0.03]) rel(p.y0 + 0.04, p.y1 - 0.04, zr, zr + 0.07);
     const nb = Math.max(6, Math.round((p.y1 - p.y0 - 0.08) / 0.13));
     for (let k = 0; k <= nb; k++) { const yb = p.y0 + 0.04 + ((p.y1 - p.y0 - 0.08) * k) / nb; rel(yb - 0.014, yb + 0.014, p.z0 + 0.05, p.z1 - 0.03, 0.018); }
     add(g);
-    const pu = new Porton(g, xm, (p.y0 + p.y1) / 2, p.z0, 6.0, 3.2); pu.vel = 0.55; puertas.push(pu);
-    sinCol(g); bloq(pu, xm - 0.06, xm + 0.06, p.y0, p.y1, p.z0, 0.85);
+    const zRef = Math.max(p.z0, -0.5);
+    const pu = new Porton(g, xm, (p.y0 + p.y1) / 2, zRef, 6.5, 3.2); pu.vel = 0.85; puertas.push(pu);
+    sinCol(g);
+    bloqueos.push({ x0: xm - 0.06, x1: xm + 0.06, z0: -p.y1, z1: -p.y0, yMin: p.z0 - 0.6, yMax: Math.max(p.z1 + 0.4, 2.0), activo: () => pu.amt < 0.72 });
   }
 
-  // --- hall: puerta doble corrediza + puerta de servicio
+  // --- hall: puerta doble corrediza + puerta de servicio (todo marco y picaporte móvil viaja en su grupo)
   if (rr.hall_vidrio.n) {
     const mV = rr.hall_vidrio.material, x0 = vp.x0, x1 = vp.x1, zb = 0.04, zt = 2.72;
     add(cajaCanon(x0, x1, yi0, ydL, zb, zt, mV)); add(cajaCanon(x0, x1, ydR, yi1, zb, zt, mV));
     const hoja = (y0, y1, dir) => {
       const gr = new THREE.Group(); gr.position.copy(c2g(0, (y0 + y1) / 2, 0));
       const loc = (a, b, c, d, e, f, mt) => { const m = cajaCanon(a, b, c, d, e, f, mt); m.position.sub(gr.position); gr.add(m); };
-      loc(x0, x1, y0 + 0.045, y1 - 0.045, zb + 0.13, zt - 0.08, mV);
-      loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 0.05, 0.13, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 2.58, 2.66, MAT_ALU);
-      loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y0 + 0.09, 0.05, 2.66, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y1 - 0.09, y1 - 0.04, 0.05, 2.66, MAT_ALU);
+      loc(x0, x1, y0 + 0.045, y1 - 0.045, zb + 0.11, zt - 0.08, mV);
+      loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 0.04, 0.13, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 2.58, 2.66, MAT_ALU);
+      loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y0 + 0.09, 0.04, 2.66, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y1 - 0.09, y1 - 0.04, 0.04, 2.66, MAT_ALU);
       const ym = dir > 0 ? y0 + 0.14 : y1 - 0.14; loc(x0 - 0.09, x1 + 0.09, ym - 0.02, ym + 0.02, 0.86, 1.86, MAT_ACERO);
       add(gr); sinCol(gr);
       return { obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, -dir), dist: pw - 0.04, sacar: 0.07 };
     };
-    // hoja izquierda (y chica) se desliza hacia −Y; la derecha hacia +Y
-    const pu = new PuertaCorrediza([hoja(ydL, ydM, -1), hoja(ydM, ydR, +1)], (x0 + x1) / 2, ydM, 0, 3.6, 1.2); pu.vel = 1.1; puertas.push(pu);
-    bloq(pu, x0 - 0.12, x1 + 0.12, ydL, ydR, 0, 0.7);
+    const pu = new PuertaCorrediza([hoja(ydL, ydM, -1), hoja(ydM, ydR, +1)], (x0 + x1) / 2, ydM, 0, 4.2, 1.4); pu.vel = 1.6; puertas.push(pu);
+    bloq(pu, x0 - 0.12, x1 + 0.12, ydL, ydR, 0, 0.55);
   }
   if (rr.serv_vidrio.n) {
     const mV = rr.serv_vidrio.material, x0 = vs.x0, x1 = vs.x1, zb = 0.04, zt = vs.z1;
@@ -286,26 +391,26 @@ export function parchearPuertas({ torre, datos, scene }) {
     loc(x0 - 0.03, x1 + 0.03, d0, d0 + 0.05, zb, zt, MAT_ALU); loc(x0 - 0.03, x1 + 0.03, d1 - 0.05, d1, zb, zt, MAT_ALU);
     loc(x0 - 0.07, x1 + 0.07, dym - 0.02, dym + 0.02, 0.90, 1.75, MAT_ACERO);
     add(gr); sinCol(gr);
-    const pu = new PuertaCorrediza([{ obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, 1), dist: (d1 - d0) - 0.02, sacar: 0.07 }], (x0 + x1) / 2, dym, 0, 2.6, 1.2);
-    pu.vel = 1.1; puertas.push(pu);
-    bloq(pu, x0 - 0.12, x1 + 0.12, d0, d1, 0, 0.7);
+    const pu = new PuertaCorrediza([{ obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, 1), dist: (d1 - d0) - 0.02, sacar: 0.07 }], (x0 + x1) / 2, dym, 0, 3.0, 1.4);
+    pu.vel = 1.6; puertas.push(pu);
+    bloq(pu, x0 - 0.12, x1 + 0.12, d0, d1, 0, 0.55);
   }
 
-  // --- V137: puerta peatonal del frente, dos hojas corredizas de vidrio
+  // --- puerta peatonal del frente (dos hojas corredizas con marcos y picaportes solidarios)
   if (rr.ped_L.n && rr.ped_R.n) {
     const mG = rr.ped_L.material, X0 = 38.47, X1 = 38.53;
     const hojaPed = (y0, y1, dir) => {
       const gr = new THREE.Group(); gr.position.copy(c2g(0, (y0 + y1) / 2, 0));
       const loc = (a0, a1, c0, c1, e0, e1, mt) => { const m = cajaCanon(a0, a1, c0, c1, e0, e1, mt); m.position.sub(gr.position); gr.add(m); };
-    loc(X0, X1, y0 + 0.01, y1 - 0.01, -0.02, 2.57, mG);
+      loc(X0, X1, y0 + 0.01, y1 - 0.01, -0.02, 2.57, mG);
       loc(X0 - 0.03, X1 + 0.03, y0, y1, -0.05, 0.0, MAT_ALU); loc(X0 - 0.03, X1 + 0.03, y0, y1, 2.57, 2.61, MAT_ALU);
       loc(X0 - 0.03, X1 + 0.03, y0, y0 + 0.04, -0.05, 2.61, MAT_ALU); loc(X0 - 0.03, X1 + 0.03, y1 - 0.04, y1, -0.05, 2.61, MAT_ALU);
       const ym = dir < 0 ? y1 - 0.12 : y0 + 0.12; loc(X0 - 0.08, X1 + 0.08, ym - 0.02, ym + 0.02, 0.85, 1.80, MAT_ACERO);
       add(gr); sinCol(gr);
       return { obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, -dir), dist: 0.72, sacar: 0.07 };
     };
-    const pu = new PuertaCorrediza([hojaPed(12.12, 12.86, -1), hojaPed(12.89, 13.63, +1)], 38.5, 12.9, 0, 3.4, 1.2); pu.vel = 1.2; puertas.push(pu);
-    bloq(pu, 38.38, 38.62, 12.12, 13.68, 0, 0.7);
+    const pu = new PuertaCorrediza([hojaPed(12.12, 12.86, -1), hojaPed(12.89, 13.63, +1)], 38.5, 12.9, 0, 3.8, 1.4); pu.vel = 1.6; puertas.push(pu);
+    bloq(pu, 38.38, 38.62, 12.12, 13.68, 0, 0.55);
   }
 
   // --- cortes de núcleos (devuelve descripciones para el módulo de ascensores)
@@ -328,11 +433,16 @@ export function parchearPuertas({ torre, datos, scene }) {
     nuevas.push({ ...c, dw, am, plane: c.cara === 'N' ? c.cy1 - 0.10 : c.cy0 + 0.10, outer: c.cara === 'N' ? c.cy1 : c.cy0 });
   }
 
+  // --- V150: sellar TODOS los huecos Sur viejos donde la puerta pasó a cara Este (sin aberturas fantasma!)
+  // Ascensor A: PB + P2..P13 (cara Sur sellada)
+  add(cajaCanon(19.50, 20.62, 7.893, 8.14, N.PB, N.PB + 2.24, MAT_HA));
+  for (let i = 2; i <= 13; i++) { const zL = N['P' + i]; add(cajaCanon(19.50, 20.62, 7.893, 8.14, zL, zL + 2.24, MAT_HA)); }
+  // Ascensor B: SS, PB y EP (cara Sur sellada: en SS/EP abre al Este, en PB abre al Este Hall + Norte Cochera)
+  for (const lv of ['SS', 'PB', 'EP']) { const zL = N[lv]; add(cajaCanon(8.28, 9.40, 7.893, 8.14, zL, zL + 2.24, MAT_HA)); }
+
   scene.add(grupo);
   return {
-    grupo, puertas, informe, nuevasAperturas: nuevas, mats, bloqueos,
+    grupo, puertas, items: puertas, informe, nuevasAperturas: nuevas, mats, bloqueos,
     tick(dt, W) { let mov = false; for (const p of puertas) { p.tick(dt, W); mov = mov || p.movida; } return mov; },
   };
 }
-
-

@@ -1,5 +1,5 @@
-// Grabación de clips y trayectos de cámara para renderizado video→video (V136).
-// Salida siempre 1280×720 (720p). Los pases (color, arcilla, profundidad, normales) sirven de control denso para V2V.
+// Grabación de clips y trayectos de cámara para renderizado video→video (V150).
+// Salida siempre 1280×720 (720p). Oculta trazados y pines QA durante el renderizado y libera materiales en try/finally.
 import * as THREE from 'three';
 
 const W720 = 1280, H720 = 720, FPS = 30;
@@ -46,13 +46,12 @@ export function crearGrabador(api) {
   }
   function detenerClip() { if (!G.grabando) return; G.grabando = false; G.rec.stop(); }
 
-  function iniciarTrayecto() { G.trayecto = { version: 'V136', fps: FPS, cuadros: [] }; G.t0 = performance.now(); G.grabandoTrayecto = true; statusEl.textContent = 'Grabando trayecto de cámara…'; }
+  function iniciarTrayecto() { G.trayecto = { version: 'V150', fps: FPS, cuadros: [] }; G.t0 = performance.now(); G.grabandoTrayecto = true; statusEl.textContent = 'Grabando trayecto de cámara…'; }
   function detenerTrayecto() {
     if (!G.grabandoTrayecto) return; G.grabandoTrayecto = false;
     statusEl.textContent = `Trayecto grabado: ${G.trayecto.cuadros.length} cuadros (${(G.trayecto.cuadros.length / FPS).toFixed(1)} s).`;
     return G.trayecto;
   }
-  /** se llama una vez por cuadro DESPUÉS de render() */
   function alCuadro(pose) {
     if (G.grabando && !G.reproduciendo) copiarFrame();
     if (G.grabandoTrayecto) {
@@ -65,32 +64,47 @@ export function crearGrabador(api) {
     if (!track || !track.cuadros.length) { statusEl.textContent = 'No hay trayecto grabado/cargado.'; return; }
     G.reproduciendo = true;
     const sky = scene.children.find((o) => o.isMesh && o.geometry && o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius > 10000);
+    const ocultos = [];
+    for (const c of scene.children) {
+      if (c.name === 'Recorrido_trazado' || (c.children && c.children.some((x) => x.userData && x.userData.pinNumber !== undefined))) {
+        ocultos.push([c, c.visible]); c.visible = false;
+      }
+    }
     const fog = scene.fog, bg = scene.background;
     const clay = new THREE.MeshStandardMaterial({ color: 0xd9d5cc, roughness: 0.92, metalness: 0 });
     const prof = new THREE.MeshDepthMaterial(); const norm = new THREE.MeshNormalMaterial();
     const near = camera.near, far = camera.far;
-    for (const pase of pases) {
-      statusEl.textContent = `Renderizando pase «${pase}» (${track.cuadros.length} cuadros)…`;
-      if (pase !== 'color') { if (sky) sky.visible = false; scene.fog = null; scene.background = new THREE.Color(0x000000); }
-      scene.overrideMaterial = pase === 'arcilla' ? clay : pase === 'profundidad' ? prof : pase === 'normales' ? norm : null;
-      if (pase === 'profundidad') { camera.near = 0.3; camera.far = 90; camera.updateProjectionMatrix(); }
-      const stream = cv.captureStream(0), track0 = stream.getVideoTracks()[0], mime = mejorMime();
-      const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8_000_000 } : undefined); const partes = [];
-      rec.ondataavailable = (e) => { if (e.data && e.data.size) partes.push(e.data); };
-      const fin = new Promise((res) => { rec.onstop = res; });
-      rec.start(250);
-      let tPrev = track.cuadros[0].t;
-      for (const f of track.cuadros) {
-        aplicarPose(f); simular(Math.max(0.001, f.t - tPrev)); tPrev = f.t;
-        renderer.render(scene, camera); copiarFrame(); if (track0.requestFrame) track0.requestFrame();
-        await new Promise((r) => setTimeout(r, 1000 / FPS));
+    try {
+      for (const pase of pases) {
+        statusEl.textContent = `Renderizando pase «${pase}» (${track.cuadros.length} cuadros)…`;
+        if (pase !== 'color') { if (sky) sky.visible = false; scene.fog = null; scene.background = new THREE.Color(0x000000); }
+        scene.overrideMaterial = pase === 'arcilla' ? clay : pase === 'profundidad' ? prof : pase === 'normales' ? norm : null;
+        if (pase === 'profundidad') { camera.near = 0.3; camera.far = 90; camera.updateProjectionMatrix(); }
+        const stream = cv.captureStream(0), track0 = stream.getVideoTracks()[0], mime = mejorMime();
+        const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8_000_000 } : undefined); const partes = [];
+        rec.ondataavailable = (e) => { if (e.data && e.data.size) partes.push(e.data); };
+        const fin = new Promise((res) => { rec.onstop = res; });
+        rec.start(250);
+        let tPrev = track.cuadros[0].t;
+        for (const f of track.cuadros) {
+          aplicarPose(f); simular(Math.max(0.001, f.t - tPrev)); tPrev = f.t;
+          renderer.render(scene, camera); copiarFrame(); if (track0.requestFrame) track0.requestFrame();
+          await new Promise((r) => setTimeout(r, 1000 / FPS));
+        }
+        rec.stop(); await fin;
+        const tipo = rec.mimeType || 'video/webm';
+        await guardar(new Blob(partes, { type: tipo }), `Torre_Edmon_${tag}_pase-${pase}_${marcaTiempo()}.${tipo.includes('mp4') ? 'mp4' : 'webm'}`);
+        scene.overrideMaterial = null; scene.fog = fog; scene.background = bg; if (sky) sky.visible = true; camera.near = near; camera.far = far; camera.updateProjectionMatrix();
       }
-      rec.stop(); await fin;
-      const tipo = rec.mimeType || 'video/webm';
-      await guardar(new Blob(partes, { type: tipo }), `Torre_Edmon_${tag}_pase-${pase}_${marcaTiempo()}.${tipo.includes('mp4') ? 'mp4' : 'webm'}`);
-      scene.overrideMaterial = null; scene.fog = fog; scene.background = bg; if (sky) sky.visible = true; camera.near = near; camera.far = far; camera.updateProjectionMatrix();
+      statusEl.textContent = 'Pases renderizados.';
+    } finally {
+      scene.overrideMaterial = null; scene.fog = fog; scene.background = bg;
+      if (sky) sky.visible = true;
+      camera.near = near; camera.far = far; camera.updateProjectionMatrix();
+      for (const [c, vis] of ocultos) c.visible = vis;
+      clay.dispose(); prof.dispose(); norm.dispose();
+      G.reproduciendo = false;
     }
-    G.reproduciendo = false; statusEl.textContent = 'Pases renderizados.';
   }
 
   return { G, iniciarClip, detenerClip, iniciarTrayecto, detenerTrayecto, alCuadro, renderizarPases, guardar };
