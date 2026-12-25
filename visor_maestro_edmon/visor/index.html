@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Torre Edmón · Visor 3D Integral V150</title>
+  <title>Torre Edmón · Visor 3D Integral V151</title>
   <style>
     :root {
       --bg: #121417;
@@ -274,8 +274,8 @@
 <body>
   <aside>
     <div>
-      <h1>Torre Edmón · V150</h1>
-      <div class="sub">27°21'11.4"S 55°53'38.2"W · Costanera Posadas, Anfiteatro, Hall PB mármol negro, Ascensores A/B/S, Cocheras SS/PB/EP y Exportador Lumion</div>
+      <h1>Torre Edmón · V151</h1>
+      <div class="sub">27°21'11.4"S 55°53'38.2"W · Costanera Posadas, Parque Paraguayo (Monolito y Solano López), Anfiteatro, Ascensores A/B/S, Cocheras y Exportador Lumion</div>
     </div>
 
     <div>
@@ -572,6 +572,7 @@
       { id: 'acceso_414', name: 'Fachada Este · Frente, Pórtico 414 y Portones', pos: [47.5, 2.8, -12.0], target: [34.0, 1.8, -10.8], mode: 'orbit' },
       { id: 'fachada_norte', name: 'Fachada Norte (Balcones y Parrillas)', pos: [14.455, 28, -68], target: [14.455, 24, -14], mode: 'orbit' },
       { id: 'terraza_p14', name: 'Terraza P14 · Pileta 3,5×9 m, Solárium y Remate Curvo', pos: [40, 62, -26], target: [16, 49, -7], mode: 'orbit' },
+      { id: 'parque_paraguayo', name: 'Parque Paraguayo · Monolito y Mariscal Solano López', pos: [62, 6.2, 114], target: [76, 1.5, 92], mode: 'orbit' },
       { id: 'encarnacion_ne', name: 'Desde la torre · Encarnación y Playa San José (NE)', pos: [14.5, 50, -15], target: [1820, 12, -2090], mode: 'orbit' },
       { id: 'isla_medio_nw', name: 'Desde la torre · Isla del Medio y Río Paraná (NW)', pos: [14.5, 50, -15], target: [-5720, -6, -780], mode: 'orbit' },
     ];
@@ -646,7 +647,7 @@
     populateCams(extPresets, document.getElementById('cams-ext'));
     populateCams(intPresets, document.getElementById('cams-int'));
 
-    const BUILD_REV = 'v150_20261224';
+    const BUILD_REV = 'v151_20261225';
     function registrarPickables(...raices) {
       for (const r of raices) {
         if (!r) continue;

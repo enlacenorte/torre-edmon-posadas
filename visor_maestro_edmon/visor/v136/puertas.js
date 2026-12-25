@@ -357,10 +357,10 @@ export function parchearPuertas({ torre, datos, scene }) {
     const nb = Math.max(6, Math.round((p.y1 - p.y0 - 0.08) / 0.13));
     for (let k = 0; k <= nb; k++) { const yb = p.y0 + 0.04 + ((p.y1 - p.y0 - 0.08) * k) / nb; rel(yb - 0.014, yb + 0.014, p.z0 + 0.05, p.z1 - 0.03, 0.018); }
     add(g);
-    const zRef = Math.max(p.z0, -0.5);
-    const pu = new Porton(g, xm, (p.y0 + p.y1) / 2, zRef, 6.5, 3.2); pu.vel = 0.85; puertas.push(pu);
+    const zRef = p.z0;
+    const pu = new Porton(g, xm, (p.y0 + p.y1) / 2, zRef, 6.8, 3.0); pu.vel = 1.35; puertas.push(pu);
     sinCol(g);
-    bloqueos.push({ x0: xm - 0.06, x1: xm + 0.06, z0: -p.y1, z1: -p.y0, yMin: p.z0 - 0.6, yMax: Math.max(p.z1 + 0.4, 2.0), activo: () => pu.amt < 0.72 });
+    bloqueos.push({ x0: xm - 0.06, x1: xm + 0.06, z0: -p.y1, z1: -p.y0, yMin: p.z0 - 0.6, yMax: Math.max(p.z1 + 0.4, 2.0), activo: () => pu.amt < 0.65 });
   }
 
   // --- hall: puerta doble corrediza + puerta de servicio (todo marco y picaporte móvil viaja en su grupo)

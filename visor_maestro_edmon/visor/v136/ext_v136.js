@@ -9,6 +9,8 @@ import { aplicarPinesV139 } from './pines_v139.js';
 import { amoblarP1 } from './amoblado_p1.js';
 import { aplicarEntornoV145 } from './entorno_v145.js';
 import { aplicarV146 } from './ext_v146.js';
+import { aplicarV151Torre } from './ext_v151_torre.js';
+import { aplicarV151Parque } from './ext_v151_parque.js';
 import { poblarCocheras } from './cocheras_v145.js';
 import { crearRecorrido } from './recorrido_v145.js';
 import { crearAscensores } from './ascensores.js';
@@ -24,7 +26,7 @@ export function iniciarV136(api) {
   const V = { datos: null, listo: false };
   const W = { activo: false, x: 0, z: 0, feet: 0, X: 0, Y: 0, colisiones: true };
   const mundo = new Mundo();
-  let torre = null, entorno = null, asc = null, parches = null, relleno = null, ascM = null, rec = null;
+  let torre = null, entorno = null, asc = null, parches = null, relleno = null, ascM = null, rec = null, v151Torre = null, v151Parque = null;
   let nivelesZ = {}, casaZ = null, casaActiva = false, recorrido = null;
   const bloqueosFijos = [];
   let sombrasSucias = true, ultimaSombra = 0, ultimoCentroSombra = [1e9, 1e9], sombraWalkActiva = false;
@@ -130,13 +132,25 @@ export function iniciarV136(api) {
         console.warn('[V146] falló', e);
         window.__v146 = { error: String(e && e.stack || e) };
       }
+      try {
+        v151Torre = aplicarV151Torre({ scene, torre, entorno, v146, datos: V.datos, mats: parches.mats, parches });
+        bloqueosFijos.push(...v151Torre.bloqueos);
+        console.info('[V151] torre y rampas', v151Torre.informe);
+        window.__v151Torre = v151Torre.informe;
+      } catch (e) { console.warn('[V151] torre falló', e); }
+      try {
+        v151Parque = aplicarV151Parque({ scene, entorno, mats: parches.mats });
+        bloqueosFijos.push(...v151Parque.bloqueos);
+        console.info('[V151] parque paraguayo', v151Parque.informe);
+        window.__v151Parque = v151Parque.informe;
+      } catch (e) { console.warn('[V151] parque falló', e); }
       coch = poblarCocheras({ scene });
       if (coch && Array.isArray(coch.bloqueos)) bloqueosFijos.push(...coch.bloqueos);
-      console.info('[V150] cocheras', coch.conteo);
-      console.info('[V150] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
-    } catch (e) { console.warn('[V150] detalle falló', e); }
+      console.info('[V151] cocheras', coch.conteo);
+      console.info('[V151] detalle', { materialesConTextura: nDet, luces: hall.luces.length });
+    } catch (e) { console.warn('[V151] detalle falló', e); }
 
-    // 4) Colisión construida DESPUÉS de todos los recortes (terrenoSS, anfiteatro, escaleras, mármol hall)
+    // 4) Colisión construida DESPUÉS de todos los recortes (terrenoSS, rampas V151, balcones técnicos, parque, mármol hall)
     const mesh = [];
     const raicesCol = [
       torre,
@@ -146,11 +160,13 @@ export function iniciarV136(api) {
       pines && pines.marmolGrupo,
       ent145 && ent145.grupo,
       v146 && v146.grupo,
+      v151Torre && v151Torre.grupo,
+      v151Parque && v151Parque.grupo,
     ];
     for (const raiz of raicesCol) raiz && raiz.traverse((n) => { if (n.isMesh) mesh.push(n); });
     const t1 = performance.now();
     const info = mundo.construir(mesh, FILTRO_COLISION, [14.5, -8], 260);
-    console.info('[V150] colisión', info, `${(performance.now() - t1).toFixed(0)} ms`);
+    console.info('[V151] colisión', info, `${(performance.now() - t1).toFixed(0)} ms`);
     for (const z of V.datos.terraza.no_ir) {
       bloqueosFijos.push({ x0: z.x[0], x1: z.x[1], z0: -z.y[1], z1: -z.y[0], yMin: V.datos.terraza.z - 2.5, yMax: V.datos.terraza.z + 4, activo: () => true });
     }
@@ -165,6 +181,8 @@ export function iniciarV136(api) {
         pines && pines.marmolGrupo,
         ent145 && ent145.grupo,
         v146 && v146.grupo,
+        v151Torre && v151Torre.grupo,
+        v151Parque && v151Parque.grupo,
         coch && coch.grupo,
       );
     }
@@ -201,7 +219,7 @@ export function iniciarV136(api) {
     V.listo = true;
     restaurarSombrasGlobales();
     construirUI();
-    statusEl.textContent = 'Visor V150 listo · caminata fluida, ascensores A/B/S, cocheras SS/PB/EP, iluminación Posadas y exportador Lumion.';
+    statusEl.textContent = 'Visor V151 listo · Parque Paraguayo (Monolito + Solano López), balcones técnicos, rampas transitables, ascensores A/B/S y exportador Lumion.';
     if (api.getMode() === 'walk') entrarCaminata();
   }
 
@@ -227,9 +245,9 @@ export function iniciarV136(api) {
     for (let i = 0; i < n; i++) {
       const pos = [W.x + sx, W.z + sz];
       if (W.colisiones) {
-        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + 1.72, R_CUERPO);
+        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + OJOS, R_CUERPO);
         for (const b of bloqueosActivos()) empujarRect(pos, b, W.feet);
-        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + 1.72, R_CUERPO);
+        mundo.paredes(pos, W.feet + ESCALON + 0.05, W.feet + OJOS, R_CUERPO);
         const g = sueloEn(pos[0], pos[1], W.feet, W.feet - CAIDA);
         if (g === -Infinity) {
           const gx = sueloEn(pos[0], W.z, W.feet, W.feet - CAIDA), gz = sueloEn(W.x, pos[1], W.feet, W.feet - CAIDA);
@@ -263,7 +281,7 @@ export function iniciarV136(api) {
     for (let r = 0.45; r <= 3; r += 0.45) for (let a = 0; a < 8; a++) cand.push([Math.cos((a * Math.PI) / 4) * r, Math.sin((a * Math.PI) / 4) * r]);
     for (const [ox, oz] of cand) {
       const pos = [x + ox, z + oz];
-      mundo.paredes(pos, hint + ESCALON + 0.05, hint + 1.72, R_CUERPO);
+      mundo.paredes(pos, hint + ESCALON + 0.05, hint + OJOS, R_CUERPO);
       const g = mundo.suelo(pos[0], pos[1], hint + 0.9, hint - 1.3);
       if (g > -Infinity && Math.hypot(pos[0] - (x + ox), pos[1] - (z + oz)) < 0.22) return { x: pos[0], z: pos[1], feet: g };
     }
@@ -297,12 +315,12 @@ export function iniciarV136(api) {
   // puntos de partida
   const PUNTOS = {
     SS: [['Cocheras oeste', 4.2, 18.2], ['Rampa de acceso norte', 32.0, 19.2], ['Centro del nivel', 14.4, 12.0]],
-    PB: [['Hall de entrada', 24.2, 10.2], ['Vestíbulo Ascensor B', 10.9, 9.0], ['Palier de servicio y escalera', 13.9, 7.4], ['Cocheras PB', 3.2, 17.5], ['Frente · vereda y portones', 37.5, 8.0]],
+    PB: [['Hall de entrada', 24.2, 10.2], ['Vestíbulo Ascensor B', 10.9, 9.0], ['Palier de servicio y escalera', 13.9, 7.4], ['Cocheras PB', 3.2, 17.5], ['Rampa acceso cocheras (vereda)', 40.5, 16.3], ['Frente · vereda y portones', 37.5, 8.0]],
     EP: [['Gym', 25.0, 4.5], ['Cocheras y motos', 3.5, 16.5], ['Palier de servicio', 13.9, 7.0]],
     P1: [['Palier de ascensores', 14.0, 6.2], ['Unidad C (oeste)', 6.0, 10.0], ['Unidad B (este-norte)', 24.0, 11.0]],
     TIPO: [['Palier de ascensores', 14.0, 6.2], ['Depto A · living', 25.8, 11.4], ['Depto A · master suite', 24.2, 3.5], ['Depto B · living', 3.1, 11.4], ['Depto B · master suite', 4.7, 3.5], ['Balcón A', 24.0, 15.8], ['Balcón B', 5.0, 15.8]],
     P14: [['Solárium este', 24.0, 12.5], ['Solárium oeste', 5.0, 12.5], ['Quincho', 6.0, 3.5], ['Salón o gym', 24.0, 3.5], ['Galería semicubierta', 24.0, 8.4]],
-    CALLE: [['Vereda frente · calle Roque González', 41.5, 8.0], ['Costanera norte', 30.0, 30.0]],
+    CALLE: [['Vereda frente · calle Roque González', 41.5, 8.0], ['Parque Paraguayo · Solano López y Monolito', 74.5, -92.0], ['Costanera norte', 30.0, 30.0]],
   };
   const clavePuntos = (lv) => (lv === 'P14' ? 'P14' : (/^P\d+$/.test(lv) && lv !== 'P1' ? 'TIPO' : lv));
   function irA(lv, nombre) {
@@ -414,6 +432,7 @@ export function iniciarV136(api) {
   function simular(dt) {
     let mov = false;
     if (parches) mov = parches.tick(dt, W) || mov;
+    if (v151Torre) mov = v151Torre.tick(dt, W) || mov;
     if (ascM) mov = ascM.tick(dt, W) || mov;
     if (mov) pedirSombras();
   }
@@ -453,7 +472,7 @@ export function iniciarV136(api) {
   }
 
   Object.assign(V, {
-    _debug: { W, mundo, get asc() { return ascM; }, get parches() { return parches; }, mover, sueloEn },
+    _debug: { W, mundo, get asc() { return ascM; }, get parches() { return parches; }, get v151Torre() { return v151Torre; }, get v151Parque() { return v151Parque; }, mover, sueloEn },
     alCargar, cuadro, paso, alCambiarModo, casaMuneca, despuesDeRenderizar, pedirSombras, colocarCamina, irA, alCambiarSol,
     recorridoTick: (dt) => (recorrido ? recorrido.tick(dt) : false),
     caminando: () => W.activo && V.listo && mundo.n > 0,
