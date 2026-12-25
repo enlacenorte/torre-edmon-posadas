@@ -435,6 +435,234 @@ export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}
   addBox(11.63, 11.71, yF0, yF0 + 0.12, 51.36, 54.44, matAlu, false);
   addBox(18.79, 18.87, yF0, yF0 + 0.12, 51.36, 54.44, matAlu, false);
 
+  // ===================================================================================================================
+  // V154 PIN #1: Letras metálicas en relieve 3D (dos líneas centradas dentro del marco: "TORRE" / "EDMON")
+  // ===================================================================================================================
+  const crearCartelTorreEdmon = () => {
+    const grp = new THREE.Group();
+    grp.name = 'Cartel_Relieve_TORRE_EDMON';
+    // Ubicado en la cara Norte (Y=6.85 -> z=-6.85) y rotado Math.PI para mirar al Norte (+Y canon) leyendo izq->der sin espejo
+    grp.position.copy(c2g(15.25, 6.85, 52.90));
+    grp.rotation.y = Math.PI;
+
+    const matMetal = new THREE.MeshStandardMaterial({
+      color: 0x352c25,
+      metalness: 0.84,
+      roughness: 0.28,
+      envMapIntensity: 1.45,
+    });
+    matMetal.name = 'M_LetrasRelieveBronce';
+
+    const extOpts = { depth: 0.14, bevelEnabled: true, bevelThickness: 0.024, bevelSize: 0.018, bevelSegments: 2, curveSegments: 10 };
+    const mkRect = (s, x, y, w, h) => {
+      const r = new THREE.Shape();
+      r.moveTo(x, y); r.lineTo(x + w, y); r.lineTo(x + w, y + h); r.lineTo(x, y + h); r.closePath();
+      return r;
+    };
+    const mkBoxGeo = (x, y, w, h) => {
+      const g = new THREE.ExtrudeGeometry(mkRect(null, x, y, w, h), extOpts);
+      const m = new THREE.Mesh(g, matMetal);
+      m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
+      return m;
+    };
+
+    // Glifos arquitectónicos geométricos en caja normalizada (ancho w, alto H=1.0, trazo t=0.19)
+    const H = 1.0, t = 0.195;
+    const construirLetra = (ch) => {
+      const lg = new THREE.Group();
+      let w = 0.72;
+      if (ch === 'T') {
+        w = 0.78;
+        lg.add(mkBoxGeo(0, H - t, w, t));
+        lg.add(mkBoxGeo((w - t) / 2, 0, t, H));
+      } else if (ch === 'E') {
+        w = 0.68;
+        lg.add(mkBoxGeo(0, 0, t, H));
+        lg.add(mkBoxGeo(0, H - t, w, t));
+        lg.add(mkBoxGeo(0, (H - t) / 2, w * 0.84, t * 0.92));
+        lg.add(mkBoxGeo(0, 0, w, t));
+      } else if (ch === 'O') {
+        w = 0.84;
+        const sh = new THREE.Shape();
+        sh.absellipse(w / 2, H / 2, w / 2, H / 2, 0, Math.PI * 2, false, 0);
+        const hole = new THREE.Path();
+        hole.absellipse(w / 2, H / 2, w / 2 - t, H / 2 - t, 0, Math.PI * 2, true, 0);
+        sh.holes.push(hole);
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
+        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
+        lg.add(m);
+      } else if (ch === 'D') {
+        w = 0.80;
+        const sh = new THREE.Shape();
+        sh.moveTo(0, 0); sh.lineTo(w * 0.44, 0);
+        sh.absarc(w * 0.44, H / 2, H / 2, -Math.PI / 2, Math.PI / 2, false);
+        sh.lineTo(0, H); sh.closePath();
+        const hole = new THREE.Path();
+        hole.moveTo(t, t); hole.lineTo(w * 0.44, t);
+        hole.absarc(w * 0.44, H / 2, H / 2 - t, -Math.PI / 2, Math.PI / 2, false);
+        hole.lineTo(t, H - t); hole.closePath();
+        sh.holes.push(hole);
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
+        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
+        lg.add(m);
+      } else if (ch === 'R') {
+        w = 0.78;
+        const sh = new THREE.Shape();
+        sh.moveTo(0, 0); sh.lineTo(t, 0); sh.lineTo(t, H * 0.42); sh.lineTo(w * 0.36, H * 0.42);
+        sh.lineTo(w - t * 1.15, 0); sh.lineTo(w, 0); sh.lineTo(w * 0.58, H * 0.45);
+        sh.absarc(w * 0.46, H * 0.71, H * 0.29, -Math.PI * 0.35, Math.PI / 2, false);
+        sh.lineTo(0, H); sh.closePath();
+        const hole = new THREE.Path();
+        hole.moveTo(t, H * 0.56); hole.lineTo(w * 0.46, H * 0.56);
+        hole.absarc(w * 0.46, H * 0.71, H * 0.145, -Math.PI * 0.35, Math.PI / 2, false);
+        hole.lineTo(t, H - t * 0.85); hole.closePath();
+        sh.holes.push(hole);
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
+        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
+        lg.add(m);
+      } else if (ch === 'M') {
+        w = 0.96;
+        const sh = new THREE.Shape();
+        sh.moveTo(0, 0); sh.lineTo(t, 0); sh.lineTo(t, H * 0.66);
+        sh.lineTo(w / 2 - t * 0.36, 0.16); sh.lineTo(w / 2 + t * 0.36, 0.16);
+        sh.lineTo(w - t, H * 0.66); sh.lineTo(w - t, 0); sh.lineTo(w, 0);
+        sh.lineTo(w, H); sh.lineTo(w - t * 1.1, H);
+        sh.lineTo(w / 2, 0.40); sh.lineTo(t * 1.1, H); sh.lineTo(0, H); sh.closePath();
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
+        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
+        lg.add(m);
+      } else if (ch === 'N') {
+        w = 0.80;
+        const sh = new THREE.Shape();
+        sh.moveTo(0, 0); sh.lineTo(t, 0); sh.lineTo(t, H * 0.66);
+        sh.lineTo(w - t, 0); sh.lineTo(w, 0); sh.lineTo(w, H);
+        sh.lineTo(w - t, H); sh.lineTo(w - t, H * 0.34);
+        sh.lineTo(t, H); sh.lineTo(0, H); sh.closePath();
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
+        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
+        lg.add(m);
+      }
+      return { grp: lg, w };
+    };
+
+    const crearLinea = (texto, yBase, scale, tracking) => {
+      const row = new THREE.Group();
+      let x = 0;
+      const items = [];
+      for (let i = 0; i < texto.length; i++) {
+        const it = construirLetra(texto[i]);
+        items.push({ ...it, x });
+        x += it.w + (i < texto.length - 1 ? tracking : 0);
+      }
+      const totalW = x;
+      for (const it of items) {
+        it.grp.position.set(it.x - totalW / 2, 0, 0);
+        row.add(it.grp);
+      }
+      row.scale.setScalar(scale);
+      row.position.set(0, yBase, 0.01);
+      return row;
+    };
+
+    // Dentro del contramarco interior (7.08 m ancho x 3.08 m alto -> 2 líneas holgadas y centradas!)
+    grp.add(crearLinea('TORRE', 0.16, 1.00, 0.18));
+    grp.add(crearLinea('EDMON', -1.14, 1.00, 0.18));
+    return grp;
+  };
+  G.add(crearCartelTorreEdmon());
+  informe.cartelRelieve = 'TORRE / EDMON (2 lineas centradas metalicas en relieve)';
+
+  // ===================================================================================================================
+  // V154 PIN #2: Convoy de barcazas surcando el río Paraná (X=461.257, Y=322.178, Z=-17.7)
+  // ===================================================================================================================
+  const crearConvoyBarcazas = () => {
+    const cv = new THREE.Group();
+    cv.name = 'Convoy_Barcazas_Parana';
+    const basePos = c2g(461.257, 322.178, -17.65);
+    cv.position.copy(basePos);
+    // Rumbo aguas abajo alineado suavemente con el canal del río Paraná (~SO -> NE)
+    const rumbo = -0.34;
+    cv.rotation.y = rumbo;
+
+    const matCasco = new THREE.MeshStandardMaterial({ color: 0x3b2620, roughness: 0.72, metalness: 0.35 });
+    const matBorda = new THREE.MeshStandardMaterial({ color: 0x8a2f22, roughness: 0.62, metalness: 0.25 });
+    const matTapa = new THREE.MeshStandardMaterial({ color: 0x8e959c, roughness: 0.56, metalness: 0.42 });
+    const matCabina = new THREE.MeshStandardMaterial({ color: 0xf1eee8, roughness: 0.50, metalness: 0.10 });
+    const matVidCab = new THREE.MeshStandardMaterial({ color: 0x162b3a, roughness: 0.14, metalness: 0.55 });
+    const matOsc = new THREE.MeshStandardMaterial({ color: 0x202428, roughness: 0.65, metalness: 0.45 });
+    const matEstela = new THREE.MeshStandardMaterial({ color: 0xe6f0f4, transparent: true, opacity: 0.45, roughness: 0.4 });
+
+    const addPart = (parent, w, h, d, x, y, z, mat) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
+      parent.add(m); return m;
+    };
+
+    // 12 barcazas granelera en formación clásica Hidrovía Paraná (3 de manga x 4 de eslora)
+    const bW = 10.6, bL = 34.0, gapX = 0.7, gapZ = 1.0;
+    for (let row = 0; row < 4; row++) {
+      for (let col = -1; col <= 1; col++) {
+        const bx = col * (bW + gapX);
+        const bz = -row * (bL + gapZ) + 52;
+        addPart(cv, bW, 2.5, bL, bx, 1.0, bz, matCasco);
+        addPart(cv, bW + 0.16, 0.55, bL + 0.16, bx, 2.25, bz, matBorda);
+        // Tapas corredizas de bodega cerealera
+        addPart(cv, bW - 1.3, 1.35, bL - 3.6, bx, 2.95, bz, matTapa);
+        for (let k = -1; k <= 1; k++) {
+          addPart(cv, bW - 1.15, 0.16, 0.45, bx, 3.66, bz + k * 9.5, matOsc);
+        }
+      }
+    }
+
+    // Remolcador de empuje en popa (roja/blanca con timonera elevada, chimeneas y mástil radar)
+    const tZ = -3 * (bL + gapZ) + 52 - 30.0;
+    addPart(cv, 15.6, 3.4, 24.0, 0, 1.4, tZ, matBorda);
+    addPart(cv, 15.9, 0.65, 24.3, 0, 3.2, tZ, matOsc);
+    // Rodillas de empuje contra la fila trasera de barcazas
+    for (const kx of [-4.8, 4.8]) addPart(cv, 1.3, 4.8, 2.6, kx, 2.6, tZ + 12.6, matOsc);
+    // Superestructura de 3 niveles + puente de mando acristalado
+    addPart(cv, 12.4, 3.2, 16.5, 0, 4.8, tZ - 1.5, matCabina);
+    addPart(cv, 10.6, 2.8, 12.2, 0, 7.8, tZ - 1.0, matCabina);
+    addPart(cv, 9.2, 2.6, 7.8, 0, 10.5, tZ + 0.6, matCabina);
+    addPart(cv, 9.45, 1.0, 7.2, 0, 10.8, tZ + 0.75, matVidCab);
+    addPart(cv, 9.8, 0.35, 8.6, 0, 11.95, tZ + 0.6, matCabina);
+    // Chimeneas gemelas y mástil
+    for (const sx of [-3.4, 3.4]) {
+      addPart(cv, 1.6, 4.2, 2.6, sx, 10.6, tZ - 6.2, matBorda);
+      addPart(cv, 1.68, 0.9, 2.68, sx, 12.9, tZ - 6.2, matOsc);
+    }
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 6.2, 8), matCabina);
+    mast.position.set(0, 15.0, tZ + 0.8); mast.userData.sinColision = true; cv.add(mast);
+
+    // Estela de espuma blanca en V detrás del remolcador y en la proa
+    for (const sx of [-1, 1]) {
+      const wake = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 78), matEstela);
+      wake.rotation.x = -Math.PI / 2;
+      wake.rotation.z = sx * 0.20;
+      wake.position.set(sx * 14.5, 0.14, tZ - 42);
+      wake.userData.sinColision = true;
+      cv.add(wake);
+    }
+    const bowFoam = new THREE.Mesh(new THREE.PlaneGeometry(36, 5.2), matEstela);
+    bowFoam.rotation.x = -Math.PI / 2;
+    bowFoam.position.set(0, 0.16, 70.5);
+    bowFoam.userData.sinColision = true;
+    cv.add(bowFoam);
+
+    G.add(cv);
+    const dirVec = new THREE.Vector3(Math.sin(rumbo), 0, Math.cos(rumbo));
+    let phase = 0;
+    return (dt) => {
+      phase += dt;
+      const offset = ((phase * 2.1) % 260) - 90; // avanza suavemente 2.1 m/s aguas arriba/abajo
+      cv.position.copy(basePos).addScaledVector(dirVec, offset);
+      cv.position.y = basePos.y + Math.sin(phase * 0.9) * 0.08;
+      return false; // no fuerza re-hornear shadow map global en cada frame
+    };
+  };
+  const tickConvoy = crearConvoyBarcazas();
+  informe.convoyBarcazas = '12 barcazas + remolcador animado en X=461.26, Y=322.18';
+
   // PIN #15 & PIN #16: Las salas ciegas A y B ya tienen muro continuo sólido M_ConcreteHA en Y=10.065 tras retirar las aberturas (cero parches superpuestos).
 
   scene.add(G);
@@ -444,6 +672,7 @@ export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}
     tick(dt, W) {
       let mov = false;
       for (const p of puertasExtra) mov = p.tick(dt, W) || mov;
+      tickConvoy(dt);
       return mov;
     },
     informe,
