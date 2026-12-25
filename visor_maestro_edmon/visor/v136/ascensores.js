@@ -243,7 +243,7 @@ export function crearAscensores(api) {
         ASC.bloqueos.push({ x0: rec.ex[0], x1: rec.ex[1], z0: rec.ex[2], z1: rec.ex[3], yMin: s.z - 0.6, yMax: s.z + 2.6, activo: () => !(E.state.openKey === s.key && E.state.door > 0.45) });
       }
     }
-    ASC.ready = true; construirPanel(); construirPopup();
+    ASC.ready = true; construirPopup();
   }
 
   function enlazarPantallas() {
