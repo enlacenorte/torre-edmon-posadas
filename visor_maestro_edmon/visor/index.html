@@ -266,12 +266,156 @@
     .tag-popup-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
     .tag-popup-scope { font-size: 10px; color: var(--muted); font-family: "Consolas", monospace; margin: 2px 0 4px; }
     .tag-popup-text { font-size: 12.5px; color: var(--text); line-height: 1.4; white-space: pre-wrap; }
+
+    /* ---- Splash Screen Editorial (5s mínimo + progreso real GLB) ---- */
+    #edmon-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: grid; grid-template-columns: minmax(340px, 46%) 1fr;
+      background: #0b0b0d; color: #e6e0d6;
+      overflow: hidden;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #edmon-splash.splash-exit {
+      opacity: 0; transform: scale(1.018); pointer-events: none;
+    }
+    #edmon-splash.splash-hidden { display: none; }
+    .splash-left {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: clamp(28px, 5vw, 56px);
+      background: linear-gradient(90deg, #0b0b0d 0%, rgba(11, 11, 13, 0.96) 80%, rgba(11, 11, 13, 0.4) 100%);
+    }
+    .splash-top-rule {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: #c9a24e; font-weight: 500;
+    }
+    .splash-top-rule::after {
+      content: ""; flex: 1; height: 1px; background: rgba(201, 162, 78, 0.28);
+    }
+    .splash-hero-brand {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+      opacity: 0; transform: translateY(14px);
+      animation: splashRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+    .splash-logo-main {
+      width: min(290px, 72%); max-height: 210px; object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+    }
+    .splash-location {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(13px, 1.35vw, 17px);
+      letter-spacing: 0.3em; text-transform: uppercase; color: #e3c982;
+    }
+    .splash-tagline {
+      max-width: 360px; font-size: 13px; line-height: 1.55; color: #a7a29a;
+    }
+    .splash-progress-wrap {
+      display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 400px;
+      opacity: 0; transform: translateY(10px);
+      animation: splashRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+    }
+    .splash-progress-meta {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      font-size: 11px; letter-spacing: 0.08em; color: #a7a29a;
+    }
+    #splash-pct {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12px; color: #e3c982; font-variant-numeric: tabular-nums;
+    }
+    .splash-track {
+      position: relative; width: 100%; height: 2px;
+      background: rgba(230, 224, 214, 0.14); overflow: hidden;
+    }
+    .splash-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #9d7933 0%, #c9a24e 55%, #f0daa0 100%);
+      transition: width 0.22s ease-out;
+    }
+    .splash-footer-brand {
+      display: flex; align-items: center; gap: 14px;
+      padding-top: 18px; border-top: 1px solid rgba(201, 162, 78, 0.2);
+      opacity: 0; animation: splashFade 0.8s ease-out 0.45s forwards;
+    }
+    .splash-presents {
+      font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #8c877f;
+      white-space: nowrap;
+    }
+    .splash-logo-irp {
+      height: 36px; width: auto; max-width: 210px; object-fit: contain;
+    }
+    .splash-right {
+      position: relative; overflow: hidden; background: #0e0d0b;
+    }
+    .splash-right img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 22%;
+      transform: scale(1.06);
+      animation: splashKenBurns 6.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-right::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.16) 42%, rgba(11, 11, 13, 0.22) 100%),
+        linear-gradient(180deg, rgba(11, 11, 13, 0.18) 0%, transparent 32%, rgba(11, 11, 13, 0.48) 100%);
+    }
+    @keyframes splashRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashFade {
+      to { opacity: 1; }
+    }
+    @keyframes splashKenBurns {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.00); }
+    }
+    @media (max-width: 820px) {
+      #edmon-splash { grid-template-columns: 1fr; }
+      .splash-right { position: fixed; inset: 0; z-index: 1; }
+      .splash-right::after {
+        background: linear-gradient(180deg, rgba(11, 11, 13, 0.76) 0%, rgba(11, 11, 13, 0.52) 48%, rgba(11, 11, 13, 0.9) 100%);
+      }
+      .splash-left {
+        background: transparent; min-height: 100vh; min-height: 100dvh;
+        align-items: center; text-align: center;
+      }
+      .splash-hero-brand { align-items: center; }
+      .splash-top-rule { width: 100%; }
+      .splash-footer-brand { justify-content: center; flex-wrap: wrap; }
+    }
   </style>
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.js" } }
   </script>
 </head>
 <body>
+  <div id="edmon-splash" role="dialog" aria-label="Cargando Torre Edmón Visor 3D">
+    <div class="splash-left">
+      <div class="splash-top-rule">Experiencia Interactiva 3D</div>
+
+      <div class="splash-hero-brand">
+        <img class="splash-logo-main" src="./assets/logo_torre_edmon.png" alt="Torre Edmón" />
+        <div class="splash-location">Posadas · Costanera</div>
+        <div class="splash-tagline">Recorrido arquitectónico integral en tiempo real sobre el río Paraná.</div>
+        <div class="splash-progress-wrap">
+          <div class="splash-progress-meta">
+            <span id="splash-status">Inicializando motor 3D…</span>
+            <span id="splash-pct">0%</span>
+          </div>
+          <div class="splash-track"><div class="splash-fill" id="splash-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="splash-footer-brand">
+        <span class="splash-presents">Comercializa</span>
+        <img class="splash-logo-irp" src="./assets/logo_inmobiliaria_rio_parana.png" alt="Inmobiliaria Río Paraná" />
+      </div>
+    </div>
+
+    <div class="splash-right" aria-hidden="true">
+      <img src="./assets/splash_torre_edmon.jpg" alt="" />
+    </div>
+  </div>
   <aside>
     <div>
       <h1>Torre Edmón · V154</h1>
@@ -1499,6 +1643,59 @@
       statusEl.textContent = `JPG descargado: Torre_Edmon_${currentTag}.jpg`;
     });
 
+    // Splash Screen Controller (minimum 5000ms + real GLB progress)
+    const splashEl = document.getElementById('edmon-splash');
+    const splashFill = document.getElementById('splash-fill');
+    const splashPct = document.getElementById('splash-pct');
+    const splashStatus = document.getElementById('splash-status');
+    const SPLASH_MIN_MS = 5000;
+    const splashStartMs = performance.now();
+    const glbProgress = { torre: 0, entorno: 0, asc: 0 };
+    const glbWeights = { torre: 0.62, entorno: 0.30, asc: 0.08 };
+    let sceneReady = false;
+    let splashDone = false;
+
+    function getRealProgress() {
+      return Math.min(1,
+        glbProgress.torre * glbWeights.torre +
+        glbProgress.entorno * glbWeights.entorno +
+        glbProgress.asc * glbWeights.asc
+      );
+    }
+
+    function updateSplashLoop() {
+      if (splashDone || !splashEl) return;
+      const elapsed = performance.now() - splashStartMs;
+      const timeFrac = Math.min(1, elapsed / SPLASH_MIN_MS);
+      const realFrac = sceneReady ? 1 : getRealProgress();
+      // Smoothly progress with both real GLB bytes and 5s minimum presentation window
+      const displayFrac = sceneReady
+        ? Math.min(1, Math.max(realFrac * 0.4 + timeFrac * 0.6, timeFrac))
+        : Math.min(0.95, Math.min(realFrac * 0.96 + 0.03, timeFrac * 0.96 + 0.04));
+      const pct = Math.round(displayFrac * 100);
+      if (splashFill) splashFill.style.width = `${pct}%`;
+      if (splashPct) splashPct.textContent = `${pct}%`;
+      if (splashStatus) {
+        if (sceneReady && elapsed >= SPLASH_MIN_MS) splashStatus.textContent = 'Listo · Ingresando al visor';
+        else if (sceneReady) splashStatus.textContent = 'Preparando iluminación y recorrido…';
+        else if (glbProgress.torre < 0.95) splashStatus.textContent = 'Cargando estructura Torre Edmón…';
+        else if (glbProgress.entorno < 0.95) splashStatus.textContent = 'Cargando entorno Costanera y Parque…';
+        else splashStatus.textContent = 'Iniciando ascensores, puertas y colisiones…';
+      }
+      if (sceneReady && elapsed >= SPLASH_MIN_MS) {
+        splashDone = true;
+        if (splashFill) splashFill.style.width = '100%';
+        if (splashPct) splashPct.textContent = '100%';
+        setTimeout(() => {
+          splashEl.classList.add('splash-exit');
+          setTimeout(() => splashEl.classList.add('splash-hidden'), 800);
+        }, 180);
+        return;
+      }
+      requestAnimationFrame(updateSplashLoop);
+    }
+    requestAnimationFrame(updateSplashLoop);
+
     // Load unified integral V135/V150 GLBs with explicit cache-busting query string
     const loader = new GLTFLoader();
     let loaded = 0;
@@ -1509,6 +1706,7 @@
     ];
     for (const item of files) {
       loader.load(item.url, (gltf) => {
+        glbProgress[item.key] = 1;
         gltf.scene.traverse((n) => {
           if (n.isMesh) {
             n.castShadow = true;
@@ -1521,12 +1719,20 @@
         else if (item.key === 'asc') ascRoot = gltf.scene;
         scene.add(gltf.scene);
         loaded++;
-        if (loaded === files.length) V.alCargar({ torre: torreRoot, entorno: entornoRoot, asc: ascRoot });
+        if (loaded === files.length) {
+          V.alCargar({ torre: torreRoot, entorno: entornoRoot, asc: ascRoot });
+          sceneReady = true;
+        }
         applyTagVisuals();
         statusEl.textContent = loaded === files.length
           ? 'Modelo V135 cargado · iniciando extensión V136 (colisiones, puertas, ascensores)…'
           : `Cargando modelo V135 (${loaded}/${files.length})…`;
-      }, undefined, () => {
+      }, (xhr) => {
+        if (xhr && xhr.lengthComputable && xhr.total > 0) {
+          glbProgress[item.key] = Math.min(1, xhr.loaded / xhr.total);
+        }
+      }, () => {
+        glbProgress[item.key] = 1;
         statusEl.textContent = `Error cargando ${item.url}`;
       });
     }
