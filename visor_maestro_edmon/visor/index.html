@@ -279,6 +279,7 @@
       opacity: 0; transform: scale(1.018); pointer-events: none;
     }
     #edmon-splash.splash-hidden { display: none; }
+    body.edmon-splashing aside, body.edmon-splashing main { visibility: hidden; }
     .splash-left {
       position: relative; z-index: 2;
       display: flex; flex-direction: column; justify-content: space-between;
@@ -388,7 +389,7 @@
     { "imports": { "three": "./vendor/three.module.js" } }
   </script>
 </head>
-<body>
+<body class="edmon-splashing">
   <div id="edmon-splash" role="dialog" aria-label="Cargando Torre Edmón Visor 3D">
     <div class="splash-left">
       <div class="splash-top-rule">Experiencia Interactiva 3D</div>
@@ -1687,6 +1688,7 @@
         if (splashFill) splashFill.style.width = '100%';
         if (splashPct) splashPct.textContent = '100%';
         setTimeout(() => {
+          document.body.classList.remove('edmon-splashing');
           splashEl.classList.add('splash-exit');
           setTimeout(() => splashEl.classList.add('splash-hidden'), 800);
         }, 180);
