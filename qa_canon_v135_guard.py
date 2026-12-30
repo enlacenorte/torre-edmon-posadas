@@ -29,6 +29,8 @@ MASTER_V107_BLEND = ROOT / r"Recursos\03_Modelos_3D_y_Blender\Modelo_Maestro_Ble
 MASTER_V107_SHA256 = "90C1704E2FB155EDAA5F53D418EF4DC89CC7CDFF3987F96ACCCB4F0B7DEE1DC6"
 GEOM_V135_JSON = ROOT / r"_ground\CANON_DEFINITIVO\01_GEOMETRIA_MAESTRA_V135.json"
 CANON_V135_MD = ROOT / r"_ground\CANON_DEFINITIVO\00_FUENTE_CANONICA_V135.md"
+GEO_CANON_JSON = ROOT / r"_ground\CANON_DEFINITIVO\05_GEO_CANON.json"
+VISOR_GEO_CANON_JSON = ROOT / r"visor_maestro_edmon\canon\geo_canon.json"
 QUARANTINED_ACTIVE_PATHS = [
     Path(r"C:\Torre_Edmon_Studio\04_Aprobados_HD_4K\Reels_V111_Hyperreal_Fal"),
     ROOT / "106_reconstruccion_canonica_alta_densidad_v106.py",
@@ -64,7 +66,12 @@ FORBIDDEN_PATTERNS_V135 = [
     (
         "V109_BRIDGE_IN_FRONT",
         re.compile(r"(bridge\s+(directly\s+)?in\s+front\s+of|puente\s+(internacional\s+)?enfrente\s+del\s+edificio)", re.IGNORECASE),
-        "V109: Prohibido colocar el Puente San Roque González enfrente del edificio (azimut real verificado: 134,7° SE, 87,6° a la derecha del frente).",
+        "V135/V155: Prohibido colocar el Puente San Roque González enfrente del edificio (azimut real verificado: 134,7° SE, 127,85° a la derecha de la fachada río +Y y 37,85° desde fachada calle +X).",
+    ),
+    (
+        "GEO_AZIMUTH_CONSISTENCY",
+        re.compile(r"(?:tower_front_plus_y_azimuth_deg[\"']?\s*[:=]\s*(?!6\.85\b)[0-9]+(?:\.[0-9]+)?|frente\s*\+Y\s*a\s*47[.,]1)", re.IGNORECASE),
+        "V155 GEO_AZIMUTH_CONSISTENCY: El azimut verificado de fachada río (+Y) es 6.85° NNE verdadero (05_GEO_CANON.json); prohibido 47.1°.",
     ),
     (
         "V109_GENERATIVE_VIDEO_KEYFRAME",
@@ -162,6 +169,23 @@ def verify_baseline() -> dict:
             errors.append(f"Expected V109 railing height 1.11m, got {railing_h}")
         if p1_z != 5.72:
             errors.append(f"Expected V109 P1 NPT 5.72m, got {p1_z}")
+        az_y = data.get("geo_verified", {}).get("tower_front_plus_y_azimuth_deg")
+        checks["geo_azimuth_consistency"] = {"geom_az_y": az_y, "geo_canon_exists": GEO_CANON_JSON.exists()}
+        if az_y is None or abs(float(az_y) - 6.85) > 0.1:
+            errors.append(f"GEO_AZIMUTH_CONSISTENCY: expected 6.85 +/- 0.1 in 01_GEOMETRIA_MAESTRA_V135.json, got {az_y}")
+        if GEO_CANON_JSON.exists():
+            gc = json.loads(GEO_CANON_JSON.read_text(encoding="utf-8"))
+            gc_az = float(gc.get("orientacion", {}).get("az_plus_y_deg", -1))
+            checks["geo_azimuth_consistency"]["geo_canon_az_y"] = gc_az
+            if abs(gc_az - 6.85) > 0.1:
+                errors.append(f"GEO_AZIMUTH_CONSISTENCY: expected 6.85 +/- 0.1 in 05_GEO_CANON.json, got {gc_az}")
+            if VISOR_GEO_CANON_JSON.exists():
+                vc = json.loads(VISOR_GEO_CANON_JSON.read_text(encoding="utf-8"))
+                vc_az = float(vc.get("orientacion", {}).get("az_plus_y_deg", -1))
+                if abs(vc_az - gc_az) > 1e-4:
+                    errors.append(f"GEO_AZIMUTH_CONSISTENCY: visor geo_canon.json ({vc_az}) != 05_GEO_CANON.json ({gc_az})")
+        else:
+            errors.append(f"Missing unified geo canon JSON: {GEO_CANON_JSON}")
 
     # 3. Canon V109 markdown
     checks["canon_v135_md"] = CANON_V135_MD.exists()

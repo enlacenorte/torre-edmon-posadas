@@ -1,0 +1,326 @@
+{
+  "metadata": {
+    "proyecto": "Torre Edmon / Entorno Anfiteatro Manuel Antonio Ramírez (Posadas, Misiones)",
+    "fase": "RedTeam v101 — Auditoría Forense Empírica vs Modelo Blender v100 y Render 06J Seedream 5 Pro",
+    "sistema_coordenadas": {
+      "nombre": "CAD 7.89° (latlon_to_cad789 en 94_construir_blender_canonico_v100.py)",
+      "origen_geodesico": {
+        "LAT0": -27.35351,
+        "LON0": -55.8940528
+      },
+      "factores_metricos": {
+        "E_por_grado_lon": 98897.8,
+        "N_por_grado_lat": 110806.0
+      },
+      "rotacion_y_offset": {
+        "cos_789": 0.99053,
+        "sin_789": 0.13729,
+        "offset_U": 23.1,
+        "offset_V": 12.0,
+        "nota_datums": "+83.00 m IGN (Río Paraná) = -3.50 m Z local; +84.70 m IGN (Costanera) = -1.80 m Z local; offset Z = 86.50 m"
+      }
+    },
+    "fuentes_inspeccionadas": {
+      "modelo_y_renders_v100": [
+        "c:/Proyecto Antigravity Edmon/94_construir_blender_canonico_v100.py",
+        "c:/Proyecto Antigravity Edmon/95_render_seedream5_v100_06J.py",
+        "06J_blender_beauty.png",
+        "verif_z1_paseo_anfi_300m.png",
+        "verif_z4_interior_anfiteatro.png",
+        "06J_Costanera_Curva_v100_Seedream5_Pro.png"
+      ],
+      "fotos_reales_locales": [
+        "c:/Proyecto Antigravity Edmon/Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/images.jpg",
+        "c:/Proyecto Antigravity Edmon/Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/images (1).jpg",
+        "c:/Proyecto Antigravity Edmon/Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/videoframe_10875.png",
+        "c:/Proyecto Antigravity Edmon/Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/videoframe_314.png",
+        "c:/Proyecto Antigravity Edmon/Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/catalogo_drone_anfiteatro.json",
+        "Keyframes stock drone y Wikimedia (kf_stock_1..4, kf_wm_1, kf_wm_3)",
+        "barranca.JPG y capturas StreetView Costanera / Explanada SO",
+        "07_LAMINA_RELEVAMIENTO_DRONE_ANFITEATRO_COSTANERA_Y_LOTE_EDMON.png"
+      ],
+      "osm_y_documentacion_v100": [
+        "_ground/relevamiento_v100/osm_topografia_450m.json",
+        "_ground/relevamiento_v100/especificacion_arquitectonica_real.json",
+        "_ground/relevamiento_v100/INFORME_ARQUITECTO.md",
+        "_ground/relevamiento_v100/INFORME_INGENIERO.md",
+        "_ground/relevamiento_v100/INFORME_FOTOGRAFO.md",
+        "_ground/relevamiento_v100/INFORME_AGRIMENSOR_TOPOGRAFO.md",
+        "_ground/corpus_canonico/06_CONTRADICCIONES_RESUELTAS_Y_PROHIBICIONES.md"
+      ],
+      "fuentes_web_verificadas": [
+        "Prensa Misiones / Turismo Posadas / Wikipedia / notas de inauguración ascensor panorámico (octubre-noviembre 2024)",
+        "Referencias mural 'El Pescador de la Ribera' (Fernando Gross, ~60 m²) y murales Costanera Av. Obispo Kemerer (Sofía Vogler)"
+      ]
+    }
+  },
+  "coordenadas_cad_789_verificadas": {
+    "escenario_alcibiades_alarcon": {
+      "osm_way_id": 262982263,
+      "bbox_U": [80.59, 124.52],
+      "bbox_V": [5.27, 39.59],
+      "centro_UV": [100.65, 19.82],
+      "esquina_oeste_UV": [80.59, 20.06],
+      "esquina_este_UV": [124.52, 14.60],
+      "ancho_cuerda_m": 44.27,
+      "vector_lateral_real": [0.9924, -0.1233],
+      "azimut_lateral_real_deg": -7.08,
+      "vector_frente_hacia_rio_real": [0.1233, 0.9924],
+      "azimut_frente_real_deg": 82.92,
+      "arco_trasero_v13_UV": [104.47, 33.03],
+      "distancia_v13_a_baranda_costanera_m": 26.95,
+      "lengueta_puente_central_foso_vertices_v1_v6": [
+        [86.37, 17.70],
+        [92.37, 13.80],
+        [88.41, 8.36],
+        [91.04, 6.62],
+        [95.20, 12.45],
+        [100.24, 9.11]
+      ],
+      "v100_usado": {
+        "stage_fwd": [0.4191, 0.908],
+        "azimut_frente_deg": 65.22,
+        "error_rotacion_deg": "17.70 grados en sentido horario respecto del escenario OSM real"
+      }
+    },
+    "olla_y_escaleras_radiales": {
+      "centro_convergencia_radial_real_UV": [103.71, 35.08],
+      "v100_bowl_origin_UV": [92.0, -4.0],
+      "error_posicion_v100_m": {
+        "delta_U": -11.71,
+        "delta_V": -39.08,
+        "desplazamiento_total_m": 40.8
+      },
+      "escaleras_radiales_osm": [
+        {
+          "osm_way_id": 262982274,
+          "inicio_ext_UV": [60.34, 2.08],
+          "fin_int_UV": [78.34, 15.89],
+          "longitud_m": 22.69,
+          "azimut_hacia_centro_deg": 37.5,
+          "radio_desde_convergencia_m": [31.81, 54.5]
+        },
+        {
+          "osm_way_id": 262982277,
+          "inicio_ext_UV": [70.41, -9.11],
+          "fin_int_UV": [84.2, 8.77],
+          "longitud_m": 22.58,
+          "azimut_hacia_centro_deg": 52.3,
+          "radio_desde_convergencia_m": [32.75, 55.33]
+        },
+        {
+          "osm_way_id": 262982278,
+          "inicio_ext_UV": [84.45, -18.39],
+          "fin_int_UV": [92.15, 3.91],
+          "longitud_m": 23.59,
+          "azimut_hacia_centro_deg": 71.0,
+          "radio_desde_convergencia_m": [33.25, 56.83]
+        },
+        {
+          "osm_way_id": 262982280,
+          "inicio_ext_UV": [100.03, -23.12],
+          "fin_int_UV": [101.78, 2.06],
+          "longitud_m": 25.25,
+          "azimut_hacia_centro_deg": 86.0,
+          "radio_desde_convergencia_m": [33.07, 58.32]
+        }
+      ],
+      "sendero_anillo_inferior_foso": {
+        "osm_way_id": 262982296,
+        "radio_desde_convergencia_m": [30.4, 33.4],
+        "puntos_UV": [
+          [111.4, 2.5],
+          [101.8, 2.1],
+          [92.1, 3.9],
+          [84.2, 8.8],
+          [78.3, 15.9],
+          [74.7, 26.0]
+        ]
+      },
+      "sendero_anillo_superior_perimetral": {
+        "osm_way_id": 262982301,
+        "radio_desde_convergencia_m": [52.4, 58.9],
+        "puntos_UV": [
+          [52.8, 22.5],
+          [60.3, 2.1],
+          [70.4, -9.1],
+          [84.5, -18.4],
+          [100.0, -23.1],
+          [116.7, -22.4]
+        ]
+      },
+      "acceso_portico_sur_osm": {
+        "escalera_portico_way_id": 262982276,
+        "radio_desde_convergencia_m": [67.9, 78.1],
+        "puntos_UV": [[89.9, -41.8], [88.8, -31.1]],
+        "sendero_portico_way_id": 262982279,
+        "radio_sendero_m": [78.1, 80.3],
+        "puntos_UV": [[91.6, -44.3], [89.9, -41.8]]
+      }
+    },
+    "perimetros_y_anexos": {
+      "perimetro_outer": {
+        "osm_way_id": 262986402,
+        "bbox_U": [48.42, 136.14],
+        "bbox_V": [-48.33, 39.76],
+        "centro_UV": [101.07, 21.15]
+      },
+      "muro_perimetral_so": {
+        "osm_way_id": 143286912,
+        "bbox_U": [48.42, 117.36],
+        "bbox_V": [-48.33, 31.66],
+        "centro_UV": [79.31, -27.86]
+      },
+      "sanitarios_se": {
+        "osm_way_id": 262986396,
+        "bbox_U": [114.65, 125.65],
+        "bbox_V": [-32.22, -22.15],
+        "centro_UV": [120.15, -27.19]
+      }
+    },
+    "circulaciones_este_y_ascensor": {
+      "v100_ascensor_center_UV": [122.4, 12.53],
+      "v100_nucleo_escaleras_pos_UV": [124.65, 9.51],
+      "sendero_conexion_ascensor_este": {
+        "osm_way_id": 327341472,
+        "radio_m": [28.5, 46.4],
+        "puntos_UV": [[122.5, 13.7], [136.1, 1.9]]
+      },
+      "sendero_acceso_este_interno": {
+        "osm_way_id": 262986398,
+        "radio_m": [38.7, 46.4],
+        "puntos_UV": [[122.1, -7.5], [119.9, -3.8], [122.8, 1.4]]
+      },
+      "escalera_este_40p": {
+        "osm_way_id": 262986400,
+        "bbox_U": [122.76, 146.51],
+        "bbox_V": [-3.25, 4.68],
+        "puntos_UV": [
+          [122.8, 1.4],
+          [131.0, -3.3],
+          [136.1, 1.9],
+          [139.6, -0.7],
+          [146.5, 4.7]
+        ]
+      },
+      "pare_este": {
+        "osm_way_id": 262982288,
+        "bbox_U": [146.51, 163.46],
+        "bbox_V": [4.68, 18.43]
+      },
+      "pare_oeste_y_pasaje_rocha_113p": {
+        "pare_oeste_way_id": 262982293,
+        "pare_oeste_bbox_U": [43.8, 55.2],
+        "pare_oeste_bbox_V": [63.55, 84.32],
+        "escalera_113p_way_id": 304457986,
+        "escalera_113p_bbox_U": [23.63, 43.8],
+        "escalera_113p_bbox_V": [15.07, 63.55]
+      },
+      "distancias_respecto_torre_edmon": {
+        "edmon_NE_28.91_17.41_a_escenario_O_80.59_20.06_m": 51.75,
+        "edmon_NE_28.91_17.41_a_perimetro_anfi_O_48.42_31.66_m": 24.16,
+        "edmon_SE_28.91_0.00_a_muro_perimetral_O_48.42_31.66_m": 37.19
+      }
+    }
+  },
+  "hallazgos_auditoria": [
+    {
+      "id": "RT-01",
+      "elemento": "Ubicación del ascensor panorámico (flanco ESTE vs OESTE)",
+      "estado_v100": "OK",
+      "estado_06J_seedream": "ERROR_CRITICO",
+      "evidencia": "kf_stock_2, kf_stock_4, crop_elev_stage, images.jpg y videoframe_314 confirman al 100% que el ascensor panorámico está en el flanco ESTE (Sureste) del escenario (a la IZQUIERDA mirando hacia el sur desde la Costanera, hacia Rotonda Cabral / way 262986400). En 94_construir_blender_canonico_v100.py, asc_center=(122.40, 12.53) está del lado ESTE correcto; sin embargo, en 06J_Costanera_Curva_v100_Seedream5_Pro.png la IA alucinó una torre negra de ascensor en el flanco OESTE (entre el escenario y Torre Edmon) porque desde CAM_01 (ONO) el ascensor real del Este queda parcialmente ocluido."
+    },
+    {
+      "id": "RT-02",
+      "elemento": "Geometría de torre de ascensor, lobby vidriado, puente superior y núcleo ficticio Anfi_NucleoEscaleras_BaseHorm",
+      "estado_v100": "ERROR_CRITICO",
+      "evidencia": "kf_stock_2, kf_stock_4 y crop_elev_stage muestran: (a) lobby vidriado de 1 planta desplazado hacia el ESTE con 3 canteros bajos delante, NO enterrado en el eje del fuste como Anfi_Ascensor_LobbyVidriado (4.2x4.2x3.0 m); (b) inexistencia total del bloque macizo gris de 9.8 m (Anfi_NucleoEscaleras_BaseHorm) colocado en esc_nuc_pos=(124.65, 9.51), el cual tapa la torre en verif_z1_paseo_anfi_300m.png; (c) fuste antracita sobre basamento de hormigón beige claro con banda vertical vidriada gris-celeste en mitad centro-izquierda de la cara río (no franja blanca lateral); (d) puente superior como cabezal/viga horizontal negra al ras del tope del fuste con pasarela vidriada proyectada hacia el OESTE por encima de la baranda del escenario."
+    },
+    {
+      "id": "RT-03",
+      "elemento": "Escalera adosada vs escaleras de barranca y Escalera Este 40p",
+      "estado_v100": "ERROR_CRITICO",
+      "evidencia": "kf_stock_2 y crop_elev_stage muestran que la escalera adosada (8-10 peldaños de hormigón abiertos hacia el pasto) está del lado OESTE (lado escenario) del fuste del ascensor, vinculada al torreón semicilíndrico gris pizarra del extremo Este del escenario. v100 colocó Anfi_EscaleraAdosada_Peld_* al Este junto al bloque ficticio de 9.8 m. Además, en verif_z1_paseo_anfi_300m.png, Anfi_EscaleraEste_262986400 flota como cinta celeste recortando un pico verde dentado."
+    },
+    {
+      "id": "RT-04",
+      "elemento": "Centro de la olla (bowl_origin), rotación de eje del escenario y recorte de terreno (terrain clipping)",
+      "estado_v100": "ERROR_CRITICO",
+      "evidencia": "Cálculo sobre 4 escaleras radiales OSM (ways 262982274, 262982277, 262982278, 262982280) da convergencia real en (U=103.71, V=35.08) y frente real stage_fwd=(0.1233, 0.9924) (azimut 82.92°). v100 usó bowl_origin=(92.0, -4.0) (desfasado ~40.8 m respecto de la convergencia radial y ~16 m más al sur de la excavación real) y stage_fwd=(0.4191, 0.9080) (rotado 17.7° horario). En verif_z1 y verif_z4 un montículo verde de terreno invade la fosa, tapa la mitad de las gradas inferiores y entierra el ala Este."
+    },
+    {
+      "id": "RT-05",
+      "elemento": "Puente sobre el foso de la olla (Escenario_PuenteOlla)",
+      "estado_v100": "ERROR_CRITICO",
+      "evidencia": "videoframe_314.png, crop_topdown_anfi e images (1).jpg muestran 1 ÚNICO puente peatonal central a nivel del piso del escenario cruzando el foso hacia el sector central (reflejado exactamente en los vértices v2..v5 del polígono OSM way 262982263). v100 construyó 2 puentes gemelos flotando como trampolines a Z=10.1 m (altura de cubierta del escenario)."
+    },
+    {
+      "id": "RT-06",
+      "elemento": "Paleta de colores real actual de la olla (5 sectores) y vereda perimetral",
+      "estado_v100": "ERROR_CRITICO",
+      "evidencia": "Fotos recientes 2024-2025 (kf_stock_2, kf_stock_4, videoframe_314, sv_bal) muestran 5 sectores radiales mayoritariamente en hormigón gris claro/medio (#8E969E–#AAB6C9), con pintura turquesa/teal (#22A68C) ÚNICAMENTE en las ~5-6 gradas centrales inferiores y un fino borde de coronamiento superior, celeste claro en la rampa/escalera exterior NO/O, y explanada/vereda superior de baldosas rojo terracota. (images (1).jpg corresponde a etapa previa terracota/ocre). v100 pintó el 60% de todas las gradas y todas las escaleras radiales de celeste/turquesa saturado."
+    },
+    {
+      "id": "RT-07",
+      "elemento": "Edificio del escenario 'Alcibíades Alarcón', bajorrelieves nivel 2 y mural basal",
+      "estado_v100": "ERROR_CRITICO",
+      "evidencia": "videoframe_10875, kf_stock_2, kf_stock_4, barranca.JPG y sv_exact prueban: (a) el mural basal multicolor con albardilla/alero rojo continuo de ~2.2-2.6 m termina limpiamente en la barranca verde al Oeste (no existe muro hacia Edmon ni cuña ocre flotante como Anfi_Nivel2_TerrazOcre en 06J_blender_beauty.png); (b) los 3 paneles bajorrelieve ocre/terracota/crema enmarcados en rojo van embutidos en la planta baja abierta del edificio del escenario, separados del mural de Costanera por talud verde libre, NO adosados sobre la rebanada de Costanera; (c) el edificio del escenario tiene galería abierta en PB y camarines retraídos (no bloque pizarra macizo de 3.2 a 10.0 m), columnas negras acodadas con jabalcones hacia el voladizo que continúan en 4 mástiles, baranda superior transparente de malla metálica (~1.8-2.0 m, no vidrio azul sólido) y 2 torreones semicilíndricos laterales simétricos."
+    },
+    {
+      "id": "RT-08",
+      "elemento": "Pórtico curvo superior con letras 'ANFITEATRO' y muro piedra mora SO",
+      "estado_v100": "MEJORA_DETALLE",
+      "evidencia": "kf_stock_2 y videoframe_314 muestran que el pórtico real es una estructura compacta de columnas y viga gris azulado oscuro centrada en el eje sobre una casilla de mampostería terracota, con letras 3D blancas separadas 'ANFITEATRO' (visibles invertidas 'ORTAETIFNA' desde la Costanera), y NO una columnata semicircular de 14 bloques blancos de 156° a radio 43.2 m (Anfi_DeambCol_*). En cambio, el muro perimetral SO de piedra mora con remate de ladrillo visto (way 143286912, visto en sv_bal y sv_explanada) está bien ubicado y representado en v100."
+    }
+  ],
+  "geometria_exacta_por_componente": {
+    "murallon_basal": {
+      "ubicacion": "Borde interno de Costanera (tramo Anfiteatro, U≈80..146.5), altura ~2.2–2.6 m sobre vereda interna",
+      "geometria_y_material": "Muro continuo de contención de piedra mora en zócalo inferior (~0.6-0.9 m) y paramento continuo de revoque pintado rematado por albardilla/visera corrida rojo teja/terracota vivo. Termina al Oeste en el talud verde frente al inicio de la barranca (barranca.JPG, sin paredones hacia Edmon) y al Este al pie de la Escalera 40p (way 262986400).",
+      "correccion_v100": "Eliminar bloques salientes Anfi_MuralPanel_* y la cuña flotante Anfi_Nivel2_TerrazOcre que sobresale al Oeste del escenario."
+    },
+    "mural": {
+      "mural_inferior_costanera": "Pintura mural continua multicolor sobre el muro basal de Costanera (motivos regionales/misioneros y vegetación), sin salientes volumétricas gruesas.",
+      "mural_escalinata_el_pescador": "Mural 'El Pescador de la Ribera' de Fernando Gross (~60 m² según fuentes locales) vinculado a la escalinata de acceso hacia Costanera.",
+      "mural_nivel_2_bajorrelieve": "3 paneles rectangulares embutidos de bajorrelieve en tonos ocre, terracota y crema enmarcados por filete/albardilla roja, situados directamente debajo de la losa del escenario en el basamento de planta baja, separados del mural inferior por una franja continua de talud verde con césped."
+    },
+    "escenario": {
+      "nombre_oficial": "Escenario 'Alcibíades Alarcón' (way 262982263, ancho cuerda 44.27 m, eje frente hacia río azimut 82.92°)",
+      "basamento_y_cuerpo": "Planta baja abierta/retraída con los 3 bajorrelieves ocre/terracota y acceso a camarines en 2 niveles pintados gris pizarra medio/oscuro, flanqueado por 2 torreones semicilíndricos laterales simétricos de ladrillo/mampostería pintada gris pizarra (#3D4A59).",
+      "cubierta_y_voladizo": "Losa de cubierta plana blanca con amplio voladizo hacia la Costanera (Norte), piso del escenario hacia la olla en gris oscuro central; baranda perimetral superior de malla metálica transparente (~1.8–2.0 m de alto, NO vidrio azul sólido).",
+      "estructura_y_mastiles": "Columnas metálicas negras acodadas con puntales inclinados soportando el voladizo Norte y continuando por encima de la losa como 4 mástiles de iluminación hacia la olla."
+    },
+    "puente": {
+      "puente_superior_ascensor_escenario": "Viga/cabezal negro horizontal al ras del techo del fuste del ascensor, envolviendo una pasarela cerrada vidriada que cruza hacia el OESTE por encima de la baranda de malla del sector Este de la cubierta del escenario.",
+      "puente_central_foso_olla": "ÚNICO puente peatonal a nivel del piso del escenario sobre el eje central (vértices OSM v2..v5: U≈88.4..95.2, V≈6.6..13.8), conectando el escenario con el sector central de gradas. Eliminar los dos puentes elevados a Z=10.1 m."
+    },
+    "ascensor": {
+      "ubicacion_verificada": "Flanco ESTE / Sureste del escenario (izquierda visto desde Costanera, lado Rotonda Cabral / ex-estación), NUNCA en el flanco Oeste hacia Torre Edmon.",
+      "partes": [
+        "Basamento de hormigón claro/beige apoyado sobre la terraza de césped.",
+        "Lobby de acceso de 1 nivel vidriado con carpintería negra proyectado hacia el ESTE del fuste y antecedido por 3 canteros bajos gris oscuro.",
+        "Fuste vertical prismático con revestimiento negro/antracita y banda vertical vidriada gris-celeste en la mitad centro-izquierda de la cara hacia el río.",
+        "Cabezal negro superior integrado con el puente vidriado hacia la cubierta del escenario."
+      ]
+    },
+    "escalera_adosada": {
+      "ubicacion": "Lado OESTE del fuste del ascensor (entre el ascensor y el escenario), adosada al torreón semicilíndrico gris pizarra del extremo Este del escenario.",
+      "geometria": "Tramo recto abierto de ~8–10 peldaños de hormigón descendentes desde la plataforma hacia la terraza verde (sin torre maciza gris de 9.8 m a su lado). Al fondo/Este del ascensor sube además un sendero/escalera antiguo de piedra por la barranca arbolada."
+    },
+    "escalera_40p": {
+      "osm_way_id": 262986400,
+      "trazado_UV": [[122.8, 1.4], [131.0, -3.3], [136.1, 1.9], [139.6, -0.7], [146.5, 4.7]],
+      "geometria": "Escalinata pública ancha de hormigón claro en el flanco Este con descansos en zigzag desde el cruce peatonal PARE Este (way 262982288, U=[146.51,163.46], V=[4.68,18.43]) hacia el sendero interno Este (way 262986398) y conexión al ascensor (way 327341472). Requiere excavación de terreno local para apoyar peldaños sin flotar."
+    },
+    "olla_5_sectores": {
+      "convergencia_radial_UV": [103.71, 35.08],
+      "radios_gradas_m": "Anillo inferior de pasillo (way 262982296) a r≈30.4–33.4 m; escaleras radiales (262982274, 262982277, 262982278, 262982280) entre r≈32–33 m y r≈55–58 m.",
+      "sectores_y_colores_2024_2025": "5 sectores radiales separados por 4 escaleras radiales. Predominio de hormigón gris claro/medio (#8E969E–#AAB6C9), con turquesa/teal (#22A68C) restringido a las ~5–6 gradas inferiores del sector central y al fino coronamiento superior; rampa/escalera exterior NO/O en celeste claro; explanada/vereda superior revestida en baldosa rojo terracota."
+    },
+    "portico_ANFITEATRO": {
+      "ubicacion": "Eje central del coronamiento superior Sur de la olla (alineado con way 262982276 / 262982279, r≈67–80 m desde convergencia).",
+      "geometria": "Pórtico compacto con columnata corta y dintel/viga horizontal gris azulado oscuro apoyada sobre una casilla de control/boletería de ladrillo/mampostería terracota; sobre el dintel van letras 3D blancas sueltas 'ANFITEATRO' legibles desde el interior y vistas invertidas ('ORTAETIFNA') desde la Costanera. En el perímetro SO (way 143286912) continúa el muro bajo de piedra mora con 3–4 hiladas de ladrillo visto."
+    }
+  }
+}

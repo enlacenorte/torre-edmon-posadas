@@ -1,0 +1,428 @@
+{
+  "meta": {
+    "proyecto": "Torre Edmon y Entorno Urbano Costanera - Posadas, Misiones",
+    "version_especificacion": "v100",
+    "rol": "Arquitecto Jefe - Diagnostico Forense 06I y Canon Arquitectonico",
+    "fuentes_auditadas": [
+      "Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/passes_maestros_3d/edificio_completo_meshes_uvz_v80_clean.npz",
+      "Recursos/03_Modelos_3D_y_Blender/Modelo_Maestro_Blender/Costa Posadas-Modelo 3D.skp",
+      "Recursos/03_Modelos_3D_y_Blender/Modelos_Complementarios/terraza_piso14_cad_exacto.blend",
+      "Recursos/03_Modelos_3D_y_Blender/Modelos_Complementarios/edmon_canon_limpio_v80.blend",
+      "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Terraza_Amenities/data/g234_terraza_inventario.json",
+      "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/data/osm_entorno.json",
+      "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/CANON_UNIFICADO_TORRE_EDMON_V80.json",
+      "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/kimi31_seccion9_fotogrametria_lindero_sur_y_despeje_lindero_norte.md",
+      "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/kimi31_seccion10_vista_explanada_superior_anfiteatro.md",
+      "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/kimi31_seccion11_relevamiento_drone_anfiteatro_costanera.md",
+      "92_generar_pase_3d_costanera_curva_v90.py",
+      "_archivo_aislado/scripts_relevamiento_v1/23_camaras_exteriores_y_hall_modelo_maestro.py",
+      "Planos_Kuri_Oficiales_PDF (Planta Baja, Planta Entrepiso, Planta Subsuelo, Planta SUM)"
+    ]
+  },
+  "sistema_coordenadas_uvz": {
+    "transformacion_skp_a_uvz": {
+      "UX": 0.99053,
+      "UY": -0.13729,
+      "VX": 0.13729,
+      "VY": 0.99053,
+      "U0": -42.873,
+      "V0": -73.808,
+      "formula_u": "(x * UX + y * UY) - U0",
+      "formula_v": "(x * VX + y * VY) - V0",
+      "formula_z": "z_skp"
+    },
+    "orientacion_geografica_real": {
+      "angulo_rotacion_deg": 7.89,
+      "eje_U_positivo": "Este-Sureste (~97.89 deg azimut; hacia calle Beato Roque Gonzalez U~41.3..45m y Anfiteatro U~80.6..141.8m)",
+      "eje_U_negativo": "Oeste-Noroeste (hacia Casa Baja vecina, Pasaje Rocha y Rotonda Costanera/Roca)",
+      "eje_V_positivo": "Norte-Noreste (~7.89 deg azimut; perpendicular a la linea de costa, hacia Barranca Norte, Av. Costanera V~50..80m y Rio Parana V>75m)",
+      "eje_V_negativo": "Sur-Suroeste (cuesta arriba por Roque Gonzalez; Lindero Sur Parcela 17 en V<0, Parque Paraguayo y Centro Civico/Villa Sarita)",
+      "eje_Z": "Cota vertical SKP/NPZ en metros (PB piso Z=15.38, Entrepiso Z=17.78..18.18, P1 Z=20.61, Losa P14 Z=60.354..60.971, Deck P14 Z=62.371..62.571, Remate pergola Z=65.962, Sala maquinas Z=71.349)"
+    },
+    "transformacion_osm_enu_a_uv": {
+      "origen_enu_lat_lon": [-27.35351, -55.8940528],
+      "m_por_lat": 110806.0,
+      "m_por_lon": 98897.8,
+      "formula_u": "E * 0.99053 - N * 0.13729 + 23.1",
+      "formula_v": "E * 0.13729 + N * 0.99053 + 12.0",
+      "nota_calibracion": "Calibrada con calle Roque Gonzalez (way 43573581 -> U=41.3..43.1 vs SKP asfalto U=38.47..42.14) y Escenario Alcibiades Alarcon (way 262982263 -> U=80.6..124.5 vs SKP I6 U=81.11..138.04); precision ~0.5-1.0 m."
+    }
+  },
+  "fix_01_terraza_p14_pergola": {
+    "diagnostico_error_06I": {
+      "reporte_cliente": "en la terraza del edificio solo se ve la mitad de la estructura tipo pergola de un solo lado",
+      "diseno_oficial_verificado": "BILATERAL_SIMETRICA_CONTINUA en ambos lados (ala Oeste U=0.119..10.667 y ala Este U=19.777..28.799, unidas sobre nucleo/SUM hasta completar 28.680 m continuos).",
+      "estado_mallas_fuente": {
+        "v80_clean_npz": "COMPLETA EN AMBOS LADOS. MAT_LOSAS_Y_MUROS_BLANCOS en zona pergola (Z=[65.45..66.05], V=[6.8..10.4]) contiene 1194 triangulos: Ala Oeste (U<10.67)=412 tris [0.119..10.579], Nucleo medio (10.67..19.78)=383 tris, Ala Este (U>19.78)=399 tris [19.849..28.799]. Total Z>=64.5 en NPZ: 2537 tris U=[0.119,28.799], V=[0.007,10.306], Z=[64.370,71.349].",
+        "92_generar_pase_3d": "El filtro rm_camastros (Z<=63.45, V=[11.15..14.85]) NO elimino ni corto la pergola (Z>=65.49).",
+        "terraza_piso14_cad_exacto_blend": "Completa y simetrica: MAT_HORMIGON_PERGOLA X=[0.12,28.80] Y=[0.01,10.31] (con Z_local=0 equivalente a Z_uvz=62.371)."
+      },
+      "causa_raiz_visual_en_06I": [
+        "1) Perspectiva oblicua rasante desde camara C06I=(-62, 128, 14.5) mirando +23.5 deg hacia arriba desde cota Costanera (~140 m de distancia): la pergola (V=6.98..10.31) esta retraida 4.6..7.1 m detras del frente de losa/baranda P14 (V=14.80..17.41, Z=62.57..63.57).",
+        "2) En el ala Oeste (derecha en imagen, U=0.12..10.6), C06I mira diagonalmente POR DEBAJO de la esquina abierta Oeste (U=0.119), dejando ver claramente las celosias/parasoles y las columnas cilindricas.",
+        "3) En el ala Este (izquierda en imagen, U=19.8..28.8), el escorzo extremo casi colineal con el plano de la viga frontal (h=0.25m, V=10.20..10.31) y el parapeto P14 oculta el techo calado en una franja oscura de 2-3 px en 06I_blender_beauty.png.",
+        "4) Sobre esa silueta ambigua en 06I_blender_beauty.png, Seedream 5 Pro descarto la mitad Este e invento una pergola en caja abierta exclusivamente sobre la mitad Oeste en 06I_Costanera_Curva_Seedream5_Pro.png."
+      ]
+    },
+    "geometria_exacta_uvz": {
+      "losa_base_p14_G234_sub46": {"U": [0.000, 28.913], "V": [0.114, 17.405], "Z": [60.354, 60.971], "dimensiones_m": [28.913, 17.291, 0.617]},
+      "solado_porcelanato_G234_sub33": {"U": [0.480, 28.434], "V": [0.303, 14.863], "Z": [62.371, 62.571]},
+      "baranda_vidrio_perimetral_G234_sub78": {"U": [0.545, 28.369], "V": [0.303, 14.798], "Z": [61.871, 63.571]},
+      "piscina_infinita_G234_sub20": {"U": [1.956, 26.956], "V": [11.357, 14.663], "Z": [62.231, 62.231], "dimensiones_m": [25.000, 3.306, 0.0]},
+      "techo_pergola_estructura_G234_sub80": {
+        "bbox_total": {"U": [0.119, 28.799], "V": [0.000, 10.306], "Z": [60.354, 65.720]},
+        "losa_superior_continua": {"U": [0.119, 28.799], "V": [0.808, 10.196], "Z": [65.712, 65.712]},
+        "viga_frontal_borde_norte": {"U": [0.119, 28.799], "V": [10.196, 10.306], "Z": [65.547, 65.708]},
+        "cielorraso_sum_gym_G234_sub79": {"U": [1.640, 27.091], "V": [0.114, 6.927], "Z": [64.676, 65.496]},
+        "vanos_calados_rectangulares_en_losa": [
+          {"id": "vano_1_oeste", "U": [1.979, 5.979], "V": [7.164, 9.606], "Z": [65.493, 65.712], "ancho_u_m": 4.000, "fondo_v_m": 2.442},
+          {"id": "vano_2_oeste", "U": [6.579, 10.579], "V": [7.164, 9.606], "Z": [65.493, 65.712], "ancho_u_m": 4.000, "fondo_v_m": 2.442},
+          {"id": "vano_3_centro_oeste", "U": [11.199, 14.599], "V": [7.164, 9.606], "Z": [65.493, 65.712], "ancho_u_m": 3.400, "fondo_v_m": 2.442},
+          {"id": "vano_4_centro_este", "U": [15.399, 20.289], "V": [7.164, 9.606], "Z": [65.493, 65.712], "ancho_u_m": 4.890, "fondo_v_m": 2.442},
+          {"id": "vano_5_este", "U": [20.939, 23.469], "V": [7.164, 9.606], "Z": [65.493, 65.712], "ancho_u_m": 2.530, "fondo_v_m": 2.442},
+          {"id": "vano_6_este", "U": [24.149, 27.149], "V": [7.164, 9.606], "Z": [65.493, 65.712], "ancho_u_m": 3.000, "fondo_v_m": 2.442}
+        ]
+      },
+      "celosias_parasoles_G234_sub89": {
+        "bbox": {"U": [1.611, 27.149], "V": [6.984, 9.786], "Z": [65.712, 65.962]},
+        "cantidad_lamas_transversales": 57,
+        "ancho_lama_u_m": 0.100,
+        "paso_pitch_u_m": {"min": 0.450, "mediana": 0.450, "max": 0.500},
+        "rango_V_lamas": [6.984, 9.786],
+        "rango_Z_lamas": [65.862, 65.962],
+        "primera_lama_U": [1.799, 1.899],
+        "ultima_lama_U": [27.049, 27.149],
+        "largueros_longitudinales": [
+          {"U": [1.611, 27.149], "V": [6.984, 7.164], "Z": [65.712, 65.862]},
+          {"U": [1.611, 27.149], "V": [9.606, 9.786], "Z": [65.712, 65.862]}
+        ]
+      },
+      "columnas_cilindricas_pergola": {
+        "diametro_m": 0.189,
+        "rango_V": [9.911, 10.100],
+        "rango_Z": [62.371, 65.547],
+        "posiciones_U_centro": [0.932, 5.658, 14.494, 23.294, 28.044],
+        "subgrupos_skp": ["G234_sub8", "G234_sub45", "G234_sub14", "G234_sub3", "G234_sub21"]
+      },
+      "sala_maquinas_nucleo_G234_sub26": {"U": [10.667, 19.777], "V": [3.011, 6.914], "Z": [65.627, 71.349]},
+      "bloques_bajos_ascensores_G234_sub6_sub25": [
+        {"sub": "G234_sub25", "U": [7.698, 9.928], "V": [7.990, 10.214], "Z": [62.370, 63.870]},
+        {"sub": "G234_sub6", "U": [18.949, 21.180], "V": [7.990, 10.214], "Z": [62.370, 63.870]}
+      ]
+    },
+    "acciones_correctivas_render_y_ia": [
+      "Mantener geometria bilateral intacta U=[0.119..28.799] sin recortes.",
+      "Dar contraste luminico alto entre la viga frontal blanca de pergola (V=10.20..10.31, Z=65.55..65.71) y el fondo oscuro retranqueado del SUM/Gym (V=0.3..6.9) para que ambos lados sean legibles en tomas rasantes.",
+      "En pases ControlNet/Canny/Seedream, prohibir explicitamente pergolas unilaterales o cajas voladas; exigir pergola blanca horizontal simetrica y continua de punta a punta (28.7 m) con 5 columnas esbeltas."
+    ]
+  },
+  "fix_02_limpieza_base_npz_y_planta_baja": {
+    "diagnostico_error_06I": {
+      "reporte_cliente": "en la base del edificio aparece una construccion grande que se eleva que es inexistente en el proyecto",
+      "causa_raiz_forense": "edificio_completo_meshes_uvz_v80_clean.npz exporto grupos auxiliares/borrador de Costa Posadas-Modelo 3D.skp que NO pertenecen al edificio real y que 23_camaras_exteriores_y_hall_modelo_maestro.py (linea 38) si ocultaba explicitamente pero 84_ y 92_ dejaron activos.",
+      "grupos_skp_espurios_identificados": [
+        {
+          "grupo_skp": "G240",
+          "layer": "0-Mamp. Bas",
+          "material_skp": "[Color H07]",
+          "nfaces": 16,
+          "bbox_uvz": {"U": [-5.00, 28.43], "V": [-8.33, 20.93], "Z": [15.38, 23.23]},
+          "nota": "Envolvente auxiliar gigante (33.43m x 29.26m x 7.85m de altura) que sobresale 5.00m al Oeste (U=-5.00), 3.52m al Norte (V=20.93) y 8.33m al Sur (V=-8.33), con techo plano f14 a Z=23.23 (154 tris en NPZ) y muesca en f13/f15 U=[18.62..28.08], V=[20.75..20.93], Z=[20.61..23.23]."
+        },
+        {
+          "grupo_skp": "G238",
+          "layer": "Layer0",
+          "material_skp": "[Color D08]",
+          "nfaces": 8,
+          "bbox_uvz": {"U": [-5.00, 28.08], "V": [-8.33, 20.93], "Z": [14.58, 15.38]},
+          "nota": "Losa podio borrador sobredimensionada."
+        },
+        {
+          "grupo_skp": "G237",
+          "layer": "0-LOSA ENTREP",
+          "material_skp": ["[0013_LightCoral]", "[0056_Yellow]", "[0066_Honeydew]"],
+          "nfaces": 33,
+          "bbox_uvz": {"U": [-5.00, 28.03], "V": [-8.33, 20.75], "Z": [17.78, 18.18]},
+          "nota": "Losa de Entrepiso borrador extendida hasta U=-5.00 y V=20.75."
+        },
+        {
+          "grupo_skp": "G239",
+          "layer": "2-PLANTA TIPO",
+          "material_skp": ["Default", "[0013_LightCoral]", "[0056_Yellow]", "[0066_Honeydew]", "[Color K04]"],
+          "nfaces": 1292,
+          "bbox_uvz": {"U": [-5.00, 28.91], "V": [-8.33, 20.91], "Z": [20.59, 22.23]},
+          "nota": "Borrador de Planta P1 que extiende losa hasta U=-5, V=-8.33..20.91 e inyecta 136 tris espurios en MAT_VIDRIO_BARANDAS en U=[10.08,18.83], V=[17.42,20.75], Z=[21.23,22.23]."
+        },
+        {
+          "grupo_skp": "G15",
+          "layer": "ENTORNO GENERAL",
+          "material_skp": "[Color D08]",
+          "nfaces": 12,
+          "bbox_uvz": {"U": [-4.99, 38.47], "V": [-8.33, 20.94], "Z": [12.10, 14.58]},
+          "nota": "Basamento borrador inferior."
+        },
+        {
+          "grupo_skp": "G111, G231 y G80_ext",
+          "layer": "0-Mamp. Bas / 3-Muros 0.15",
+          "bbox_uvz": {
+            "G111": {"U": [14.34, 14.58], "V": [14.47, 20.75], "Z": [21.23, 23.23]},
+            "G231": {"U": [17.50, 17.68], "V": [14.66, 20.75], "Z": [15.38, 20.61]},
+            "G80": {"U": [18.47, 28.91], "V": [10.77, 20.75], "Z": [21.23, 21.43]}
+          },
+          "nota": "Tabiques borrador que proyectan fuera de V=17.41 hasta V=20.75."
+        },
+        {
+          "grupo_skp": "Entorno_y_Bloques_en_NPZ",
+          "grupos": ["G9", "G10", "G11", "G12", "I0 (Facade-Mostafa Azodi)", "I1 (Ex model)", "I9 (BASE 3D.dwg#2)", "MAT_ENTORNO_Y_COSTANERA"],
+          "nota": "Mallas de entorno ajenas a Torre Edmon mezcladas en v80_clean.npz (I9 alcanza U=-9.33; G9..12 alcanzan V=-50.77)."
+        }
+      ],
+      "conteo_triangulos_espurios_v80_clean_npz": {
+        "MAT_LOSAS_Y_MUROS_BLANCOS_Z<=24_U<28.95_fuera_huella_torre": 769,
+        "MAT_LOSAS_Y_MUROS_BLANCOS_techo_G240_Z_aprox_23.23_dentro": 154,
+        "MAT_VIDRIO_BARANDAS_V>17.42_Z=[21.23..22.23]": 136,
+        "MAT_COLUMNAS_Y_HORMIGON_fuera_huella": 26,
+        "MAT_ACERO_NEGRO_fuera_V<-0.05": 3
+      },
+      "nota_meseta_92": "En 92_generar_pase_3d_costanera_curva_v90.py, Meseta_Cerro_Pelon (X=[-180,60], Y=[-120,25], Z=[-4,14.2]) solo conforma la plataforma natural hasta Z=14.2m; la construccion grande elevada (Z=14.58..23.23m, 8.65m por encima) proviene integramente de G240+G239+G238+G237+G111+G231+G80 en el NPZ."
+    },
+    "arquitectura_real_base_torre_edmon": {
+      "huella_torre_limpia_uvz": {"U": [0.00, 28.91], "V": [0.00, 17.41], "Z_pb": 15.38, "Z_entrepiso": 18.18, "Z_piso1": 20.61},
+      "hall_acceso_doble_altura": {
+        "altura_libre_m": 5.23,
+        "Z": [15.38, 20.61],
+        "carpinteria_vidriada_norte_retranqueada": {"U": [17.68, 25.05], "V": [13.99, 14.19], "Z": [15.48, 20.51], "retranqueo_bajo_torre_m": 3.32},
+        "carpinteria_vidriada_este_frente_hall": {"U": [25.05, 25.25], "V": [3.35, 14.09], "Z": [15.48, 20.51]},
+        "ventanales_entrepiso_este": {"U": [27.83, 28.03], "V": [0.24, 6.44], "Z": [18.18, 20.61]}
+      },
+      "frente_roque_gonzalez_y_ala_cocheras_este": {
+        "nota_orientacion": "Calle Beato Roque Gonzalez corre por el borde Este del lote (U~41.3..45m). El frente del terreno sobre calle (~21m en Planta Baja.pdf, V~0..21m) recibe peatones al Sur-Este (NPT +0.47->+1.11m, escalera 7 peldanos al Hall NPT +0.98m, Arbol Patrimonial) y rampa vehicular al Norte-Este (16% descendente hacia cocheras PB y Subsuelo).",
+        "ala_baja_este_legitima_skp": {
+          "grupos": ["G13", "G14", "G37", "G38..G46 (5-Portones)", "G226..G228"],
+          "U": [28.08, 41.47],
+          "V": [-0.06, 20.93],
+          "Z": [12.10, 17.89],
+          "portones_linea": {"U": [35.14, 36.18], "V": [0.24, 20.64], "Z": [14.11, 17.78]},
+          "capacidad_planos": "17 cocheras en PB + 13 cocheras en Entrepiso + bauleras/subsuelo (profundidad total lote ~41.5-46.5 m desde U=0 hasta vereda Roque Gonzalez)."
+        }
+      }
+    },
+    "reglas_limpieza_npz": {
+      "opcion_a_reexportacion_skp_canonica": "Excluir de raiz los grupos SKP G240, G239, G238, G237, G15, G111, G231, G80 (caras con V>17.41), G9, G10, G11, G12, e instancias I0, I1, I9, separando tambien G13/14/37/226..228/38..46 como malla opcional 'Ala_Cocheras_PB_Este'.",
+      "opcion_b_filtro_numpy_directo_sobre_v80_clean": [
+        "1) En MAT_LOSAS_Y_MUROS_BLANCOS: eliminar triangulos con Z_centro <= 23.5 y U_centro < 28.08 que salgan de la huella de torre (V_centro > 17.42 OR U_centro < -0.05 OR V_centro < -0.05).",
+        "2) En MAT_LOSAS_Y_MUROS_BLANCOS: eliminar el techo plano de G240 dentro de huella: abs(Z_centro - 23.23) < 0.04 y U_centro in [-5.1, 28.95] y V_centro in [-8.5, 21.0] (154 tris).",
+        "3) En MAT_LOSAS_Y_MUROS_BLANCOS: eliminar entorno ajeno con U_centro >= 28.08 cuando Z_centro > 18.0 (G9/G11/G12/I1) o V_centro < -1.0.",
+        "4) En MAT_VIDRIO_BARANDAS: eliminar triangulos con Z_centro < 23.0 y V_centro > 17.42 (136 tris de G239).",
+        "5) En MAT_COLUMNAS_Y_HORMIGON: recortar o eliminar caras con V_centro < -0.05 o U_centro < -0.05 fuera de linea de fuste real.",
+        "6) En 92_, mantener Meseta_Cerro_Pelon STRICTAMENTE al Sur de V <= 0.0 (detras de la torre) y al Oeste de U <= 0.0 (talud natural de transicion sin invadir la fachada Norte V>0)."
+      ]
+    }
+  },
+  "modulo_anfiteatro_manuel_antonio_ramirez": {
+    "identificacion_y_contexto": {
+      "nombre_oficial": "Anfiteatro Municipal Manuel Antonio Ramirez y Escenario Alcibiades Alarcon",
+      "inauguracion_y_autores": "1962; Arq. Jorge 'Cacho' Pomar e Ing. Eugenio Beghe",
+      "capacidad": "4,000 a 5,000 espectadores sentados fijos (~7,000 con campo/gradas completas)",
+      "coordenadas_osm": {"way_escenario": 262982263, "rel_anfiteatro": 3532467},
+      "bbox_escenario_enu_m": {"E": [58.04, 100.79], "N": [-17.78, 19.08], "centro": [76.77, -2.74], "dimensiones_m": [42.8, 36.9]},
+      "bbox_escenario_uv_m": {"U": [80.6, 124.5], "V": [5.3, 39.6]},
+      "bbox_conjunto_skp_uvz": {"I6_anfiteatro": {"U": [81.11, 138.04], "V": [-11.24, 35.72], "Z": [5.48, 13.38]}, "G3_anfiteatro": {"U": [101.97, 141.82], "V": [12.95, 47.16], "Z": [-3.00, 13.03]}}
+    },
+    "diagnóstico_error_06I": {
+      "reporte_cliente": "el anfiteatro no posee ese diseño en su estructura de base y construccion y esa torre que aparece aislada en realidad se encuentra incorporada a la estructura del anfiteatro y es un ascensor que a su lado posee tambien unas escaleras",
+      "error_en_92": "92_generar_pase_3d_costanera_curva_v90.py modelo el escenario/anfiteatro simplificado y coloco 'Anfi_Torre_Ascensor_Negra' como un prisma aislado en la vereda/borde Costanera sin conexion superior ni nucleo de escaleras adosado, ni la doble terraza con muros-murales multicolor/ocre."
+    },
+    "submodulos_arquitectonicos_reales": {
+      "1_base_costanera_y_talud": {
+        "muro_contencion_inferior": "Muro lineal paralelo a Av. Costanera (altura ~2.2 a 2.6 m sobre nivel vereda), recubierto con mural artistico multicolor (motivos misioneros/rio/musica) y remate superior continuo de albardilla/teja de terracota roja.",
+        "acceso_peatonal_este": "Escalinata diagonal adosada al extremo Este del muro inferior conectando vereda Costanera con la terraza intermedia.",
+        "terraza_intermedia_ajardinada": "Talud verde ascendente con arbolado perimetral entre el muro inferior y el basamento directo del escenario.",
+        "segundo_nivel_murales_bajo_escenario": "Tres paneles/muros de contencion retranqueados en bajorrelieve color ocre/terracota (con bordes claros) directamente debajo de la base curva del edificio del escenario."
+      },
+      "2_escenario_alcibiades_alarcon": {
+        "cuerpo_trasero_camarines": "Volumen semicircular/trapezoidal de 2 niveles hacia el rio, revestido en gris pizarra/azulado oscuro (#3D4A59), con basamento curvo sobre la terraza de murales ocre.",
+        "cubierta_superior_plana": "Losa plana trapezoidal/curva (~35-42 m de frente escenico segun huella OSM 42.8 m) con baranda perimetral de vidrio templado y acero, sin techado abovedado ni arcos parabólicos.",
+        "equipamiento_techo": "4 mastiles metalicos esbeltos de iluminacion sobre el borde delantero del escenario + 2 puentes/pasarelas estructurales centrales conectando el techo escenico hacia la olla."
+      },
+      "3_torre_ascensor_integrada_y_escaleras": {
+        "posicion_real": "RETRANQUEADA sobre la terraza verde/murales e INCORPORADA al flanco Este del edificio del escenario (NUNCA aislada en la vereda Costanera).",
+        "torre_ascensor_panoramico": {
+          "altura_estimada_m": "~12-15 m desde terraza Costanera hasta cubierta/nivel superior (inferido segun 2 niveles de escenario + cubierta).",
+          "material_y_rasgos": "Fuste prismatico negro/antracita mate con franja vertical blanca descentrada en su cara frontal, y cubo de lobby vidriado en planta baja.",
+          "vinculo_estructural": "Corona mediante viga/puente horizontal en voladizo que se integra fisicamente contra la estructura lateral del Escenario (#3D4A59)."
+        },
+        "nucleo_escaleras_adosado": {
+          "posicion": "Inmediatamente adosado al lado de la torre del ascensor (entre el fuste del ascensor y el lateral Este del escenario).",
+          "morfologia": "Nucleo semicilindrico / abierto de hormigon armado con tramos de escalera exteriores/semicubiertos y barandas metalicas que vinculan terraza Costanera, nivel camarines y explanada de gradas."
+        }
+      },
+      "4_olla_interior_y_coronamiento": {
+        "gradas_radiales": "5 sectores radiales escalonados de hormigon visto dispuestos en abanico (aprox. 180-210 deg) mirando al Rio Parana, divididos por 4 escaleras radiales de circulacion.",
+        "colores_pisos_y_sectores": "Pasillos centrales y corona superior pintados en azul turquesa/celeste vibrante; sectores superiores laterales/perimetrales en hormigon gris oscuro y franjas rojo terracota; barandas perimetrales de seguridad.",
+        "portico_coronamiento": "Deambulatorio superior semicircular frente al Parque Paraguayo con portico curvo de hormigon blanco y letras corporeas 3D blancas separadas 'ANFITEATRO' (que desde el rio/Costanera se leen invertidas 'ORTAETIFNA').",
+        "explanada_superior_so": {
+          "coordenadas_ref": [-27.3538357, -55.8935637],
+          "pavimento": "Solado continuo de ripio/grava marron rojizo (arena/piedra misionera).",
+          "cierre_perimetral": "Muro bajo perimetral de piedra basaltica oscura ('piedra mora') con coronamiento de ladrillo visto, luminarias globo antiguas de estilo colonial y porton de hierro negro de salida hacia calle Beato Roque Gonzalez."
+        }
+      }
+    }
+  },
+  "hitos_civicos_y_entorno_urbano": {
+    "legislatura_camara_de_representantes": {
+      "edificio_historico": {
+        "osm_way": 260607554,
+        "construccion": "1944 (Primera Fiesta Nacional de la Yerba Mate; sede legislativa desde 1955; start_date OSM 1948)",
+        "niveles": 3,
+        "altura_m": 15.0,
+        "dimensiones_enu_m": [62.0, 37.9],
+        "enu_m": {"E": [-2.38, 59.60], "N": [-288.06, -250.16], "centro": [25.95, -272.16]},
+        "uv_m": {"U": [57.6, 118.6], "V": [-269.6, -233.1]},
+        "distancia_centro_m": 273.4,
+        "arquitectura_materiales": "Estilo eclectico/historicista italianizante en blanco marfil/estuco claro, columnata/portico clasico, cubierta y molduras horizontales preservadas."
+      },
+      "edificio_anexo_moderno": {
+        "osm_way": 361792506,
+        "niveles": 10,
+        "altura_estimada_m": "~36-40 m (estimado a 3.6-4.0 m/nivel comercial-institucional)",
+        "dimensiones_enu_m": [18.6, 36.9],
+        "enu_m": {"E": [29.02, 47.64], "N": [-350.78, -313.84], "centro": [37.41, -331.32]},
+        "uv_m": {"U": [99.6, 113.6], "V": [-329.6, -294.0]},
+        "distancia_centro_m": 333.4,
+        "arquitectura_materiales": "Torre prisma rectangular retraida detras del edificio historico (hacia Constituyentes Provinciales 1980), muro cortina de vidrio reflejante azul-grisaceo y estructura de acero/aluminio apta para proyecciones mapping."
+      }
+    },
+    "museo_regional_anibal_cambas": {
+      "osm_way": 255443034,
+      "wikidata": "Q21631260",
+      "ubicacion": "Parque Republica del Paraguay (Alberdi 600)",
+      "dimensiones_enu_m": [43.5, 35.8],
+      "enu_m": {"E": [-0.94, 42.60], "N": [-242.16, -206.39], "centro": [19.69, -224.13]},
+      "uv_m": {"U": [54.0, 95.1], "V": [-223.6, -191.0]},
+      "distancia_centro_m": 225.0,
+      "arquitectura_materiales": "Nucleo historico original de 1940 (mamposteria tradicional/ladrillera) ampliado y reinaugurado en marzo de 2016 con DOS ALAS LATERALES NUEVAS DE 3 PISOS (~10.5-12 m estimados) con grandes panos vidriados contemporaneos abiertos hacia el paisaje del Parque Paraguayo."
+    },
+    "monumentos_y_parque_paraguayo": {
+      "parque_paraguayo": {
+        "osm_way": 255443035,
+        "enu_m": {"E": [-15.6, 204.6], "N": [-312.7, 44.4]},
+        "caracteristicas": "Barranca verde arbolada consolidada paisajisticamente (intervencion historica de Alejandro Bustillo), senderos peatonales y conexion hacia el Anfiteatro y Museo Cambas."
+      },
+      "monolito_de_asperon_union_y_hermandad": {
+        "inauguracion": "12 de octubre de 1929 (en gratitud de Encarnacion tras el ciclon de 1926)",
+        "ubicacion_inferida": "Sector centro-sur del Parque Republica del Paraguay, cercano al eje de circulacion entre Museo Cambas y Anfiteatro (coordenada puntual exacta no cargada en osm_entorno.json).",
+        "morfologia_materiales": "Piramide/obelisco escalonado esculpido en piedra asperon roja de Misiones sobre basamento escalonado, con placas conmemorativas en bronce."
+      },
+      "escultura_el_guitarrista": {
+        "autor": "Geronimo Rodriguez",
+        "ubicacion": "Explanada Superior Suroeste del Anfiteatro (-27.3538357, -55.8935637 aprox.; inferida en borde de explanada de grava marron rojiza).",
+        "altura_m": 3.5,
+        "material": "Acero inoxidable cepillado/pulido sobre pedestal bajo."
+      }
+    },
+    "vecinos_inmediatos_torre_edmon": {
+      "lindero_sur_parcela_17": {
+        "posicion_real_uv": "Medianera Sur de Torre Edmon: V=[-16.0, 0.0], frente sobre Roque Gonzalez U=[24..41]",
+        "bug_en_edmon_canon_limpio_v80_blend": "Vecino_Sur_3Pisos_Oliva fue colocado erroneamente en X=[29..42], Y=[9..23] (al Este sobre las cocheras de Edmon) en lugar de V<0.",
+        "frente_calle_m": {"rango": [8.00, 8.30], "nominal": 8.30},
+        "niveles": "PB + 3 pisos altos (4 niveles visibles)",
+        "altura_total_m": {"rango": [11.20, 11.80], "nominal": 11.50},
+        "fachada_pb": "Ladrillo vista terracota retranqueado: 60% porton plegable de 4 hojas en madera oscura con celosia superior, 40% porche de acceso cubierto.",
+        "fachada_pisos_altos": "3 losas continuas en voladizo verde oliva; P1 con postigones marron cedro en 3 panos; P2 con postigones blancos en 3 panos; P3 con barrotes verticales mas densos y alero superior plano."
+      },
+      "lindero_oeste_norte_casa_baja": {
+        "posicion_real_uv": "Flanco Oeste/Barranca de Torre Edmon (en edmon_canon_limpio_v80.blend: Casa_Norte_2Plantas X=[-10.50,-0.50], Y=[10.00,22.00], Z=[13.60,18.80])",
+        "retiro_rampa_separacion_m": [5.20, 6.00],
+        "niveles": "Vivienda baja de 1-2 plantas con techo de chapa a dos aguas",
+        "cota_cumbrera_vs_edmon": "Estrictamente por debajo de la losa/baranda del Piso 1 (Z_cumbrera ~18.80m < Z_P1 = 20.61m): 0% obstruccion visual."
+      },
+      "edificios_cercanos_sobre_roque_gonzalez_y_chalet_sur": [
+        {"id": "way_966743856", "niveles": 5, "uv_m": {"U": [14.3, 37.3], "V": [-67.8, -45.5]}, "distancia_m": 68.8},
+        {"id": "way_968805440", "niveles": 10, "altura_m": 45.0, "uv_m": {"U": [19.4, 35.6], "V": [-136.3, -109.9]}, "distancia_m": 137.8}
+      ]
+    },
+    "torres_skyline_villa_sarita": [
+      {
+        "nombre": "Torre Guembe",
+        "osm_way": 490972491,
+        "direccion": "Beato Roque Gonzalez 664/698",
+        "niveles": "18 pisos + PB doble altura + subsuelo (altura estimada ~58-62 m)",
+        "tipologia": "Torre exenta perimetral libre, carpinterias amplias hacia el rio",
+        "enu_m": {"E": [-50.5, -21.7], "N": [-279.9, -253.1]},
+        "uv_m": {"U": [10.0, 37.9], "V": [-269.9, -244.0]},
+        "distancia_m": 266.4
+      },
+      {
+        "nombre": "Edificio Marwa",
+        "osm_way": 492375907,
+        "direccion": "Constituyentes Provinciales 1957",
+        "niveles": "11 en OSM (12 comerciales; altura estimada ~35-38 m)",
+        "enu_m": {"E": [13.0, 24.6], "N": [-338.5, -311.6]},
+        "uv_m": {"U": [81.5, 90.7], "V": [-320.4, -294.4]},
+        "distancia_m": 328.0
+      },
+      {
+        "nombre": "Edificio Malka",
+        "osm_way": 492375908,
+        "direccion": "Constituyentes Provinciales 1945",
+        "niveles": "10 (altura estimada ~31-34 m)",
+        "enu_m": {"E": [21.3, 33.7], "N": [-339.6, -312.7]},
+        "uv_m": {"U": [90.4, 99.9], "V": [-320.3, -294.2]},
+        "distancia_m": 329.7
+      },
+      {
+        "nombre": "Edificio Aura 965",
+        "osm_way": null,
+        "direccion": "Alberdi 965 (Villa Sarita; coordenada puntual fuera de nodo nombrado en osm_entorno.json)",
+        "niveles": "9 (8 pisos de departamentos + PB/1ro cocheras + terraza con amenities; altura estimada ~29-31 m)",
+        "arquitectura_materiales": "Estetica industrial contemporanea (hormigon visto, carpinterias oscuras/negras, balcones corridos)"
+      },
+      {
+        "nombre": "Torre El Faro",
+        "osm_way": 419551920,
+        "direccion": "Alberdi 715",
+        "niveles": "20 (altura estimada ~64-68 m)",
+        "enu_m": {"E": [89.2, 119.7], "N": [-349.1, -320.0]},
+        "uv_m": {"U": [158.5, 186.5], "V": [-318.3, -291.8]},
+        "distancia_m": 351.7
+      },
+      {
+        "nombre": "Edificio Los Arandanos",
+        "osm_way": 423001661,
+        "direccion": "Calle Hernandez",
+        "niveles": "9 (altura estimada ~28-30 m)",
+        "enu_m": {"E": [-44.5, -26.9], "N": [-219.7, -199.2]},
+        "uv_m": {"U": [8.5, 24.4], "V": [-209.6, -190.5]},
+        "distancia_m": 210.6
+      },
+      {
+        "nombre": "Jazmines de la Costa",
+        "osm_way": 306027245,
+        "direccion": "Av. Costanera",
+        "niveles": "7 (altura estimada ~22-24 m)",
+        "enu_m": {"E": [201.8, 230.0], "N": [-256.9, -223.3]},
+        "uv_m": {"U": [256.3, 286.1], "V": [-212.6, -181.0]},
+        "distancia_m": 323.9
+      },
+      {
+        "nombre": "Edificio La Villete",
+        "osm_way": 972337737,
+        "niveles": "12",
+        "altura_m": 48.0,
+        "enu_m": {"E": [-244.2, -218.6], "N": [-161.5, -144.5]},
+        "uv_m": {"U": [-198.3, -172.9], "V": [-178.5, -164.0]},
+        "distancia_m": 277.4
+      },
+      {
+        "nombre": "Brisas del Parana",
+        "osm_way": 824589725,
+        "niveles": "9",
+        "altura_m": 40.0,
+        "enu_m": {"E": [-357.7, -341.4], "N": [-84.5, -57.2]},
+        "uv_m": {"U": [-320.2, -306.7], "V": [-119.7, -93.2]},
+        "distancia_m": 358.0
+      }
+    ]
+  }
+}

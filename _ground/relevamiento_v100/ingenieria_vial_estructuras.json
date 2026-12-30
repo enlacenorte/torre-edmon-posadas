@@ -1,0 +1,465 @@
+{
+  "metadata": {
+    "proyecto": "Torre Edmon — Relevamiento de Ingenieria Civil, Vial y Estructural (v100)",
+    "ubicacion": "Villa Sarita / Punta Gomez, Posadas, Misiones, Argentina",
+    "coordenadas_referencia_wgs84": {
+      "lat": -27.35351,
+      "lon": -55.8940528,
+      "nota": "Origen local OSM UV0 (0,0) ubicado dentro de parcela Torre Edmon (~18.3 m al Oeste del eje de Calle Beato Roque Gonzalez N° 414)."
+    },
+    "cobertura_tramo_costanera_m": {
+      "inicio_oeste_s_rel_m": -350.0,
+      "fin_sudeste_s_rel_m": 350.0,
+      "longitud_total_m": 700.0,
+      "origen_cadena_s0": "Proyeccion perpendicular del centro del Escenario Alcibiades Alarcon (WAY 262982263) sobre eje Calzada Sur (WAY 262982261), en s=605.0 m del way OSM."
+    },
+    "fuentes_primarias": [
+      "OSM Posadas (osm_posadas.json, 1549 ways) y OSM Entorno (osm_entorno.json)",
+      "Informe Fundaciones Ing. Augusto J. Leoni (Octubre 2022) — Sondeos Serra Geral",
+      "ESTUDIO_URBANISTICO_TERRITORIAL_Y_SIGHTLINES.md y canon_torre_edmon.json",
+      "08_LAMINA_MORFOLOGIA_MATERIALES_Y_DISENO_COSTANERA_POSADAS.png",
+      "07_LAMINA_RELEVAMIENTO_DRONE_ANFITEATRO_COSTANERA_Y_LOTE_EDMON.png",
+      "Fotografia aerea y peatonal real: Costanera_Posadas_Real/*, Drone_Anfiteatro_Costanera/*, streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg, foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg",
+      "Referencia visual validada por cliente para murallon costero: cmp_06I_Krea3_Edit.jpg",
+      "Corpus canonico: 02_COSTANERA_LUMINARIAS_BARRANCA_Y_ENTORNO.md, 07_ENTORNO_CIVICO_PARQUE_LEGISLATURA_Y_SKYLINE.md"
+    ]
+  },
+  "datums_y_sistemas_coordenadas": {
+    "ejes_locales_uv": {
+      "azimut_U_deg": 137.1,
+      "azimut_V_deg": 47.1,
+      "sentido_U": "Frente paralelo a Costanera/barranca hacia el Sureste (+U hacia Calle Beato Roque Gonzalez y Anfiteatro)",
+      "sentido_V": "Perpendicular hacia el Noreste / Rio Parana (+V hacia Costanera y Encarnacion)",
+      "nota_calibracion_osm_vs_blender_v90": "En NPZ v80/v90 la huella de Torre Edmon ocupa U_v80=[0.00, 28.91], V_v80=[0.00, 17.29] (centro 14.45, 8.65), mientras el origen WGS84 (-27.35351, -55.8940528) corresponde a UV0=(0,0) con Calle Roque Gonzalez (WAY 43573581) en UV0_u=11.85..73.94 y Anfiteatro (WAY 262982263) en UV0_u=29.13..76.90, UV0_v=38.47..68.37. Para v100, trasladar cualquier geometria derivada directamente de UV0 mediante dU=+15..+24 m o usar directamente coordenadas WGS84/UV0 unificadas con anclaje de parcela."
+    },
+    "cotas_verticales": {
+      "rio_parana_normal_eby": {
+        "z_igm_msnm": 83.0,
+        "z_skp_raw_m": [-9.97, -8.0],
+        "z_blender_v90_m": -3.5,
+        "nota": "Cota normal de operacion embalse Yacyreta frente a Posadas."
+      },
+      "costanera_calzada_asfalto": {
+        "z_igm_msnm": [84.5, 84.7],
+        "z_skp_raw_m": [-1.85, -1.65],
+        "z_blender_v90_m": -1.86,
+        "resguardo_hidraulico_eby_m": [1.5, 1.7]
+      },
+      "costanera_paseo_costero_coronamiento": {
+        "z_igm_msnm": 84.7,
+        "z_blender_v90_m": -1.76,
+        "zocalo_baranda_v90_m": -1.58,
+        "pasamanos_baranda_v90_m": -0.78
+      },
+      "anfiteatro_murallon_basal": {
+        "z_igm_msnm_base": 84.7,
+        "z_igm_msnm_cornisa": 89.9,
+        "z_blender_v90_base_m": -1.78,
+        "z_blender_v90_cornisa_m": 5.4
+      },
+      "anfiteatro_escenario_alcibiades_alarcon": {
+        "z_igm_msnm_escenario": 86.0,
+        "z_igm_msnm_edificio_superior": [95.0, 100.5],
+        "z_blender_v90_vol_inf_techo_m": 10.2,
+        "z_blender_v90_vol_sup_techo_m": 15.6,
+        "z_blender_v90_cubierta_m": 16.2
+      },
+      "torre_edmon_subsuelo_2_fundacion": {
+        "z_igm_msnm": 94.2,
+        "npt_m": -5.76,
+        "punta_pilotes_igm_msnm": 89.0
+      },
+      "torre_edmon_subsuelo_1": {
+        "z_igm_msnm": 96.7,
+        "npt_m": -2.88
+      },
+      "torre_edmon_terreno_natural_sondeos": {
+        "z_igm_msnm": [97.9, 98.7]
+      },
+      "torre_edmon_planta_baja_hall": {
+        "z_igm_msnm": [99.5, 100.7],
+        "npt_m": 0.0,
+        "z_skp_raw_m": 15.38,
+        "z_blender_v90_m": 15.38,
+        "z_blender_canonico_m": 18.7,
+        "nota_formula": "Z_blend_canonico = Z_skp_raw + 3.32 (canon_torre_edmon.json); en NPZ v80/v90 la torre mantiene PB=15.38 m."
+      },
+      "roque_gonzalez_acceso_norte_y_pasaje_rocha": {
+        "z_igm_msnm_cul_de_sac": 96.86,
+        "z_igm_msnm_esq_cabral": 100.0
+      },
+      "parque_paraguayo_meseta_y_explanada": {
+        "z_igm_msnm": [100.0, 104.5],
+        "museo_cambas_igm_msnm": 104.5,
+        "z_blender_v90_meseta_m": 14.2
+      },
+      "torre_edmon_coronamiento_p14": {
+        "z_igm_msnm": 141.3,
+        "z_skp_raw_m": 71.35,
+        "altura_sobre_pb_m": 55.97,
+        "altura_sobre_costanera_m": 73.2
+      }
+    }
+  },
+  "murallon_y_escollera_costera_franja7": {
+    "regla_mineral_absoluta": {
+      "vegetacion_permitida_porcentaje": 0,
+      "arboles_en_franja7": 0,
+      "arbustos_en_franja7": 0,
+      "descripcion": "Desde el cordon exterior del paseo costero (baranda) hasta el espejo de agua del Rio Parana (+83.00 m s.n.m.) la defensa costera es 100% mineral. Cero palmeras, arboles o cesped del lado rio de la baranda."
+    },
+    "perfil_transversal_tipo_punta_gomez_y_anfiteatro": {
+      "tramo_aplicacion_s_rel_m": [-80.0, 130.0],
+      "referencias_visuales": ["cmp_06I_Krea3_Edit.jpg", "08_LAMINA Panel 2A", "Costanera_Posadas_Real/images (3).jpg", "Drone_Anfiteatro_Costanera/videoframe_10875.png"],
+      "cota_coronamiento_igm_m": 84.7,
+      "cota_agua_normal_igm_m": 83.0,
+      "cota_pie_sumergido_estimada_igm_m": 80.5,
+      "desnivel_emergente_m": 1.7,
+      "pendiente_talud_grados": [30.0, 38.0],
+      "relacion_H_V": "1.3H:1V a 1.7H:1V",
+      "desarrollo_horizontal_emergente_m": [2.2, 3.2],
+      "desarrollo_total_hasta_pie_sumergido_m": [4.5, 6.0],
+      "capas_constructivas": [
+        {
+          "elemento": "Viga / Cordon de Borde Superior",
+          "material": "Hormigon armado H-25 visto gris claro",
+          "ancho_m": 0.28,
+          "altura_vista_sobre_paseo_m": 0.2,
+          "cota_tope_v90_m": -1.58
+        },
+        {
+          "elemento": "Escollera / Enrocado Basaltico Angular",
+          "material": "Piedra basaltica / piedra mora angular de cantera misionera",
+          "color_hex_referencia": ["#2C2E33", "#3B2F2D", "#4A3A35"],
+          "tamano_bloque_d50_m": [0.35, 0.85],
+          "espesor_coraza_m": [0.8, 1.1],
+          "capa_filtro": "Geotextil no tejido + filtro granular de piedra partida basaltica 19-50 mm sobre terraplen EBY compactado"
+        }
+      ],
+      "baranda_tipo_B": {
+        "ubicacion": "Sobre viga/cordon de borde exterior de Franja 6",
+        "altura_total_sobre_cordon_m": 0.9,
+        "altura_total_sobre_solado_paseo_m": 1.1,
+        "parantes": "Postes metalicos verticales rectos de seccion tubular/perfil rectangular galvanizado gris claro, empotrados con placa base o manguito en cordon cada 1.80-2.00 m",
+        "elementos_horizontales": "1 pasamanos superior tubular diametro ~60 mm + 3 varillas/canos intermedios horizontales (~25 mm)"
+      }
+    },
+    "perfil_transversal_tipo_bahias_adyacentes": {
+      "tramo_aplicacion_s_rel_m": [[-350.0, -80.0], [130.0, 350.0]],
+      "referencias_visuales": ["08_LAMINA Panel 2B", "Costanera_Posadas_Real/caption.jpg", "Costanera_Posadas_Real/2472_1322098044.jpg", "Costanera_Posadas_Real/images (5).jpg"],
+      "cota_coronamiento_igm_m": 84.7,
+      "cota_agua_normal_igm_m": 83.0,
+      "pendiente_talud_grados": [30.0, 35.0],
+      "capas_constructivas": [
+        {
+          "elemento": "Manta de Bloques Articulados (tercio superior y medio)",
+          "material": "Bloques premoldeados de hormigon vibrado ocre/arena entrelazados sobre manto geotextil",
+          "color_hex": "#9E8462",
+          "desarrollo_horizontal_m": [1.5, 2.2]
+        },
+        {
+          "elemento": "Pie de Escollera Basaltica (zona de oleaje y sumergida)",
+          "material": "Enrocado angular de piedra basaltica negra/gris antracita",
+          "color_hex": "#2C2E33",
+          "desarrollo_horizontal_m": [2.0, 3.0]
+        }
+      ],
+      "baranda_tipo_A": {
+        "altura_total_sobre_solado_m": [1.05, 1.1],
+        "parantes": "Postes metalicos gris oscuro ligeramente inclinados/trapezoidales con cartela base atornillada al cordon cada 1.80-2.00 m",
+        "elementos_horizontales": "Pasamanos superior plano/ovalado ancho gris claro + 3 canos horizontales intermedios"
+      }
+    }
+  },
+  "avenida_costanera_tramo_700m": {
+    "denominacion_oficial": "Avenida Costanera Obispo Emerito Monsenor Doctor Jorge Kemerer",
+    "clasificacion_vial_osm": {
+      "highway": "secondary",
+      "velocidad_maxima_kmh": 30,
+      "iluminacion": true,
+      "way_calzada_sur_se": 262982261,
+      "way_calzada_norte_nw": 256915413,
+      "way_bicisenda": 379075530,
+      "way_paseo_costero": 327153157,
+      "way_sendero_interno": 282729334
+    },
+    "seccion_transversal_7_franjas_sur_a_norte": [
+      {
+        "franja": 1,
+        "nombre": "Vereda Interna Lado Barranca",
+        "ancho_tipico_m": 1.5,
+        "ancho_rango_m": [1.4, 2.2],
+        "offset_respecto_eje_mediana_m": [-9.0, -7.5],
+        "material": "Hormigon gris cepillado con juntas de dilatacion cada 1.5-2.0 m",
+        "cota_v90_m": -1.78,
+        "observaciones": "Vereda angosta continua; se ensancha puntualmente en el desembarco de Escalera 113p (s=-70 m) y Escalera 40p / Anfiteatro (s=+50 m)."
+      },
+      {
+        "franja": 2,
+        "nombre": "Calzada Sur (Sentido Oeste -> Sureste)",
+        "ancho_tipico_m": 6.2,
+        "carriles": 2,
+        "ancho_carril_m": 3.1,
+        "offset_respecto_eje_mediana_m": [-7.5, -1.3],
+        "pavimento": "Carpeta de concreto asfaltico en caliente (#4A4E54) sobre base granular y subbase compactada",
+        "bombeo_transversal_pct": 2.0,
+        "cota_v90_m": -1.86,
+        "cordones": "Cordon cuneta hormigon pintado Amarillo Vial (#E5B822), ancho 0.15 m, altura vista 0.12-0.14 m en ambos bordes",
+        "demarcacion": "Linea discontinua blanca separadora de carriles (3.0 m trazo / 6.0 m vano) + cebras peatonales PARE en s=-70 m (WAY 262982293) y s=+50 m (WAY 262982288)"
+      },
+      {
+        "franja": 3,
+        "nombre": "Mediana / Cinta Central Verde",
+        "ancho_en_apex_m": 2.6,
+        "ancho_en_rectas_m": [4.5, 6.2],
+        "offset_respecto_eje_mediana_m": [-1.3, 1.3],
+        "material": "Cesped verde continuo con cordon amarillo (#E5B822) en ambos bordes",
+        "cota_v90_m": -1.74,
+        "mobiliario_e_infraestructura": {
+          "columnas_alumbrado_vial": "Postes metalicos RECTOS verticales (prohibido brazo curvo en V/Y), altura 8.5-10.5 m, brazo recto doble perpendicular al eje hacia ambas calzadas, luminaria LED calida, espaciamiento cada 26-30 m",
+          "arbolado_mediana": "Palmeras Pindo aisladas intercaladas en tramos rectos o de mayor ancho"
+        }
+      },
+      {
+        "franja": 4,
+        "nombre": "Calzada Norte (Sentido Sureste -> Oeste/Centro) + Darsenas",
+        "ancho_calzada_activa_m": 6.4,
+        "carriles": 2,
+        "ancho_darsena_estacionamiento_m": 2.3,
+        "offset_respecto_eje_mediana_m": [1.3, 7.7],
+        "pavimento": "Concreto asfaltico (#4A4E54), 2 carriles + bahia discontinua de estacionamiento paralelo junto al borde Norte",
+        "cota_v90_m": -1.86,
+        "demarcacion": "Linea blanca discontinua entre carriles + linea blanca continua separando darsena de estacionamiento paralelo; interrupcion en sendas PARE"
+      },
+      {
+        "franja": 5,
+        "nombre": "Bicisenda Verde + Banda de Cazuelas y Bancas",
+        "ancho_total_m": [2.5, 3.2],
+        "offset_respecto_eje_mediana_m": [7.7, 10.6],
+        "subfranjas": [
+          {
+            "nombre": "Bicisenda Bidireccional",
+            "ancho_m": [1.7, 1.9],
+            "offset_m": [7.7, 9.4],
+            "material": "Hormigon con recubrimiento acrilico verde (#3B6E4C), linea blanca discontinua central y pictogramas de bicicleta"
+          },
+          {
+            "nombre": "Banda de Cazuelas y Bancas",
+            "ancho_m": [1.1, 1.3],
+            "offset_m": [9.4, 10.6],
+            "material": "Hormigon/cesped con alcorques cada 10-15 m (lapachos rosados y especies nativas)",
+            "bancas_urbanas": {
+              "densidad": "Escasas / espaciadas cada 35-50 m",
+              "material": "Listones horizontales negros (#232325) sobre patas/soportes blancos (#ECEEEF) o bancos de hormigon premoldeado",
+              "orientacion": "Mirando hacia el Noreste / Rio Parana (+N)"
+            }
+          }
+        ],
+        "columnas_rectas_simples": "Postes metalicos rectos con brazo simple hacia Calzada Norte cada 26-30 m alternados con mediana"
+      },
+      {
+        "franja": 6,
+        "nombre": "Paseo Peatonal Costero Ancho",
+        "ancho_tipico_m": [4.2, 4.8],
+        "ancho_en_plaza_oeste_m": [8.0, 12.0],
+        "offset_respecto_eje_mediana_m": [10.6, 14.8],
+        "pavimento": "Baldosas calcareas ranuradas antideslizantes rojo terracota (#A8483B) organizadas en cuadros con guardas/fajas crema (#E2D8C5) cada 4.5-6.5 m",
+        "cota_v90_m": -1.76,
+        "farolas_peatonales": "Farolas bajas (h=3.20-3.60 m) de fuste verde oscuro (#1E4628) con cabezal conico invertido LED calido cada 15-20 m cerca de la baranda"
+      },
+      {
+        "franja": 7,
+        "nombre": "Defensa Costera Mineral y Cauce Rio Parana",
+        "ancho_horizontal_m": [3.5, 5.5],
+        "offset_respecto_eje_mediana_m": [14.8, 19.0],
+        "vegetacion": "0% (PROHIBIDO ARBOLES O ARBUSTOS)",
+        "referencia": "Ver objeto murallon_y_escollera_costera_franja7"
+      }
+    ],
+    "trazado_osm_estaciones_desde_s_menos_350_a_mas_350": [
+      {"s_rel_m": -350.0, "lat": -27.3521513, "lon": -55.8963441, "u0_m": -264.24, "v0_m": -63.72, "azimut_deg": 97.8, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 12.25, "sep_bicisenda_m": 15.71, "sep_paseo_costero_m": 29.67, "hito": "Tramo Oeste Costanera / plaza costera ancha"},
+      {"s_rel_m": -300.0, "lat": -27.3522130, "lon": -55.8958431, "u0_m": -225.52, "v0_m": -32.08, "azimut_deg": 97.8, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 12.13, "sep_bicisenda_m": 17.30, "sep_paseo_costero_m": 24.70, "hito": "Empalme Calle Eugenio Ramirez (WAY 303459750) en UV0=(-301,-93.8) y Destacamento Costanera"},
+      {"s_rel_m": -250.0, "lat": -27.3522967, "lon": -55.8953476, "u0_m": -185.39, "v0_m": -2.48, "azimut_deg": 106.9, "radio_curvatura_m": -167.7, "sep_calzada_norte_m": 12.75, "sep_bicisenda_m": 17.84, "sep_paseo_costero_m": 24.03, "hito": "Curva derecha transicion hacia Punta Gomez"},
+      {"s_rel_m": -200.0, "lat": -27.3524887, "lon": -55.8948919, "u0_m": -139.17, "v0_m": 16.07, "azimut_deg": 118.4, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 13.42, "sep_bicisenda_m": 19.13, "sep_paseo_costero_m": 23.03, "hito": "Recta aproximacion Villa Sarita"},
+      {"s_rel_m": -150.0, "lat": -27.3527036, "lon": -55.8944469, "u0_m": -91.82, "v0_m": 32.14, "azimut_deg": 118.4, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 12.91, "sep_bicisenda_m": 17.68, "sep_paseo_costero_m": 21.67, "hito": "Pie barranca Villa Sarita"},
+      {"s_rel_m": -100.0, "lat": -27.3529184, "lon": -55.8940019, "u0_m": -44.47, "v0_m": 48.20, "azimut_deg": 118.4, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 12.39, "sep_bicisenda_m": 16.65, "sep_paseo_costero_m": 20.11, "hito": "Aproximacion frente Oeste Torre Edmon"},
+      {"s_rel_m": -70.0, "lat": -27.353048, "lon": -55.893735, "u0_m": -17.29, "v0_m": 57.42, "azimut_deg": 118.7, "radio_curvatura_m": -1690.5, "sep_calzada_norte_m": 12.11, "sep_bicisenda_m": 16.41, "sep_paseo_costero_m": 19.01, "hito": "Senda PARE Oeste (WAY 262982293) + pie Escalera 113 escalones Pasaje Rocha (WAY 304457986), 59.97 m de Torre Edmon"},
+      {"s_rel_m": -50.0, "lat": -27.3531362, "lon": -55.8935587, "u0_m": 2.99, "v0_m": 63.91, "azimut_deg": 119.4, "radio_curvatura_m": -350.9, "sep_calzada_norte_m": 10.70, "sep_bicisenda_m": 15.61, "sep_paseo_costero_m": 18.26, "hito": "Transicion oeste a curva Punta Gomez frente a barranca verde"},
+      {"s_rel_m": 0.0, "lat": -27.3534002, "lon": -55.8931496, "u0_m": 51.90, "v0_m": 73.68, "azimut_deg": 128.3, "radio_curvatura_m": -586.5, "sep_calzada_norte_m": 8.92, "sep_bicisenda_m": 14.05, "sep_paseo_costero_m": 17.12, "hito": "Centro frontal Escenario Alcibiades Alarcon (Anfiteatro)"},
+      {"s_rel_m": 50.0, "lat": -27.3537040, "lon": -55.8927759, "u0_m": 101.65, "v0_m": 77.89, "azimut_deg": 144.6, "radio_curvatura_m": -57.6, "sep_calzada_norte_m": 10.07, "sep_bicisenda_m": 12.61, "sep_paseo_costero_m": 16.00, "hito": "Apex maximo curva Punta Gomez (R=-57.6 m) + Senda PARE Este (WAY 262982288) + pie Escalera 40p / Ascensor Anfiteatro"},
+      {"s_rel_m": 100.0, "lat": -27.3541325, "lon": -55.8926194, "u0_m": 146.88, "v0_m": 56.98, "azimut_deg": 165.0, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 11.74, "sep_bicisenda_m": 14.32, "sep_paseo_costero_m": 19.39, "hito": "Recta giro SE >46 deg respecto tramo oeste"},
+      {"s_rel_m": 150.0, "lat": -27.3545694, "lon": -55.8924886, "u0_m": 191.07, "v0_m": 33.57, "azimut_deg": 165.0, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 11.81, "sep_bicisenda_m": 14.37, "sep_paseo_costero_m": 18.97, "hito": "Borde Este barranca Parque Paraguayo"},
+      {"s_rel_m": 200.0, "lat": -27.3549978, "lon": -55.8923299, "u0_m": 236.43, "v0_m": 12.84, "azimut_deg": 152.5, "radio_curvatura_m": 110.4, "sep_calzada_norte_m": 12.59, "sep_bicisenda_m": 15.11, "sep_paseo_costero_m": 20.09, "hito": "Contracurva izquierda hacia bahia SE"},
+      {"s_rel_m": 250.0, "lat": -27.3553586, "lon": -55.8920270, "u0_m": 286.04, "v0_m": 7.62, "azimut_deg": 140.1, "radio_curvatura_m": 1856.1, "sep_calzada_norte_m": 11.37, "sep_bicisenda_m": 13.93, "sep_paseo_costero_m": 18.39, "hito": "Tramo recto hacia Hernandez / Troazzi"},
+      {"s_rel_m": 300.0, "lat": -27.3557056, "lon": -55.8917027, "u0_m": 335.97, "v0_m": 5.00, "azimut_deg": 140.1, "radio_curvatura_m": "recto", "sep_calzada_norte_m": 11.28, "sep_bicisenda_m": 14.09, "sep_paseo_costero_m": 18.22, "hito": "Bahia SE frente a sector Parque"},
+      {"s_rel_m": 350.0, "lat": -27.3560577, "lon": -55.8913853, "u0_m": 385.83, "v0_m": 1.50, "azimut_deg": 142.7, "radio_curvatura_m": -2319.3, "sep_calzada_norte_m": 11.68, "sep_bicisenda_m": 14.17, "sep_paseo_costero_m": 17.80, "hito": "Limite Este relevamiento +350 m"}
+    ]
+  },
+  "circuito_vial_civico_y_barranca": {
+    "arterias_principales": [
+      {
+        "nombre": "Calle Beato Roque Gonzalez (Calle 41) — Tramo Cul-de-Sac Torre Edmon",
+        "osm_way_id": 43573581,
+        "longitud_m": 96.1,
+        "azimut_deg": 186.9,
+        "sentido": "Doble mano (oneway=no) en cuadra terminal norte entre Sgto. Cabral y Pasaje Rocha",
+        "pavimento": "Carpeta asfaltica (OSM surface=asphalt; verificado en foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg)",
+        "velocidad_max_kmh": 40,
+        "iluminacion": true,
+        "veredas": "Vereda oeste frente a Torre Edmon y linderos en hormigon/laja urbana; ancho calzada ~7.0-7.5 m",
+        "cotas_y_pendiente": {
+          "cota_sur_esq_cabral_m": 100.0,
+          "cota_norte_cul_de_sac_m": 96.86,
+          "desnivel_m": -3.14,
+          "pendiente_longitudinal_pct": [3.3, 5.2],
+          "portones_torre_edmon_z_skp": {"sur": 15.31, "norte": 14.11}
+        }
+      },
+      {
+        "nombre": "Calle Beato Roque Gonzalez — Tramo Parque / Legislatura",
+        "osm_way_ids": [282646944, 318677076],
+        "longitudes_m": [103.3, 624.6],
+        "azimut_deg": 186.9,
+        "sentido": "Mano unica Sur -> Norte o segun ordenamiento local (oneway=yes, 2 carriles en 282646944)",
+        "estacionamiento": "Paralelo en ambos lados en tramo 318677076",
+        "pavimento": "Asfalto (asfalto sobre trama urbana historica de Villa Sarita)",
+        "veredas": "Ambas aceras"
+      },
+      {
+        "nombre": "Calle Sargento Cabral (Calle 12)",
+        "osm_way_ids": [143890973, 1021041026, 255443036],
+        "longitudes_m": [104.8, 85.8, 68.3],
+        "azimut_deg": 276.8,
+        "sentido": "Mano unica (oneway=yes)",
+        "pavimento": "Asfalto",
+        "velocidad_max_kmh": 40
+      },
+      {
+        "nombre": "Calle Juan Bautista Alberdi (Calle 39)",
+        "osm_way_ids": [340590822, 43573479],
+        "longitudes_m": [103.1, 624.8],
+        "azimut_deg": [355.9, 6.9],
+        "sentido": "Mano unica hacia el Norte (borde Oeste Parque Paraguayo)",
+        "pavimento": "Asfalto",
+        "estacionamiento": "Paralelo izquierdo / diagonal 45° derecho en 43573479"
+      },
+      {
+        "nombre": "Calle Constituyentes Provinciales (ex Ivanowski / Calle 16)",
+        "osm_way_ids": [43573483, 1113047612],
+        "longitudes_m": [651.4, 103.4],
+        "azimut_deg": [276.8, 96.8],
+        "sentido": "Mano unica (oneway=yes)",
+        "pavimento": "Asfalto",
+        "hito_principal": "Camara de Representantes / Legislatura de Misiones (N° 1980/1925)"
+      },
+      {
+        "nombre": "Circunvalacion Interna y Explanada Parque Paraguayo",
+        "osm_way_ids": [304386940, 327342024, 327342025, 327342023],
+        "descripcion": "Sendero vehicular/peatonal perimetral norte del Parque Paraguayo (WAY 304386940, 165.6 m hormigon iluminado) + playa estacionamiento Legislatura (WAY 327342023 hormigon, servicio asfaltico 327342024/25) + trazado curvo asfaltico con demarcacion en borde Oeste/Norte del parque (videoframe_10875.png) + miradores de baldosas terracota/ocre.",
+        "cota_meseta_igm_m": [100.0, 104.5]
+      },
+      {
+        "nombre": "Nota sobre Empedrado Tradicional en Villa Sarita",
+        "estado_verificado": "Las arterias principales del circuito inmediato (Roque Gonzalez, Sargento Cabral, Alberdi, Constituyentes Provinciales, Troazzi, Hernandez, Angel Acuna) poseen carpeta asfaltica actual (frecuentemente ejecutada sobre antiguo empedrado). El empedrado de piedra mora/adoquin (OSM surface=sett) permanece expuesto en pasajes internos alejados como Pasaje 53A (WAY 350269315)."
+      }
+    ],
+    "obras_contencion_y_explanada_anfiteatro": {
+      "explanada_superior": {
+        "pavimento": "Playon de tierra compactada / grava fina marron rojizo + vereda perimetral de hormigon",
+        "cota_aprox_igm_m": 100.0
+      },
+      "muro_piedra_mora_con_coronamiento_ladrillo": {
+        "ubicacion": "Borde Norte/Este de Calle Roque Gonzalez y acceso superior al Anfiteatro (streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg)",
+        "altura_vista_m": [0.9, 1.3],
+        "mamposteria": "Piedra mora / basalto misionero irregular trabado con mortero gris",
+        "coronamiento": "3 a 4 hiladas de ladrillo macizo rojo visto en soga y tizon formando albardilla protectora",
+        "remate_anfiteatro": "Portada superior con letras corporeas blancas 'ANFITEATRO' orientadas al Parque Paraguayo"
+      },
+      "geotecnia_barranca_e_edificio_lindero": {
+        "formacion_geologica": "Basalto alveolar y masivo Formacion Serra Geral (gamma=2.17 tn/m3, qu=34-50 MPa, E=854 MPa, c=1.45 MPa, phi=32 deg)",
+        "contencion_lindero_sur_torre_edmon": "Pantalla de pilotes perforados de hormigon armado D=0.60 m empotrados en basalto y anclajes postensados inclinados a 20 deg en 18.50 m de longitud"
+      }
+    },
+    "conexiones_peatonales_barranca": [
+      {
+        "nombre": "Escalera Pasaje Rocha / Barranca Oeste Torre Edmon",
+        "osm_way_id": 304457986,
+        "longitud_en_planta_m": 63.3,
+        "cantidad_escalones": 113,
+        "material": "Hormigon armado con pasamanos (handrail=yes) e iluminacion (lit=yes); sin rampa",
+        "desnivel_aprox_m": 15.3,
+        "cota_superior_m": 100.0,
+        "cota_inferior_m": 84.7,
+        "conectividad": "Vincula extremo Norte de Calle Roque Gonzalez (UV0=5.8,8.7) con Costanera Oeste en senda PARE WAY 262982293"
+      },
+      {
+        "nombre": "Escalera Este Anfiteatro",
+        "osm_way_id": 262986400,
+        "longitud_en_planta_m": 29.9,
+        "cantidad_escalones": 40,
+        "material": "Hormigon armado con baranda e iluminacion; sin rampa",
+        "conectividad": "Vincula plataforma lateral Este del Anfiteatro / torre ascensor con Costanera Punta Gomez en senda PARE WAY 262982288"
+      },
+      {
+        "nombre": "Escaleras Radiales Internas del Hemiciclo",
+        "osm_way_ids": [262982271, 262982274, 262982276, 262982277, 262982278, 262982280, 304457987],
+        "tramos_verificados_escalones": 20,
+        "cantidad_ejes_radiales": 4,
+        "material": "Hormigon con pasamanos metalicos tubulares centrales/laterales"
+      }
+    ],
+    "hitos_legislatura_y_parque": {
+      "legislatura_edificio_historico": {
+        "osm_way_id": 260607554,
+        "anio": "1944-1948",
+        "niveles": 3,
+        "altura_m": 15.0,
+        "estructura": "Mamposteria revocada blanca, escalinata central y portico neoclasico sobre Constituyentes Provinciales 1980/1925"
+      },
+      "legislatura_anexo_moderno": {
+        "osm_way_id": 361792506,
+        "niveles": 10,
+        "estructura": "Estructura metalica/hormigon y fachada vidriada retraida hacia el Sur-Este"
+      }
+    }
+  },
+  "complejo_anfiteatro_estructuras": {
+    "nombre_oficial": "Anfiteatro Municipal Manuel Antonio Ramirez y Escenario Alcibiades Alarcon",
+    "posicion_relativa_torre_edmon": "Contiguo al Este/Noreste (~45-58 m centro a centro; borde oeste paredon en U_v90~42 m, frente escenario U_osm=29.13..76.90 m)",
+    "cimentacion_y_contencion": {
+      "apoyo": "Macizo basaltico Serra Geral de la barranca; gradas escalonadas excavadas/asentadas sobre el talud rocoso",
+      "murallon_basal_costanera": {
+        "longitud_frente_m": [50.0, 54.0],
+        "altura_sobre_vereda_m": [4.8, 5.4],
+        "cota_base_m": 84.7,
+        "cota_coronamiento_m": 89.9,
+        "composicion": "Zocalo inferior piedra mora/hormigon + paño vertical con mural artistico policromo misionero + cornisa superior"
+      }
+    },
+    "hemiciclo_gradas": {
+      "sectores_radiales": 5,
+      "escaleras_radiales": 4,
+      "material": "Hormigon armado pintado en terracota/teja en flancos laterales y crema/durazno en paños centrales",
+      "cota_pie_m": 88.5,
+      "cota_coronamiento_superior_m": 100.0,
+      "foso_y_puente": "Foso separador frente a primera fila atravesado por pasarela/puente peatonal central directo hacia el proscenio"
+    },
+    "edificio_escenario": {
+      "osm_way_id": 262982263,
+      "planta": "Trapezoidal con borde posterior curvo convexo hacia Av. Costanera (~47.8 m de cuerda)",
+      "cota_escenario_m": 86.0,
+      "estructura_posterior_2_niveles": {
+        "color_acabado": "Gris pizarra (#3D4A59) con losas claras y faja intermedia cromatica",
+        "sistema_estructural": "Porticos de columnas metalicas verticales negras (#1A1A1A) apoyadas sobre coronamiento del murallon basal sosteniendo entrepiso y nivel superior en voladizo parcial",
+        "cubierta_y_remate": "Plataforma abierta trapezoidal de borde curvo con barandas y 4+ mastiles/columnas verticales negras posteriores portando pantalla/malla acustica y de iluminacion perimetral (sin cupula cerrada)"
+      }
+    },
+    "torre_ascensor_panoramico_y_anexo_este": {
+      "ubicacion": "Flanco Este (izquierdo visto desde Costanera) del Escenario; en v90: U=91.0..94.6 m, V=69.5..73.4 m",
+      "dimensiones_aprox_m": {"ancho": 3.6, "profundidad": 3.7, "altura_total_sobre_costanera": 23.3},
+      "acabado": "Prisma vertical metalico azul-gris pizarra oscuro / negro con franja vertical blanca y caja acristalada panoramica",
+      "capacidad_referencial": "10 a 12 personas, conecta vereda Costanera (+84.7 m) con nivel de escenario/platea",
+      "anexo_este": "Pabellon vidriado de 2 niveles sobre basamento de hormigon visto + sanitarios publicos (WAY 262986396) + desembarco de Escalera Este 40 escalones (WAY 262986400)"
+    }
+  }
+}

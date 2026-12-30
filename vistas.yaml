@@ -1,0 +1,146 @@
+# vistas.yaml — Solo la vista piloto 01A (alcance aprobado: Fases 0-2).
+# Las demas vistas se agregan cuando 01A este aprobada.
+# Cada dato debe existir en canon_torre_edmon.json; si falta, preguntar.
+
+version: 3
+canon: canon_torre_edmon.json
+modelo_maestro_blend: Recursos/03_Modelos_3D_y_Blender/Modelo_Maestro_Blender/edmon_base_canonica_v1.blend
+metodo_oficial_aprobado: OPCION_A_CYCLES_PURO_LOCAL
+parametros_render_oficial:
+  motor: CYCLES_CPU_OPENIMAGEDENOISE
+  resolucion_entrega: [1920, 1080]
+  muestras_cycles: 128
+  uso_ia_externa: false
+  tiempo_medido_por_vista_s: 315.28
+texto_en_imagen: prohibido   # titulos y leyendas solo en la lamina final
+
+vistas:
+  - id: 01A
+    titulo_interno: Fachada de acceso, Calle Beato Roque Gonzalez 414
+    estado: APROBADA_POR_EL_USUARIO_OPCION_A_1080P
+    entregable_1080p: Resultados imagenes y videos/01A Fachada Entrada.png
+    copia_calibracion_1080p: Resultados imagenes y videos/calibracion_01A/OPCION_A_Cycles_Puro_1920x1080.png
+    render_base_canonica_720p: Resultados imagenes y videos/calibracion_01A/01A_base_canonica_v1_1280x720.png
+    camara:
+      nombre_blender: Cam_01A_Canon
+      # Coordenadas exactas en edmon_base_canonica_v1.blend (derivado de relevamiento SketchUp/DWG)
+      posicion: [17.12, -68.99, 16.50]
+      rotacion_euler_deg: [90.0, 0.0, 82.0]   # Tilt vertical 0.00° (verticales 100% a plomo)
+      focal_mm: 13.8
+      sensor_width_mm: 36.0
+      shift_xy: [-0.005, 0.228]   # Encuadra desde calle hasta coronamiento Piso 14 (z_blend=74.67m / z_skp_raw=71.35m) con margen de cielo
+    luz: hora dorada (Nishita Sky sun_elevation=19 deg, sun_rotation=112 deg + Sun light 3.2 W/m2)
+    debe_aparecer:
+      - frente lineal de 21,00 m, sin esquina ni ochava
+      - calle en pendiente descendente hacia la derecha (Norte)
+      - lindero Sur inmediato a la izquierda: mitad de ancho (8,60 m), PB ladrillo visto sobre vereda (z=16,80m) con 1 entrada de garage + 1 puerta peatonal, 2 plantas edificadas con balcones al frente verde oliva y persianas de madera, y terraza superior descubierta sin cobertura (z=26,35m)
+      - siguiente vivienda al Sur (Chalet_Sur): retiro de frente de 10,50 m tras reja municipal con jardin arbolado y chalet de 2 plantas con techo a dos aguas
+      - rampa peatonal con baranda de vidrio y arbol patrimonial en cantero junto a la medianera Sur
+      - escalera central de 7 alzadas y portico N° 414
+      - acceso vehicular doble mas abajo a la derecha, junto a vivienda baja de 2 plantas (z=12.2m a 19.3m, bajo Piso 1)
+      - 13 pisos tipo iguales a plomo + remate y pergola del piso 14
+    prohibido:
+      - texto, banner o letras (salvo el numero 414 en el portico, discreto)
+      - montañas, torres lejanas u otros edificios que no esten en el canon
+      - vivienda del lindero Norte tocando los balcones
+      - muro de contencion este (G-Object.338) o cableado aereo flotante obstruyendo la fachada
+    aceptacion: checklist de 8 puntos en PLAYBOOK_GEMINI_FLASH_RENDERS.md (8/8 APROBADO)
+
+  - id: 06A
+    titulo_interno: Fachada Frontal al Rio Parana y Costanera — Dia (Cuerpos A y B en Espejo)
+    estado: VERIFICADA_VISUALMENTE_OPCION_A_1080P
+    entregable_1080p: Resultados imagenes y videos/06A Frente Costanera Dia.png
+    copia_calibracion_1080p: Resultados imagenes y videos/calibracion_01A/06A_OPCION_A_Cycles_Puro_1920x1080.png
+    tiempo_elaboracion_medido_s: 535.21
+    camara:
+      nombre_blender: Cam_06A_Canon
+      posicion: [-28.65, 9.44, 9.20]
+      rotacion_euler_deg: [90.0, 0.0, 172.0]   # Tilt vertical 0.00° (perpendicular a la fachada NE de 28,91 m)
+      focal_mm: 18.2
+      sensor_width_mm: 36.0
+      shift_xy: [0.0, 0.195]
+    luz: sol rasante hora dorada (Nishita Sky sun_elevation=21 deg, sun_rotation=108 deg + Sun light 2.4 W/m2, exposure=-0.25)
+    debe_aparecer:
+      - fachada principal Nor-Este de 28,91 m de ancho con los 2 semipisos gemelos en espejo (Cuerpos A y B, balcones de 12,24 x 2,78 m con extremos exteriores 100% rectos ortogonales a 90°, sin curvas)
+      - 13 pisos tipo identicos (Piso 1 a Piso 13) + Piso 14 con frente vidriado de 25 m de piscina infinita y coronamiento
+      - eje central con 2 columnas de ventanas de lavadero y 2 conductos superiores de parrillas hasta coronamiento (z_blend=74.67m / z_skp_raw=71.35m)
+      - casas bajas de Pasaje Rocha al pie ocultando el acceso de PB + copa del Arbol Patrimonial a la izquierda
+      - barranca natural vegetada con arboles subtropicales de follaje real, arbustos y Lapachos Rosados en los flancos sobre muro ciclopeo de piedra mora/basalto
+    prohibido:
+      - texto, banner o leyendas sobreimpresas
+      - edificio recortado por arriba
+      - arboles facetados tipo piramide o icosfera de baja resolucion
+      - volumen escalonado espurio a la derecha de los pisos 1 a 9 o autos flotantes (G-Box042)
+    aceptacion: checklist de 8 puntos en PLAYBOOK_GEMINI_FLASH_RENDERS.md (8/8 APROBADO)
+
+  - id: 07A
+    titulo_interno: Fachada Frontal al Rio Parana y Costanera — Hora Azul / Noche (Cuerpos A y B en Espejo)
+    estado: VERIFICADA_VISUALMENTE_OPCION_A_1080P
+    entregable_1080p: Resultados imagenes y videos/07A Frente Costanera Noche.png
+    copia_archviz_1080p: Torre_Edmond_ArchViz/04_Denoised_Upscaled/07A_OPCION_A_Cycles_Puro_1920x1080.png
+    copia_oidn_cli_1080p: Torre_Edmond_ArchViz/04_Denoised_Upscaled/07A_OPCION_A_Cycles_Puro_1920x1080_oidn_cli.png
+    tiempo_elaboracion_medido_s: 193.27
+    camara:
+      nombre_blender: Cam_07A_Canon
+      posicion: [-28.65, 9.44, 9.20]
+      rotacion_euler_deg: [90.0, 0.0, 172.0]   # Registro exacto con Cam_06A_Canon para transicion Dia/Noche
+      focal_mm: 18.2
+      sensor_width_mm: 36.0
+      shift_xy: [0.0, 0.195]
+    luz: Hora Azul crepuscular (cielo cobalto profundo + iluminacion interior 2700K cuantizada por piso/semipiso + cielorrasos de balcon calidos + banadores en Piso 14 y barranca)
+    aceptacion: checklist de 8 puntos en PLAYBOOK_GEMINI_FLASH_RENDERS.md (8/8 APROBADO)
+
+  - id: 08A
+    titulo_interno: Explanada Superior del Anfiteatro y Calle Beato Roque Gonzalez (Contexto Urbano Este)
+    estado: CAMARA_LISTA_EN_BLEND_PENDIENTE_RENDER
+    camara:
+      nombre_blender: Cam_08A_Explanada_Anfiteatro
+      posicion: [52.0, -76.0, 14.5]
+      target: [-34.0, -61.0, 38.0]
+      focal_mm: 24.0
+      sensor_width_mm: 36.0
+      shift_xy: [0.0, 0.04]
+    debe_aparecer:
+      - explanada superior del Anfiteatro Manuel Antonio Ramirez y pendiente de Calle Beato Roque Gonzalez
+      - edificio lindero Sur (8,60 m, ladrillo visto PB + 2 pisos) y acceso peatonal/vehicular de Torre Edmon
+      - fachada lateral Este y perfil de balcones rectos ortogonales a 90° sin curvas
+
+  - id: 09A
+    titulo_interno: Vista Aerea Dron del Conjunto Completo (Torre + Anfiteatro + Barranca + Costanera 7 Franjas)
+    estado: CAMARA_LISTA_EN_BLEND_PENDIENTE_RENDER
+    camara:
+      nombre_blender: Cam_09A_Drone_Entorno_Completo
+      posicion: [78.0, 28.0, 62.0]
+      target: [-10.0, -58.0, 28.0]
+      focal_mm: 24.0
+      sensor_width_mm: 36.0
+    debe_aparecer:
+      - conjunto urbano completo: Torre Edmon con balcones rectos a 90° y terraza Piso 14 (piscina en T)
+      - barranca natural de 17,23 m, Anfiteatro Manuel Antonio Ramirez, Pasaje Rocha, Costanera 7 franjas y Rio Parana
+
+  - id: 01B
+    titulo_interno: Calle Beato Roque Gonzalez Sur-Norte (Linderos Sur, Chalet Sur, Torre Edmon y Remate Pasaje Rocha)
+    estado: CAMARA_LISTA_EN_BLEND_PENDIENTE_RENDER
+    camara:
+      nombre_blender: Cam_01B_Roque_Gonzalez_Sur_Norte
+      posicion: [18.0, -104.0, 17.5]
+      target: [-28.0, -58.0, 38.0]
+      focal_mm: 20.0
+      sensor_width_mm: 36.0
+      shift_xy: [0.0, 0.10]
+    debe_aparecer:
+      - Chalet Sur con retiro de frente y reja municipal + Edificio Lindero Sur + Torre Edmon + descenso hacia Pasaje Rocha
+
+  - id: 06B
+    titulo_interno: Costanera Oblicua Nor-Oeste (Detalle Balcones Rectos 90° + Casa Rocha + Barranca)
+    estado: CAMARA_LISTA_EN_BLEND_PENDIENTE_RENDER
+    camara:
+      nombre_blender: Cam_06B_Costanera_Oblicua_Balcones_Rectos
+      posicion: [-78.0, 8.0, 14.0]
+      target: [-34.0, -58.0, 40.0]
+      focal_mm: 22.0
+      sensor_width_mm: 36.0
+      shift_xy: [0.0, 0.06]
+    debe_aparecer:
+      - escorzo 3/4 de los 13 balcones con extremos exteriores rectos ortogonales a 90 grados (cero curvas)
+      - Casa Rocha, Lindero Norte y barranca vegetada al pie de la torre

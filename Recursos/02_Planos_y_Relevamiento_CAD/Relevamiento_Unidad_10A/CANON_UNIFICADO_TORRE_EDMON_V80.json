@@ -1,0 +1,368 @@
+{
+  "version": "8.2.0-CANON-UNIFICADO-UHD-SIMETRIA-ESPEJO",
+  "fecha_consolidacion": "2026-10-27",
+  "llm_autoridad": "moonshotai/kimi-k2.5 (Kimi 3.1)",
+  "proyecto": {
+    "nombre_comercial": "Torre Edmon (Fideicomiso Costa Posadas)",
+    "ubicacion": "Calle Beato Roque González entre Av. Roque Pérez y Pasaje Rocha, Villa Sarita / Parque Paraguayo, Posadas, Misiones, Argentina",
+    "orientacion_frente_urbano": "Oeste-Noroeste (Azimut 262°) sobre Calle Beato Roque González (pendiente descendente Sur -> Norte)",
+    "orientacion_frente_rio": "Este- Noreste (Azimut 82° / vista franca al Río Paraná y San Roque González de Santa Cruz / Paraguay al Norte)",
+    "estratigrafia_vertical_auditada": {
+      "subsuelo_cocheras": {
+        "cota_m": -2.8,
+        "cocheras": 22,
+        "acceso": "Rampa vehicular desde nivel -1,40 sobre Calle Roque González (extremo derecho/Norte más bajo)"
+      },
+      "planta_baja_hall_y_cocheras": {
+        "cota_m": 0.0,
+        "altura_libre_hall_m": 5.83,
+        "cocheras": 17,
+        "elementos_acceso": "Rampa peatonal izquierda (Sur) + Árbol Patrimonial en cantero + Escalinata central de 7 escalones + Hall Doble Altura vidriado con 6 columnas monumentales en V + Acceso vehicular derecha (Norte) separado por buffer de ~5,5 m"
+      },
+      "entrepiso_cocheras": {
+        "cota_m": 2.7,
+        "cocheras": 16,
+        "total_cocheras_edificio": 55
+      },
+      "pisos_tipo_1_a_13": {
+        "cantidad_pisos": 13,
+        "cota_piso_1_m": 5.83,
+        "cota_piso_13_m": 44.17,
+        "paso_entre_losas_m": 2.95,
+        "unidades_por_piso": 2,
+        "total_departamentos": 26,
+        "balcones": "Rectos horizontales (pendiente 0.0°), losas de hormigón opaco blanco (PROHIBIDO piso traslúcido), barandas verticales de vidrio laminado, parrilla con mesada y bacha en extremo lateral",
+        "simetria_espejo_obligatoria": "Los 2 departamentos por planta (Unidad A: 218 m² y Unidad B: 217 m²) son 100% GEMELOS EN ESPEJO respecto al eje central U = 14,4567 m y sus balcones corridos frontales se encuentran exactamente A LA MISMA ALTURA HORIZONTAL (0,00 m de desnivel entre ambos cuerpos en cada planta), con los volúmenes de parrilla ubicados en los ángulos centrales internos."
+      },
+      "piso_14_terraza_amenities": {
+        "cota_losa_m": 47.0,
+        "cota_coronamiento_m": 50.5,
+        "cota_sobre_costanera_m": 59.0,
+        "amenities": "Piscina infinita en 'T' al borde Este sobre la barranca (SIN conductos ni antenas negras dentro del agua), Solárium con deck gris y camastros, Pérgola metálica negra, SUM cubierto y Gimnasio vidriado"
+      }
+    },
+    "superficies_comerciales_auditadas": {
+      "fuente_comercial_oficial_vigente": {
+        "documento": "Sitio Web Oficial / Folleto Comercial Definitivo + PLANTA_TIPO_OFICIAL_A05.pdf",
+        "superficie_propia_m2": "217 / 218 m² propios por semipiso (200,82 m² en plano arquitectónico A05)",
+        "cocheras_totales": "55 cocheras en 3 niveles (Subsuelo: 22 + PB: 17 + Entrepiso: 16 según ejecutivo_kuri.dxf)"
+      },
+      "fuente_preliminar_2017_en_cuarentena": {
+        "documento": "KURI_180220-Superficies.pdf (Anteproyecto preliminar 20/02/2018)",
+        "advertencia": "Reportaba 195,90 m² propios (165 m² cub + 31 m² balcón). NO USAR sin aclaración explícita."
+      }
+    }
+  },
+  "quarantine_blocklist_2017": {
+    "descripcion": "Archivos y grupos 3D de anteproyectos preliminares 2017/2018 que provocaron contaminación en lotes anteriores. Prohibido su uso como referencia geométrica o visual.",
+    "archivos_bloqueados": [
+      "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/EXT-OP02-A.jpg",
+      "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/EXT-OP02-B.jpg",
+      "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/EXT-OP02-C.jpg",
+      "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/INT-A.jpg",
+      "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/INT-B.jpg",
+      "Recursos/01_Documentacion_Oficial_PDF/KURI_180220-Superficies.pdf",
+      "Recursos/01_Documentacion_Oficial_PDF/KURI_180220-p TIPO 11 13.pdf"
+    ],
+    "grupos_skp_bloqueados": [
+      {
+        "id": "RootG229",
+        "motivo": "Conducto/antena vertical negra de 4.13m de altura incrustada por error dentro de la piscina del Piso 14 (U=[14.5..15.3], V=[11.9..12.6], Z=[62.2..66.4]). Eliminado del modelo canónico."
+      },
+      {
+        "id": "RootG230",
+        "motivo": "Conducto/antena vertical negra de 4.13m de altura incrustada por error dentro de la piscina del Piso 14 (U=[18.9..19.7], V=[11.9..12.6], Z=[62.2..66.4]). Eliminado del modelo canónico."
+      }
+    ],
+    "reglas_materiales_skp_corregidas": [
+      "PROHIBIDO asignar caras horizontales (|nz| > 0.65) de losas de balcones a MAT_VIDRIO_BARANDAS. Toda cara horizontal de balcón es 100% HORMIGÓN OPACO (MAT_LOSAS_Y_MUROS_BLANCOS)."
+    ]
+  },
+  "entorno_urbano_y_topografico_relevado": {
+    "fuentes_primarias_validadas": [
+      "01_LAMINA_RELEVAMIENTO_ENTORNO_V3.png",
+      "02_LAMINA_PERFIL_TOPOGRAFICO_ALTIMETRIA_V31.png",
+      "03_LAMINA_ALTIMETRIA_3D_TERRENO_NATURAL_V32.png",
+      "04_LAMINA_SIMULACION_VISUAL_TERRENO_V33.png",
+      "05_LAMINA_AUDITORIA_FORENSE_ALTURA_Y_BALCONES_V33.png",
+      "06_LAMINA_VISUAL_REALISTA_COSTANERA_V34.png",
+      "07_LAMINA_FOTOMONTAJE_DRON_ALTA_PRECISION_V35.png",
+      "08_LAMINA_VISTA_LANCHA_DESDE_EL_RIO_V36.png"
+    ],
+    "invariantes_urbanos_inquebrantables": {
+      "1_calle_beato_roque_gonzalez": "Desciende con pendiente pronunciada de Sur (izquierda mirando fachada) a Norte (derecha mirando fachada) hacia la barranca del río.",
+      "2_lindero_sur_izquierda": "En medianera izquierda se ubica el edificio vecino de PB ladrillo visto + 3 pisos con balcones verde oliva/gris.",
+      "3_acceso_planta_baja": "Rampa peatonal a la izquierda + Árbol Patrimonial conservado en cantero frente a las columnas izquierdas + Escalinata central de 7 escalones hacia el Hall en doble altura + Buffer de ~5,5 m y acceso vehicular en el extremo derecho más bajo.",
+      "4_lindero_norte_y_pasaje_rocha": "Contiguo al extremo derecho (Norte) se ubica la casa vecina baja de 2 plantas (techo de chapa por debajo del Piso 1°), seguida por el Pasaje Peatonal Rocha al final de Roque González sobre la barranca y la escalera zig-zag como continuación de Roque González oculta entre vegetación.",
+      "5_oclusion_planta_baja_desde_costanera_y_rio": "Desde la Av. Costanera y desde el Río Paraná NUNCA se ve la Planta Baja ni un acceso del edificio hacia el río, porque adelante sobre el Pasaje Rocha existen casas bajas y densa vegetación de barranca que ocultan los primeros niveles.",
+      "6_anfiteatro_manuel_antonio_ramirez": "Ubicado a ~70m al Norte del edificio, separado por el Pasaje Rocha y la barranca. Posee planta circular con gradas orientadas al río, explanadas de acceso, calle frontal y Parque Paraguayo detrás. Desde la Costanera baja, un gran murallón de contención de piedra/hormigón soporta la estructura del escenario y oculta las gradas.",
+      "7_horizonte_piso_14": "A +47,00 m sobre PB (+59,00 m sobre la Costanera) y al borde del acantilado, mirando de frente hacia el Este desde la piscina o camastros es físicamente imposible ver la vereda de la Costanera al pie de la barranca: sólo se ve el borde infinito de agua fundiéndose con el Río Paraná y la costa paraguaya/puente."
+    }
+  },
+  "catalogo_20_vistas_canonicas_v80": {
+    "01A": {
+      "codigo": "01A",
+      "nombre_archivo_costanera": "01A Fachada Entrada.png",
+      "pipeline": "PIPELINE_A_FOTO_REAL_Y_LAMINA_VALIDADA",
+      "fuente_primaria_terreno": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/renders_fidelidad/04_LAMINA_SIMULACION_VISUAL_TERRENO_V33.png",
+      "fuente_brochure": [
+        "07_ref_pag08_img01_1200x1600.jpeg",
+        "14_ref_pag15_img01_1423x800.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_BAJA (3890..3952, 152..218) + VISTA_OESTE",
+      "reglas_estrictas": [
+        "Pendiente real descendente Sur->Norte de Calle Beato Roque González",
+        "Vecino Sur (izquierda) de PB ladrillo + 3 pisos balcones verde oliva en medianera",
+        "Rampa peatonal izquierda + Árbol Patrimonial en cantero + Escalinata central 7 escalones + Hall doble altura + Acceso vehicular derecho más bajo",
+        "Casa vecina baja de 2 pisos a la derecha (Norte) + Pasaje Rocha y barranca al fondo (PROHIBIDO inventar parque donde va la barranca)",
+        "Pisos de balcones 100% HORMIGÓN OPACO BLANCO (PROHIBIDO balcones traslúcidos)"
+      ]
+    },
+    "02A": {
+      "codigo": "02A",
+      "nombre_archivo_costanera": "02A Hall Entrada.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "14_ref_pag15_img01_1423x800.jpeg",
+        "15_ref_pag16_img01_1294x799.jpeg",
+        "16_ref_pag17_img01_1340x800.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_BAJA :: HAL DE ACCESO (3916.0, 197.9)",
+      "reglas_estrictas": [
+        "Hall asimétrico en doble altura (+5,83 m) fiel a 14_ref, 15_ref y 16_ref",
+        "Mostrador de recepción y revestimiento de listones verticales de madera a la izquierda",
+        "Escalinata de acceso, cantero interior con vegetación bajo escalera y núcleo de 2 ascensores en acero inoxidable a la derecha"
+      ]
+    },
+    "03A": {
+      "codigo": "03A",
+      "nombre_archivo_costanera": "03A Area Social Living.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "18_ref_pag19_img01_1600x843.jpeg",
+        "17_ref_pag18_img01_1600x837.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 (3895..3950, 330..372)",
+      "reglas_estrictas": [
+        "Orientación franca al Este con vista frontal al Río Paraná a través del ventanal de 4 hojas piso a techo y balcón corrido",
+        "Muro interior con boiserie de madera e incorporación obligatoria del PASILLO DISTRIBUIDOR de 1,15 m de ancho que conecta al toilette, lavadero y los 3 dormitorios",
+        "Conexión espacial correcta con cocina/isla sin puertas falsas hacia el balcón desde la cocina"
+      ]
+    },
+    "04A": {
+      "codigo": "04A",
+      "nombre_archivo_costanera": "04A Balcon Vista Rio.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "25_ref_pag26_img01_1600x837.jpeg",
+        "26_ref_pag27_img01_1600x837.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 :: BALCON",
+      "reglas_estrictas": [
+        "Balcón terraza corrido recto (pendiente 0.0°), piso porcelanato gris opaco, baranda de vidrio laminado con vista panorámica al Río Paraná"
+      ]
+    },
+    "04B": {
+      "codigo": "04B",
+      "nombre_archivo_costanera": "04B Balcon Parrilla.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "26_ref_pag27_img01_1600x837.jpeg",
+        "25_ref_pag26_img01_1600x837.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 :: PARRILLA (3918.9, 293.3)",
+      "reglas_estrictas": [
+        "Parrilla gastronómica con frente de acero inoxidable/negro en el extremo del balcón, mesada con bacha lateral, mesa exterior para 6 personas y Río Paraná de fondo"
+      ]
+    },
+    "05A": {
+      "codigo": "05A",
+      "nombre_archivo_costanera": "05A Cocina Isla.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "19_ref_pag20_img01_1588x837.jpeg",
+        "20_ref_pag21_img01_1600x837.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 :: COCINA (3919.8, 295.4)",
+      "reglas_estrictas": [
+        "Diseño original completo fiel a 19_ref y 20_ref: isla central en Silestone blanco con cascada y banquetas, mesada de fondo con bacha y anafe, alacenas superiores con frentes vidriados iluminados en madera nogal, columna de horno y microondas empotrados en el muro perpendicular y puerta hacia lavadero",
+        "La cocina NO se comunica directamente con el balcón"
+      ]
+    },
+    "06A": {
+      "codigo": "06A",
+      "nombre_archivo_costanera": "06A Vista Costanera.png",
+      "pipeline": "PIPELINE_A_FOTO_REAL_Y_LAMINA_VALIDADA",
+      "fuente_primaria_terreno": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/renders_fidelidad/06_LAMINA_VISUAL_REALISTA_COSTANERA_V34.png",
+      "fuente_cad": "ejecutivo_kuri.dxf :: VISTA_ESTE",
+      "reglas_estrictas": [
+        "Vista desde el paseo peatonal de la Costanera mirando hacia arriba a la barranca",
+        "La Planta Baja y primeros pisos de Torre Edmon están OCULTOS por las casas bajas del Pasaje Rocha y la vegetación de la barranca",
+        "Escalera zig-zag como continuación de Calle Roque González semioculta en el verde, y murallón de contención del Anfiteatro a la derecha tapando las gradas desde abajo"
+      ]
+    },
+    "07A": {
+      "codigo": "07A",
+      "nombre_archivo_costanera": "07A Vista Rio Lancha.png",
+      "pipeline": "PIPELINE_A_FOTO_REAL_Y_LAMINA_VALIDADA",
+      "fuente_primaria_terreno": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/renders_fidelidad/08_LAMINA_VISTA_LANCHA_DESDE_EL_RIO_V36.png",
+      "fuente_cad": "ejecutivo_kuri.dxf :: VISTA_ESTE",
+      "reglas_estrictas": [
+        "Vista desde embarcación en el Río Paraná mostrando la Costanera real, barranca vegetada, casas bajas sobre Pasaje Rocha ocultando la base del edificio, Anfiteatro con su murallón a la derecha y Torre Edmon de PB+13+P14",
+        "PROHIBIDO inventar una bajada vehicular de Calle Roque González a la Costanera"
+      ]
+    },
+    "08A": {
+      "codigo": "08A",
+      "nombre_archivo_costanera": "08A Vista Anfiteatro.png",
+      "pipeline": "PIPELINE_A_FOTO_REAL_Y_LAMINA_VALIDADA",
+      "fuente_primaria_terreno": "Recursos/04_Fotografia_Dron_y_Renders/Fotografias_Reales_Dron/Drone_Anfiteatro_Costanera/videoframe_10875.png",
+      "fuente_cad": "ejecutivo_kuri.dxf :: VISTA_NORTE + VISTA_ESTE",
+      "reglas_estrictas": [
+        "Distancia real (~70m) entre el Anfiteatro Manuel Antonio Ramírez y Torre Edmon a través del Pasaje Rocha y la barranca",
+        "Orientación correcta de los balcones frontales mirando al Este (Río Paraná) y testero lateral hacia el Anfiteatro"
+      ]
+    },
+    "09A": {
+      "codigo": "09A",
+      "nombre_archivo_costanera": "09A Vista Aerea Edificio.png",
+      "pipeline": "PIPELINE_A_FOTO_REAL_Y_LAMINA_VALIDADA",
+      "fuente_primaria_terreno": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/renders_fidelidad/07_LAMINA_FOTOMONTAJE_DRON_ALTA_PRECISION_V35.png",
+      "fuente_cad": "ejecutivo_kuri.dxf :: VISTA_ESTE + PLANTA_TERRAZA_P14",
+      "reglas_estrictas": [
+        "Fotomontaje sobre fotografía real de dron preservando 100% intactos: el Anfiteatro circular con sus gradas y explanadas de entrada, el murallón sobre la Costanera, el Parque Paraguayo, la calle frontal, el Pasaje Paseo Rocha con sus edificaciones bajas ocultando la PB del edificio hacia el río, y la traza real de la Costanera",
+        "PROHIBIDO regenerar por difusión libre el entorno urbano ni inventar una calle o fachada de PB hacia el río"
+      ]
+    },
+    "10A": {
+      "codigo": "10A",
+      "nombre_archivo_costanera": "10A Vista Aerea Terraza.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "08_ref_pag09_img01_1443x800.jpeg",
+        "09_ref_pag10_img01_1400x800.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TERRAZA_P14 (3895..3950, 376..422)",
+      "reglas_estrictas": [
+        "Terraza Piso 14 completa fiel al plano CAD y renders 08_ref/09_ref: piscina infinita en 'T' al borde Este SIN antenas ni conductos adentro, solárium, pérgola metálica negra, SUM y gimnasio",
+        "Balcones de pisos inferiores rectos horizontales continuos CON sus volúmenes de parrillas en los extremos y SIN divisorias falsas inventadas",
+        "Ambos cuerpos de balcones frontales (Unidad A y Unidad B) son 100% gemelos en espejo y están a la misma altura horizontal en cada planta sin desniveles"
+      ]
+    },
+    "11A": {
+      "codigo": "11A",
+      "nombre_archivo_costanera": "11A Piscina Infinita.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "09_ref_pag10_img01_1400x800.jpeg",
+        "08_ref_pag09_img01_1443x800.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TERRAZA_P14",
+      "reglas_estrictas": [
+        "CERO antenas o conductos negros dentro de la piscina (grupos RootG229/230 purgados)",
+        "Cota +47,00 m sobre PB (+59,00 m sobre Costanera) al filo de la barranca: mirando hacia el frente (Este) el borde infinito del agua se funde directamente con el Río Paraná y la costa lejana, SIN ver la vereda de la Costanera abajo"
+      ]
+    },
+    "12A": {
+      "codigo": "12A",
+      "nombre_archivo_costanera": "12A Vista Desde Gym.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "11_ref_pag12_img01_1423x800.jpeg",
+        "12_ref_pag13_img01_1600x843.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TERRAZA_P14",
+      "reglas_estrictas": [
+        "Interior del gimnasio en Piso 14 con máquinas de entrenamiento mirando a través del ventanal hacia el solárium, la piscina infinita y el Río Paraná"
+      ]
+    },
+    "13A": {
+      "codigo": "13A",
+      "nombre_archivo_costanera": "13A Camastros Piscina.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "08_ref_pag09_img01_1443x800.jpeg",
+        "09_ref_pag10_img01_1400x800.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TERRAZA_P14",
+      "reglas_estrictas": [
+        "Vista desde las reposeras/camastros del solárium bajo la pérgola negra mirando hacia la piscina infinita y el Río Paraná al Este",
+        "CERO antenas negras dentro de la piscina y horizonte real de +47,00 m sobre el río"
+      ]
+    },
+    "14A": {
+      "codigo": "14A",
+      "nombre_archivo_costanera": "14A SUM Parrilla Piso14.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "10_ref_pag11_img01_1422x800.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TERRAZA_P14",
+      "reglas_estrictas": [
+        "Salón de Usos Múltiples (SUM) climatizado en Piso 14 con isla de mármol, mesa principal en madera maciza, parrilla gastronómica e integración visual con la terraza y el río (fiel a 10_ref)"
+      ]
+    },
+    "15A": {
+      "codigo": "15A",
+      "nombre_archivo_costanera": "15A Dormitorio Suite.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "21_ref_pag22_img01_1588x837.jpeg",
+        "22_ref_pag23_img01_1600x837.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 :: DORMITORIO EN SUITE (3934.6, 354.2)",
+      "reglas_estrictas": [
+        "Dormitorio principal en suite fiel a 21_ref y 22_ref: cabecera respaldar tapizada con boiserie de madera, ventana de 2 hojas corredizas con mocheta de mampostería lateral (NO ocupa toda la pared de lado a lado) y vista al Río Paraná"
+      ]
+    },
+    "16A": {
+      "codigo": "16A",
+      "nombre_archivo_costanera": "16A Palier Privado.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "17_ref_pag18_img01_1600x837.jpeg",
+        "18_ref_pag19_img01_1600x843.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 :: PALIER (3921.7, 353.0)",
+      "reglas_estrictas": [
+        "Palier privado del semipiso con puertas de ascensor en acero inoxidable, revestimiento en madera nogal y puerta principal pivotante abierta hacia el Estar-Comedor con vista al Río Paraná al fondo"
+      ]
+    },
+    "17A": {
+      "codigo": "17A",
+      "nombre_archivo_costanera": "17A Bano Suite.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "23_ref_pag24_img01_1600x837.jpeg",
+        "24_ref_pag25_img01_1600x837.jpeg",
+        "28_ref_pag29_img01_1599x899.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 :: BAÑO SUITE (3934.4, 352.0)",
+      "reglas_estrictas": [
+        "Baño de la Suite Principal revestido en porcelanato símil mármol Carrara de gran formato, vanitory suspendido en madera con doble bacha, mampara de vidrio, bañera exenta y VENTANA ALARGADA EN VERTICAL (raja vertical de 2,41 m de alto según planilla de carpintería CAD `banos` en X=4850.5 y plano 29_ref)"
+      ]
+    },
+    "18A": {
+      "codigo": "18A",
+      "nombre_archivo_costanera": "18A Cocheras EV.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_SUBSUELO (22) + PLANTA_BAJA (17) + PLANTA_ENTREPISO (16) = 55 COCHERAS",
+      "reglas_estrictas": [
+        "Nivel de cocheras reales del proyecto (Subsuelo -2,80m / PB / Entrepiso +2,70m, total 55 dársenas según ejecutivo_kuri.dxf) con piso de hormigón alisado epoxi, columnas de hormigón visto demarcadas, iluminación lineal LED en casetonado y cargador EV en columna"
+      ]
+    },
+    "19A": {
+      "codigo": "19A",
+      "nombre_archivo_costanera": "19A Vestidor Suite.png",
+      "pipeline": "PIPELINE_B_BROCHURE_OFICIAL_Y_CAD_EXACTO",
+      "fuente_brochure": [
+        "21_ref_pag22_img01_1588x837.jpeg",
+        "22_ref_pag23_img01_1600x837.jpeg"
+      ],
+      "fuente_cad": "ejecutivo_kuri.dxf :: PLANTA_TIPO_2_13 :: VESTIDOR SUITE",
+      "reglas_estrictas": [
+        "Vestidor pasante (walk-in closet) de la Master Suite con carpintería de piso a techo en melamina texturada madera nogal, frentes vidriados con tiras LED cálidas verticales y piso de madera de ingeniería"
+      ]
+    }
+  }
+}

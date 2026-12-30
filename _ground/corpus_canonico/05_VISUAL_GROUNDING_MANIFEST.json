@@ -1,0 +1,111 @@
+{
+  "schema": "edmon-visual-grounding/1.0",
+  "updated": "2026-11-13",
+  "views": {
+    "costanera_real_entorno_y_luminarias": {
+      "must_follow": "Morfologia exacta de 08_LAMINA + implantacion real contigua de 07_LAMINA + geometria 3D Blender v83/v90 + curvatura OSM Punta Gomez: doble via vehicular en CURVA (>45-60 deg SE rodeando Punta Gomez) con boulevard/cinta central + palmeras Pindo + columnas de luz RECTAS + vereda junto a barranca ANGOSTA (~1,2-1,5m) + bicisenda verde (#3B6E4C) junto a calle + cazuelas + BANCAS ESCASAS negras patas blancas mirando al rio + paseo terracota/crema + farolas verdes + baranda + FRanja 7 100% MINERAL SIN ARBOLES NI VEGETACION (solo muro bajo, escollera basaltica y agua). Anfiteatro CONTIGUO a la izquierda (~35-58m de Torre Edmon) con murallon corto/mural misionero Y encima las COLUMNAS NEGRAS y edificio curvo gris pizarra (#3D4A59) del escenario Alcibiades Alarcon + torre ascensor. Torre Edmon anclada en Blender 3D + ControlNet Depth/Canny (13P+P14, alas largas 12,55m = 86,82% del frente de 28,91m, nicho abierto de parrilla 2,09x0,68m + mesada/bacha visibles en todos los 13 balcones, espina 3,81m, hormigon #EDE6DB, esquinas 90° sin canos, 5 col. laterales) + nubes livianas.",
+      "real_site_photos": [
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/caption.jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/images (2).jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/images (3).jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/images (5).jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/images (1).jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/68ea5dc2884e0__800x800.webp",
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/2472_1322098044.jpg"
+      ],
+      "canonical_style_and_tower_refs": [
+        "08_LAMINA_MORFOLOGIA_MATERIALES_Y_DISENO_COSTANERA_POSADAS.png",
+        "07_LAMINA_RELEVAMIENTO_DRONE_ANFITEATRO_COSTANERA_Y_LOTE_EDMON.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Catalogo_Renders_Referencia_Folleto/01_ref_fachada_general_barranca_costanera.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Catalogo_Renders_Referencia_Folleto/06_ref_detalle_arquitectonico_balcones_y_carpinterias.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Catalogo_Renders_Referencia_Folleto/30_ref_mapa_masterplan_ubicacion_costanera.png",
+        "Resultados imagenes y videos/06A Frente Costanera Dia.png",
+        "Resultados imagenes y videos/06B Costanera Oblicua.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Renders_Oficiales_Kuri_UltraHD/previews_min/EXT-OP02- G-min.jpg",
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/Gemini_Generated_Image_xl9l4rxl9l4rxl9l.jfif"
+      ],
+      "caution_notes": [
+        "RECHAZADA POR EL USUARIO (2026-11-13) - NO USAR COMO BASE: 06H_Costanera_Posadas_Canon_Definitivo.png introduce 5 errores graves: (1) agrego arboles/palmeras sobre el borde entre Costanera y Rio Parana cuando Franja 7 es 100% mineral; (2) dibujo la Costanera como gran recta en vez de iniciar la curva de Punta Gomez; (3) alejo el paredon del Anfiteatro respecto a Torre Edmon; (4) omitio arriba del paredon las columnas negras y edificio del escenario Alcibiades Alarcon; (5) alucino la torre con balcones cortos sin los nichos de parrilla.",
+        "ADVERTENCIA METRICA SOBRE TORRE_EDMON_CANON_3D_ORTO90_CLEAN.JPG Y EXT-OP02- G-min.jpg: ambas referencias 2D acortan visualmente las alas de balcones y suprimen los nichos de parrilla; usar siempre como autoridad geometrica las mallas Blender 3D v83/v90 (edificio_completo_meshes_uvz_v80_clean.npz) y PLANTA_TIPO_OFICIAL_A05.pdf.",
+        "06G_Costanera_Posadas_Canon_07_08.png acierta murallon corto y orden bicisenda/terracota, pero omitio la segunda calzada asfaltica entre cinta central y bicisenda.",
+        "06F_Costanera_Posadas_Canon_Torre_Y_Murallon.png valida bien el volumen esbelto #EDE6DB y nubes livianas, pero NO copiar tres errores suyos: murallon larguisimo continuo, bicisenda junto al rio y bancos madera clara.",
+        "06E_Costanera_Posadas_DobleVia_GoldenHour.png solo sirve para validar textura de asfalto/cielo; NO copiar su torre petisa de 6 pisos, su vereda izq. ancha, sus bancas pegadas a la baranda ni la falta de murallon acotado.",
+        "En 08_LAMINA_MORFOLOGIA_MATERIALES_Y_DISENO_COSTANERA_POSADAS.png copiar fielmente solado terracota/crema, bicisenda junto a calle, cazuelas, bancos negros patas blancas y farolas verdes, PERO las columnas viales altas son RECTAS (brazo simple en veredas, doble en cinta central), descartando la nota vieja 'en V'.",
+        "En 07_LAMINA_RELEVAMIENTO_DRONE_ANFITEATRO_COSTANERA_Y_LOTE_EDMON.png usar las fotos de dron reales y la ubicacion/longitud acotada del Anfiteatro (izq./Este) vs Torre Edmon (der./Oeste), pero el esquema blanco/azul del angulo superior derecho queda reemplazado arquitectonicamente por Torre_Edmon_Canon_3D_Orto90_Clean.jpg + L17E.",
+        "EXT-OP02- G-min.jpg muestra la implantacion en altura y el remate corto del murallon del Anfiteatro en el extremo izquierdo; aplicarle siempre acabado arena-marfil #EDE6DB (no ladrillo rojo), esquinas 90 grados rectas y doble calzada Costanera.",
+        "barranca.JPG muestra un tramo junto al Anfiteatro con muro muralizado y columnata curva: NO usar columnata romana frente a Torre Edmon."
+      ]
+    },
+    "arquitectura_torre_edmon_4_frentes": {
+      "must_follow": "Fuste esbelto 28,91x17,29m x 55,97m s/PB (13 pisos iguales + P14 pergola blanca + nucleo limpio sin canos). Frente NE al rio estrictamente bipartito simetrico con dominancia de alas (2 alas x 12,55m = 86,82% del frente vs espina central 3,81m = 13,18%, relacion 3,29:1). Cada balcon (12,24x2,78m) recto a 90° en #EDE6DB + madera roble exhibe junto a la espina central el nicho abierto de parrilla arquitectonica (2,09x0,68m, grilla negra, bajo-parrilla madera, campana #EDE6DB) + mesada exterior con bacha (~1,60x0,60m) visible tras la baranda de vidrio. Laterales NO/SE con retorno recto 90° y 5 columnas verticales aplomadas de aberturas negras Aluar A40. Contrafrente SO piel de vidrio.",
+      "cad_and_3d_elevation_refs": [
+        "Resultados imagenes y videos/L17E Plano Relevamiento 4 Frentes Edificio 4K.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Catalogo_Renders_Referencia_Folleto/01_ref_fachada_general_barranca_costanera.png",
+        "Resultados imagenes y videos/06A Frente Costanera Dia.png",
+        "Resultados imagenes y videos/06B Costanera Oblicua.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/passes_maestros_3d/v83_20_pases_maestros_uhd/06A_raw.png"
+      ]
+    },
+    "fachada_beato_roque_gonzalez_y_linderos": {
+      "real_site_photos": [
+        "Recursos/04_Fotografia_Dron_y_Renders/foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg"
+      ],
+      "base_3d_render": "Resultados imagenes y videos/01A Fachada Entrada.png"
+    },
+    "interiores_living_cocina_master": {
+      "canonical_style_refs": [
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/ambiente.jfif",
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/Cocina.jfif",
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/Gemini_Generated_Image_sj9m13sj9m13sj9m.jfif",
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/render_cocina_hacia_social_dreamina.jpg"
+      ]
+    },
+    "balcon_parrilla_y_terraza_p14": {
+      "canonical_style_refs": [
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/balcon.png",
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/Piscina.jfif",
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/solarium1.png"
+      ],
+      "curated_pilot_05A": "Resultados imagenes y videos/fotorrealistas_falai/05A_fotorrealista_curado.png"
+    },
+    "drone_anfiteatro_aereo": {
+      "must_follow": "Mirando desde el rio/Costanera hacia el Sur: Anfiteatro a la IZQUIERDA (Este) con 5 sectores radiales, letras ANFITEATRO en coronamiento, torre prismatica negra/blanca ascensor, y muro/murallon basal acotado UNICAMENTE al frente del Anfiteatro (NO murallon largo corrido bajo la barranca oeste); Torre Edmon a la DERECHA (Oeste) sobre barranca verde; Costanera segun 08_LAMINA: doble via, columnas RECTAS simples/dobles, bicisenda verde junto a calzada + paseo terracota junto al rio.",
+      "canonical_plates": [
+        "07_LAMINA_RELEVAMIENTO_DRONE_ANFITEATRO_COSTANERA_Y_LOTE_EDMON.png",
+        "08_LAMINA_MORFOLOGIA_MATERIALES_Y_DISENO_COSTANERA_POSADAS.png"
+      ],
+      "real_site_photos": [
+        "Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/videoframe_10875.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/videoframe_314.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/images.jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/images (1).jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Tomas_Dron_y_Entorno_Posadas/dron_Costanera_de_Posadas_Anfiteatro_Manuel_Antonio_Ramirez.mp4"
+      ]
+    },
+    "parque_paraguayo_legislatura_y_monumentos": {
+      "must_follow": "Parque Paraguayo (Punta Gomez) al SSE-E: caminerias graniticas, veredas arboladas, plazoletas mirador diseno Bustillo, Monolito de piedra asperon roja de San Ignacio (1929), bustos/estatuas de Sarmiento y Mcal. Solano Lopez, escultura El Guitarrista, Museo Anibal Cambas (cota +104.5m). Camara de Representantes/Legislatura sobre Constituyentes Provinciales 1925 (ex Ivanowski) con fachada patrimonial blanca 1944 + anexo vidriado contemporaneo retraido.",
+      "canonical_and_site_refs": [
+        "Recursos/04_Fotografia_Dron_y_Renders/streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/images (1).jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/videoframe_10875.png"
+      ]
+    },
+    "vecindario_villa_sarita_y_edificios": {
+      "must_follow": "Beato Roque Gonzalez en cul-de-sac al Pasaje Rocha (empedrado o asfalto sobre empedrado, veredas anchas muy arboladas); Lindero Sur 3 plantas ladrillo visto + fajas blancas/verde oliva + terraza descubierta; Chalet Sur techo tejas con retiro 10.5m; Lindero Norte casa baja 2P servidumbre <=8.5-9m; torres de Villa Sarita en segundo plano (Guembe 18P, Aura 965, Marwa, Villa Angela).",
+      "real_site_photos": [
+        "Recursos/04_Fotografia_Dron_y_Renders/foto_real_lindero_sur_calle_beato_roque_gonzalez.jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/streetview_explanada_superior_anfiteatro_beato_roque_gonzalez.jpg",
+        "Recursos/04_Fotografia_Dron_y_Renders/Catalogo_Renders_Referencia_Folleto/09_ref_perspectiva_peatonal_roque_gonzalez.png"
+      ]
+    },
+    "skyline_encarnacion_y_rio": {
+      "must_follow": "Rio Parana ancho real 2,5-3,5 km (embalse Yacyreta +83 msnm). Orilla opuesta al NE 35-55 deg: Costanera Rep. del Paraguay, Playa San Jose, historico Molino y Silo San Jose de ladrillo y skyline de torres modernas de Encarnacion. Puente Internacional San Roque Gonzalez aguas arriba al SE 130-135 deg a la derecha.",
+      "canonical_and_site_refs": [
+        "Recursos/01_Referencia_Visual_y_Logos/Imagenes_Referencia/balcon.png",
+        "Resultados imagenes y videos/fotorrealistas_falai/05A_fotorrealista_curado.png",
+        "Recursos/04_Fotografia_Dron_y_Renders/Drone_Anfiteatro_Costanera/images (1).jpg"
+      ]
+    }
+  }
+}

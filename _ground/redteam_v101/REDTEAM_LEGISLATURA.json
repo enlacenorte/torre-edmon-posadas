@@ -1,0 +1,386 @@
+{
+  "metadata": {
+    "rol": "Arquitecto Forense RedTeam",
+    "alcance": "Complejo cívico de la Cámara de Representantes de la Provincia de Misiones (Legislatura) y circuito vial bidireccional hacia/desde la circunvalación del Parque Paraguayo y Anfiteatro Manuel Antonio Ramírez (Posadas, Misiones)",
+    "version_auditada": "v100 (94_construir_blender_canonico_v100.py)",
+    "version_objetivo": "v101",
+    "sistema_coordenadas": "CAD789 (LAT0=-27.35351, LON0=-55.8940528, az_plus_v_deg=47.1, az_plus_u_deg=137.1 en osm_topografia_450m.json)",
+    "nota_orientacion_cardinal": "En el sistema local CAD789 (+V apunta aprox. al Noreste en mapa rotado, pero en la nomenclatura urbana/canonica local -V corresponde al frente Sur hacia Constituyentes Provinciales y +V al Norte hacia Museo Cambas / Parque Paraguayo; geodetic_audit_note registra ~39.2-40.2 deg de rotacion respecto al norte real ~6.9-7.9 deg)",
+    "fuentes_verificadas": [
+      "c:/Proyecto Antigravity Edmon/_ground/relevamiento_v100/osm_topografia_450m.json",
+      "c:/Proyecto Antigravity Edmon/94_construir_blender_canonico_v100.py",
+      "c:/Proyecto Antigravity Edmon/_ground/relevamiento_v100/guia_visual_fotografica_6_zonas.json",
+      "c:/Proyecto Antigravity Edmon/_ground/relevamiento_v100/INFORME_INGENIERO.md",
+      "c:/Proyecto Antigravity Edmon/_ground/relevamiento_v100/INFORME_ARQUITECTO.md",
+      "c:/Proyecto Antigravity Edmon/_ground/relevamiento_v100/INFORME_FOTOGRAFO.md",
+      "c:/Proyecto Antigravity Edmon/_ground/relevamiento_v100/INFORME_AGRIMENSOR_TOPOGRAFO.md",
+      "c:/Proyecto Antigravity Edmon/_ground/relevamiento_v100/especificacion_arquitectonica_real.json",
+      "c:/Proyecto Antigravity Edmon/_ground/corpus_canonico/07_ENTORNO_CIVICO_PARQUE_LEGISLATURA_Y_SKYLINE.md",
+      "Renders inspeccionados: verif_z2_legislatura_parque.png, verif_z5_parque360_S.png, videoframe_10875.png",
+      "Investigacion documental: Wikimedia Commons (Camara-de-Representantes-Misiones-en-2025.jpg), UNNE ADNea (reconstruccion 2012-2014 Arqs. Sandra R. Fogar y Alejandro Rodriguez), historia edificio 1944 Ing. Juan Coll / 1955 sede legislativa, Economis (Anexo 11 pisos), Tribunal Electoral (Alberdi 690)"
+    ]
+  },
+  "hallazgos_criticos_v100": [
+    {
+      "id": "RT-01",
+      "severidad": "CRITICA",
+      "elemento": "Estacionamiento Legislatura (way/327342023)",
+      "ubicacion_codigo": "94_construir_blender_canonico_v100.py:1120-1121,1129",
+      "sintoma_visual": "En verif_z2_legislatura_parque.png el cesped verde cubre el frente hasta los 4 pilares; no se ve playa ni plaza seca.",
+      "causa_raiz": "Se uso zl = terrain_z(88.0, -251.0) = 18.392 m para extruir el estacionamiento entre zl-0.2 (18.192 m) y zl+0.05 (18.442 m). Sin embargo, en V=-281.2 m (centro del estacionamiento), terrain_z = 18.754 m. La losa quedo 0.312 m enterrada bajo el terreno.",
+      "correccion_v101": "Samplear terrain_z(x, y) por vertice/malla (ej. add_road_ribbon o prisma conformado al DEM con Z_sup = terrain_z(x, y) + 0.08 m) y agregar plaza seca/vereda peatonal intermedia entre V=-275.3 y V=-269.6."
+    },
+    {
+      "id": "RT-02",
+      "severidad": "CRITICA",
+      "elemento": "Bloque gigante gris claro a la izquierda en verif_z2_legislatura_parque.png",
+      "ubicacion_codigo": "94_construir_blender_canonico_v100.py:1276 y neighbor_buildings_520m",
+      "sintoma_visual": "Un volumen prismatico gigante gris claro (#D6D2C9) sin articulacion domina el lateral izquierdo pegado a Roque Gonzalez, encajonando la toma.",
+      "causa_raiz": "Corresponde a Edificio Guembe (way/490972491, 18 pisos, h=58.0 m, U=[9.9..37.9], V=[-269.9..-244.0]), ubicado inmediatamente al Oeste de Roque Gonzalez. La camara CAM_02 en (45.0, -330.0, 42.0) quedo encajonada a media altura dentro del canon entre Guembe, Marwa (way/492375907, 11P) y Malka (way/492375908, 10P).",
+      "correccion_v101": "Separar CAM_02 en tomas especializadas (CAM_02A peatonal/calle en Constituyentes y Alberdi, CAM_02B drone elevado sobre intersección Alberdi/Constituyentes, CAM_02C circunvalacion/rulo) y articular fachada de Edificio Guembe (bandas de balcones/ventanas por piso) para que no luzca como caja monolitica."
+    },
+    {
+      "id": "RT-03",
+      "severidad": "ALTA",
+      "elemento": "4 Pilares Monumentales y Atrio Central (way/260607554)",
+      "ubicacion_codigo": "94_construir_blender_canonico_v100.py:1123-1126",
+      "sintoma_visual": "Cuatro barras verticales sobredimensionadas (26.4 m de ancho total) sobresaliendo por fuera del portico OSM, sin entablamento superior, sin marquesina ni escalinata, sobre una caja blanca completamente ciega.",
+      "causa_raiz": "v100 coloco pilares en pu=[76.0, 83.5, 92.5, 100.0] (U=74.8..101.2, V=-271.2..-267.5). En el poligono real OSM (way/260607554), el saliente del portico central Sur mide exactamente 15.75 m de ancho: U=[79.46..95.21], V=-269.57..-268.82. Ademas se omitio el dintel/cornisa superior que vincula los pilares, el alero/marquesina de acceso, las escalinatas y las ventanas verticales de las alas.",
+      "correccion_v101": "Reubicar los 4 pilares dentro de la huella exacta del portico Sur (U_centros aprox. [80.7, 85.1, 89.6, 94.0] sobre rango U=79.5..95.2, V=-269.6..-266.0), agregar entablamento/cornisa superior unificadora, atrio vidriado #202726 de 4 niveles con parteluces verticales, marquesina de acceso, escalinata sobre basamento de piedra y alas laterales de 3 niveles con ventanales verticales ritmicos."
+    },
+    {
+      "id": "RT-04",
+      "severidad": "ALTA",
+      "elemento": "Calles de servicio de la Legislatura y ejes del Parque Paraguayo renderizados como ripio",
+      "ubicacion_codigo": "94_construir_blender_canonico_v100.py:1145-1156",
+      "sintoma_visual": "Franja color tierra/naranja (m_ripio_anfi) cruzando delante de los 4 pilares y entre Legislatura y Museo Cambas.",
+      "causa_raiz": "way/327342025 (calle interna Sur frente al estacionamiento, V=-278..-275), way/327342024 (calle asfaltada entre Legislatura y Museo Cambas, V=-228.5..-226.5) y way/639902373 (U=129..130) figuran dentro de park_paths_stairs_and_rocha en el JSON. La linea 1155 asigno m_ripio_anfi por defecto a todo wid no listado explicitamente.",
+      "correccion_v101": "Mapear way/327342025, way/327342024 y way/639902373 a m_asfalto (calzada pavimentada), y los ejes pavimentados del Parque Paraguayo (642675675, 642675676, 642675678, 642675679) a m_vereda_h / m_plazoleta segun tramo, reservando m_ripio_anfi solo para la explanada SW no pavimentada del Anfiteatro."
+    },
+    {
+      "id": "RT-05",
+      "severidad": "CRITICA",
+      "elemento": "Promenade curvo terracota/ocre way/304386940 ausente en v100",
+      "ubicacion_codigo": "94_construir_blender_canonico_v100.py:1150-1151",
+      "sintoma_visual": "Falta el paseo curvo color terracota/ocre (#E5A172) bordeando la curva Alberdi -> Sargento Cabral hasta la entrada del Anfiteatro observado en videoframe_10875.png.",
+      "causa_raiz": "v100 busca wid == 304386940 dentro del loop de street_network.park_paths_stairs_and_rocha (linea 1145), pero en osm_topografia_450m.json dicho way esta almacenado en street_network.anfiteatro_internal_paths[16]. La condicion nunca se cumple.",
+      "correccion_v101": "Leer way/304386940 desde anfiteatro_internal_paths (o unificar busqueda por wid en ambas listas) y construirlo con ancho ~4.8 m, material m_plazoleta (#E5A172), Z = terrain_z(x, y) + 0.09 m, respetando su cota norte V=-44.3 (terrain_z=15.912 m)."
+    },
+    {
+      "id": "RT-06",
+      "severidad": "MEDIA",
+      "elemento": "Torre Anexo Administrativo (way/361792506) y Nucleo Historico 1948",
+      "ubicacion_codigo": "94_construir_blender_canonico_v100.py:1122,1127-1128",
+      "sintoma_visual": "Anexo 10P es un prisma negro liso flotando/descalzado respecto a la pendiente Sur (zl=18.392 m vs terrain_z=18.880 m en Anexo) y el cuerpo retraido superior parece una losa negra sin carpinteria.",
+      "causa_raiz": "Desnivel DEM de +0.49 m hacia el Sur no compensado en la base, falta de muro cortina/carpinteria metalica, falta de fachadas historicas en cara Norte (1944/1948) y falta de cartel/escudo institucional.",
+      "correccion_v101": "Anclar base del Anexo a terrain_z(106.6, -311.8) = 18.88 m con hall de acceso Norte hacia Constituyentes, articular 10-11 niveles vidriados/aluminio, y detallar cara Norte historica (#F2EFE9) de way/260607554."
+    }
+  ],
+  "complejo_legislatura": {
+    "edificio_principal_recinto_y_comisiones": {
+      "osm_way_id": "260607554",
+      "nombre_oficial": "Cámara de Representantes de la Provincia de Misiones",
+      "direccion_real": "Av./Calle Constituyentes Provinciales 1980 (esquina Roque González / proximidades Alberdi), Posadas",
+      "resena_historica_verificada": {
+        "origen_1944_1948": "Construido en 1944 por el Ing. Juan Coll originalmente para la Fiesta Nacional de la Yerba Mate (OSM registra start_date=1948).",
+        "sede_legislativa_1955": "Adaptado como sede de la Legislatura provincial en 1955.",
+        "reconstruccion_2012_2014": "Reconstruccion e intervencion integral (2012-2014, Arqs. Sandra R. Fogar y Alejandro Rodriguez, UNNE ADNea) conservando el nucleo historico interior/posterior y dotandolo de su fachada monumental contemporanea de 4 pilares y atrio vidriado hacia el Sur."
+      },
+      "geometria_osm_cad789": {
+        "rango_U": [57.64, 118.65],
+        "rango_V": [-269.57, -233.08],
+        "ancho_total_m": 61.01,
+        "profundidad_maxima_m": 36.49,
+        "frente_sur_constituyentes": {
+          "orientacion": "SUR (-V en CAD789, hacia estacionamiento way/327342023 y calle Constituyentes Provinciales way/43573483)",
+          "ala_oeste": "U=[59.01..73.01], V=[-264.47..-263.80]",
+          "escalon_oeste": "U=[73.10..79.26], V=[-265.67..-265.37]",
+          "portico_central_saliente": {
+            "vertices_cad789": [
+              [79.46, -269.57],
+              [87.33, -269.20],
+              [95.21, -268.82]
+            ],
+            "ancho_exacto_m": 15.75,
+            "proyeccion_hacia_sur_respecto_alas_m": 4.5,
+            "nota": "Este saliente confirma geometricamente en OSM la ubicacion exacta del portico de 4 pilares y atrio central vidriado."
+          },
+          "escalon_este": "U=[95.05..103.18], V=[-265.41..-265.02]",
+          "ala_este": "U=[103.11..118.65], V=[-263.48..-262.75]"
+        },
+        "contrafrente_norte_parque": {
+          "orientacion": "NORTE (+V en CAD789, hacia calle interna way/327342024 y Museo Cambas way/255443034)",
+          "saliente_central_norte": "U=[81.93..92.86], V=[-233.60..-233.08] (ancho ~10.9 m)"
+        }
+      },
+      "cotas_dem_terrain_z": {
+        "frente_sur_portico_V_-269.5": 18.614,
+        "centro_edificio_V_-251.0": 18.392,
+        "contrafrente_norte_V_-233.5": 18.182,
+        "recomendacion_z_cimientos": "Extender zocalo/subsuelo desde Z_min=17.5 m para evitar huecos por pendiente (desnivel N-S de 0.43 m)."
+      },
+      "correccion_arquitectonica_v101": {
+        "niveles_osm": 3,
+        "altura_osm_m": 15.0,
+        "altura_efectiva_con_remate_retraido_m": "15.0 m cuerpo principal + volumen superior retraido hasta ~18.2 m sobre cota Sur (18.61 m)",
+        "portico_4_pilares": {
+          "cantidad": 4,
+          "centros_U_recomendados": [80.7, 85.1, 89.6, 94.0],
+          "seccion_estimada_pilar_m": "1.6 x 2.0 (enmarcados en U=79.5..95.2, alineados al plano inclinado del portico V=-269.57..-268.82)",
+          "altura_pilares_m": "Z = terrain_z + 0.6 m (sobre basamento) hasta terrain_z + 15.2 m",
+          "entablamento_cornisa_superior": "Viga/cornisa horizontal unificadora sobre los 4 pilares en U=79.3..95.4, Z=+14.6..+15.6 m, mismo material piedra/revoque rojizo-tostado (#B39178)",
+          "material_hex": "#B39178"
+        },
+        "atrio_vidriado_central": {
+          "ubicacion": "Detras del plano exterior de los 4 pilares, U=79.8..94.8, V=-268.5..-265.5, 4 niveles visibles",
+          "material_vidrio_hex": "#202726",
+          "carpinteria_parteluces_hex": "#3A4046",
+          "marquesina_acceso": "Alero/marquesina metalica oscura (#2C3238) proyectada ~2.2 m en PB (Z=+3.8..+4.2 m) entre los pilares centrales sobre escalinata de ingreso",
+          "escalinata_y_zocalo": "Escalinata de granito/hormigon (#B8B5AD) desde plaza seca (V=-271.5) hasta nivel PB (+0.60 m sobre vereda), con rampa lateral y zocalo basal oscuro",
+          "identidad_institucional": "Friso/carteleria sobria y emblema/escudo provincial en dintel del portico sobre el ingreso"
+        },
+        "alas_laterales_sur_y_cuerpo_historico_norte": {
+          "alas_sur_3_niveles": "Revoque/mamposteria calida (#C4A48B / #B39178), con ritmo de ventanas verticales oscuras (#202726) en 3 pisos (no bloque blanco liso)",
+          "nucleo_historico_norte_1948": "Fachada Norte hacia calle 327342024 y Museo Cambas conserva lectura historica clara/marfil (#F2EFE9) con basamento, vanos verticales ordenados y cornisa clasica",
+          "volumen_superior_retraido": "Reemplazar caja negra solida (v100 linea 1127) por piso superior retraido en U=70.0..106.0, V=-261.0..-242.0, Z=zl+14.8..18.0 m con muro cortina vidriado (#202726), montantes verticales (#3A4046) y losa de cubierta clara"
+        }
+      }
+    },
+    "torre_anexo_administrativo": {
+      "osm_way_id": "361792506",
+      "ubicacion_urbana": "Acera SUR de calle Constituyentes Provinciales (manzana contigua al Sur del complejo principal, entre Malka y Alberdi)",
+      "geometria_osm_cad789": {
+        "rango_U": [99.61, 113.62],
+        "rango_V": [-329.60, -294.05],
+        "ancho_frente_m": 14.01,
+        "profundidad_m": 35.55
+      },
+      "niveles_y_altura": {
+        "osm_levels": 10,
+        "fuente_periodistica_pisos": "11 pisos (Economis: Edificio Anexo / Comisiones)",
+        "altura_recomendada_m": "36.0 a 39.0 m sobre cota local",
+        "cota_dem_terrain_z": 18.880
+      },
+      "correccion_v101": {
+        "z_base": "terrain_z(106.6, -311.8) = 18.88 m (subsuelo desde 17.8 m para calce limpio)",
+        "fachada": "Frente Norte hacia Constituyentes Provinciales (V=-294.05) con basamento/hall de doble altura, marquesina de acceso y grilla de muro cortina/ventanas corridas en aluminio anodizado (#3A4046) y vidrio oscuro/azulado (#202726 / #4B5B68), evitando monobloque negro sin carpinteria."
+      },
+      "vinculo_manzana": "Colinda directamente al Oeste con Edificio Malka (way/492375908, U=90.4..100.0, 10P, 33 m) y Edificio Marwa (way/492375907, U=81.5..90.7, 11P, 36 m)."
+    },
+    "plaza_estacionamiento_y_monumentos": {
+      "estacionamiento_legislatura": {
+        "osm_way_id": "327342023",
+        "geometria_osm_cad789": {
+          "rango_U": [56.10, 132.29],
+          "rango_V": [-287.21, -275.26]
+        },
+        "cota_dem_terrain_z": 18.754,
+        "material_real": "Hormigon pavimentado / losa de estacionamiento con demarcacion de darsenas (m_vereda_h #C6C2B9 o asfalto claro #7A7D82) y vereda perimetral"
+      },
+      "explanada_peatonal_sur_y_mastiles": {
+        "ubicacion_cad789": "Franja entre estacionamiento (V=-275.3) y fachada Sur de la Legislatura (V=-269.6), U=[62.0..118.0]",
+        "elementos": [
+          "Pavimento ceramico/terracota y losetas grises (#B9B3A9 / #A8483B)",
+          "3 mastiles de banderas (Argentina, Misiones, Posadas) sobre basamento en el sector Este/Sur de la explanada",
+          "Canteros y luminarias peatonales"
+        ]
+      },
+      "monumento_bicentenario": {
+        "nombre_osm": "Misiones en el Bicentenario",
+        "coordenadas_cad789": [135.16, -282.92],
+        "cota_dem_terrain_z": 18.775,
+        "ubicacion": "Esquina SE del estacionamiento / explanada hacia Constituyentes Provinciales y Av. Alberdi"
+      },
+      "plaza_nestor_kirchner_nota": "Referencias web mencionan la Plaza Nestor Kirchner frente a la Camara sobre Constituyentes Provinciales; en el relevamiento OSM actual esa franja inmediata corresponde a way/327342023 y su explanada frontal."
+    }
+  },
+  "entorno_urbano_y_torres_vecinas": [
+    {
+      "nombre": "Edificio Guembe",
+      "osm_way_id": "490972491",
+      "rango_U": [9.9, 37.9],
+      "rango_V": [-269.9, -244.0],
+      "pisos": 18,
+      "altura_m": 58.0,
+      "nota_forense": "Culpable del bloque gris claro gigante a la izquierda en verif_z2_legislatura_parque.png. En fotos reales hacia el portico Sur (Camara-de-Representantes-Misiones-en-2025.jpg) asoma por detras y a la izquierda sobre Roque Gonzalez 698. Debe modelarse con balcones y fenestracion por piso, no como prisma liso."
+    },
+    {
+      "nombre": "Edificio Marwa",
+      "osm_way_id": "492375907",
+      "rango_U": [81.5, 90.7],
+      "rango_V": [-320.4, -294.4],
+      "pisos": 11,
+      "altura_m": 36.0
+    },
+    {
+      "nombre": "Edificio Malka",
+      "osm_way_id": "492375908",
+      "rango_U": [90.4, 100.0],
+      "rango_V": [-320.3, -294.2],
+      "pisos": 10,
+      "altura_m": 33.0
+    },
+    {
+      "nombre": "Torre El Faro",
+      "osm_way_id": "419551920",
+      "rango_U": [158.5, 186.5],
+      "rango_V": [-318.3, -291.8],
+      "pisos": 20,
+      "altura_m": 64.0
+    },
+    {
+      "nombre": "Edificio Los Arandanos",
+      "osm_way_id": "423001661",
+      "rango_U": [8.5, 24.4],
+      "rango_V": [-209.6, -190.5],
+      "pisos": 9,
+      "altura_m": 29.0
+    },
+    {
+      "nombre": "Museo Regional Anibal Cambas",
+      "osm_way_id": "255443034",
+      "rango_U": [54.00, 95.07],
+      "rango_V": [-223.57, -190.99],
+      "nota_forense": "Inmediatamente al Norte de la Legislatura cruzando la calle de servicio asfaltada way/327342024 (V=-228.5..-226.5)."
+    },
+    {
+      "nombre": "Edificio Siry",
+      "osm_way_id": "966743856",
+      "rango_U": [14.3, 37.3],
+      "rango_V": [-67.8, -45.5],
+      "pisos": 5,
+      "altura_m": 16.5
+    }
+  ],
+  "circuito_vial_y_circunvalacion_parque": {
+    "sentido_ida_legislatura_a_parque_y_anfiteatro": [
+      {
+        "orden": 1,
+        "calle": "Constituyentes Provinciales / Salida Estacionamiento",
+        "osm_way_ids": ["43573483", "327342025", "327342023"],
+        "cota_dem_m": "18.70 - 18.84",
+        "nota": "Acceso/egreso sobre frente Sur de la Legislatura (way/43573483 es oneway=yes E->W; desde Alberdi o General Frias 43573591 W->E se toma Alberdi hacia el Norte)."
+      },
+      {
+        "orden": 2,
+        "calle": "Av. Juan Bautista Alberdi",
+        "osm_way_ids": ["43573479", "340590822"],
+        "oneway": "yes (Sur -> Norte)",
+        "nota": "Borde Este del complejo Legislatura/Cambas y del Parque Paraguayo; al llegar al limite Norte gira en curva suave hacia el NO empalmando con Sargento Cabral."
+      },
+      {
+        "orden": 3,
+        "calle": "Sargento Cabral (Rulo / Circunvalacion Sur del Anfiteatro)",
+        "osm_way_ids": ["1021041026", "255443036", "1021041027"],
+        "oneway": "yes (Este -> Oeste)",
+        "rango_U": [43.0, 125.0],
+        "rango_V": [-85.0, -76.0],
+        "cota_dem_m": 16.340,
+        "detalle_visual_videoframe_10875": [
+          "Bifurcacion en dos ramas (rama norte 1021041026 y rama sur 255443036) formando una isla central / isleta en forma de gota o triangulo curvo.",
+          "Isleta central con pintura vial de chevrones amarillos / cordon y emplazamiento del Monolito de Asperon Rojo en (86.36, -79.77).",
+          "Bordeada inmediatamente al Norte por la vereda/promenade curva terracota-ocre way/304386940 (#E5A172) y al Sur por el eje axial del Parque (way/642675678 -> way/642675679 en U=80.3..92.4) que cruza directo al portico del Anfiteatro."
+        ]
+      },
+      {
+        "orden": 4,
+        "calle": "Roque Gonzalez (tramo Norte, Parque/Anfiteatro/Edmon)",
+        "osm_way_ids": ["43573581"],
+        "oneway": "no (doble mano)",
+        "rango_V": [-80.8, 15.6],
+        "nota": "Desde el empalme de Sargento Cabral sube hacia el Norte pasando por la Explanada SW del Anfiteatro y Torre Edmon hasta Pasaje Rocha."
+      }
+    ],
+    "sentido_vuelta_anfiteatro_a_legislatura": [
+      {
+        "orden": 1,
+        "calle": "Roque Gonzalez (tramo Norte, doble mano)",
+        "osm_way_ids": ["43573581"],
+        "oneway": "no",
+        "direccion": "Norte -> Sur hasta empalme Sargento Cabral (V=-80.8)"
+      },
+      {
+        "orden": 2,
+        "calle": "Roque Gonzalez (tramo medio y Sur)",
+        "osm_way_ids": ["282646944", "318677076"],
+        "oneway": "yes (Norte -> Sur)",
+        "nota": "Desciende flanqueada al Este por Parque Paraguayo, Museo Cambas y fachada Oeste de la Legislatura, y al Oeste por Los Arandanos (9P) y Edificio Guembe (18P)."
+      },
+      {
+        "orden": 3,
+        "calle": "Constituyentes Provinciales / General Frias",
+        "osm_way_ids": ["43573483", "43573591"],
+        "oneway": "43573483 E->W; 43573591 W->E",
+        "cota_dem_m": 18.836,
+        "nota": "Cierra el anillo hacia el frente Sur de la Legislatura (estacionamiento way/327342023) o continua hacia Av. Alberdi."
+      }
+    ],
+    "correccion_vias_secundarias_y_sendas": [
+      {
+        "osm_way_ids": ["327342024", "327342025", "639902373"],
+        "tipo_real": "Calles/accesos asfaltados internos (entre Legislatura y Cambas V=-227.5, acceso estacionamiento V=-276.8, y borde U=129..130)",
+        "error_v100": "Renderizados con m_ripio_anfi (ripio naranja) por fallback de linea 1155",
+        "material_v101": "m_asfalto (#383B40)"
+      },
+      {
+        "osm_way_id": "304386940",
+        "ubicacion_en_json": "street_network.anfiteatro_internal_paths[16]",
+        "tipo_real": "Promenade/senda curva de borde Norte del rulo hacia portal del Anfiteatro (V hasta -44.3, terrain_z=15.912 m)",
+        "error_v100": "Omitida en la geometria por buscarla en la lista equivocada",
+        "material_v101": "m_plazoleta (#E5A172), ancho 4.8 m"
+      },
+      {
+        "osm_way_ids": ["642675675", "642675676", "642675678", "642675679"],
+        "tipo_real": "Ejes peatonales pavimentados del Parque Paraguayo (U=80.3..92.4 hasta arco del Anfiteatro)",
+        "material_v101": "m_vereda_h / m_plazoleta (concreto claro / loseta terracota), NO ripio"
+      }
+    ],
+    "hitos_parque_verificados": [
+      {
+        "nombre": "Monolito de Asperon Rojo",
+        "cad789": [86.36, -79.77],
+        "cota_dem_m": 16.337,
+        "contexto": "Dentro de la isleta central del rulo de Sargento Cabral"
+      },
+      {
+        "nombre": "Monumento Mariscal Francisco Solano Lopez",
+        "cad789": [77.96, -102.21]
+      },
+      {
+        "nombre": "Busto / Monumento a Sarmiento",
+        "cad789": [142.06, -217.63]
+      }
+    ]
+  },
+  "especificacion_camaras_v101": [
+    {
+      "nombre": "CAM_02A_Legislatura_Frente_Constituyentes",
+      "reemplaza_a": "CAM_02_Circuito_Legislatura_Parque (encajonada junto a Guembe)",
+      "posicion_cad789": [124.0, -289.0, 21.2],
+      "objetivo_cad789": [74.0, -254.0, 26.5],
+      "lens_mm": 24.0,
+      "proposito": "Replicar angulo de referencia real (Camara-de-Representantes-Misiones-en-2025.jpg) desde esquina SE Constituyentes/Alberdi: muestra Mon_Bicentenario, estacionamiento, plaza seca y mastiles, los 4 pilares #B39178 con entablamento y atrio vidriado, alas de 3 niveles con ventanas, cuerpo superior retraido y Edificio Guembe 18P asomando detras a la izquierda sin bloquear la escena."
+    },
+    {
+      "nombre": "CAM_02B_Circuito_Legislatura_Parque",
+      "posicion_cad789": [148.0, -286.0, 48.0],
+      "objetivo_cad789": [72.0, -110.0, 16.0],
+      "lens_mm": 21.0,
+      "proposito": "Vista aerea despejada por encima del cuadrante Constituyentes/Alberdi (sin colisionar con Anexo 10P ni Torre El Faro): encuadra simultaneamente el complejo Legislatura, el corredor de salida por Alberdi hacia la curva de Sargento Cabral, el Parque Paraguayo, Museo Cambas y el Anfiteatro/Torre Edmon."
+    },
+    {
+      "nombre": "CAM_02C_Vuelta_Circunvalacion_Anfi",
+      "posicion_cad789": [128.0, -96.0, 21.0],
+      "objetivo_cad789": [72.0, -32.0, 16.0],
+      "lens_mm": 22.0,
+      "proposito": "Auditar el rulo Sargento Cabral (ramas 1021041026/255443036), la isleta con chevrones amarillos y Monolito de Asperon Rojo, la promenade curva #E5A172 (way/304386940), el cruce axial hacia el arco ANFITEATRO y la salida/vuelta por Roque Gonzalez."
+    },
+    {
+      "nombre": "CAM_05_Parque360_S_Cambas_Leg",
+      "posicion_cad789": [86.4, -108.0, "z_pq + 1.5 (~18.2 m)"],
+      "objetivo_cad789": [86.4, -225.0, 16.0],
+      "lens_mm": 20.0,
+      "proposito": "Vista Sur desde el Parque hacia Museo Cambas, calle interna asfaltada 327342024, fachada historica Norte (#F2EFE9) de la Legislatura y Torre Anexo 10P al fondo, elevando ligeramente z_pq + 1.5 para evitar quedar al ras de las sendas."
+    }
+  ]
+}

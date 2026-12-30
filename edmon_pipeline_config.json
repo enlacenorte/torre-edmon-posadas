@@ -1,0 +1,98 @@
+{
+  "project": "Torre Edmon - Fideicomiso Costa Posadas",
+  "ssot_fixes": {
+    "unit_a_orientation": "ESTE_SE (Calle Beato Roque Gonzalez / Arbol Patrimonial / Anfiteatro)",
+    "unit_b_orientation": "OESTE_NO (Retiro 5.18m / Calle Angel Acuna)",
+    "bridge_bearing_deg": 132,
+    "bridge_cardinal": "SOUTHEAST (upstream, to the right when facing NE 47.1 deg river axis; right-rear if facing due North)"
+  },
+  "budget_guard": {
+    "max_budget_usd": 5.00,
+    "cost_per_mp_usd": 0.03,
+    "max_megapixels_per_call": 2.0,
+    "target_width": 1856,
+    "target_height": 1044,
+    "target_aspect_ratio": "16:9",
+    "estimated_cost_per_image_usd": 0.04,
+    "estimated_cost_20_images_usd": 0.80
+  },
+  "fal_endpoint": "fal-ai/flux-control-lora-depth/image-to-image",
+  "fal_control_canny_endpoint": "fal-ai/flux-control-lora-canny/image-to-image",
+  "controlnet_conditioning_scale": 0.90,
+  "default_art_direction": "Warm golden hour lighting (#F2B57A peach-gold horizon, #E8A05C amber sky, warm 2700K interior recessed spots), fully furnished & decorated luxury warm-organic staging (ivory/sand satin walls #E0D9CE, polished sand porcelain #EDE6DB, fluted walnut/petiribi wood #A98F71, honed Calacatta marble #F3EFE6, brushed bronze #8C6F4E, matte black Aluar A40 #1C1B19, woven natural rattan outdoor furniture with beige linen cushions, sheer curtains, sculptural indoor plants), 90-degree straight orthogonal balcony corners",
+  "profiles": {
+    "exterior_costanera": {
+      "strength": 0.21,
+      "guidance_scale": 3.2,
+      "num_inference_steps": 48,
+      "output_format": "png",
+      "mullion_edge_blend_alpha": 0.65
+    },
+    "exterior_street_roque_gonzalez": {
+      "strength": 0.20,
+      "guidance_scale": 3.2,
+      "num_inference_steps": 48,
+      "output_format": "png",
+      "mullion_edge_blend_alpha": 0.70
+    },
+    "exterior_drone_composite": {
+      "strength": 0.18,
+      "guidance_scale": 3.0,
+      "num_inference_steps": 44,
+      "output_format": "png",
+      "lock_background_plate": true
+    },
+    "exterior_piso14_amenities": {
+      "strength": 0.22,
+      "guidance_scale": 3.4,
+      "num_inference_steps": 48,
+      "output_format": "png",
+      "mullion_edge_blend_alpha": 0.70
+    },
+    "interior_ultra_luxury": {
+      "strength": 0.24,
+      "guidance_scale": 3.6,
+      "num_inference_steps": 50,
+      "output_format": "png",
+      "mullion_edge_blend_alpha": 0.60
+    }
+  },
+  "qa_forbidden_terms": {
+    "global": [
+      "ochava",
+      "chamfered",
+      "brick kitchen",
+      "ladrillo visto",
+      "cargo ship",
+      "cruise ship",
+      "narrow canal",
+      "6.0-meter",
+      "2.8km",
+      "encarnacion skyline",
+      "dark steel shade pergola",
+      "dark bronze steel pergola",
+      "floor-to-ceiling black aluminum windows",
+      "curved balcony",
+      "rounded balcony",
+      "curved glass corner",
+      "esquina curva",
+      "curved streetlamp",
+      "curved light pole",
+      "luminaria curva",
+      "roman colonnade",
+      "roman pergola",
+      "pergola romana"
+    ],
+    "positive_prompt_linter_ban": [
+      "no ships",
+      "no boats",
+      "no vessels",
+      "no brick",
+      "no ochava",
+      "without neighbors",
+      "no trees at balcony",
+      "no islands",
+      "no mountains"
+    ]
+  }
+}

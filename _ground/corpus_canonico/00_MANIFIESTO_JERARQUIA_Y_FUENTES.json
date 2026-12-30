@@ -1,0 +1,58 @@
+{
+  "schema_version": "edmon-rag-manifest/1.0",
+  "project": "Torre Edmon — Fideicomiso Costa Posadas",
+  "updated": "2026-11-13",
+  "authority_hierarchy": [
+    {
+      "priority": 1,
+      "tier": "CANON_VIGENTE",
+      "description": "Directivas explicitas firmadas por el propietario + Plano CAD oficial PLANTA_TIPO_OFICIAL_A05.pdf / kury_clean.dxf + L17C",
+      "files": [
+        "_ground/CANON_DEFINITIVO/00_FUENTE_CANONICA_INDISCUTIBLE_TORRE_EDMON.md",
+        "_ground/CANON_DEFINITIVO/00_CATALOGO_VERIFICADO_REFERENCIAS.json",
+        "_ground/corpus_canonico/01_ARQUITECTURA_TORRE_EDMON_CANON.md",
+        "_ground/corpus_canonico/02_COSTANERA_LUMINARIAS_BARRANCA_Y_ENTORNO.md",
+        "_ground/corpus_canonico/03_UNIDAD_10A_E_INTERIORISMO.md",
+        "_ground/corpus_canonico/04_ESTILO_GOLDEN_HOUR_MATERIALES_Y_BRANDING.md",
+        "_ground/corpus_canonico/05_VISUAL_GROUNDING_MANIFEST.json",
+        "_ground/corpus_canonico/06_CONTRADICCIONES_RESUELTAS_Y_PROHIBICIONES.md",
+        "_ground/corpus_canonico/07_ENTORNO_CIVICO_PARQUE_LEGISLATURA_Y_SKYLINE.md",
+        "_ground/redteam_v101/REDTEAM_ANFITEATRO.json",
+        "_ground/redteam_v101/REDTEAM_LEGISLATURA.json",
+        "_ground/redteam_v101/REDTEAM_PARQUE_PARAGUAYO.json",
+        "_ground/redteam_v101/REDTEAM_PIPELINE_PBR_SEEDREAM.json",
+        "canon_torre_edmon.json"
+      ]
+    },
+    {
+      "priority": 2,
+      "tier": "CANON_COMPLEMENTARIO",
+      "description": "Documentos maestros curados y alineados tras Red-Team V5 + incorporacion de Desktop .rar + Costanera real",
+      "files": [
+        "BASE_CONOCIMIENTO_BRANDING_Y_ESTILO.md",
+        "SISTEMA_CONOCIMIENTO_MAESTRO_TORRE_EDMON.json",
+        "ESTUDIO_URBANISTICO_TERRITORIAL_Y_SIGHTLINES.md",
+        "ESTUDIO_BOTANICO_PAISAJISMO_Y_NATURALEZA_PRIMAVERAL.md",
+        "ESTUDIO_VISTAS_EXTERIORES_PISO10_Y_HORARIOS_SOLARES.md",
+        "RELEVAMIENTO_FACHADA_Y_HALL_ENTRADA_TORRE_EDMON.md",
+        "RELEVAMIENTO_INTEGRAL_UNIDAD_10A.md",
+        "RELEVAMIENTO_TERRAZA_Y_AMENITIES_TORRE_EDMON.md",
+        "CURADURIA_REDTEAM_V5_BASE_CANONICA_TORRE_EDMON.md",
+        "edmon_pipeline_config.json",
+        "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/catalogo_costanera_posadas.json"
+      ]
+    },
+    {
+      "priority": 99,
+      "tier": "LEGACY_DEPRECATED_DO_NOT_CITE",
+      "description": "Documentos historicos con cotas o trazados obsoletos (indexados SOLO como referencia historica negativa o excluidos por defecto)",
+      "files": [
+        "Recursos/06_Dossiers_y_Base_de_Conocimiento/Grounding_RAG_Arquitectonico_Edificio_Edmond.md",
+        "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/CANON_UNIFICADO_TORRE_EDMON_V80.json",
+        "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/kimi31_seccion12_morfologia_materiales_costanera_posadas.md",
+        "Recursos/02_Planos_y_Relevamiento_CAD/Planos_Kuri_Oficiales_PDF/KURI_180220-Superficies.pdf",
+        "Recursos/02_Planos_y_Relevamiento_CAD/Planos_Kuri_Oficiales_PDF/KURI_180220-p TIPO 11 13.pdf"
+      ]
+    }
+  ]
+}

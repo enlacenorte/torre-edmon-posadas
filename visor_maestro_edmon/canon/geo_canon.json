@@ -1,0 +1,45 @@
+{
+  "schema": "torre_edmon_geo_canon/1.0",
+  "version": "V155_2026_12_29",
+  "descripcion": "Copia publicada de _ground/CANON_DEFINITIVO/05_GEO_CANON.json consumida por el visor web.",
+  "origen": {
+    "lat0": -27.35351,
+    "lon0": -55.8940528,
+    "dms_display": "27°21'12.6\"S 55°53'38.6\"W",
+    "nota": "Esquina NE del lote proyectada en (22.025, 16.81) m del sistema local."
+  },
+  "orientacion": {
+    "az_plus_y_deg": 6.85,
+    "az_plus_x_deg": 96.85,
+    "az_minus_y_deg": 186.85,
+    "az_minus_x_deg": 276.85,
+    "referencia_norte": "Norte verdadero WGS84 (calle Roque González OSM way 43573581 = 6.84°–6.87°)",
+    "definiciones": {
+      "fachada_rio": "+Y (balcones principales hacia el río Paraná, 6.85° NNE verdadero)",
+      "fachada_calle": "+X (frente urbano pórtico 414 sobre calle Roque González, 96.85° ESE verdadero)"
+    }
+  },
+  "puente_san_roque": {
+    "lat": -27.373,
+    "lon": -55.872,
+    "azimuth_from_lot_deg": 134.7,
+    "distance_km": 3.07,
+    "relative_to_fachada_rio_plus_y_deg": 127.85,
+    "relative_to_fachada_calle_plus_x_deg": 37.85
+  },
+  "proyeccion_local": {
+    "centro_modelo": [14.455, 8.65],
+    "dx_anchor_m": 7.57,
+    "dy_anchor_m": 8.16,
+    "dx_anchor_verificado_catastro": false,
+    "dx_anchor_nota": "Lindero Sur OSM coincide en 0.05 m (Y). Eje calle OSM presenta residuo ±4.2 m en X; pendiente de mensura/polígono catastral IDE Misiones antes de alterar dx_anchor.",
+    "m_lat": 110809.1068,
+    "m_lon": 98942.6354
+  },
+  "altimetria": {
+    "z_msnm_pb": 100.7,
+    "verificado": false,
+    "fuente_pendiente": "Validar con IGN MDE-Ar 5 m o nivelación de obra (SRTM 30 m reporta 104–114 m incluyendo dosel/edificios en barranca)."
+  },
+  "overrides": []
+}

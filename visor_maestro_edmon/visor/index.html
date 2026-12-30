@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Torre Edmón · Visor 3D Integral V154</title>
+  <title>Torre Edmón · Visor 3D Integral V155</title>
   <style>
     :root {
       --bg: #121417;
       --panel: #191b1f;
-      --border: #2a2d34;
-      --text: #ede6db;
-      --muted: #9e9b93;
-      --accent: #a98f71;
-      --pin: #c94238;
+      --border: #2c3038;
+      --text: #f0eae0;
+      --muted: #b3aea6;
+      --accent: #d4b078;
+      --pin: #d44d42;
       --pin-bg: #2e1918;
+      --tag: #64adc9;
+      --tag-bg: #14232b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -28,9 +30,9 @@
     body.collapsed { grid-template-columns: 1fr; }
     body.collapsed aside { display: none; }
     @media (max-width: 768px) {
-      body { grid-template-columns: 1fr; grid-template-rows: 46vh 54vh; }
+      body { grid-template-columns: 1fr; grid-template-rows: 42vh 58vh; }
       body.collapsed { grid-template-rows: 1fr; }
-      aside { max-height: 46vh; border-right: none; border-bottom: 1px solid var(--border); padding: 12px; }
+      aside { max-height: 42vh; border-right: none; border-bottom: 1px solid var(--border); padding: 10px 12px; }
       #toggle-ui { display: none; }
     }
     button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
@@ -40,20 +42,21 @@
     aside {
       background: var(--panel);
       border-right: 1px solid var(--border);
-      padding: 15px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       overflow-y: auto;
       min-width: 0;
     }
     h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--text);
+      letter-spacing: 0.01em;
     }
-    .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
     .sec-title {
       font-size: 10.5px;
       text-transform: uppercase;
@@ -82,11 +85,11 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     button:hover { border-color: var(--accent); background: #211f1b; }
-    button.primary { border-color: var(--accent); background: #26211a; font-weight: 600; }
-    button.active { border-color: var(--accent); background: #26211a; color: var(--text); font-weight: 600; }
-    button.pin-btn { border-color: #6b312c; background: #221616; color: #f6dcd9; font-weight: 600; }
+    button.primary { border-color: var(--accent); background: #2a2319; font-weight: 600; color: #f6e7cb; }
+    button.active { border-color: var(--accent); background: #2a2319; color: #f6e7cb; font-weight: 600; }
+    button.pin-btn { border-color: #7c3731; background: #241616; color: #f8dfdc; font-weight: 600; }
     button.pin-btn:hover { border-color: var(--pin); background: var(--pin-bg); }
-    button.pin-btn.active { border-color: var(--pin); background: var(--pin); color: #ffffff; }
+    button.pin-btn.active { border-color: var(--pin); background: #b5352b; color: #ffffff; }
     .cam-btn { text-align: left; }
     .speed-row {
       display: flex;
@@ -117,7 +120,7 @@
       height: 22px;
       padding: 0 6px;
       border-radius: 4px;
-      background: var(--pin);
+      background: #b5352b;
       color: #ffffff;
       font-family: "Consolas", monospace;
       font-size: 11px;
@@ -157,7 +160,7 @@
       left: 12px;
       min-height: 44px;
       padding: 8px 12px;
-      background: rgba(25, 27, 31, 0.90);
+      background: rgba(25, 27, 31, 0.92);
       border: 1px solid var(--border);
       z-index: 10;
     }
@@ -167,7 +170,7 @@
       top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(25, 27, 31, 0.94);
+      background: rgba(25, 27, 31, 0.95);
       border: 1px solid var(--pin);
       color: var(--text);
       padding: 9px 14px;
@@ -193,11 +196,7 @@
       gap: 10px;
     }
     #pin-modal.open { display: flex; }
-    #pin-modal h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
-      color: var(--text);
-    }
+    #pin-modal h2 { font-family: Georgia, "Times New Roman", serif; font-size: 15px; color: var(--text); }
     #pin-modal-coords {
       font-family: "Consolas", monospace;
       font-size: 10.5px;
@@ -209,28 +208,18 @@
       line-height: 1.45;
     }
     #pin-modal textarea {
-      width: 100%;
-      min-height: 78px;
-      background: #121417;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      padding: 8px 9px;
-      resize: vertical;
+      width: 100%; min-height: 78px; background: #121417; border: 1px solid var(--border);
+      border-radius: 5px; color: var(--text); font-family: inherit; font-size: 12.5px; padding: 8px 9px; resize: vertical;
     }
     #pin-modal textarea:focus { outline: none; border-color: var(--accent); }
     .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 7px; }
-    /* ---- TAGS invisibles (sin marcas en el modelo) ---- */
-    :root { --tag: #5b9bb5; --tag-bg: #14232b; }
     button.tag-btn { border-color: #2f5566; background: #121d23; color: #d6ebf3; font-weight: 600; }
     button.tag-btn:hover { border-color: var(--tag); background: var(--tag-bg); }
     button.tag-btn.active { border-color: var(--tag); background: var(--tag); color: #08141a; }
     main.tag-mode #canvas-host { cursor: help; }
     #tag-banner {
       display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      background: rgba(25, 27, 31, 0.94); border: 1px solid var(--tag); color: var(--text);
+      background: rgba(25, 27, 31, 0.95); border: 1px solid var(--tag); color: var(--text);
       padding: 9px 14px; border-radius: 6px; font-size: 12px; z-index: 12; pointer-events: none;
     }
     main.tag-mode #tag-banner { display: block; }
@@ -247,10 +236,9 @@
     }
     #tag-modal input, #tag-modal select, #tag-modal textarea {
       width: 100%; background: #121417; border: 1px solid var(--border); border-radius: 5px; color: var(--text);
-      font-family: inherit; font-size: 12.5px; padding: 8px 9px; min-height: 40px;
+      font-family: inherit; font-size: 12.5px; padding: 8px 9px; min-height: 44px;
     }
     #tag-modal textarea { min-height: 96px; resize: vertical; }
-    #tag-modal input:focus, #tag-modal select:focus, #tag-modal textarea:focus { outline: none; border-color: var(--tag); }
     .tag-field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
     #tag-popup {
       display: none; position: absolute; z-index: 25; width: min(320px, calc(100% - 24px));
@@ -260,129 +248,77 @@
     #tag-popup.open { display: block; }
     .tag-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     #tag-popup-title { font-size: 11px; color: var(--tag); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-    #tag-popup-close { min-height: 32px; min-width: 32px; padding: 2px 8px; font-size: 14px; }
+    #tag-popup-close { min-height: 44px; min-width: 44px; padding: 2px 8px; font-size: 16px; }
     .tag-popup-item { border-top: 1px solid var(--border); padding: 7px 0 3px; }
     .tag-popup-item:first-of-type { border-top: none; padding-top: 0; }
     .tag-popup-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
     .tag-popup-scope { font-size: 10px; color: var(--muted); font-family: "Consolas", monospace; margin: 2px 0 4px; }
     .tag-popup-text { font-size: 12.5px; color: var(--text); line-height: 1.4; white-space: pre-wrap; }
 
-    /* ---- Splash Screen Editorial (5s mínimo + progreso real GLB) ---- */
+    /* ---- Splash Screen Ágil V155 (900 ms primera visita, 0 ms en visitas repetidas) ---- */
     #edmon-splash {
       position: fixed; inset: 0; z-index: 9999;
-      display: grid; grid-template-columns: minmax(340px, 46%) 1fr;
-      background: #0b0b0d; color: #e6e0d6;
+      display: grid; grid-template-columns: minmax(320px, 46%) 1fr;
+      background: #0b0b0d; color: #f0eae0;
       overflow: hidden;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #edmon-splash.splash-exit {
-      opacity: 0; transform: scale(1.018); pointer-events: none;
-    }
+    #edmon-splash.splash-exit { opacity: 0; transform: scale(1.015); pointer-events: none; }
     #edmon-splash.splash-hidden { display: none; }
     body.edmon-splashing aside, body.edmon-splashing main { visibility: hidden; }
     .splash-left {
       position: relative; z-index: 2;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: clamp(28px, 5vw, 56px);
+      padding: clamp(24px, 4.5vw, 52px);
       background: linear-gradient(90deg, #0b0b0d 0%, rgba(11, 11, 13, 0.96) 80%, rgba(11, 11, 13, 0.4) 100%);
     }
     .splash-top-rule {
       display: flex; align-items: center; gap: 14px;
-      font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
-      color: #c9a24e; font-weight: 500;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: #d4b078; font-weight: 600;
     }
-    .splash-top-rule::after {
-      content: ""; flex: 1; height: 1px; background: rgba(201, 162, 78, 0.28);
-    }
-    .splash-hero-brand {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
-      opacity: 0; transform: translateY(14px);
-      animation: splashRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
-    }
-    .splash-logo-main {
-      width: min(290px, 72%); max-height: 210px; object-fit: contain;
-      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+    .splash-top-rule::after { content: ""; flex: 1; height: 1px; background: rgba(212, 176, 120, 0.32); }
+    .splash-hero-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .splash-logo-main { width: min(260px, 70%); max-height: 185px; object-fit: contain; }
+    .splash-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 3.1vw, 46px);
+      font-weight: 600; color: #f5efe5; line-height: 1.15;
     }
     .splash-location {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(13px, 1.35vw, 17px);
-      letter-spacing: 0.3em; text-transform: uppercase; color: #e3c982;
+      font-size: clamp(12.5px, 1.2vw, 15px);
+      letter-spacing: 0.26em; text-transform: uppercase; color: #e3c982;
     }
-    .splash-tagline {
-      max-width: 360px; font-size: 13px; line-height: 1.55; color: #a7a29a;
-    }
-    .splash-progress-wrap {
-      display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 400px;
-      opacity: 0; transform: translateY(10px);
-      animation: splashRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
-    }
-    .splash-progress-meta {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      font-size: 11px; letter-spacing: 0.08em; color: #a7a29a;
-    }
-    #splash-pct {
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 12px; color: #e3c982; font-variant-numeric: tabular-nums;
-    }
-    .splash-track {
-      position: relative; width: 100%; height: 2px;
-      background: rgba(230, 224, 214, 0.14); overflow: hidden;
-    }
-    .splash-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #9d7933 0%, #c9a24e 55%, #f0daa0 100%);
-      transition: width 0.22s ease-out;
-    }
+    .splash-tagline { max-width: 380px; font-size: 13.5px; line-height: 1.55; color: #bcb7ae; }
+    .splash-progress-wrap { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 390px; }
+    .splash-progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 11.5px; color: #bcb7ae; }
+    #splash-pct { font-family: "Consolas", monospace; font-size: 12px; color: #e3c982; font-variant-numeric: tabular-nums; }
+    .splash-track { position: relative; width: 100%; height: 3px; background: rgba(230, 224, 214, 0.16); overflow: hidden; }
+    .splash-fill { height: 100%; width: 0%; background: #d4b078; transition: width 0.2s ease-out; }
     .splash-footer-brand {
       display: flex; align-items: center; gap: 14px;
-      padding-top: 18px; border-top: 1px solid rgba(201, 162, 78, 0.2);
-      opacity: 0; animation: splashFade 0.8s ease-out 0.45s forwards;
+      padding-top: 16px; border-top: 1px solid rgba(212, 176, 120, 0.22);
     }
-    .splash-presents {
-      font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #8c877f;
-      white-space: nowrap;
-    }
-    .splash-logo-irp {
-      height: 36px; width: auto; max-width: 210px; object-fit: contain;
-    }
-    .splash-right {
-      position: relative; overflow: hidden; background: #0e0d0b;
-    }
-    .splash-right img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center 22%;
-      transform: scale(1.06);
-      animation: splashKenBurns 6.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .splash-presents { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #b3aea6; white-space: nowrap; }
+    .splash-logo-irp { height: 34px; width: auto; max-width: 200px; object-fit: contain; }
+    .splash-right { position: relative; overflow: hidden; background: #0e0d0b; }
+    .splash-right img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
     .splash-right::after {
       content: ""; position: absolute; inset: 0;
-      background:
-        linear-gradient(90deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.16) 42%, rgba(11, 11, 13, 0.22) 100%),
-        linear-gradient(180deg, rgba(11, 11, 13, 0.18) 0%, transparent 32%, rgba(11, 11, 13, 0.48) 100%);
-    }
-    @keyframes splashRise {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes splashFade {
-      to { opacity: 1; }
-    }
-    @keyframes splashKenBurns {
-      from { transform: scale(1.08); }
-      to { transform: scale(1.00); }
+      background: linear-gradient(90deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.16) 44%, rgba(11, 11, 13, 0.24) 100%);
     }
     @media (max-width: 820px) {
       #edmon-splash { grid-template-columns: 1fr; }
       .splash-right { position: fixed; inset: 0; z-index: 1; }
-      .splash-right::after {
-        background: linear-gradient(180deg, rgba(11, 11, 13, 0.76) 0%, rgba(11, 11, 13, 0.52) 48%, rgba(11, 11, 13, 0.9) 100%);
-      }
-      .splash-left {
-        background: transparent; min-height: 100vh; min-height: 100dvh;
-        align-items: center; text-align: center;
-      }
+      .splash-right::after { background: linear-gradient(180deg, rgba(11, 11, 13, 0.80) 0%, rgba(11, 11, 13, 0.58) 48%, rgba(11, 11, 13, 0.92) 100%); }
+      .splash-left { background: transparent; min-height: 100vh; min-height: 100dvh; align-items: center; text-align: center; }
       .splash-hero-brand { align-items: center; }
       .splash-top-rule { width: 100%; }
       .splash-footer-brand { justify-content: center; flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #edmon-splash, .splash-fill, button { transition: none; }
     }
   </style>
   <script type="importmap">
@@ -392,19 +328,21 @@
 <body class="edmon-splashing">
   <div id="edmon-splash" role="dialog" aria-label="Cargando Torre Edmón Visor 3D">
     <div class="splash-left">
-      <div class="splash-top-rule">Experiencia Interactiva 3D</div>
+      <div class="splash-top-rule">Visor Arquitectónico 3D · Three.js PBR</div>
 
       <div class="splash-hero-brand">
         <img class="splash-logo-main" src="./assets/logo_torre_edmon.png" alt="Torre Edmón" />
+        <h1 class="splash-title">Torre Edmón · 14 Niveles · Posadas</h1>
         <div class="splash-location">Posadas · Costanera</div>
-        <div class="splash-tagline">Recorrido arquitectónico integral en tiempo real sobre el río Paraná.</div>
+        <p class="splash-tagline">Recorrido interactivo en tiempo real con 55 cocheras, ascensores A/B/S, malla Low-Poly optimizada, sol NOAA y compresión Meshopt sobre el río Paraná.</p>
         <div class="splash-progress-wrap">
           <div class="splash-progress-meta">
-            <span id="splash-status">Inicializando motor 3D…</span>
+            <span id="splash-status">Inicializando motor Three.js…</span>
             <span id="splash-pct">0%</span>
           </div>
           <div class="splash-track"><div class="splash-fill" id="splash-fill"></div></div>
         </div>
+        <button id="splash-enter" class="primary" type="button" style="margin-top:4px;padding:10px 18px">Ingresar al visor 3D</button>
       </div>
 
       <div class="splash-footer-brand">
@@ -417,24 +355,14 @@
       <img src="./assets/splash_torre_edmon.jpg" alt="" />
     </div>
   </div>
+
   <aside>
     <div>
-      <h1>Torre Edmón · V154</h1>
-      <div class="sub">27°21'11.4"S 55°53'38.2"W · Costanera Posadas, Parque Paraguayo (Monolito y Solano López), Anfiteatro, Ascensores A/B/S, Cocheras y Exportador Lumion</div>
+      <h1 id="ui-title">Torre Edmón · V155</h1>
+      <div class="sub" id="ui-sub">27°21'12.6"S 55°53'38.6"W · Posadas · Costanera · Azimut 6,85° NNE · Three.js r187 PBR</div>
     </div>
 
-    <div>
-      <div class="top-actions">
-        <button id="btn-reset">Reset</button>
-        <button class="primary" id="btn-photo">Tomar Foto (JPG)</button>
-      </div>
-      <div class="pin-action-row">
-        <button class="pin-btn" id="btn-pin-mode">Marcar Pin de Error (#1)</button>
-        <button class="tag-btn" id="btn-tag-mode">Agregar Tag</button>
-      </div>
-    </div>
-
-    <div>
+    <div data-tab="explorar">
       <div class="sec-title">Movimiento de Cámara</div>
       <div class="mode-row">
         <button class="active" data-mode="orbit">Órbita</button>
@@ -443,13 +371,13 @@
       </div>
       <div class="speed-row">
         <span>Velocidad</span>
-        <input id="speed" type="range" min="0.4" max="3.0" step="0.1" value="1.0" />
+        <input id="speed" type="range" min="0.4" max="3.0" step="0.1" value="1.0" aria-label="Velocidad de desplazamiento" />
         <span id="speed-val">1.0×</span>
       </div>
     </div>
 
-    <div>
-      <div class="sec-title">Iluminación Posadas</div>
+    <div data-tab="explorar">
+      <div class="sec-title">Iluminación Solar · Posadas (NOAA)</div>
       <div class="mode-row" id="sun-presets">
         <button class="active" data-sun="atardecer">Atardecer</button>
         <button data-sun="mediodia">Mediodía</button>
@@ -457,13 +385,39 @@
       </div>
     </div>
 
-    <div>
+    <div data-tab="explorar">
+      <div class="sec-title">Vistas Externas</div>
+      <div class="list" id="cams-ext"></div>
+    </div>
+
+    <div data-tab="explorar">
+      <div class="sec-title">Vistas Internas</div>
+      <div class="list" id="cams-int"></div>
+    </div>
+
+    <div data-tab="capturar">
+      <div class="sec-title">Acciones Rápidas</div>
+      <div class="top-actions">
+        <button id="btn-reset">Reset</button>
+        <button class="primary" id="btn-photo">Tomar Foto (JPG)</button>
+      </div>
+    </div>
+
+    <div data-tab="revisar">
+      <div class="sec-title">Herramientas de Revisión</div>
+      <div class="pin-action-row">
+        <button class="pin-btn" id="btn-pin-mode">Marcar Pin de Error (#1)</button>
+        <button class="tag-btn" id="btn-tag-mode">Agregar Tag</button>
+      </div>
+    </div>
+
+    <div data-tab="revisar">
       <div class="sec-title">
         <span>Pines de Error Marcados</span>
         <span id="pins-count">0</span>
       </div>
       <div class="pins-list" id="pins-list">
-        <div class="pins-empty">Activá «Marcar Pin de Error» y hacé clic en cualquier parte del modelo 3D para fijar un número georreferenciado.</div>
+        <div class="pins-empty">Activá «Marcar Pin de Error» y hacé clic en el modelo 3D para fijar un punto georreferenciado.</div>
       </div>
       <div class="pins-footer" id="pins-footer" style="display:none;">
         <button class="primary" id="btn-copy-pins">Copiar reporte</button>
@@ -471,29 +425,17 @@
       </div>
     </div>
 
-    <div>
-      <div class="sec-title">Vistas Externas</div>
-      <div class="list" id="cams-ext"></div>
-    </div>
-
-    <div>
-      <div class="sec-title">Vistas Internas</div>
-      <div class="list" id="cams-int"></div>
-    </div>
-
-    <div>
+    <div data-tab="revisar">
       <div class="sec-title"><span>Tags del Proyecto</span><span id="tags-count">0</span></div>
-      <div class="pins-list" id="tags-list"><div class="pins-empty">Activá «Agregar Tag» y hacé clic en cualquier objeto para describirlo. Los tags no dejan marcas: se ven al hacer clic sobre el objeto.</div></div>
+      <div class="pins-list" id="tags-list"><div class="pins-empty">Activá «Agregar Tag» y hacé clic sobre cualquier objeto para describirlo.</div></div>
       <div class="pins-footer" id="tags-footer" style="display:none; grid-template-columns: 1fr;"><button class="primary" id="btn-copy-tags">Copiar reporte de tags</button></div>
     </div>
 
-    <div id="status">Cargando modelo integral V150 (torre, entorno y ascensores)…</div>
+    <div id="status">Cargando modelo integral V155 (Three.js PBR + Meshopt)…</div>
 
-    <div class="meta-box">
-      <strong>Órbita / Caja de Muñeca:</strong> Izq. rotar · Der. desplazar · WASD mover · Rueda zoom.<br />
-      <strong>Vuelo / Caminata:</strong> WASD mover · Q/E subir-bajar · Arrastrar mirar · Shift rápido.<br />
-      <strong>Caminata libre:</strong> elegí nivel y punto de partida en «Caminata libre». Puertas y ascensores se abren al acercarte; en la cabina aparece la botonera.<br />
-      <strong>Motor:</strong> Three.js r187 (malla Low-Poly optimizada) · Pines georreferenciados · Clips 720p.
+    <div class="meta-box" data-tab="explorar">
+      <strong>Atajos:</strong> 1/2/3 modos · F foto · R clip · T trayecto · P pin · G tag · H panel · PgUp/PgDn nivel · Home reset.<br />
+      <strong>Motor:</strong> Three.js r187 · Malla Low-Poly optimizada · PBR procedural 512px · Meshopt · BVH picking · Sol NOAA Posadas.
     </div>
   </aside>
 
@@ -513,7 +455,7 @@
     <div id="tag-modal" role="dialog" aria-labelledby="tag-modal-title">
       <h2 id="tag-modal-title">Nuevo Tag</h2>
       <div id="tag-modal-info"></div>
-      <input id="tag-modal-nombre" type="text" maxlength="80" placeholder="Nombre corto (ej.: Ybyra Pyta frente)" />
+      <input id="tag-modal-nombre" type="text" maxlength="80" placeholder="Nombre corto (ej.: Ybyrá Pytá frente)" />
       <label class="tag-field">Alcance
         <select id="tag-modal-alcance">
           <option value="puntual">Solo este elemento (zona puntual)</option>
@@ -523,7 +465,7 @@
       <label class="tag-field" id="tag-radio-row">Radio de la zona (m)
         <input id="tag-modal-radio" type="number" min="0.5" max="60" step="0.5" value="2.5" />
       </label>
-      <textarea id="tag-modal-text" placeholder="Descripción / atributos. Ej.: Ybyra Pyta frondoso; de noche iluminado desde abajo con luz azul…"></textarea>
+      <textarea id="tag-modal-text" placeholder="Descripción / atributos del elemento…"></textarea>
       <div class="modal-actions">
         <button id="btn-tag-cancel">Cancelar</button>
         <button class="tag-btn active" id="btn-tag-save">Guardar Tag</button>
@@ -540,68 +482,95 @@
     import * as THREE from 'three';
     import { OrbitControls } from './vendor/OrbitControls.js';
     import { GLTFLoader } from './vendor/GLTFLoader.js';
+    import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
+    import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from './vendor/three-mesh-bvh.module.js';
     import { iniciarV136 } from './v136/ext_v136.js';
+    import { posicionSolarNOAA, horasClaveDia, atmosferaPorSol, ESTACIONES } from './v136/sol.js';
+    import { crearControlCalidad } from './v136/calidad.js';
+    import { construirBVHPickables } from './v136/lote.js';
+    import { Estado } from './v136/estado.js';
+
+    // Activar BVH acelerado en todo Three.js para picking < 2 ms
+    THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+    THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
+    THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+    const BUILD_REV = 'v155_20261229';
+    const QS = new URLSearchParams(location.search);
+    const FORCE_DEV = QS.get('dev') === '1' || QS.get('hornear') === '1';
+    const NO_SPLASH = QS.get('nosplash') === '1' || QS.get('hornear') === '1';
 
     const host = document.getElementById('canvas-host');
     const mainEl = document.getElementById('viewport-main');
     const statusEl = document.getElementById('status');
 
+    // Georreferencia canónica única (05_GEO_CANON.json -> canon/geo_canon.json)
+    const GEO = {
+      lat0: -27.35351, lon0: -55.8940528, dms: "27°21'12.6\"S 55°53'38.6\"W",
+      azDeg: 6.85, dx: 7.57, dy: 8.16, mLat: 110809.1068, mLon: 98942.6354,
+      zMsnmPb: 100.70, cx: 14.455, cy: 8.65,
+    };
+    let COS_AZ = Math.cos(GEO.azDeg * Math.PI / 180);
+    let SIN_AZ = Math.sin(GEO.azDeg * Math.PI / 180);
+
+    fetch(`../canon/geo_canon.json?rev=${BUILD_REV}`).then((r) => (r.ok ? r.json() : null)).then((g) => {
+      if (!g || !g.origen) return;
+      GEO.lat0 = g.origen.lat0; GEO.lon0 = g.origen.lon0;
+      GEO.dms = g.origen.dms_display || GEO.dms;
+      GEO.azDeg = g.orientacion?.az_plus_y_deg ?? GEO.azDeg;
+      GEO.dx = g.proyeccion_local?.dx_anchor_m ?? GEO.dx;
+      GEO.dy = g.proyeccion_local?.dy_anchor_m ?? GEO.dy;
+      GEO.mLat = g.proyeccion_local?.m_lat ?? GEO.mLat;
+      GEO.mLon = g.proyeccion_local?.m_lon ?? GEO.mLon;
+      GEO.zMsnmPb = g.altimetria?.z_msnm_pb ?? GEO.zMsnmPb;
+      if (Array.isArray(g.proyeccion_local?.centro_modelo)) {
+        GEO.cx = g.proyeccion_local.centro_modelo[0];
+        GEO.cy = g.proyeccion_local.centro_modelo[1];
+      }
+      COS_AZ = Math.cos(GEO.azDeg * Math.PI / 180);
+      SIN_AZ = Math.sin(GEO.azDeg * Math.PI / 180);
+      const subEl = document.getElementById('ui-sub');
+      if (subEl) subEl.textContent = `${GEO.dms} · Posadas · Costanera · Azimut ${GEO.azDeg.toFixed(2).replace('.', ',')}° NNE · Three.js r187 PBR`;
+    }).catch(() => {});
+
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.AgXToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.12;
     renderer.localClippingEnabled = true;
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xe4d5c3, 0.000052);
+    scene.fog = new THREE.FogExp2(0xe4d5c3, 0.000048);
 
-    // Atmospheric gradient sky dome (16 km radius) with solar glow & AgX/sRGB output
-    const SUN_PRESETS = {
-      atardecer: {
-        // Golden Hour Posadas: sol 262° OSO, elev 20° (baña fachada Oeste/Norte y refleja sobre el Paraná)
-        dir: new THREE.Vector3(-0.92, 0.34, 0.16).normalize(),
-        sunCol: 0xffd7a4, sunInt: 2.65,
-        hemiSky: 0xf4dfca, hemiGround: 0x4c463e, hemiInt: 0.78,
-        fillCol: 0x9bb8d9, fillInt: 0.52,
-        top: 0x3b6598, horizon: 0xebd1b5, bottom: 0x8e9ca8,
-        fogCol: 0xe4d5c3, fogDen: 0.000052,
-      },
-      mediodia: {
-        dir: new THREE.Vector3(0.52, 0.78, -0.35).normalize(),
-        sunCol: 0xfff5e4, sunInt: 2.40,
-        hemiSky: 0xf2f7fc, hemiGround: 0x4f5a49, hemiInt: 0.85,
-        fillCol: 0xbcd3e8, fillInt: 0.55,
-        top: 0x4d7fb4, horizon: 0xdbe6ef, bottom: 0x9fb2bd,
-        fogCol: 0xd8e5f0, fogDen: 0.000046,
-      },
-      manana: {
-        dir: new THREE.Vector3(0.84, 0.42, -0.34).normalize(),
-        sunCol: 0xffe4bc, sunInt: 2.50,
-        hemiSky: 0xeaf2fb, hemiGround: 0x4d5548, hemiInt: 0.80,
-        fillCol: 0xa9c4de, fillInt: 0.50,
-        top: 0x4374a8, horizon: 0xe6dfd6, bottom: 0x95a8b5,
-        fogCol: 0xe1e4e8, fogDen: 0.000048,
-      },
-    };
+    // Render a demanda (0% GPU en reposo; agua se congela tras 3 s sin movimiento)
+    let sucio = true;
+    let ultimaActividadMs = performance.now();
+    function pedirRender(marcarActividad = true) {
+      sucio = true;
+      if (marcarActividad) ultimaActividadMs = performance.now();
+    }
+
+    // Iluminación real por efemérides NOAA (Posadas UTC-3)
     let activeSunKey = 'atardecer';
-    let currentSunDir = SUN_PRESETS.atardecer.dir.clone();
-    let currentHemiBase = SUN_PRESETS.atardecer.hemiInt;
-    let currentFogBase = SUN_PRESETS.atardecer.fogDen;
+    let activeSeason = 'verano';
+    let activeHour = horasClaveDia(ESTACIONES.verano).atardecerGoldenH;
+    let currentSunDir = new THREE.Vector3(-0.9, 0.35, 0.15).normalize();
+    let currentHemiBase = 0.84;
+    let currentFogBase = 0.000048;
 
     const skyGeo = new THREE.SphereGeometry(16000, 32, 20);
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
-        topColor: { value: new THREE.Color(SUN_PRESETS.atardecer.top) },
-        horizonColor: { value: new THREE.Color(SUN_PRESETS.atardecer.horizon) },
-        bottomColor: { value: new THREE.Color(SUN_PRESETS.atardecer.bottom) },
+        topColor: { value: new THREE.Color(0x3b6598) },
+        horizonColor: { value: new THREE.Color(0xebd1b5) },
+        bottomColor: { value: new THREE.Color(0x8e9ca8) },
         sunDir: { value: currentSunDir.clone() },
-        sunColor: { value: new THREE.Color(SUN_PRESETS.atardecer.sunCol) },
+        sunColor: { value: new THREE.Color(0xffd7a4) },
       },
       vertexShader: `varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: `
@@ -611,9 +580,9 @@
         void main(){
           vec3 dir = normalize(vPos);
           float h = dir.y;
-          vec3 col = h >= 0.0 ? mix(horizonColor, topColor, pow(h, 0.55)) : mix(horizonColor, bottomColor, pow(-h, 0.6));
+          vec3 col = h >= 0.0 ? mix(horizonColor, topColor, pow(h, 0.52)) : mix(horizonColor, bottomColor, pow(-h, 0.6));
           float sd = max(dot(dir, normalize(sunDir)), 0.0);
-          col += sunColor * (pow(sd, 24.0) * 0.22 + pow(sd, 220.0) * 0.65) * smoothstep(-0.05, 0.12, h);
+          col += sunColor * (pow(sd, 24.0) * 0.24 + pow(sd, 220.0) * 0.68) * smoothstep(-0.05, 0.12, h);
           gl_FragColor = vec4(col, 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -628,30 +597,42 @@
     const camera = new THREE.PerspectiveCamera(44, host.clientWidth / host.clientHeight, 0.15, 18000);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
+    controls.dampingFactor = 0.08;
+    controls.addEventListener('change', () => pedirRender(true));
 
-    const hemi = new THREE.HemisphereLight(SUN_PRESETS.atardecer.hemiSky, SUN_PRESETS.atardecer.hemiGround, SUN_PRESETS.atardecer.hemiInt);
+    const hemi = new THREE.HemisphereLight(0xf4dfca, 0x4c463e, 0.84);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(SUN_PRESETS.atardecer.sunCol, SUN_PRESETS.atardecer.sunInt);
-    sun.position.set(14.5 + currentSunDir.x * 225, 18 + currentSunDir.y * 225, -8.65 + currentSunDir.z * 225);
+    const sun = new THREE.DirectionalLight(0xffd7a4, 2.60);
     sun.target.position.set(14.5, 18, -8.65);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.camera.near = 10;
     sun.shadow.camera.far = 520;
-    const d = 140;
-    sun.shadow.camera.left = -d;
-    sun.shadow.camera.right = d;
-    sun.shadow.camera.top = d;
-    sun.shadow.camera.bottom = -d;
-    sun.shadow.bias = -0.0003;
-    sun.shadow.normalBias = 0.035;
+    const dShadow = 140;
+    sun.shadow.camera.left = -dShadow; sun.shadow.camera.right = dShadow;
+    sun.shadow.camera.top = dShadow; sun.shadow.camera.bottom = -dShadow;
+    sun.shadow.bias = -0.00025;
+    sun.shadow.normalBias = 0.03;
     scene.add(sun);
     scene.add(sun.target);
 
-    const fill = new THREE.DirectionalLight(SUN_PRESETS.atardecer.fillCol, SUN_PRESETS.atardecer.fillInt);
-    fill.position.set(-90, 60, 110);
+    // Relleno dinámico opuesto al sol (25° elevación)
+    const fill = new THREE.DirectionalLight(0x9bb8d9, 0.54);
     scene.add(fill);
+
+    // Referencias globales declaradas antes de calidad/sun (evita TDZ)
+    let torreRoot = null, entornoRoot = null, ascRoot = null, V = null;
+    const casaOn = () => !!(V && V.casaActiva);
+    const casaFuera = (y) => casaOn() && (y > V.casaZ + 2.52 || y < V.casaZ - 0.38);
+
+    // Calidad adaptativa (Alto / Medio / Ahorro + autodetección SwiftShader/RAM)
+    const calidad = crearControlCalidad({
+      renderer, scene, sun,
+      onAplicar: (p) => {
+        if (!casaOn() && scene.fog) scene.fog.density = currentFogBase * p.fogMul;
+        pedirRender(true);
+      },
+    });
 
     const uWaterTime = { value: 0 };
     function aplicarAgua(raices) {
@@ -662,13 +643,14 @@
           if (hechos.has(m) || !/RiverParana|PoolWater/i.test(m.name || '')) continue;
           hechos.add(m);
           const esRio = /RiverParana/i.test(m.name);
-          m.roughness = esRio ? 0.14 : 0.08;
-          m.metalness = esRio ? 0.18 : 0.10;
-          m.envMapIntensity = 1.65;
+          if (!esRio) m.color.setHex(0x3ba8bc); // agua turquesa luminosa pileta terraza
+          m.roughness = esRio ? 0.12 : 0.06;
+          m.metalness = esRio ? 0.20 : 0.12;
+          m.envMapIntensity = 1.75;
           m.onBeforeCompile = (sh) => {
             sh.uniforms.uWaterTime = uWaterTime;
-            sh.uniforms.uWaveScale = { value: esRio ? 0.16 : 2.2 };
-            sh.uniforms.uWaveAmp = { value: esRio ? 0.055 : 0.035 };
+            sh.uniforms.uWaveScale = { value: esRio ? 0.16 : 2.3 };
+            sh.uniforms.uWaveAmp = { value: esRio ? 0.055 : 0.038 };
             sh.vertexShader = sh.vertexShader
               .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
               .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
@@ -682,64 +664,68 @@
                 normal = normalize(normal + vec3(w1 * uWaveAmp, 0.0, w2 * uWaveAmp));
               }`);
           };
-          m.customProgramCacheKey = () => 'v150_water_' + m.name;
+          m.customProgramCacheKey = () => 'v155_water_' + m.name;
           m.needsUpdate = true;
         }
       });
     }
 
-    function applySunPreset(key) {
-      const p = SUN_PRESETS[key] || SUN_PRESETS.atardecer;
-      activeSunKey = key;
-      currentSunDir.copy(p.dir);
-      currentHemiBase = p.hemiInt;
-      currentFogBase = p.fogDen;
-      sun.color.setHex(p.sunCol); sun.intensity = p.sunInt;
-      hemi.color.setHex(p.hemiSky); hemi.groundColor.setHex(p.hemiGround); hemi.intensity = p.hemiInt * 0.78;
-      fill.color.setHex(p.fillCol); fill.intensity = p.fillInt;
-      skyMat.uniforms.topColor.value.setHex(p.top);
-      skyMat.uniforms.horizonColor.value.setHex(p.horizon);
-      skyMat.uniforms.bottomColor.value.setHex(p.bottom);
-      skyMat.uniforms.sunDir.value.copy(p.dir);
-      skyMat.uniforms.sunColor.value.setHex(p.sunCol);
-      scene.fog.color.setHex(p.fogCol);
-      if (!casaOn()) scene.fog.density = p.fogDen;
-      document.querySelectorAll('#sun-presets [data-sun]').forEach((b) => b.classList.toggle('active', b.dataset.sun === key));
+    function applySolarTime(hourLocal, seasonId = activeSeason, presetKey = null) {
+      const est = ESTACIONES[seasonId] || ESTACIONES.verano;
+      activeSeason = est.id;
+      activeHour = Math.max(6, Math.min(20, Number(hourLocal) || 12.75));
+      activeSunKey = presetKey || '';
+      const sol = posicionSolarNOAA({
+        month: est.month, day: est.day, hourLocal: activeHour,
+        lat: GEO.lat0, lon: GEO.lon0, azPlusYDeg: GEO.azDeg,
+      });
+      const atm = atmosferaPorSol(sol);
+      currentSunDir.copy(atm.dir);
+      currentHemiBase = atm.hemiInt;
+      currentFogBase = atm.fogDen;
+
+      sun.color.setHex(atm.sunCol); sun.intensity = atm.sunInt;
+      sun.position.set(14.5 + atm.dir.x * 225, 18 + atm.dir.y * 225, -8.65 + atm.dir.z * 225);
+      hemi.color.setHex(atm.hemiSky); hemi.groundColor.setHex(atm.hemiGround); hemi.intensity = atm.hemiInt * 0.84;
+      fill.color.setHex(atm.fillCol); fill.intensity = atm.fillInt;
+      fill.position.set(14.5 + atm.fillDir.x * 160, 18 + atm.fillDir.y * 160, -8.65 + atm.fillDir.z * 160);
+
+      skyMat.uniforms.topColor.value.setHex(atm.top);
+      skyMat.uniforms.horizonColor.value.setHex(atm.horizon);
+      skyMat.uniforms.bottomColor.value.setHex(atm.bottom);
+      skyMat.uniforms.sunDir.value.copy(atm.dir);
+      skyMat.uniforms.sunColor.value.setHex(atm.sunCol);
+      scene.fog.color.setHex(atm.fogCol);
+      if (!casaOn()) scene.fog.density = atm.fogDen * calidad.perfil.fogMul;
+
+      document.querySelectorAll('#sun-presets [data-sun]').forEach((b) => b.classList.toggle('active', b.dataset.sun === activeSunKey));
+      Estado.patch({ solPreset: activeSunKey, solHora: activeHour, solEstacion: activeSeason, solAz: atm.azDeg, solElev: atm.elevDeg });
       if (V && V.alCambiarSol) V.alCambiarSol();
+      pedirRender(true);
+    }
+
+    function applySunPreset(key) {
+      const est = ESTACIONES[activeSeason] || ESTACIONES.verano;
+      const clave = horasClaveDia({ month: est.month, day: est.day, lat: GEO.lat0, lon: GEO.lon0 });
+      const hora = key === 'manana' ? 9.0 : key === 'mediodia' ? clave.mediodiaH : clave.atardecerGoldenH;
+      applySolarTime(hora, activeSeason, key);
     }
     document.querySelectorAll('#sun-presets [data-sun]').forEach((b) => {
       b.addEventListener('click', () => applySunPreset(b.dataset.sun));
     });
 
-    // glTF Y-up: x = X_m, y = Z_m, z = -Y_m
-    const extPresets = [
+    // Presets declarativos cargados desde vistas.json (con fallback inmediato)
+    let extPresets = [
       { id: 'aerea_barranca', name: 'Aérea · Barranca, Costanera y Río', pos: [-60, 56, -102], target: [14.455, 14, -10], mode: 'orbit' },
       { id: 'acceso_414', name: 'Fachada Este · Frente, Pórtico 414 y Portones', pos: [47.5, 2.8, -12.0], target: [34.0, 1.8, -10.8], mode: 'orbit' },
       { id: 'fachada_norte', name: 'Fachada Norte (Balcones y Parrillas)', pos: [14.455, 28, -68], target: [14.455, 24, -14], mode: 'orbit' },
       { id: 'terraza_p14', name: 'Terraza P14 · Pileta 3,5×9 m, Solárium y Remate Curvo', pos: [40, 62, -26], target: [16, 49, -7], mode: 'orbit' },
-      { id: 'parque_paraguayo', name: 'Parque Paraguayo · Monolito y Mariscal Solano López', pos: [62, 6.2, 114], target: [76, 1.5, 92], mode: 'orbit' },
-      { id: 'encarnacion_ne', name: 'Desde la torre · Encarnación y Playa San José (NE)', pos: [14.5, 50, -15], target: [1820, 12, -2090], mode: 'orbit' },
-      { id: 'isla_medio_nw', name: 'Desde la torre · Isla del Medio y Río Paraná (NW)', pos: [14.5, 50, -15], target: [-5720, -6, -780], mode: 'orbit' },
     ];
-    const intPresets = [
-      { id: 'caja_muneca_p1', name: 'Casa de muñeca · 2° Piso (P1, 3 unidades)', pos: [14.455, 27.9, -27.5], target: [14.455, 6.4, -8.65], mode: 'orbit', casaZ: 5.72 },
-      { id: 'caja_muneca_p10', name: 'Casa de muñeca · Planta tipo (P10)', pos: [14.455, 55.5, -27.5], target: [14.455, 34.0, -8.65], mode: 'orbit', casaZ: 33.26 },
+    let intPresets = [
       { id: 'hall_recepcion_led', name: 'PB · Hall Recepción (Y 7,90–14,06 m)', pos: [24.2, 1.75, -10.2], target: [20.4, 1.45, -13.8], mode: 'walk' },
-      { id: 'hall_servicio_pb', name: 'PB · Palier Servicio, Ascensores y Salida', pos: [13.9, 1.72, -7.4], target: [13.9, 1.35, -4.4], mode: 'walk' },
       { id: 'p10_living_balcon', name: 'P10 · Living, Comedor e Isla Balcón', pos: [25.8, 34.91, -11.4], target: [18.0, 34.5, -14.2], mode: 'walk' },
-      { id: 'p10_cocina_barra', name: 'P10 · Cocina lineal, Heladera 2 puertas y Barra', pos: [17.0, 34.91, -10.8], target: [15.5, 34.3, -13.6], mode: 'walk' },
-      { id: 'p10_master_suite', name: 'P10 · Dormitorio Master Suite', pos: [24.2, 34.91, -3.5], target: [27.5, 34.6, -3.5], mode: 'walk' },
-      { id: 'p14_gym_interior', name: 'P14 · Gym Interior (Vista Río)', pos: [21.5, 48.66, -2.5], target: [24.8, 48.3, -6.2], mode: 'walk' },
-      { id: 'ss_cocheras', name: 'SS −2,80 · 22 Cocheras, Salas e Incendio', pos: [4.2, -1.05, -18.2], target: [16.0, -1.65, -12.2], mode: 'walk' },
-      { id: 'basamento_cocheras', name: 'PB 0,00 · 17 Cocheras, Señalética y BIE', pos: [3.2, 1.65, -17.5], target: [3.5, 0.95, -4.5], mode: 'walk' },
     ];
-
-    let torreRoot = null;
-    let entornoRoot = null;
-    let ascRoot = null;
-    let V = null;
-    const casaOn = () => !!(V && V.casaActiva);
-    const casaFuera = (y) => casaOn() && (y > V.casaZ + 2.52 || y < V.casaZ - 0.38);
+    const presetMap = new Map();
 
     let camMode = 'orbit';
     let speedMul = 1.0;
@@ -748,23 +734,27 @@
     let draggingLook = false, lastX = 0, lastY = 0;
     const keys = new Set();
 
+    // Temporales sin asignaciones por cuadro
+    const _dir = new THREE.Vector3(), _delta = new THREE.Vector3();
+    const _fwd = new THREE.Vector3(), _right = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+    const _q = new THREE.Quaternion(), _eul = new THREE.Euler(0, 0, 0, 'YXZ');
+
     function setMode(m) {
       camMode = m;
       controls.enabled = (m === 'orbit');
-      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === m));
+      camera.getWorldDirection(_dir);
       if (m !== 'orbit') {
-        const dir = new THREE.Vector3();
-        camera.getWorldDirection(dir);
-        yaw = Math.atan2(-dir.x, -dir.z);
-        pitch = Math.asin(Math.max(-0.98, Math.min(0.98, dir.y)));
+        yaw = Math.atan2(-_dir.x, -_dir.z);
+        pitch = Math.asin(Math.max(-0.98, Math.min(0.98, _dir.y)));
         walkEyeY = camera.position.y;
       } else {
-        const dir = new THREE.Vector3();
-        camera.getWorldDirection(dir);
-        controls.target.copy(camera.position).addScaledVector(dir, 12);
+        controls.target.copy(camera.position).addScaledVector(_dir, 12);
         controls.update();
       }
+      Estado.set('modo', m);
       if (V) V.alCambiarModo(m);
+      pedirRender(true);
     }
 
     function applyPreset(p, btnEl) {
@@ -775,76 +765,131 @@
       controls.target.set(...p.target);
       controls.update();
       setMode(p.mode || 'orbit');
-      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.cam-btn').forEach((b) => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+      pedirRender(true);
     }
 
-    function populateCams(list, el) {
-      list.forEach((p, idx) => {
-        const b = document.createElement('button');
-        b.className = 'cam-btn';
-        b.textContent = p.name;
-        b.addEventListener('click', () => applyPreset(p, b));
-        el.appendChild(b);
-        if (el.id === 'cams-ext' && idx === 0) applyPreset(p, b);
+    function applyPresetById(id) {
+      const entry = presetMap.get(id);
+      if (!entry) return false;
+      applyPreset(entry.preset, entry.btn);
+      return true;
+    }
+
+    function renderCameraLists() {
+      const elExt = document.getElementById('cams-ext');
+      const elInt = document.getElementById('cams-int');
+      elExt.innerHTML = ''; elInt.innerHTML = ''; presetMap.clear();
+      const fillList = (list, el) => {
+        list.forEach((p, idx) => {
+          const b = document.createElement('button');
+          b.className = 'cam-btn';
+          b.textContent = p.name;
+          b.addEventListener('click', () => applyPreset(p, b));
+          el.appendChild(b);
+          presetMap.set(p.id, { preset: p, btn: b });
+          if (el.id === 'cams-ext' && idx === 0 && !currentTag) applyPreset(p, b);
+        });
+      };
+      fillList(extPresets, elExt);
+      fillList(intPresets, elInt);
+      const cur = presetMap.get(currentTag) || presetMap.get(extPresets[0]?.id);
+      if (cur) cur.btn.classList.add('active');
+    }
+
+    fetch(`./vistas.json?rev=${BUILD_REV}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (j && Array.isArray(j.externas) && Array.isArray(j.internas)) {
+        extPresets = j.externas;
+        intPresets = j.internas;
+      }
+      renderCameraLists();
+    }).catch(() => renderCameraLists());
+    // Encuadre inicial inmediato
+    applyPreset(extPresets[0], null);
+
+    // Pickables limpios + BVH perezoso (0 ms y 0 MB en el arranque; se construye al primer clic de picking)
+    const pickables = [];
+    let bvhListo = false;
+    function asegurarBVH() {
+      if (bvhListo) return;
+      bvhListo = true;
+      construirBVHPickables(pickables.filter((m) => {
+        const g = m.geometry;
+        const tris = g && (g.index ? g.index.count : (g.attributes.position ? g.attributes.position.count : 0)) / 3;
+        return tris >= 800;
+      }));
+    }
+    function reconstruirPickables() {
+      pickables.length = 0;
+      bvhListo = false;
+      const skipNames = new Set(['SkyDome', 'PinGroup', 'Recorrido_trazado']);
+      scene.traverse((o) => {
+        if (!o.isMesh || !o.geometry) return;
+        let p = o;
+        while (p) { if (skipNames.has(p.name)) return; p = p.parent; }
+        pickables.push(o);
       });
     }
-    populateCams(extPresets, document.getElementById('cams-ext'));
-    populateCams(intPresets, document.getElementById('cams-int'));
-
-    const BUILD_REV = 'v154_20261225';
     function registrarPickables(...raices) {
-      for (const r of raices) {
-        if (!r) continue;
-        r.traverse((n) => {
-          if (n.isMesh && !pickables.includes(n)) pickables.push(n);
-        });
-      }
+      bvhListo = false;
+      for (const r of raices) r && r.traverse((n) => { if (n.isMesh && !pickables.includes(n)) pickables.push(n); });
     }
+
+    function resetVista() {
+      const first = presetMap.get(extPresets[0]?.id);
+      if (first) applyPreset(first.preset, first.btn);
+      statusEl.textContent = 'Vista reiniciada al encuadre maestro.';
+    }
+    function togglePanel() {
+      document.body.classList.toggle('collapsed');
+      const abierto = !document.body.classList.contains('collapsed');
+      toggleUiBtn.textContent = abierto ? 'Ocultar panel' : 'Mostrar panel';
+      Estado.set('panelAbierto', abierto);
+      setTimeout(onResize, 30);
+    }
+
+    // Iniciar extensión V155
     V = iniciarV136({
       scene, camera, renderer, controls, sun, hemi, statusEl, skyMat, aside: document.querySelector('aside'), rev: BUILD_REV,
       getMode: () => camMode, setMode, getTag: () => currentTag,
-      getLook: () => ({ yaw, pitch }), setLook: (y, p) => { yaw = y; pitch = p || 0; },
+      getLook: () => ({ yaw, pitch }), setLook: (y, p) => { yaw = y; pitch = p || 0; pedirRender(true); },
       pickAt: (e) => pickAt(e), onResize: () => onResize(),
-      registrarPickables, aplicarAgua,
+      registrarPickables, reconstruirPickables, aplicarAgua, pedirRender,
       getSunDir: () => currentSunDir, getHemiBase: () => currentHemiBase, getFogBase: () => currentFogBase,
+      tomarFoto: () => tomarFoto(),
+      togglePin: () => togglePinMode(),
+      toggleTag: () => toggleTagMode(),
+      resetVista, togglePanel,
+      setCalidad: (c) => calidad.aplicar(c, true),
+      setSolHora: (h, est) => applySolarTime(h, est, null),
+      applySunPreset,
     });
-    window.__edmon = { V, scene, camera, controls, renderer, THREE, applySunPreset };
-    document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      const firstBtn = document.getElementById('cams-ext').firstChild;
-      applyPreset(extPresets[0], firstBtn);
-      statusEl.textContent = 'Vista reiniciada al encuadre maestro.';
-    });
+    applySunPreset('atardecer');
 
+    window.__edmon = {
+      V, scene, camera, controls, renderer, THREE, Estado, calidad,
+      applySunPreset, applySolarTime, applyPresetById, pedirRender,
+      getPickablesCount: () => pickables.length,
+    };
+
+    document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    document.getElementById('btn-reset').addEventListener('click', resetVista);
     const speedInput = document.getElementById('speed');
     const speedVal = document.getElementById('speed-val');
-    speedInput.addEventListener('input', () => {
-      speedMul = Number(speedInput.value);
-      speedVal.textContent = `${speedMul.toFixed(1)}×`;
-    });
-
+    speedInput.addEventListener('input', () => { speedMul = Number(speedInput.value); speedVal.textContent = `${speedMul.toFixed(1)}×`; });
     const toggleUiBtn = document.getElementById('toggle-ui');
-    toggleUiBtn.addEventListener('click', () => {
-      document.body.classList.toggle('collapsed');
-      toggleUiBtn.textContent = document.body.classList.contains('collapsed') ? 'Mostrar panel' : 'Ocultar panel';
-      setTimeout(onResize, 30);
-    });
+    toggleUiBtn.addEventListener('click', togglePanel);
 
     // =========================================================================
-    // SISTEMA DE PINES DE ERROR NUMERADOS Y GEORREFERENCIADOS (V109 + WGS84)
+    // SISTEMA DE PINES DE ERROR GEORREFERENCIADOS (05_GEO_CANON.json)
     // =========================================================================
-    const pickables = [];
     const pinGroup = new THREE.Group();
     pinGroup.name = 'PinGroup';
     pinGroup.userData.noClip = true;
     scene.add(pinGroup);
     const pinObjects = new Map();
-    let pins = [];
-    let pinMode = false;
-    let pinEditando = null;      // número del pin con el editor abierto
-    let pinReubicando = null;    // número del pin esperando un clic para reubicarse
-    let pendingPin = null;
+    let pins = [], pinMode = false, pinEditando = null, pinReubicando = null, pendingPin = null;
 
     const btnPinMode = document.getElementById('btn-pin-mode');
     const nextPinNumEl = document.getElementById('next-pin-num');
@@ -856,36 +901,26 @@
     const pinModalCoords = document.getElementById('pin-modal-coords');
     const pinModalText = document.getElementById('pin-modal-text');
 
-    const AZ_RAD = 6.85 * Math.PI / 180;
-    const COS_AZ = Math.cos(AZ_RAD);
-    const SIN_AZ = Math.sin(AZ_RAD);
-
     function gltfToGeoref(pt, meshName) {
-      // glTF Y-up -> Torre Edmon Local (X=gx, Y=-gz, Z=gy)
       const X = Number(pt.x.toFixed(3));
       const Y = Number((-pt.z).toFixed(3));
       const Z = Number(pt.y.toFixed(3));
-      // Inverse of ll2xy (osm_anchor_v138: dx=7.57, dy=8.16, az=6.85 deg NNE)
-      const u = X - 14.455 - 7.57;
-      const v = Y - 8.65 - 8.16;
+      const u = X - GEO.cx - GEO.dx;
+      const v = Y - GEO.cy - GEO.dy;
       const dE = u * COS_AZ + v * SIN_AZ;
       const dN = -u * SIN_AZ + v * COS_AZ;
-      const lat = Number((-27.35351 + dN / 110809.1068).toFixed(7));
-      const lon = Number((-55.8940528 + dE / 98942.6354).toFixed(7));
-      const z_msnm = Number((100.70 + Z).toFixed(2));
-
+      const lat = Number((GEO.lat0 + dN / GEO.mLat).toFixed(7));
+      const lon = Number((GEO.lon0 + dE / GEO.mLon).toFixed(7));
+      const z_msnm = Number((GEO.zMsnmPb + Z).toFixed(2));
       let nivel = 'Entorno / Contexto';
       if (X >= -12.5 && X <= 37.5 && Y >= -9.5 && Y <= 25.5) {
         if (Z < -1.2) nivel = 'SS (-2.80 m)';
         else if (Z < 2.2) nivel = 'PB (±0.00 m)';
         else if (Z < 5.2) nivel = 'EP (+2.80 m)';
-        else if (Z < 45.55) {
-          const pnum = Math.max(1, Math.min(13, Math.floor((Z - 5.72) / 3.06) + 1));
-          nivel = `Piso P${pnum}`;
-        } else if (Z < 50.4) nivel = 'Terraza P14 (+47.01 m)';
+        else if (Z < 45.55) nivel = `Piso P${Math.max(1, Math.min(13, Math.floor((Z - 5.72) / 3.06) + 1))}`;
+        else if (Z < 50.4) nivel = 'Terraza P14 (+47.01 m)';
         else nivel = 'Remate / Tanque (+50.13..55.67 m)';
       }
-
       return {
         local_torre_m: { X, Y, Z },
         gltf_yup_m: { x: Number(pt.x.toFixed(3)), y: Number(pt.y.toFixed(3)), z: Number(pt.z.toFixed(3)) },
@@ -895,76 +930,49 @@
       };
     }
 
-    function nextPinNumber() {
-      return pins.reduce((mx, p) => Math.max(mx, Number(p.numero) || 0), 0) + 1;
-    }
-
+    function nextPinNumber() { return pins.reduce((mx, p) => Math.max(mx, Number(p.numero) || 0), 0) + 1; }
     function updatePinModeUI() {
       const nxt = nextPinNumber();
       nextPinNumEl.textContent = String(nxt);
       btnPinMode.classList.toggle('active', pinMode);
       mainEl.classList.toggle('pin-mode', pinMode);
       btnPinMode.textContent = pinMode ? `Salir de Modo Pin (#${nxt})` : `Marcar Pin de Error (#${nxt})`;
+      Estado.set('pinMode', pinMode);
     }
 
     function makePinBadgeTexture(num) {
-      const cv = document.createElement('canvas');
-      cv.width = 160;
-      cv.height = 160;
+      const cv = document.createElement('canvas'); cv.width = cv.height = 160;
       const ctx = cv.getContext('2d');
-      ctx.clearRect(0, 0, 160, 160);
-      ctx.beginPath();
-      ctx.arc(80, 80, 62, 0, Math.PI * 2);
-      ctx.fillStyle = '#c94238';
-      ctx.fill();
-      ctx.lineWidth = 10;
-      ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 64px Consolas, monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.beginPath(); ctx.arc(80, 80, 62, 0, Math.PI * 2);
+      ctx.fillStyle = '#c94238'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 64px Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(`#${num}`, 80, 84);
-      const tex = new THREE.CanvasTexture(cv);
-      tex.needsUpdate = true;
-      return tex;
+      const tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
     }
+
+    const PIN_MAT_RED = new THREE.MeshBasicMaterial({ color: 0xc94238 });
+    const PIN_MAT_WHT = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const PIN_GEO_TIP = new THREE.SphereGeometry(0.18, 12, 12);
+    const PIN_GEO_POLE = new THREE.CylinderGeometry(0.055, 0.055, 1.55, 10);
 
     function createPinMarker3D(pin) {
       const g = new THREE.Group();
       const { x, y, z } = pin.gltf_yup_m;
       g.position.set(x, y, z);
-
-      const matRed = new THREE.MeshBasicMaterial({ color: 0xc94238 });
-      const matWhite = new THREE.MeshBasicMaterial({ color: 0xffffff });
-
-      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), matWhite);
-      g.add(tip);
-
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.55, 10), matRed);
-      pole.position.y = 0.78;
-      g.add(pole);
-
-      const sprMat = new THREE.SpriteMaterial({
-        map: makePinBadgeTexture(pin.numero),
-        depthTest: false,
-        depthWrite: false,
-      });
-      const sprite = new THREE.Sprite(sprMat);
-      sprite.position.y = 1.95;
-      sprite.scale.set(1.85, 1.85, 1);
-      sprite.renderOrder = 999;
-      g.add(sprite);
-
+      g.add(new THREE.Mesh(PIN_GEO_TIP, PIN_MAT_WHT));
+      const pole = new THREE.Mesh(PIN_GEO_POLE, PIN_MAT_RED); pole.position.y = 0.78; g.add(pole);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: makePinBadgeTexture(pin.numero), depthTest: false, depthWrite: false }));
+      sprite.position.y = 1.95; sprite.scale.set(1.85, 1.85, 1); sprite.renderOrder = 999; g.add(sprite);
       g.userData.pinNumber = pin.numero;
-      pinGroup.add(g);
-      pinObjects.set(pin.numero, g);
+      pinGroup.add(g); pinObjects.set(pin.numero, g);
+      pedirRender(true);
     }
 
     function rebuildPinMarkers() {
       while (pinGroup.children.length) pinGroup.remove(pinGroup.children[0]);
       pinObjects.clear();
       for (const p of pins) createPinMarker3D(p);
+      pedirRender(true);
     }
 
     function focusPin(pin) {
@@ -975,15 +983,14 @@
       dir.normalize().multiplyScalar(18);
       camera.position.copy(target).add(dir);
       controls.target.copy(target);
-      setMode('orbit');
-      controls.update();
-      statusEl.textContent = `Enfocado Pin #${pin.numero} (${pin.nivel_estimado}) · Local (${pin.local_torre_m.X}, ${pin.local_torre_m.Y}, ${pin.local_torre_m.Z})`;
+      setMode('orbit'); controls.update();
+      statusEl.textContent = `Enfocado Pin #${pin.numero} (${pin.nivel_estimado})`;
     }
 
     function formatPinsReport() {
       return pins.map((p) =>
         `PIN #${p.numero} [${p.nivel_estimado}] — ${p.descripcion}\n` +
-        `  Local V109 (m): X=${p.local_torre_m.X}, Y=${p.local_torre_m.Y}, Z=${p.local_torre_m.Z}\n` +
+        `  Local V155 (m): X=${p.local_torre_m.X}, Y=${p.local_torre_m.Y}, Z=${p.local_torre_m.Z}\n` +
         `  WGS84: lat=${p.wgs84.lat}, lon=${p.wgs84.lon}, z=${p.wgs84.z_msnm} msnm`
       ).join('\n\n');
     }
@@ -992,69 +999,43 @@
     const HAS_LOCAL_PIN_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
     async function persistPins() {
       try { localStorage.setItem(PINS_LS_KEY, JSON.stringify(pins)); } catch {}
-      if (!HAS_LOCAL_PIN_API) {
-        statusEl.textContent = `${pins.length} pin(es) guardados en navegador (usá «Copiar reporte» para enviar).`;
-        return;
-      }
+      if (!HAS_LOCAL_PIN_API) { statusEl.textContent = `${pins.length} pin(es) guardados en navegador.`; return; }
       try {
-        const r = await fetch('/api/pins', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ pins }),
-        });
+        const r = await fetch('/api/pins', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pins }) });
         if (!r.ok) throw new Error('static');
         const j = await r.json();
-        if (j.ok) {
-          statusEl.textContent = `${pins.length} pin(es) guardados en pines_errores_usuario.json`;
-        }
-      } catch {
-        statusEl.textContent = `${pins.length} pin(es) guardados en navegador (usá «Copiar reporte» para enviar).`;
-      }
+        if (j.ok) statusEl.textContent = `${pins.length} pin(es) guardados en pines_errores_usuario.json`;
+      } catch { statusEl.textContent = `${pins.length} pin(es) guardados en navegador.`; }
     }
 
     function buildPinEditor(p) {
       const box = document.createElement('div');
       box.style.cssText = 'display:grid;gap:6px;margin-top:6px;padding:8px;border:1px dashed var(--pin);border-radius:8px;background:rgba(0,0,0,.18)';
-      const ta = document.createElement('textarea');
-      ta.value = p.descripcion || '';
-      ta.rows = 3;
-      ta.style.cssText = 'width:100%;resize:vertical;font:inherit;font-size:12px;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--panel2,#1b2531);color:inherit';
-      const fila = document.createElement('div');
-      fila.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:6px';
+      const ta = document.createElement('textarea'); ta.value = p.descripcion || ''; ta.rows = 3;
+      ta.style.cssText = 'width:100%;resize:vertical;font:inherit;font-size:12px;padding:6px;border-radius:6px;border:1px solid var(--border);background:#1b2531;color:inherit';
+      const fila = document.createElement('div'); fila.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:6px';
       const mk = (lab, val) => {
-        const w = document.createElement('label');
-        w.style.cssText = 'display:grid;gap:2px;font-size:10.5px;color:var(--muted)';
-        w.textContent = lab;
-        const i = document.createElement('input');
-        i.type = 'number'; i.step = '0.01'; i.value = val;
-        i.style.cssText = 'width:100%;padding:5px;border-radius:6px;border:1px solid var(--border);background:var(--panel2,#1b2531);color:inherit;font:inherit;font-size:12px';
+        const w = document.createElement('label'); w.style.cssText = 'display:grid;gap:2px;font-size:10.5px;color:var(--muted)'; w.textContent = lab;
+        const i = document.createElement('input'); i.type = 'number'; i.step = '0.01'; i.value = val;
+        i.style.cssText = 'width:100%;min-height:44px;padding:5px;border-radius:6px;border:1px solid var(--border);background:#1b2531;color:inherit;font:inherit;font-size:12px';
         w.appendChild(i); fila.appendChild(w); return i;
       };
       const iX = mk('X (m)', p.local_torre_m.X), iY = mk('Y (m)', p.local_torre_m.Y), iZ = mk('Z (m)', p.local_torre_m.Z);
-      const acc = document.createElement('div');
-      acc.className = 'pin-card-btns';
-      const bOk = document.createElement('button');
-      bOk.className = 'pin-mini-btn primary'; bOk.textContent = 'Aplicar cambios';
+      const acc = document.createElement('div'); acc.className = 'pin-card-btns';
+      const bOk = document.createElement('button'); bOk.className = 'pin-mini-btn primary'; bOk.textContent = 'Aplicar';
       bOk.addEventListener('click', async () => {
         const X = Number(iX.value), Y = Number(iY.value), Z = Number(iZ.value);
-        if (![X, Y, Z].every(Number.isFinite)) { statusEl.textContent = 'Coordenadas inválidas.'; return; }
-        const geo = gltfToGeoref(new THREE.Vector3(X, Z, -Y), p.objeto_3d);
-        Object.assign(p, geo, { descripcion: ta.value.trim() || p.descripcion, editado: new Date().toISOString() });
-        pinEditando = null;
-        rebuildPinMarkers(); renderPinsList(); await persistPins();
-        statusEl.textContent = `Pin #${p.numero} actualizado.`;
+        if (![X, Y, Z].every(Number.isFinite)) return;
+        Object.assign(p, gltfToGeoref(new THREE.Vector3(X, Z, -Y), p.objeto_3d), { descripcion: ta.value.trim() || p.descripcion, editado: new Date().toISOString() });
+        pinEditando = null; rebuildPinMarkers(); renderPinsList(); await persistPins();
       });
-      const bRe = document.createElement('button');
-      bRe.className = 'pin-mini-btn'; bRe.textContent = pinReubicando === p.numero ? 'Cancelar reubicación' : 'Reubicar con clic';
+      const bRe = document.createElement('button'); bRe.className = 'pin-mini-btn'; bRe.textContent = pinReubicando === p.numero ? 'Cancelar' : 'Reubicar';
       bRe.addEventListener('click', () => {
         pinReubicando = (pinReubicando === p.numero) ? null : p.numero;
         mainEl.classList.toggle('pin-mode', pinReubicando !== null || pinMode);
-        statusEl.textContent = pinReubicando !== null ? `Hacé clic en el modelo para mover el Pin #${p.numero} (Esc cancela).` : 'Reubicación cancelada.';
         renderPinsList();
       });
-      acc.append(bOk, bRe);
-      box.append(ta, fila, acc);
-      return box;
+      acc.append(bOk, bRe); box.append(ta, fila, acc); return box;
     }
 
     function renderPinsList() {
@@ -1062,56 +1043,26 @@
       pinsFooterEl.style.display = pins.length ? 'grid' : 'none';
       pinsListEl.innerHTML = '';
       if (!pins.length) {
-        const d = document.createElement('div');
-        d.className = 'pins-empty';
-        d.textContent = 'Activá «Marcar Pin de Error» y hacé clic en cualquier parte del modelo 3D para fijar un número georreferenciado.';
-        pinsListEl.appendChild(d);
-        updatePinModeUI();
-        return;
+        const d = document.createElement('div'); d.className = 'pins-empty';
+        d.textContent = 'Activá «Marcar Pin de Error» y hacé clic en el modelo 3D para fijar un punto georreferenciado.';
+        pinsListEl.appendChild(d); updatePinModeUI(); return;
       }
       for (const p of pins) {
-        const card = document.createElement('div');
-        card.className = 'pin-card';
-        const head = document.createElement('div');
-        head.className = 'pin-head';
-        const badge = document.createElement('span');
-        badge.className = 'pin-badge';
-        badge.textContent = `#${p.numero}`;
-        const lvl = document.createElement('span');
-        lvl.className = 'pin-lvl';
-        lvl.textContent = p.nivel_estimado;
+        const card = document.createElement('div'); card.className = 'pin-card';
+        const head = document.createElement('div'); head.className = 'pin-head';
+        const badge = document.createElement('span'); badge.className = 'pin-badge'; badge.textContent = `#${p.numero}`;
+        const lvl = document.createElement('span'); lvl.className = 'pin-lvl'; lvl.textContent = p.nivel_estimado;
         head.append(badge, lvl);
-
-        const desc = document.createElement('div');
-        desc.className = 'pin-desc';
-        desc.textContent = p.descripcion;
-
-        const coord = document.createElement('div');
-        coord.className = 'pin-coord';
+        const desc = document.createElement('div'); desc.className = 'pin-desc'; desc.textContent = p.descripcion;
+        const coord = document.createElement('div'); coord.className = 'pin-coord';
         coord.textContent = `X:${p.local_torre_m.X} Y:${p.local_torre_m.Y} Z:${p.local_torre_m.Z} · ${p.wgs84.lat}, ${p.wgs84.lon}`;
-
-        const btns = document.createElement('div');
-        btns.className = 'pin-card-btns';
-        const bGo = document.createElement('button');
-        bGo.className = 'pin-mini-btn';
-        bGo.textContent = 'Ir al pin';
-        bGo.addEventListener('click', () => focusPin(p));
-        const bDel = document.createElement('button');
-        bDel.className = 'pin-mini-btn';
-        bDel.textContent = 'Borrar';
-        bDel.addEventListener('click', async () => {
-          pins = pins.filter(item => item.numero !== p.numero);
-          rebuildPinMarkers();
-          renderPinsList();
-          await persistPins();
-        });
-        const bEd = document.createElement('button');
-        bEd.className = 'pin-mini-btn';
-        bEd.textContent = pinEditando === p.numero ? 'Cerrar edición' : 'Editar';
+        const btns = document.createElement('div'); btns.className = 'pin-card-btns'; btns.style.gridTemplateColumns = '1fr 1fr 1fr';
+        const bGo = document.createElement('button'); bGo.className = 'pin-mini-btn'; bGo.textContent = 'Ir'; bGo.addEventListener('click', () => focusPin(p));
+        const bEd = document.createElement('button'); bEd.className = 'pin-mini-btn'; bEd.textContent = pinEditando === p.numero ? 'Cerrar' : 'Editar';
         bEd.addEventListener('click', () => { pinEditando = (pinEditando === p.numero) ? null : p.numero; renderPinsList(); });
-        btns.style.gridTemplateColumns = '1fr 1fr 1fr';
+        const bDel = document.createElement('button'); bDel.className = 'pin-mini-btn'; bDel.textContent = 'Borrar';
+        bDel.addEventListener('click', async () => { pins = pins.filter((i) => i.numero !== p.numero); rebuildPinMarkers(); renderPinsList(); await persistPins(); });
         btns.append(bGo, bEd, bDel);
-
         card.append(head, desc, coord, btns);
         if (pinEditando === p.numero) card.append(buildPinEditor(p));
         pinsListEl.appendChild(card);
@@ -1123,139 +1074,103 @@
       if (HAS_LOCAL_PIN_API) {
         try {
           const r = await fetch('/api/pins');
-          if (!r.ok) throw new Error('static');
-          const j = await r.json();
-          if (j.ok && Array.isArray(j.pins)) {
-            pins = j.pins;
-            rebuildPinMarkers();
-            renderPinsList();
-            return;
-          }
+          if (r.ok) { const j = await r.json(); if (j.ok && Array.isArray(j.pins)) { pins = j.pins; rebuildPinMarkers(); renderPinsList(); return; } }
         } catch {}
       }
-      try {
-        const raw = localStorage.getItem(PINS_LS_KEY);
-        if (raw) {
-          const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) {
-            pins = arr;
-            rebuildPinMarkers();
-            renderPinsList();
-          }
-        }
-      } catch {}
+      try { const raw = localStorage.getItem(PINS_LS_KEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) { pins = a; rebuildPinMarkers(); renderPinsList(); } } } catch {}
     }
 
-    btnPinMode.addEventListener('click', () => {
+    function togglePinMode() {
       pinMode = !pinMode;
-      if (!pinMode) {
-        pinModal.classList.remove('open');
-        pendingPin = null;
-      }
+      if (pinMode && tagMode) { tagMode = false; closeTagModal(); updateTagModeUI(); }
+      if (!pinMode) { pinModal.classList.remove('open'); pendingPin = null; }
       updatePinModeUI();
-      statusEl.textContent = pinMode
-        ? `Modo Pin activo: hacé clic en el modelo 3D para ubicar Pin #${nextPinNumber()}.`
-        : 'Modo Pin desactivado.';
-    });
-
-    document.getElementById('btn-pin-cancel').addEventListener('click', () => {
-      pinModal.classList.remove('open');
-      pendingPin = null;
-    });
-
+      statusEl.textContent = pinMode ? `Modo Pin activo: hacé clic en el modelo 3D para ubicar Pin #${nextPinNumber()}.` : 'Modo Pin desactivado.';
+    }
+    btnPinMode.addEventListener('click', togglePinMode);
+    document.getElementById('btn-pin-cancel').addEventListener('click', () => { pinModal.classList.remove('open'); pendingPin = null; });
     document.getElementById('btn-pin-save').addEventListener('click', async () => {
       if (!pendingPin) return;
-      const desc = pinModalText.value.trim() || `Corrección solicitada en Pin #${pendingPin.numero}`;
-      const record = {
+      const rec = {
         ...pendingPin,
-        descripcion: desc,
+        descripcion: pinModalText.value.trim() || `Corrección solicitada en Pin #${pendingPin.numero}`,
         timestamp: new Date().toISOString(),
-        camara_gltf: {
-          pos: [Number(camera.position.x.toFixed(2)), Number(camera.position.y.toFixed(2)), Number(camera.position.z.toFixed(2))],
-          target: [Number(controls.target.x.toFixed(2)), Number(controls.target.y.toFixed(2)), Number(controls.target.z.toFixed(2))],
-        },
+        camara_gltf: { pos: camera.position.toArray().map((n) => +n.toFixed(2)), target: controls.target.toArray().map((n) => +n.toFixed(2)) },
       };
-      pins.push(record);
-      createPinMarker3D(record);
-      pinModal.classList.remove('open');
-      pinModalText.value = '';
-      pendingPin = null;
-      renderPinsList();
-      await persistPins();
+      pins.push(rec); createPinMarker3D(rec); pinModal.classList.remove('open'); pinModalText.value = ''; pendingPin = null;
+      renderPinsList(); await persistPins();
     });
-
     document.getElementById('btn-copy-pins').addEventListener('click', async () => {
-      const txt = formatPinsReport();
-      try {
-        await navigator.clipboard.writeText(txt);
-        statusEl.textContent = `Reporte de ${pins.length} pin(es) copiado al portapapeles.`;
-      } catch {
-        statusEl.textContent = 'Pines ya guardados en canon/pines_errores_usuario.json.';
-      }
+      try { await navigator.clipboard.writeText(formatPinsReport()); statusEl.textContent = `Reporte de ${pins.length} pin(es) copiado.`; }
+      catch { statusEl.textContent = 'Pines guardados en canon/pines_errores_usuario.json.'; }
     });
-
     document.getElementById('btn-clear-pins').addEventListener('click', async () => {
-      pins = [];
-      try { localStorage.removeItem(PINS_LS_KEY); } catch {}
-      rebuildPinMarkers();
-      renderPinsList();
-      if (HAS_LOCAL_PIN_API) {
-        try { await fetch('/api/pins', { method: 'DELETE' }); } catch {}
-      }
+      pins = []; try { localStorage.removeItem(PINS_LS_KEY); } catch {}
+      rebuildPinMarkers(); renderPinsList();
+      if (HAS_LOCAL_PIN_API) { try { await fetch('/api/pins', { method: 'DELETE' }); } catch {} }
       statusEl.textContent = 'Todos los pines fueron eliminados.';
     });
 
-    // Raycast click-vs-drag detector so Orbit rotation still works seamlessly while in Pin Mode
+    // Raycaster acelerado con BVH (`firstHitOnly = true`)
     const raycaster = new THREE.Raycaster();
+    raycaster.firstHitOnly = true;
     const pointerNdc = new THREE.Vector2();
     let downX = 0, downY = 0;
 
-    renderer.domElement.addEventListener('pointerdown', (e) => {
-      downX = e.clientX;
-      downY = e.clientY;
-      if (camMode !== 'orbit') { draggingLook = true; lastX = e.clientX; lastY = e.clientY; }
-    });
+    function resolveHitName(hit) {
+      const m = hit.object;
+      if (m && m.userData && Array.isArray(m.userData.rangos) && hit.face) {
+        const vIdx = hit.face.a;
+        for (const rg of m.userData.rangos) {
+          if (vIdx >= rg.start && vIdx < rg.start + rg.count) return rg.name;
+        }
+      }
+      return (m && m.name) || 'modelo';
+    }
 
-    renderer.domElement.addEventListener('pointerup', (e) => {
-      if ((!pinMode && pinReubicando === null) || e.button !== 0) return;
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return; // dragged, not clicked
+    function pickAt(e) {
+      asegurarBVH();
       const rect = renderer.domElement.getBoundingClientRect();
       pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(pickables, true).filter((h) => {
-        if (casaFuera(h.point.y)) return false;
-        let o = h.object;
-        while (o) { if (!o.visible) return false; o = o.parent; }
-        return true;
-      });
-      if (!hits.length) {
-        statusEl.textContent = 'Hacé clic directamente sobre la torre o el entorno 3D.';
-        return;
+      raycaster.firstHitOnly = !casaOn();
+      const hits = raycaster.intersectObjects(pickables, false);
+      for (const h of hits) {
+        if (casaFuera(h.point.y)) continue;
+        let o = h.object, vis = true;
+        while (o) { if (!o.visible) { vis = false; break; } o = o.parent; }
+        if (vis) return h;
       }
-      const hit = hits[0];
+      return null;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downX = e.clientX; downY = e.clientY;
+      if (camMode !== 'orbit') { draggingLook = true; lastX = e.clientX; lastY = e.clientY; }
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if ((!pinMode && pinReubicando === null) || e.button !== 0) return;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return;
+      const hit = pickAt(e);
+      if (!hit) { statusEl.textContent = 'Hacé clic directamente sobre la torre o el entorno 3D.'; return; }
+      const objName = resolveHitName(hit);
       if (pinReubicando !== null) {
         const pin = pins.find((q) => q.numero === pinReubicando);
         if (pin) {
-          const g2 = gltfToGeoref(hit.point, hit.object.name || 'modelo');
+          const g2 = gltfToGeoref(hit.point, objName);
           Object.assign(pin, g2, { editado: new Date().toISOString() });
-          statusEl.textContent = `Pin #${pin.numero} reubicado a X=${g2.local_torre_m.X} Y=${g2.local_torre_m.Y} Z=${g2.local_torre_m.Z}.`;
           pinReubicando = null; mainEl.classList.toggle('pin-mode', pinMode);
           rebuildPinMarkers(); renderPinsList(); persistPins();
         }
         return;
       }
       const num = nextPinNumber();
-      const geo = gltfToGeoref(hit.point, hit.object.name || 'modelo');
+      const geo = gltfToGeoref(hit.point, objName);
       pendingPin = { numero: num, ...geo };
       pinModalTitle.textContent = `Nuevo Pin de Error #${num}`;
-      pinModalCoords.textContent =
-        `Nivel: ${geo.nivel_estimado}\n` +
-        `Local V109 (m): X=${geo.local_torre_m.X} · Y=${geo.local_torre_m.Y} · Z=${geo.local_torre_m.Z}\n` +
-        `WGS84: ${geo.wgs84.lat}, ${geo.wgs84.lon} (${geo.wgs84.z_msnm} msnm)`;
-      pinModalText.value = '';
-      pinModal.classList.add('open');
-      pinModalText.focus();
+      pinModalCoords.textContent = `Nivel: ${geo.nivel_estimado}\nLocal V155 (m): X=${geo.local_torre_m.X} · Y=${geo.local_torre_m.Y} · Z=${geo.local_torre_m.Z}\nWGS84: ${geo.wgs84.lat}, ${geo.wgs84.lon} (${geo.wgs84.z_msnm} msnm)`;
+      pinModalText.value = ''; pinModal.classList.add('open'); pinModalText.focus();
     });
 
     window.addEventListener('pointerup', () => { draggingLook = false; });
@@ -1264,29 +1179,26 @@
       yaw -= (e.clientX - lastX) * 0.0032;
       pitch = Math.max(-1.45, Math.min(1.45, pitch - (e.clientY - lastY) * 0.0032));
       lastX = e.clientX; lastY = e.clientY;
+      pedirRender(true);
     });
-
-    // Keyboard shortcuts (disable WASD while typing inside pin description modal)
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Escape') {
-        pinModal.classList.remove('open');
-        pendingPin = null;
+        pinModal.classList.remove('open'); pendingPin = null;
         if (pinMode) { pinMode = false; updatePinModeUI(); }
         if (pinReubicando !== null) { pinReubicando = null; mainEl.classList.toggle('pin-mode', pinMode); renderPinsList(); }
+        hideTagPopup(); closeTagModal();
+        if (tagMode) { tagMode = false; updateTagModeUI(); }
         return;
       }
       if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) return;
-      keys.add(e.code);
+      keys.add(e.code); pedirRender(true);
     });
     window.addEventListener('keyup', (e) => keys.delete(e.code));
 
     // =========================================================================
-    // TAGS INVISIBLES: descripcion/atributos por elemento puntual o por material (sin marcas 3D)
+    // TAGS INVISIBLES
     // =========================================================================
-    let tags = [];
-    let tagMode = false;
-    let pendingTag = null;
-    let editingTagId = null;
+    let tags = [], tagMode = false, pendingTag = null, editingTagId = null;
     const TAGS_LS_KEY = 'torre_edmon_tags_v1';
     const btnTagMode = document.getElementById('btn-tag-mode');
     const tagModal = document.getElementById('tag-modal');
@@ -1304,7 +1216,7 @@
     const tagsCountEl = document.getElementById('tags-count');
     const tagsFooterEl = document.getElementById('tags-footer');
 
-    function tagMats(t) { return t.materiales || (t.material ? [t.material] : []); }
+    const tagMats = (t) => t.materiales || (t.material ? [t.material] : []);
     function nextTagId() {
       const mx = tags.reduce((m, t) => Math.max(m, Number(String(t.id || '').replace(/\D/g, '')) || 0), 0);
       return `TAG-${String(mx + 1).padStart(3, '0')}`;
@@ -1313,432 +1225,297 @@
       const m = Array.isArray(hit.object.material) ? hit.object.material[(hit.face && hit.face.materialIndex) || 0] : hit.object.material;
       return (m && m.name) || 'sin_material';
     }
-    function pickAt(e) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(pickables, true).filter((h) => {
-        if (casaFuera(h.point.y)) return false;
-        let o = h.object;
-        while (o) { if (!o.visible) return false; o = o.parent; }
-        return true;
-      });
-      return hits.length ? hits[0] : null;
-    }
     function tagsAtHit(hit) {
-      const mat = hitMaterialName(hit);
-      const p = hit.point;
-      const out = tags.filter((t) => {
+      const mat = hitMaterialName(hit), p = hit.point;
+      return tags.filter((t) => {
         if (!tagMats(t).includes(mat)) return false;
         if (t.alcance === 'material') return true;
         const a = t.anclaje && t.anclaje.gltf_yup_m;
-        if (!a) return false;
-        return Math.hypot(p.x - a.x, p.y - a.y, p.z - a.z) <= (Number(t.radio_m) || 2.5);
-      });
-      return out.sort((a, b) => (a.alcance === 'puntual' ? 0 : 1) - (b.alcance === 'puntual' ? 0 : 1));
+        return a ? Math.hypot(p.x - a.x, p.y - a.y, p.z - a.z) <= (Number(t.radio_m) || 2.5) : false;
+      }).sort((a, b) => (a.alcance === 'puntual' ? 0 : 1) - (b.alcance === 'puntual' ? 0 : 1));
     }
     function scopeLabel(t) {
-      return t.alcance === 'material'
-        ? `Todos los elementos de material ${tagMats(t).join(', ')}`
-        : `Elemento puntual · radio ${t.radio_m || 2.5} m${t.anclaje ? ' · ' + t.anclaje.nivel_estimado : ''}`;
+      return t.alcance === 'material' ? `Material ${tagMats(t).join(', ')}` : `Puntual · r=${t.radio_m || 2.5} m${t.anclaje ? ' · ' + t.anclaje.nivel_estimado : ''}`;
     }
-
-    // Aplica cambios visuales declarados en tags (ej.: carpinteria de aluminio color aluminio, no negro)
     function applyTagVisuals() {
       const map = new Map();
-      for (const t of tags) {
-        if (t.alcance === 'material' && t.visual) for (const m of tagMats(t)) map.set(m, t.visual);
-      }
+      for (const t of tags) if (t.alcance === 'material' && t.visual) for (const m of tagMats(t)) map.set(m, t.visual);
+      const vistos = new Set();
       for (const mesh of pickables) {
         const m = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
-        if (!m || !m.color) continue;
+        if (!m || !m.color || vistos.has(m)) continue; vistos.add(m);
         const v = map.get(m.name);
         if (v) {
-          if (!mesh.userData.__origMat) mesh.userData.__origMat = { color: m.color.getHex(), metalness: m.metalness, roughness: m.roughness };
+          if (!m.userData.__origMat) m.userData.__origMat = { color: m.color.getHex(), metalness: m.metalness, roughness: m.roughness };
           m.color.set(v.color);
-          if (m.name === 'M_AluarA40Black') {
-            m.metalness = Math.max(v.metalness ?? 0.62, 0.62);
-            m.roughness = Math.min(v.roughness ?? 0.32, 0.32);
-          } else {
-            if (v.metalness !== undefined) m.metalness = v.metalness;
-            if (v.roughness !== undefined) m.roughness = v.roughness;
-          }
-          m.needsUpdate = true;
-        } else if (mesh.userData.__origMat) {
-          const o = mesh.userData.__origMat;
-          m.color.setHex(o.color); m.metalness = o.metalness; m.roughness = o.roughness;
-          delete mesh.userData.__origMat;
+          if (m.name === 'M_AluarA40Black') { m.metalness = Math.max(v.metalness ?? 0.72, 0.72); m.roughness = Math.min(v.roughness ?? 0.26, 0.26); }
+          else { if (v.metalness !== undefined) m.metalness = v.metalness; if (v.roughness !== undefined) m.roughness = v.roughness; }
           m.needsUpdate = true;
         }
       }
+      pedirRender(true);
     }
-
     function updateTagModeUI() {
       btnTagMode.classList.toggle('active', tagMode);
       mainEl.classList.toggle('tag-mode', tagMode);
       btnTagMode.textContent = tagMode ? 'Salir de Modo Tag' : 'Agregar Tag';
+      Estado.set('tagMode', tagMode);
     }
     function hideTagPopup() { tagPopup.classList.remove('open'); }
     function closeTagModal() { tagModal.classList.remove('open'); pendingTag = null; editingTagId = null; }
-
     function showTagPopup(list, clientX, clientY) {
       tagPopupBody.innerHTML = '';
       tagPopupTitle.textContent = list.length > 1 ? `Tags (${list.length})` : 'Tag';
       for (const t of list) {
-        const item = document.createElement('div');
-        item.className = 'tag-popup-item';
-        const nm = document.createElement('div');
-        nm.className = 'tag-popup-name';
-        nm.textContent = t.nombre || t.id;
-        const sc = document.createElement('div');
-        sc.className = 'tag-popup-scope';
-        sc.textContent = `${t.id} · ${scopeLabel(t)}`;
-        const tx = document.createElement('div');
-        tx.className = 'tag-popup-text';
-        tx.textContent = t.texto;
-        item.append(nm, sc, tx);
-        tagPopupBody.appendChild(item);
+        const item = document.createElement('div'); item.className = 'tag-popup-item';
+        const nm = document.createElement('div'); nm.className = 'tag-popup-name'; nm.textContent = t.nombre || t.id;
+        const sc = document.createElement('div'); sc.className = 'tag-popup-scope'; sc.textContent = `${t.id} · ${scopeLabel(t)}`;
+        const tx = document.createElement('div'); tx.className = 'tag-popup-text'; tx.textContent = t.texto;
+        item.append(nm, sc, tx); tagPopupBody.appendChild(item);
       }
       const rect = mainEl.getBoundingClientRect();
       tagPopup.classList.add('open');
       const w = tagPopup.offsetWidth, h = tagPopup.offsetHeight;
-      let left = clientX - rect.left + 14;
-      let top = clientY - rect.top + 14;
+      let left = clientX - rect.left + 14, top = clientY - rect.top + 14;
       if (left + w > rect.width - 8) left = Math.max(8, clientX - rect.left - w - 14);
       if (top + h > rect.height - 8) top = Math.max(8, rect.height - h - 8);
-      tagPopup.style.left = `${left}px`;
-      tagPopup.style.top = `${top}px`;
+      tagPopup.style.left = `${left}px`; tagPopup.style.top = `${top}px`;
     }
-
     async function persistTags() {
       try { localStorage.setItem(TAGS_LS_KEY, JSON.stringify(tags)); } catch {}
-      if (!HAS_LOCAL_PIN_API) {
-        statusEl.textContent = `${tags.length} tag(s) guardados en navegador (usá «Copiar reporte de tags» para enviar).`;
-        return;
-      }
+      if (!HAS_LOCAL_PIN_API) { statusEl.textContent = `${tags.length} tag(s) guardados en navegador.`; return; }
       try {
         const r = await fetch('/api/tags', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tags }) });
         const j = await r.json();
-        statusEl.textContent = j.ok
-          ? `${tags.length} tag(s) guardados en canon/tags_objetos.json y en la base canónica.`
-          : `Error guardando tags: ${j.error || 'desconocido'}`;
-      } catch {
-        statusEl.textContent = `${tags.length} tag(s) guardados en navegador (servidor local no disponible).`;
-      }
+        statusEl.textContent = j.ok ? `${tags.length} tag(s) guardados en canon/tags_objetos.json y propuesta.` : `Error tags: ${j.error || ''}`;
+      } catch { statusEl.textContent = `${tags.length} tag(s) guardados en navegador.`; }
     }
-
-    function formatTagsReport() {
-      return tags.map((t) => `TAG ${t.id} — ${t.nombre || ''}\n  Alcance: ${scopeLabel(t)}\n  ${t.texto}`).join('\n\n');
-    }
-
     function focusTag(t) {
-      const a = t.anclaje && t.anclaje.gltf_yup_m;
-      if (!a) return;
-      const target = new THREE.Vector3(a.x, a.y, a.z);
-      const dir = camera.position.clone().sub(target);
-      if (dir.length() < 0.5) dir.set(14, 10, 14);
-      dir.normalize().multiplyScalar(18);
-      camera.position.copy(target).add(dir);
-      controls.target.copy(target);
-      setMode('orbit');
-      controls.update();
-      statusEl.textContent = `Enfocado ${t.id} (${t.anclaje.nivel_estimado}). Hacé clic sobre el objeto para ver el tag.`;
+      const a = t.anclaje && t.anclaje.gltf_yup_m; if (!a) return;
+      const target = new THREE.Vector3(a.x, a.y, a.z), dir = camera.position.clone().sub(target);
+      if (dir.length() < 0.5) dir.set(14, 10, 14); dir.normalize().multiplyScalar(18);
+      camera.position.copy(target).add(dir); controls.target.copy(target); setMode('orbit'); controls.update();
     }
-
     function openTagModal(tagOrNew) {
-      const isEdit = !!tagOrNew.id;
-      editingTagId = isEdit ? tagOrNew.id : null;
-      pendingTag = isEdit ? null : tagOrNew;
-      const src = isEdit ? tagOrNew : tagOrNew;
+      const isEdit = !!tagOrNew.id; editingTagId = isEdit ? tagOrNew.id : null; pendingTag = isEdit ? null : tagOrNew;
       tagModalTitle.textContent = isEdit ? `Editar ${tagOrNew.id}` : 'Nuevo Tag';
-      tagModalInfo.textContent = isEdit
-        ? `Material: ${tagMats(tagOrNew).join(', ')}`
-        : `Material: ${src.material}\nObjeto 3D: ${src.geo.objeto_3d}\nNivel: ${src.geo.nivel_estimado}\nLocal V109 (m): X=${src.geo.local_torre_m.X} · Y=${src.geo.local_torre_m.Y} · Z=${src.geo.local_torre_m.Z}`;
+      tagModalInfo.textContent = isEdit ? `Material: ${tagMats(tagOrNew).join(', ')}` : `Material: ${tagOrNew.material}\nObjeto: ${tagOrNew.geo.objeto_3d}\nNivel: ${tagOrNew.geo.nivel_estimado}`;
       tagModalNombre.value = isEdit ? (tagOrNew.nombre || '') : '';
       tagModalAlcance.value = isEdit ? tagOrNew.alcance : 'puntual';
       tagModalRadio.value = isEdit ? (tagOrNew.radio_m || 2.5) : 2.5;
       tagModalText.value = isEdit ? tagOrNew.texto : '';
       tagRadioRow.style.display = tagModalAlcance.value === 'puntual' ? 'flex' : 'none';
-      tagModal.classList.add('open');
-      tagModalText.focus();
+      tagModal.classList.add('open'); tagModalText.focus();
     }
-
     function renderTagsList() {
       tagsCountEl.textContent = String(tags.length);
       tagsFooterEl.style.display = tags.length ? 'grid' : 'none';
       tagsListEl.innerHTML = '';
-      if (!tags.length) {
-        const d = document.createElement('div');
-        d.className = 'pins-empty';
-        d.textContent = 'Activá «Agregar Tag» y hacé clic en cualquier objeto para describirlo. Los tags no dejan marcas: se ven al hacer clic sobre el objeto.';
-        tagsListEl.appendChild(d);
-        return;
-      }
+      if (!tags.length) { const d = document.createElement('div'); d.className = 'pins-empty'; d.textContent = 'Activá «Agregar Tag» y hacé clic sobre cualquier objeto para describirlo.'; tagsListEl.appendChild(d); return; }
       for (const t of tags) {
-        const card = document.createElement('div');
-        card.className = 'pin-card';
-        const head = document.createElement('div');
-        head.className = 'pin-head';
-        const badge = document.createElement('span');
-        badge.className = 'pin-badge';
-        badge.style.background = 'var(--tag)';
-        badge.style.color = '#08141a';
-        badge.textContent = t.id;
-        const lvl = document.createElement('span');
-        lvl.className = 'pin-lvl';
-        lvl.textContent = t.nombre || scopeLabel(t);
+        const card = document.createElement('div'); card.className = 'pin-card';
+        const head = document.createElement('div'); head.className = 'pin-head';
+        const badge = document.createElement('span'); badge.className = 'pin-badge'; badge.style.background = 'var(--tag)'; badge.style.color = '#08141a'; badge.textContent = t.id;
+        const lvl = document.createElement('span'); lvl.className = 'pin-lvl'; lvl.textContent = t.nombre || scopeLabel(t);
         head.append(badge, lvl);
-        const desc = document.createElement('div');
-        desc.className = 'pin-desc';
-        desc.textContent = t.texto;
-        const coord = document.createElement('div');
-        coord.className = 'pin-coord';
-        coord.textContent = scopeLabel(t);
-        const btns = document.createElement('div');
-        btns.className = 'pin-card-btns';
+        const desc = document.createElement('div'); desc.className = 'pin-desc'; desc.textContent = t.texto;
+        const coord = document.createElement('div'); coord.className = 'pin-coord'; coord.textContent = scopeLabel(t);
+        const btns = document.createElement('div'); btns.className = 'pin-card-btns';
         btns.style.gridTemplateColumns = t.alcance === 'puntual' ? '1fr 1fr 1fr' : '1fr 1fr';
-        if (t.alcance === 'puntual') {
-          const bGo = document.createElement('button');
-          bGo.className = 'pin-mini-btn';
-          bGo.textContent = 'Ir';
-          bGo.addEventListener('click', () => focusTag(t));
-          btns.appendChild(bGo);
-        }
-        const bEd = document.createElement('button');
-        bEd.className = 'pin-mini-btn';
-        bEd.textContent = 'Editar';
-        bEd.addEventListener('click', () => openTagModal(t));
-        const bDel = document.createElement('button');
-        bDel.className = 'pin-mini-btn';
-        bDel.textContent = 'Borrar';
-        bDel.addEventListener('click', async () => {
-          tags = tags.filter((x) => x.id !== t.id);
-          renderTagsList();
-          applyTagVisuals();
-          await persistTags();
-        });
-        btns.append(bEd, bDel);
-        card.append(head, desc, coord, btns);
-        tagsListEl.appendChild(card);
+        if (t.alcance === 'puntual') { const bGo = document.createElement('button'); bGo.className = 'pin-mini-btn'; bGo.textContent = 'Ir'; bGo.addEventListener('click', () => focusTag(t)); btns.appendChild(bGo); }
+        const bEd = document.createElement('button'); bEd.className = 'pin-mini-btn'; bEd.textContent = 'Editar'; bEd.addEventListener('click', () => openTagModal(t));
+        const bDel = document.createElement('button'); bDel.className = 'pin-mini-btn'; bDel.textContent = 'Borrar';
+        bDel.addEventListener('click', async () => { tags = tags.filter((x) => x.id !== t.id); renderTagsList(); applyTagVisuals(); await persistTags(); });
+        btns.append(bEd, bDel); card.append(head, desc, coord, btns); tagsListEl.appendChild(card);
       }
     }
-
     async function loadSavedTags() {
       const take = (arr) => { tags = arr; renderTagsList(); applyTagVisuals(); };
-      if (HAS_LOCAL_PIN_API) {
-        try {
-          const r = await fetch('/api/tags');
-          if (r.ok) { const j = await r.json(); if (j.ok && Array.isArray(j.tags)) return take(j.tags); }
-        } catch {}
-      }
-      try {
-        const r = await fetch('../canon/tags_objetos.json', { cache: 'no-cache' });
-        if (r.ok) { const j = await r.json(); if (Array.isArray(j.tags)) return take(j.tags); }
-      } catch {}
-      try {
-        const raw = localStorage.getItem(TAGS_LS_KEY);
-        if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) take(arr); }
-      } catch {}
+      if (HAS_LOCAL_PIN_API) { try { const r = await fetch('/api/tags'); if (r.ok) { const j = await r.json(); if (j.ok && Array.isArray(j.tags)) return take(j.tags); } } catch {} }
+      try { const r = await fetch('../canon/tags_objetos.json', { cache: 'no-cache' }); if (r.ok) { const j = await r.json(); if (Array.isArray(j.tags)) return take(j.tags); } } catch {}
+      try { const raw = localStorage.getItem(TAGS_LS_KEY); if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) take(arr); } } catch {}
     }
-
-    btnTagMode.addEventListener('click', () => {
+    function toggleTagMode() {
       tagMode = !tagMode;
-      if (tagMode) {
-        pinMode = false;
-        pinModal.classList.remove('open');
-        pendingPin = null;
-        updatePinModeUI();
-        hideTagPopup();
-      } else {
-        closeTagModal();
-      }
+      if (tagMode) { pinMode = false; pinModal.classList.remove('open'); pendingPin = null; updatePinModeUI(); hideTagPopup(); }
+      else closeTagModal();
       updateTagModeUI();
-      statusEl.textContent = tagMode ? 'Modo Tag activo: hacé clic en cualquier objeto para describirlo.' : 'Modo Tag desactivado. Hacé clic sobre un objeto con tag para ver su descripción.';
-    });
-    btnPinMode.addEventListener('click', () => {
-      if (pinMode && tagMode) { tagMode = false; closeTagModal(); updateTagModeUI(); }
-    });
-    tagModalAlcance.addEventListener('change', () => {
-      tagRadioRow.style.display = tagModalAlcance.value === 'puntual' ? 'flex' : 'none';
-    });
+    }
+    btnTagMode.addEventListener('click', toggleTagMode);
+    tagModalAlcance.addEventListener('change', () => { tagRadioRow.style.display = tagModalAlcance.value === 'puntual' ? 'flex' : 'none'; });
     document.getElementById('btn-tag-cancel').addEventListener('click', closeTagModal);
     document.getElementById('tag-popup-close').addEventListener('click', hideTagPopup);
-    tagModal.addEventListener('keydown', (e) => {
-      e.stopPropagation();
-      if (e.code === 'Escape') closeTagModal();
-    });
+    tagModal.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.code === 'Escape') closeTagModal(); });
     document.getElementById('btn-tag-save').addEventListener('click', async () => {
-      const texto = tagModalText.value.trim();
-      if (!texto) { statusEl.textContent = 'Escribí la descripción del tag antes de guardar.'; tagModalText.focus(); return; }
-      const alcance = tagModalAlcance.value;
-      const radio = Math.max(0.5, Math.min(60, Number(tagModalRadio.value) || 2.5));
+      const texto = tagModalText.value.trim(); if (!texto) { tagModalText.focus(); return; }
+      const alcance = tagModalAlcance.value, radio = Math.max(0.5, Math.min(60, Number(tagModalRadio.value) || 2.5));
       if (editingTagId) {
         const t = tags.find((x) => x.id === editingTagId);
         if (t) { t.nombre = tagModalNombre.value.trim(); t.texto = texto; t.alcance = alcance; t.radio_m = alcance === 'puntual' ? radio : undefined; t.actualizado = new Date().toISOString(); }
       } else if (pendingTag) {
-        const rec = {
-          id: nextTagId(),
-          nombre: tagModalNombre.value.trim(),
-          alcance,
-          materiales: [pendingTag.material],
-          texto,
-          anclaje: { ...pendingTag.geo },
-          origen: 'visor_usuario',
-          timestamp: new Date().toISOString(),
-        };
+        const rec = { id: nextTagId(), nombre: tagModalNombre.value.trim(), alcance, materiales: [pendingTag.material], texto, anclaje: { ...pendingTag.geo }, origen: 'visor_usuario', timestamp: new Date().toISOString() };
         if (alcance === 'puntual') rec.radio_m = radio;
         tags.push(rec);
       }
-      closeTagModal();
-      renderTagsList();
-      applyTagVisuals();
-      await persistTags();
+      closeTagModal(); renderTagsList(); applyTagVisuals(); await persistTags();
     });
     document.getElementById('btn-copy-tags').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(formatTagsReport()); statusEl.textContent = `Reporte de ${tags.length} tag(s) copiado al portapapeles.`; }
-      catch { statusEl.textContent = 'Tags ya guardados en canon/tags_objetos.json.'; }
+      try { await navigator.clipboard.writeText(tags.map((t) => `TAG ${t.id} — ${t.nombre || ''}\n  ${t.texto}`).join('\n\n')); statusEl.textContent = `Reporte de ${tags.length} tag(s) copiado.`; } catch {}
     });
-
     renderer.domElement.addEventListener('pointerup', (e) => {
-      if (pinMode || e.button !== 0) return;
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return; // arrastre, no clic
+      if (pinMode || e.button !== 0 || Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return;
       const hit = pickAt(e);
       if (tagMode) {
-        if (!hit) { statusEl.textContent = 'Hacé clic directamente sobre un objeto del modelo 3D.'; return; }
+        if (!hit) return;
         hideTagPopup();
-        openTagModal({ material: hitMaterialName(hit), geo: gltfToGeoref(hit.point, hit.object.name || 'modelo') });
-        pendingTag.geo.gltf_yup_m = { x: Number(hit.point.x.toFixed(3)), y: Number(hit.point.y.toFixed(3)), z: Number(hit.point.z.toFixed(3)) };
+        openTagModal({ material: hitMaterialName(hit), geo: gltfToGeoref(hit.point, resolveHitName(hit)) });
         return;
       }
       const list = hit ? tagsAtHit(hit) : [];
       if (list.length) showTagPopup(list, e.clientX, e.clientY); else hideTagPopup();
     });
-    window.addEventListener('keydown', (e) => {
-      if (e.code !== 'Escape') return;
-      hideTagPopup();
-      closeTagModal();
-      if (tagMode) { tagMode = false; updateTagModeUI(); }
-    });
 
-    // Save high-quality JPG (Desktop via local API when local, direct download on Vercel)
-    document.getElementById('btn-photo').addEventListener('click', async () => {
+    async function tomarFoto() {
       statusEl.textContent = HAS_LOCAL_PIN_API ? 'Guardando foto JPG en el Escritorio…' : 'Preparando descarga JPG…';
       renderer.render(scene, camera);
       const dataUrl = renderer.domElement.toDataURL('image/jpeg', 0.95);
       if (HAS_LOCAL_PIN_API) {
         try {
-          const r = await fetch('/api/save-photo', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ dataUrl, tag: currentTag }),
-          });
+          const r = await fetch('/api/save-photo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dataUrl, tag: currentTag }) });
           const j = await r.json();
           if (j.ok) { statusEl.textContent = `JPG guardado en Escritorio: ${j.file}`; return; }
         } catch {}
       }
-      const a = document.createElement('a');
-      a.download = `Torre_Edmon_${currentTag}.jpg`;
-      a.href = dataUrl;
-      a.click();
+      const a = document.createElement('a'); a.download = `Torre_Edmon_${currentTag}.jpg`; a.href = dataUrl; a.click();
       statusEl.textContent = `JPG descargado: Torre_Edmon_${currentTag}.jpg`;
-    });
+    }
+    document.getElementById('btn-photo').addEventListener('click', tomarFoto);
 
-    // Splash Screen Controller (minimum 5000ms + real GLB progress)
+    // =========================================================================
+    // SPLASH SCREEN ÁGIL (900 ms primera visita, 0 ms visitas repetidas / ?nosplash=1)
+    // =========================================================================
     const splashEl = document.getElementById('edmon-splash');
     const splashFill = document.getElementById('splash-fill');
     const splashPct = document.getElementById('splash-pct');
     const splashStatus = document.getElementById('splash-status');
-    const SPLASH_MIN_MS = 5000;
+    let visitedBefore = false;
+    try { visitedBefore = sessionStorage.getItem('edmon_visited_v155') === '1'; } catch {}
+    const SPLASH_MIN_MS = (NO_SPLASH || visitedBefore) ? 0 : 900;
     const splashStartMs = performance.now();
     const glbProgress = { torre: 0, entorno: 0, asc: 0 };
-    const glbWeights = { torre: 0.62, entorno: 0.30, asc: 0.08 };
-    let sceneReady = false;
-    let splashDone = false;
+    let towerReady = false, splashDone = false;
 
-    function getRealProgress() {
-      return Math.min(1,
-        glbProgress.torre * glbWeights.torre +
-        glbProgress.entorno * glbWeights.entorno +
-        glbProgress.asc * glbWeights.asc
-      );
+    function cerrarSplash() {
+      if (splashDone || !splashEl) return;
+      splashDone = true;
+      try { sessionStorage.setItem('edmon_visited_v155', '1'); } catch {}
+      if (splashFill) splashFill.style.width = '100%';
+      if (splashPct) splashPct.textContent = '100%';
+      document.body.classList.remove('edmon-splashing');
+      if (SPLASH_MIN_MS === 0) { splashEl.classList.add('splash-hidden'); return; }
+      splashEl.classList.add('splash-exit');
+      setTimeout(() => splashEl.classList.add('splash-hidden'), 460);
     }
+    if (NO_SPLASH) cerrarSplash();
+    const splashEnterBtn = document.getElementById('splash-enter');
+    if (splashEnterBtn) splashEnterBtn.addEventListener('click', cerrarSplash);
 
-    function updateSplashLoop() {
+    function actualizarSplash() {
       if (splashDone || !splashEl) return;
       const elapsed = performance.now() - splashStartMs;
-      const timeFrac = Math.min(1, elapsed / SPLASH_MIN_MS);
-      const realFrac = sceneReady ? 1 : getRealProgress();
-      // Smoothly progress with both real GLB bytes and 5s minimum presentation window
-      const displayFrac = sceneReady
-        ? Math.min(1, Math.max(realFrac * 0.4 + timeFrac * 0.6, timeFrac))
-        : Math.min(0.95, Math.min(realFrac * 0.96 + 0.03, timeFrac * 0.96 + 0.04));
-      const pct = Math.round(displayFrac * 100);
+      const frac = Math.min(1, glbProgress.torre * 0.72 + glbProgress.asc * 0.14 + glbProgress.entorno * 0.14);
+      const pct = Math.round((towerReady ? 1 : Math.min(0.96, frac)) * 100);
       if (splashFill) splashFill.style.width = `${pct}%`;
       if (splashPct) splashPct.textContent = `${pct}%`;
       if (splashStatus) {
-        if (sceneReady && elapsed >= SPLASH_MIN_MS) splashStatus.textContent = 'Listo · Ingresando al visor';
-        else if (sceneReady) splashStatus.textContent = 'Preparando iluminación y recorrido…';
+        if (towerReady) splashStatus.textContent = 'Torre lista · iniciando visor';
         else if (glbProgress.torre < 0.95) splashStatus.textContent = 'Cargando estructura Torre Edmón…';
-        else if (glbProgress.entorno < 0.95) splashStatus.textContent = 'Cargando entorno Costanera y Parque…';
-        else splashStatus.textContent = 'Iniciando ascensores, puertas y colisiones…';
+        else splashStatus.textContent = 'Preparando ascensores y entorno…';
       }
-      if (sceneReady && elapsed >= SPLASH_MIN_MS) {
-        splashDone = true;
-        if (splashFill) splashFill.style.width = '100%';
-        if (splashPct) splashPct.textContent = '100%';
-        setTimeout(() => {
-          document.body.classList.remove('edmon-splashing');
-          splashEl.classList.add('splash-exit');
-          setTimeout(() => splashEl.classList.add('splash-hidden'), 800);
-        }, 180);
-        return;
-      }
-      requestAnimationFrame(updateSplashLoop);
+      if (towerReady && elapsed >= SPLASH_MIN_MS) { cerrarSplash(); return; }
+      setTimeout(actualizarSplash, 80);
     }
-    requestAnimationFrame(updateSplashLoop);
+    if (!NO_SPLASH) actualizarSplash();
 
-    // Load unified integral V135/V150 GLBs with explicit cache-busting query string
+    // =========================================================================
+    // CARGA PROGRESIVA + DETECCIÓN AUTOMÁTICA DE ASSETS HORNEADOS MESHOPT
+    // =========================================================================
+    await MeshoptDecoder.ready;
     const loader = new GLTFLoader();
-    let loaded = 0;
-    const files = [
-      { url: `../assets/v112_torre_integral.glb?rev=${BUILD_REV}`, key: 'torre' },
-      { url: `../assets/v112_entorno_superior.glb?rev=${BUILD_REV}`, key: 'entorno' },
-      { url: `../assets/ascensores.glb?rev=${BUILD_REV}`, key: 'asc' },
-    ];
-    for (const item of files) {
-      loader.load(item.url, (gltf) => {
-        glbProgress[item.key] = 1;
-        gltf.scene.traverse((n) => {
-          if (n.isMesh) {
-            n.castShadow = true;
-            n.receiveShadow = true;
-            pickables.push(n);
-          }
-        });
-        if (item.key === 'torre') torreRoot = gltf.scene;
-        else if (item.key === 'entorno') entornoRoot = gltf.scene;
-        else if (item.key === 'asc') ascRoot = gltf.scene;
-        scene.add(gltf.scene);
-        loaded++;
-        if (loaded === files.length) {
-          V.alCargar({ torre: torreRoot, entorno: entornoRoot, asc: ascRoot });
-          sceneReady = true;
-        }
-        applyTagVisuals();
-        statusEl.textContent = loaded === files.length
-          ? 'Modelo V135 cargado · iniciando extensión V136 (colisiones, puertas, ascensores)…'
-          : `Cargando modelo V135 (${loaded}/${files.length})…`;
+    loader.setMeshoptDecoder(MeshoptDecoder);
+
+    const loadGLB = (url, key) => new Promise((resolve, reject) => {
+      loader.load(url, (gltf) => {
+        glbProgress[key] = 1;
+        gltf.scene.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+        resolve(gltf.scene);
       }, (xhr) => {
-        if (xhr && xhr.lengthComputable && xhr.total > 0) {
-          glbProgress[item.key] = Math.min(1, xhr.loaded / xhr.total);
-        }
-      }, () => {
-        glbProgress[item.key] = 1;
-        statusEl.textContent = `Error cargando ${item.url}`;
-      });
+        if (xhr && xhr.lengthComputable && xhr.total > 0) glbProgress[key] = Math.min(1, xhr.loaded / xhr.total);
+      }, reject);
+    });
+
+    async function iniciarCarga() {
+      // Pre-descargar JSONs en paralelo con manifest y GLBs (0 esperas secuenciales!)
+      const pDatos = fetch(`../canon/puertas_animadas_v136.json?rev=${BUILD_REV}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const pAscMan = fetch(`../assets/ascensores.json?rev=${BUILD_REV}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
+      let manifest = null;
+      if (!FORCE_DEV) {
+        try {
+          const r = await fetch(`../assets/manifest.json?rev=${BUILD_REV}`, { cache: 'no-cache' });
+          if (r.ok) manifest = await r.json();
+        } catch {}
+      }
+
+      if (manifest && manifest.torre && manifest.entorno && manifest.colision && manifest.meta) {
+        // Modo rápido horneado (descarga 100% paralela; 0 renders prematuros hasta finalizar materiales!)
+        const pTorre = loadGLB(`../assets/${manifest.torre}`, 'torre');
+        const pAsc = loadGLB(`../assets/${manifest.ascensores || 'ascensores.glb'}`, 'asc');
+        const pCol = fetch(`../assets/${manifest.colision}`).then(async (r) => {
+          if (manifest.colision.endsWith('.gz') && typeof DecompressionStream === 'function' && r.body) {
+            return await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+          }
+          return await r.arrayBuffer();
+        });
+        const pMeta = fetch(`../assets/${manifest.meta}`).then((r) => r.json());
+        const pEnt = loadGLB(`../assets/${manifest.entorno}`, 'entorno');
+
+        const [tScene, aScene, colBuf, horneadoMeta, datosPre, ascManPre] = await Promise.all([pTorre, pAsc, pCol, pMeta, pDatos, pAscMan]);
+        torreRoot = tScene; ascRoot = aScene;
+        scene.add(torreRoot); scene.add(ascRoot);
+        towerReady = true;
+
+        pEnt.then((eScene) => {
+          entornoRoot = eScene;
+          scene.add(entornoRoot);
+          if (V.listo) V.alCargarEntornoTardio(entornoRoot);
+        });
+
+        await Promise.race([pEnt, new Promise((res) => setTimeout(res, 900))]);
+        await V.alCargar({
+          torre: torreRoot, entorno: entornoRoot, asc: ascRoot,
+          horneado: true, horneadoMeta, colisionBuf: colBuf,
+          datosPre, ascManPre,
+        });
+        applyTagVisuals();
+      } else {
+        // Modo dev/live: carga los GLB fuente y ejecuta parches + batching
+        const [tScene, eScene, aScene, datosPre, ascManPre] = await Promise.all([
+          loadGLB(`../assets/v112_torre_integral.glb?rev=${BUILD_REV}`, 'torre'),
+          loadGLB(`../assets/v112_entorno_superior.glb?rev=${BUILD_REV}`, 'entorno'),
+          loadGLB(`../assets/ascensores.glb?rev=${BUILD_REV}`, 'asc'),
+          pDatos, pAscMan,
+        ]);
+        torreRoot = tScene; entornoRoot = eScene; ascRoot = aScene;
+        scene.add(torreRoot); scene.add(entornoRoot); scene.add(ascRoot);
+        towerReady = true;
+        await V.alCargar({ torre: torreRoot, entorno: entornoRoot, asc: ascRoot, horneado: false, datosPre, ascManPre });
+        applyTagVisuals();
+      }
+      pedirRender(true);
     }
 
+    iniciarCarga().catch((e) => { console.error(e); statusEl.textContent = `Error cargando modelo: ${e.message || e}`; });
     loadSavedPins();
     loadSavedTags();
 
@@ -1746,69 +1523,106 @@
       camera.aspect = host.clientWidth / host.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(host.clientWidth, host.clientHeight);
+      pedirRender(true);
     }
     window.addEventListener('resize', onResize);
 
+    // =========================================================================
+    // BUCLE PRINCIPAL ÚNICO (Render a demanda + 0 asignaciones por cuadro + FPS opcional ?debug=1)
+    // =========================================================================
     let lastFrameMs = performance.now();
-    const fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+    let fpsFrames = 0, fpsT0 = lastFrameMs;
+    const debugFps = QS.get('debug') === '1';
+
     (function animate(now) {
       requestAnimationFrame(animate);
+      // Nunca compilar/renderizar la escena a medio cargar (ahorra 10+ s en SwiftShader y doble compilación de shaders!)
+      if (!V || !V.listo) return;
       const tNow = typeof now === 'number' ? now : performance.now();
       const dt = Math.min(Math.max((tNow - lastFrameMs) / 1000, 0), 0.05);
       lastFrameMs = tNow;
-      uWaterTime.value += dt;
+
+      let activo = false;
       const controlRecorrido = !!(V && V.recorridoTick && V.recorridoTick(dt));
-      if (controlRecorrido) { /* V145: el recorrido por puntos controla la cámara */ }
-      else if (camMode === 'orbit') {
-        // Allow smooth WASD / Arrow lateral pan displacement in Orbit & Dollhouse P10 views
-        const panSpd = (casaOn() ? 11.0 : 18.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1.0);
-        camera.getWorldDirection(fwd);
-        fwd.y = 0;
-        if (fwd.lengthSq() > 1e-5) {
-          fwd.normalize();
-          right.crossVectors(fwd, up).normalize();
-          const delta = new THREE.Vector3();
-          if (keys.has('KeyW') || keys.has('ArrowUp')) delta.addScaledVector(fwd, panSpd * dt);
-          if (keys.has('KeyS') || keys.has('ArrowDown')) delta.addScaledVector(fwd, -panSpd * dt);
-          if (keys.has('KeyD') || keys.has('ArrowRight')) delta.addScaledVector(right, panSpd * dt);
-          if (keys.has('KeyA') || keys.has('ArrowLeft')) delta.addScaledVector(right, -panSpd * dt);
-          if (keys.has('KeyE')) delta.y += panSpd * 0.6 * dt;
-          if (keys.has('KeyQ')) delta.y -= panSpd * 0.6 * dt;
-          if (delta.lengthSq() > 0) {
-            camera.position.add(delta);
-            controls.target.add(delta);
+      if (controlRecorrido) {
+        activo = true;
+      } else if (camMode === 'orbit') {
+        if (keys.size > 0) {
+          const panSpd = (casaOn() ? 11.0 : 18.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.2 : 1.0);
+          camera.getWorldDirection(_fwd);
+          _fwd.y = 0;
+          if (_fwd.lengthSq() > 1e-5) {
+            _fwd.normalize();
+            _right.crossVectors(_fwd, _up).normalize();
+            _delta.set(0, 0, 0);
+            if (keys.has('KeyW') || keys.has('ArrowUp')) _delta.addScaledVector(_fwd, panSpd * dt);
+            if (keys.has('KeyS') || keys.has('ArrowDown')) _delta.addScaledVector(_fwd, -panSpd * dt);
+            if (keys.has('KeyD') || keys.has('ArrowRight')) _delta.addScaledVector(_right, panSpd * dt);
+            if (keys.has('KeyA') || keys.has('ArrowLeft')) _delta.addScaledVector(_right, -panSpd * dt);
+            if (keys.has('KeyE')) _delta.y += panSpd * 0.6 * dt;
+            if (keys.has('KeyQ')) _delta.y -= panSpd * 0.6 * dt;
+            if (_delta.lengthSq() > 0) {
+              camera.position.add(_delta);
+              controls.target.add(_delta);
+              activo = true;
+            }
           }
         }
-        controls.update();
+        if (controls.update()) activo = true;
       } else {
-        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
-        camera.quaternion.copy(q);
-        if (camMode === 'walk' && V && V.caminando()) { V.paso(dt, keys, speedMul); }
-        else {
-        const baseSpd = (camMode === 'walk' ? 4.5 : 22.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.4 : 1.0);
-        camera.getWorldDirection(fwd);
-        if (camMode === 'walk') { fwd.y = 0; fwd.normalize(); }
-        right.crossVectors(fwd, up).normalize();
-        if (keys.has('KeyW') || keys.has('ArrowUp')) camera.position.addScaledVector(fwd, baseSpd * dt);
-        if (keys.has('KeyS') || keys.has('ArrowDown')) camera.position.addScaledVector(fwd, -baseSpd * dt);
-        if (keys.has('KeyD') || keys.has('ArrowRight')) camera.position.addScaledVector(right, baseSpd * dt);
-        if (keys.has('KeyA') || keys.has('ArrowLeft')) camera.position.addScaledVector(right, -baseSpd * dt);
-        if (camMode === 'fly') {
-          if (keys.has('KeyE') || keys.has('Space')) camera.position.y += baseSpd * dt;
-          if (keys.has('KeyQ') || keys.has('ControlLeft')) camera.position.y -= baseSpd * dt;
-        } else {
-          camera.position.y = walkEyeY;
-        }
+        _eul.set(pitch, yaw, 0, 'YXZ');
+        _q.setFromEuler(_eul);
+        if (camera.quaternion.angleTo(_q) > 1e-5) { camera.quaternion.copy(_q); activo = true; }
+        if (camMode === 'walk' && V && V.caminando()) {
+          if (V.paso(dt, keys, speedMul)) activo = true;
+        } else if (keys.size > 0) {
+          const baseSpd = (camMode === 'walk' ? 4.5 : 22.0) * speedMul * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.4 : 1.0);
+          camera.getWorldDirection(_fwd);
+          if (camMode === 'walk') { _fwd.y = 0; _fwd.normalize(); }
+          _right.crossVectors(_fwd, _up).normalize();
+          if (keys.has('KeyW') || keys.has('ArrowUp')) { camera.position.addScaledVector(_fwd, baseSpd * dt); activo = true; }
+          if (keys.has('KeyS') || keys.has('ArrowDown')) { camera.position.addScaledVector(_fwd, -baseSpd * dt); activo = true; }
+          if (keys.has('KeyD') || keys.has('ArrowRight')) { camera.position.addScaledVector(_right, baseSpd * dt); activo = true; }
+          if (keys.has('KeyA') || keys.has('ArrowLeft')) { camera.position.addScaledVector(_right, -baseSpd * dt); activo = true; }
+          if (camMode === 'fly') {
+            if (keys.has('KeyE') || keys.has('Space')) { camera.position.y += baseSpd * dt; activo = true; }
+            if (keys.has('KeyQ') || keys.has('ControlLeft')) { camera.position.y -= baseSpd * dt; activo = true; }
+          } else {
+            camera.position.y = walkEyeY;
+          }
         }
       }
-      if (V) { try { V.cuadro(dt); } catch (e) { console.warn('V136', e); } }
-      // Keep numbered pin badges legible regardless of camera zoom/distance
+
+      if (activo) ultimaActividadMs = tNow;
+
+      // Agua animada solo si calidad la permite y hubo actividad reciente (<= 3 s) -> 0% GPU en reposo!
+      const aguaActiva = calidad.perfil.aguaAnimada && (tNow - ultimaActividadMs < 3000) && !casaOn();
+      if (aguaActiva) { uWaterTime.value += dt; activo = true; }
+
+      if (V) {
+        try { if (V.cuadro(dt)) activo = true; } catch (e) { console.warn('V155', e); }
+      }
+
+      if (!sucio && !activo) return;
+      sucio = false;
+
       for (const g of pinObjects.values()) {
         const dist = camera.position.distanceTo(g.position);
-        const s = Math.max(0.45, Math.min(4.2, dist * 0.042));
-        g.scale.setScalar(s);
+        g.scale.setScalar(Math.max(0.45, Math.min(4.2, dist * 0.042)));
       }
+
+      const r0 = performance.now();
       renderer.render(scene, camera);
+      const rMs = performance.now() - r0;
+      if (activo) calidad.registrarCuadroActivo(Math.max(dt * 1000, rMs));
+
+      if (debugFps) {
+        fpsFrames++;
+        if (tNow - fpsT0 >= 700) {
+          Estado.set('fps', Math.round((fpsFrames * 1000) / Math.max(1, tNow - fpsT0)));
+          fpsFrames = 0; fpsT0 = tNow;
+        }
+      }
       if (V) V.despuesDeRenderizar();
     })();
   </script>

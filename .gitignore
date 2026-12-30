@@ -16,3 +16,30 @@ Recursos/_archivo_aislado/legacy_pre_v135/modelos_blender/
 _ground/V135_croquis_preview/*.png
 _ground/V135_croquis_preview/qa/
 visor_maestro_edmon/capturas_qa/
+
+# Binarios pesados 3D, arrays NumPy y videos (limite GitHub 100 MB)
+*.blend
+*.blend1
+*.npz
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Carpetas pesadas de renders, pases y resultados multimedia
+Resultados imagenes y videos/
+Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/
+Recursos/04_Fotografia_Dron_y_Renders/Renders_Calibracion_20_Muestras_V70/
+Recursos/04_Fotografia_Dron_y_Renders/Renders_Fotorrealistas_Finales/
+Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/renders_fidelidad/
+
+# Backups e intermedios raw del visor (se versionan solo los assets optimizados en visor_maestro_edmon/assets/)
+visor_maestro_edmon/_backup_v154/
+visor_maestro_edmon/assets_src/
+
+# Indices/caches y logs locales
+_ground/V109/
+_ground/turbovec_index/
+_ground/edmon_rag.db
+_ground/fal_spend_log.jsonl

@@ -51,17 +51,21 @@ OUT_BLEND = ROOT / r"Recursos\03_Modelos_3D_y_Blender\Modelo_Maestro_Blender\tor
 
 ASSETS.mkdir(parents=True, exist_ok=True)
 QA_DIR.mkdir(parents=True, exist_ok=True)
-LAT0, LON0 = -27.35351, -55.8940528
-# Coordenada exacta provista por el usuario (27°21'11.4"S 55°53'38.2"W) para hitos macro georreferenciados (Puente, Encarnacion, Isla del Medio):
-U_LAT0 = -(27.0 + 21.0 / 60.0 + 11.4 / 3600.0)   # -27.3531667
-U_LON0 = -(55.0 + 53.0 / 60.0 + 38.2 / 3600.0)   # -55.8939444
-M_LAT, M_LON = 110809.1068, 98942.6354
-AZ_RAD = math.radians(6.85)
+GEO_CANON_JSON = ROOT / r"_ground\CANON_DEFINITIVO\05_GEO_CANON.json"
+_GEO = json.loads(GEO_CANON_JSON.read_text(encoding="utf-8")) if GEO_CANON_JSON.exists() else {}
+LAT0 = float(_GEO.get("origen", {}).get("lat0", -27.35351))
+LON0 = float(_GEO.get("origen", {}).get("lon0", -55.8940528))
+M_LAT = float(_GEO.get("proyeccion_local", {}).get("m_lat", 110809.1068))
+M_LON = float(_GEO.get("proyeccion_local", {}).get("m_lon", 98942.6354))
+AZ_RAD = math.radians(float(_GEO.get("orientacion", {}).get("az_plus_y_deg", 6.85)))
 ANCHOR = json.loads(ANCHOR_JSON.read_text(encoding="utf-8"))
-DX_ANC, DY_ANC = float(ANCHOR["dx_anchor_m"]), float(ANCHOR["dy_anchor_m"])
+DX_ANC = float(_GEO.get("proyeccion_local", {}).get("dx_anchor_m", ANCHOR["dx_anchor_m"]))
+DY_ANC = float(_GEO.get("proyeccion_local", {}).get("dy_anchor_m", ANCHOR["dy_anchor_m"]))
 
-ANFI_DX = 4.0
-ANFI_DY = -6.0
+# V155: sin offsets manuales de anfiteatro; eventuales ajustes deben declararse en 05_GEO_CANON.json -> overrides[]
+_OV_ANFI = next((o for o in _GEO.get("overrides", []) if o.get("id") == "anfiteatro"), {})
+ANFI_DX = float(_OV_ANFI.get("dx_m", 0.0))
+ANFI_DY = float(_OV_ANFI.get("dy_m", 0.0))
 
 
 def ll2xy(lon: float, lat: float) -> tuple[float, float]:
@@ -73,12 +77,8 @@ def ll2xy(lon: float, lat: float) -> tuple[float, float]:
 
 
 def ll2xy_macro(lon: float, lat: float) -> tuple[float, float]:
-    """Proyeccion geodesica exacta desde 27°21'11.4"S 55°53'38.2"W para hitos distantes (Puente, Encarnacion, Isla del Medio)."""
-    dE = (lon - U_LON0) * M_LON
-    dN = (lat - U_LAT0) * M_LAT
-    u = dE * math.cos(AZ_RAD) - dN * math.sin(AZ_RAD)
-    v = dE * math.sin(AZ_RAD) + dN * math.cos(AZ_RAD)
-    return 14.455 + u, 8.65 + v
+    """V155: origen geodésico único (05_GEO_CANON.json), idéntico a ll2xy."""
+    return ll2xy(lon, lat)
 
 
 def hex_rgba(h: str, a: float = 1.0):
@@ -2416,7 +2416,7 @@ def main():
 
     # =========================================================================
     # 2C. RIO PARANA EXTENDIDO + ISLA DEL MEDIO (27°20'25"S 55°57'02"W) + COSTANERA Y SKYLINE REAL ENCARNACION + PUENTE SAN ROQUE!
-    # Todas las posiciones macro proyectadas geodesicamente desde 27°21'11.4"S 55°53'38.2"W (ll2xy_macro)!
+    # V155: posiciones macro proyectadas desde el origen único 05_GEO_CANON.json (ll2xy):
     # =========================================================================
     z_water = -17.70
     # Espejo de agua del Rio Parana extendido (-7400..+6400, -4600..+4600) cubriendo Isla del Medio (5.77km WNW) y Puente (3.11km SE)!
@@ -2679,7 +2679,7 @@ def main():
             if eh_t > 38.0:
                 add_box(bm_e, ex_t - ew_t * 0.30, ex_t + ew_t * 0.30, ey_t - ed_t * 0.30, ey_t + ed_t * 0.30, -5.0 + eh_t, eh_t + 2.5, 0)
 
-    # Coordenadas reales verificadas del Puente Internacional San Roque Gonzalez de Santa Cruz (proyectado desde 27°21'11.4"S 55°53'38.2"W):
+    # Coordenadas reales verificadas del Puente Internacional San Roque Gonzalez de Santa Cruz (origen único 05_GEO_CANON.json):
     ctr_2d = ll2xy_macro(-55.871916, -27.373139)
     ar_ref_2d = ll2xy_macro(-55.8820, -27.3760)
     p_ctr = Vector((ctr_2d[0], ctr_2d[1], 0.0))

@@ -1,0 +1,47 @@
+{
+  "schema": "torre_edmon_qa_gates/1.0",
+  "version": "V155",
+  "gates": [
+    {
+      "id": "GEO_AZIMUTH_CONSISTENCY",
+      "engine": "qa_canon_v135_guard.py",
+      "command": "python qa_canon_v135_guard.py --verify-baseline",
+      "cases": [
+        { "name": "reject_stale_47_1", "input": "Frente +Y a 47,1° NE", "expected_exit": 2 },
+        { "name": "accept_canonical_6_85", "input": "Fachada río (+Y) a 6,85° NNE verdadero", "expected_exit": 0 }
+      ]
+    },
+    {
+      "id": "geo_hitos_v155",
+      "engine": "visor_maestro_edmon/tools/qa/geo_hitos.py",
+      "command": "python visor_maestro_edmon/tools/qa/edmon_qa.py geo",
+      "assertions": { "az_deg": 6.85, "max_hito_error_m": 1.5, "noaa_sol_valid": true }
+    },
+    {
+      "id": "perf_budget",
+      "engine": "visor_maestro_edmon/tools/qa/edmon_qa.py",
+      "command": "python visor_maestro_edmon/tools/qa/edmon_qa.py perf",
+      "assertions": {
+        "max_calls_aerea": 400,
+        "max_calls_interior": 250,
+        "max_lights": 5,
+        "max_t_ready_s": 8.0,
+        "max_glb_mb": 5.0,
+        "max_heap_mb": 90,
+        "max_idle_frames_1_5s": 1
+      }
+    },
+    {
+      "id": "security_v155",
+      "engine": "visor_maestro_edmon/tools/qa/edmon_qa.py",
+      "command": "python visor_maestro_edmon/tools/qa/edmon_qa.py security",
+      "assertions": { "cross_origin_403": true, "content_type_415": true, "canon_tags_untouched": true }
+    },
+    {
+      "id": "walk_ui_v155",
+      "engine": "visor_maestro_edmon/tools/qa/edmon_qa.py",
+      "command": "python visor_maestro_edmon/tools/qa/edmon_qa.py walk",
+      "assertions": { "barraCentrada": true, "movedHall": true, "salioBalcon": true, "tabs": 4 }
+    }
+  ]
+}

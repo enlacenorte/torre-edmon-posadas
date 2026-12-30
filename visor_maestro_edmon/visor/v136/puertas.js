@@ -1,9 +1,67 @@
 ﻿// Parches de geometría y puertas animadas (V150). Todo en coordenadas glTF salvo donde se indica "canon" (X, Y, Z = NPT).
 // Se trabaja SOBRE la malla horneada del GLB (sin Blender): se retiran las hojas/montantes/picaportes fijos y se reemplazan por hojas móviles completas.
 import * as THREE from 'three';
+import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 
 const c2g = (X, Y, Z) => new THREE.Vector3(X, Z, -Y);
 const smooth = (t) => t * t * (3 - 2 * t);
+const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1);
+const _instM = new THREE.Matrix4();
+const _instQ = new THREE.Quaternion();
+
+/** Pool de cajas instanciadas para puertas animadas (~1.500 mallas -> 4 InstancedMesh con animación idéntica). */
+export class InstancedDoorPool {
+  constructor() { this.buckets = new Map(); this.owners = new Set(); }
+  addBox(owner, lx, ly, lz, sx, sy, sz, mat) {
+    if (!mat) return;
+    const localMat = new THREE.Matrix4().compose(new THREE.Vector3(lx, ly, lz), _instQ, new THREE.Vector3(sx, sy, sz));
+    let arr = this.buckets.get(mat);
+    if (!arr) { arr = []; this.buckets.set(mat, arr); }
+    arr.push({ owner, localMat });
+    this.owners.add(owner);
+  }
+  addBoxCanonRel(owner, x0, x1, y0, y1, z0, z1, mat) {
+    const cx = (x0 + x1) / 2 - owner.position.x;
+    const cy = (z0 + z1) / 2 - owner.position.y;
+    const cz = -(y0 + y1) / 2 - owner.position.z;
+    this.addBox(owner, cx, cy, cz, x1 - x0, z1 - z0, y1 - y0, mat);
+  }
+  finalize(grupo, namePrefix = 'PuertasInst') {
+    for (const o of this.owners) { o.updateMatrixWorld(true); o.userData._insts = []; }
+    const meshes = [];
+    for (const [mat, items] of this.buckets.entries()) {
+      const im = new THREE.InstancedMesh(UNIT_BOX, mat, items.length);
+      im.name = `${namePrefix}_${mat.name || 'mat'}`;
+      im.castShadow = !/Glass/i.test(mat.name || '') && !mat.transparent;
+      im.receiveShadow = true;
+      im.frustumCulled = false;
+      im.userData.dinamico = true;
+      im.userData.sinColision = true;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        _instM.multiplyMatrices(it.owner.matrixWorld, it.localMat);
+        im.setMatrixAt(i, _instM);
+        it.owner.userData._insts.push({ mesh: im, idx: i, localMat: it.localMat });
+      }
+      im.instanceMatrix.needsUpdate = true;
+      grupo.add(im);
+      meshes.push(im);
+    }
+    return meshes;
+  }
+}
+
+export function syncInstancedOwner(obj) {
+  const list = obj && obj.userData && obj.userData._insts;
+  if (!list || !list.length) return;
+  obj.updateMatrixWorld(true);
+  for (let i = 0; i < list.length; i++) {
+    const b = list[i];
+    _instM.multiplyMatrices(obj.matrixWorld, b.localMat);
+    b.mesh.setMatrixAt(b.idx, _instM);
+    b.mesh.instanceMatrix.needsUpdate = true;
+  }
+}
 
 export function cajaCanon(x0, x1, y0, y1, z0, z1, mat) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), mat);
@@ -12,33 +70,74 @@ export function cajaCanon(x0, x1, y0, y1, z0, z1, mat) {
   return m;
 }
 
-/** Retira de la malla los triángulos que cumplen alguna regla. reglas: {tag, mat, caja:[x0,x1,y0,y1,z0,z1] canon, pred?(v)} */
+/** Retira de la malla los triángulos que cumplen alguna regla (V155: acelerado por envolvente + cubetas Z). */
 export function retirarTriangulos(raiz, reglas) {
   const res = {};
   const porMat = new Map();
   for (const r of reglas) { const k = r.mat || '*'; if (!porMat.has(k)) porMat.set(k, []); porMat.get(k).push(r); res[r.tag] = { n: 0, material: null }; }
+  const BUCKET = 3.0;
   raiz.traverse((mesh) => {
     if (!mesh.isMesh || !mesh.geometry.index) return;
     const nm = mesh.material && mesh.material.name;
     const rs = [...(porMat.get(nm) || []), ...(porMat.get('*') || [])];
     if (!rs.length) return;
+    // Precalcular AABB global + cubetas por Z para evitar O(tris * reglas)
+    let gx0 = 1e9, gx1 = -1e9, gy0 = 1e9, gy1 = -1e9, gz0 = 1e9, gz1 = -1e9;
+    const zBuckets = new Map();
+    const wideZ = [];
+    for (let i = 0; i < rs.length; i++) {
+      const c = rs[i].caja;
+      if (c[0] < gx0) gx0 = c[0]; if (c[1] > gx1) gx1 = c[1];
+      if (c[2] < gy0) gy0 = c[2]; if (c[3] > gy1) gy1 = c[3];
+      if (c[4] < gz0) gz0 = c[4]; if (c[5] > gz1) gz1 = c[5];
+      const b0 = Math.floor(c[4] / BUCKET), b1 = Math.floor(c[5] / BUCKET);
+      if (b1 - b0 > 6) { wideZ.push(rs[i]); }
+      else {
+        for (let b = b0; b <= b1; b++) {
+          let arr = zBuckets.get(b); if (!arr) zBuckets.set(b, arr = []); arr.push(rs[i]);
+        }
+      }
+    }
     const g = mesh.geometry, pos = g.attributes.position, idx = g.index.array;
     const keep = new idx.constructor(idx.length); let k = 0, removed = 0;
     const v = new Float64Array(9);
     for (let t = 0; t < idx.length; t += 3) {
-      let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
-      for (let j = 0; j < 3; j++) {
-        const i = idx[t + j], X = pos.getX(i), Y = -pos.getZ(i), Z = pos.getY(i);
-        v[j * 3] = X; v[j * 3 + 1] = Y; v[j * 3 + 2] = Z;
-        if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; if (Z < z0) z0 = Z; if (Z > z1) z1 = Z;
-      }
+      const i0 = idx[t], i1 = idx[t + 1], i2 = idx[t + 2];
+      const X0 = pos.getX(i0), Y0 = -pos.getZ(i0), Z0 = pos.getY(i0);
+      const X1 = pos.getX(i1), Y1 = -pos.getZ(i1), Z1 = pos.getY(i1);
+      const X2 = pos.getX(i2), Y2 = -pos.getZ(i2), Z2 = pos.getY(i2);
+      const x0 = X0 < X1 ? (X0 < X2 ? X0 : X2) : (X1 < X2 ? X1 : X2);
+      const x1 = X0 > X1 ? (X0 > X2 ? X0 : X2) : (X1 > X2 ? X1 : X2);
+      const y0 = Y0 < Y1 ? (Y0 < Y2 ? Y0 : Y2) : (Y1 < Y2 ? Y1 : Y2);
+      const y1 = Y0 > Y1 ? (Y0 > Y2 ? Y0 : Y2) : (Y1 > Y2 ? Y1 : Y2);
+      const z0 = Z0 < Z1 ? (Z0 < Z2 ? Z0 : Z2) : (Z1 < Z2 ? Z1 : Z2);
+      const z1 = Z0 > Z1 ? (Z0 > Z2 ? Z0 : Z2) : (Z1 > Z2 ? Z1 : Z2);
       let kill = null;
-      for (const r of rs) {
-        const c = r.caja;
-        if (x0 >= c[0] && x1 <= c[1] && y0 >= c[2] && y1 <= c[3] && z0 >= c[4] && z1 <= c[5] && (!r.pred || r.pred(v))) { kill = r; break; }
+      if (x0 >= gx0 && x1 <= gx1 && y0 >= gy0 && y1 <= gy1 && z0 >= gz0 && z1 <= gz1) {
+        let vReady = false;
+        const fillV = () => { if (!vReady) { v[0]=X0;v[1]=Y0;v[2]=Z0;v[3]=X1;v[4]=Y1;v[5]=Z1;v[6]=X2;v[7]=Y2;v[8]=Z2; vReady = true; } };
+        const cand = zBuckets.get(Math.floor(z0 / BUCKET));
+        if (cand) {
+          for (let j = 0; j < cand.length; j++) {
+            const r = cand[j], c = r.caja;
+            if (x0 >= c[0] && x1 <= c[1] && y0 >= c[2] && y1 <= c[3] && z0 >= c[4] && z1 <= c[5]) {
+              if (!r.pred) { kill = r; break; }
+              fillV(); if (r.pred(v)) { kill = r; break; }
+            }
+          }
+        }
+        if (!kill && wideZ.length) {
+          for (let j = 0; j < wideZ.length; j++) {
+            const r = wideZ[j], c = r.caja;
+            if (x0 >= c[0] && x1 <= c[1] && y0 >= c[2] && y1 <= c[3] && z0 >= c[4] && z1 <= c[5]) {
+              if (!r.pred) { kill = r; break; }
+              fillV(); if (r.pred(v)) { kill = r; break; }
+            }
+          }
+        }
       }
       if (kill) { removed++; res[kill.tag].n++; res[kill.tag].material = mesh.material; res[kill.tag].mesh = mesh; }
-      else { keep[k++] = idx[t]; keep[k++] = idx[t + 1]; keep[k++] = idx[t + 2]; }
+      else { keep[k++] = i0; keep[k++] = i1; keep[k++] = i2; }
     }
     if (removed) { g.setIndex(new THREE.BufferAttribute(keep.slice(0, k), 1)); g.computeBoundingSphere(); }
   });
@@ -82,12 +181,12 @@ class PuertaBatiente extends PuertaBase {
     const s = ux * (W.Y - this.py) - uy * (W.X - this.px);
     this.signo = s >= 0 ? -1 : 1; // abre alejándose de quien llega
   }
-  aplicar(a) { this.p.rotation.y = this.theta + this.signo * a * 1.72; }
+  aplicar(a) { this.p.rotation.y = this.theta + this.signo * a * 1.72; syncInstancedOwner(this.p); }
 }
 
 class PuertaCorrediza extends PuertaBase {
   constructor(hojas, cx, cy, z, radio, alto) { super(cx, cy, z, radio, alto); this.hojas = hojas; this.vel = 1.9; }
-  aplicar(a) { for (const h of this.hojas) { h.obj.position.copy(h.base).addScaledVector(h.dir, h.dist * a); if (h.sacar) h.obj.position.x = h.base.x + h.sacar * Math.min(1, a * 8); if (h.sacarZ) h.obj.position.z = h.base.z + h.sacarZ * Math.min(1, a * 8); } }
+  aplicar(a) { for (const h of this.hojas) { h.obj.position.copy(h.base).addScaledVector(h.dir, h.dist * a); if (h.sacar) h.obj.position.x = h.base.x + h.sacar * Math.min(1, a * 8); if (h.sacarZ) h.obj.position.z = h.base.z + h.sacarZ * Math.min(1, a * 8); syncInstancedOwner(h.obj); } }
 }
 
 class Porton extends PuertaBase {
@@ -99,11 +198,11 @@ class Porton extends PuertaBase {
  * Aplica todos los parches y crea las puertas animadas.
  * Devuelve {grupo, puertas, items, tick(dt,W), nuevasAperturas, mats, bloqueos, informe}
  */
-export function parchearPuertas({ torre, datos, scene }) {
+export function parchearPuertas({ torre, datos, scene, soloDinamicas = false, hitTags = null }) {
   const grupo = new THREE.Group(); grupo.name = 'Parches_V136';
   const informe = {};
   const mats = materialesPorNombre(torre);
-  const MAT_ALU = mats.M_AluarA40Black, MAT_ACERO = mats.M_SteelAppliance, MAT_VIDRIO = mats.M_WindowGlass, MAT_PUERTA = mats.M_WoodDoor, MAT_HA = mats.M_ConcreteHA;
+  const MAT_ALU = mats.M_AluarA40Black, MAT_ACERO = mats.M_SteelAppliance, MAT_VIDRIO = mats.M_WindowGlass, MAT_PUERTA = mats.M_WoodDoor, MAT_HA = mats.M_ConcreteHA, MAT_REJA = mats.M_MetalMesh || MAT_ALU;
   const reglas = []; const regs = {};
   const R = (tag, mat, caja, pred) => { const r = { tag, mat, caja, pred }; reglas.push(r); regs[tag] = r; return r; };
   const N = datos.niveles, paso = datos.paso_piso;
@@ -259,7 +358,18 @@ export function parchearPuertas({ torre, datos, scene }) {
   R('tabique_huerfano_A', 'M_InteriorWall', [19.95, 20.35, 8.40, 8.52, 5.0, 46.5]);
   R('tabique_huerfano_B', 'M_InteriorWall', [8.70, 9.20, 8.40, 8.52, 5.0, 46.5]);
 
-  const rr = retirarTriangulos(torre, reglas);
+  let rr;
+  if (soloDinamicas && hitTags) {
+    // Modo GLB horneado: los cortes y piezas estáticas ya están en el GLB; reconstruir mapa mínimo para puertas dinámicas
+    rr = {};
+    for (const r of reglas) {
+      const n = hitTags[r.tag] || 0;
+      const matFallback = r.mat === 'M_WindowGlass' ? MAT_VIDRIO : r.mat === 'M_ConcreteHA' ? MAT_HA : (r.tag.startsWith('pt_') ? MAT_REJA : MAT_PUERTA);
+      rr[r.tag] = { n, material: matFallback };
+    }
+  } else {
+    rr = retirarTriangulos(torre, reglas);
+  }
   Object.assign(informe, { retirados: Object.fromEntries(Object.entries(rr).filter(([, v]) => v.n).map(([k, v]) => [k, v.n])) });
   informe.sinCoincidencia = Object.entries(rr).filter(([, v]) => !v.n).map(([k]) => k).filter((k) => !k.startsWith('bal_') && !k.startsWith('pi_') && !k.startsWith('bS_') && !k.startsWith('aS_'));
   informe.sinCoincidenciaBalcon = Object.entries(rr).filter(([k, v]) => !v.n && k.startsWith('bal_')).length;
@@ -267,114 +377,120 @@ export function parchearPuertas({ torre, datos, scene }) {
 
   const puertas = [];
   const add = (o) => { grupo.add(o); return o; };
+  const addDin = (o) => { o.userData.dinamico = true; grupo.add(o); return o; };
   const bloqueos = [];
   const sinCol = (o) => { o.traverse((n) => { if (n.isMesh) n.userData.sinColision = true; }); return o; };
   const bloq = (pu, x0, x1, y0, y1, z0, umbral, yMaxExtra = 1.6) => {
     bloqueos.push({ x0, x1, z0: -y1, z1: -y0, yMin: z0 - 0.6, yMax: z0 + yMaxExtra, activo: () => pu.amt < umbral });
   };
 
-  // --- interiores batientes (hoja + picaporte metálico solidario al pivote -> nunca queda en el aire)
+  // --- interiores batientes (instanciadas: hoja + picaporte solidario al pivote -> 2 draw calls para todas las puertas!)
+  const pool = new InstancedDoorPool();
   const picMat = MAT_ACERO || MAT_ALU;
   for (const it of interior) {
     if (!rr[it.tag].n) continue;
     const { d, z0, L } = it, [ax, ay] = d.p0;
     const dx = d.p1[0] - ax, dy = d.p1[1] - ay, th = Math.atan2(dy, dx), len = L - 0.05, h = d.h - 0.08;
-    const piv = new THREE.Group(); piv.position.copy(c2g(ax, ay, z0 + 0.04));
-    const g = new THREE.BoxGeometry(len, h, 0.044); g.translate(len / 2, h / 2, 0);
-    const m = new THREE.Mesh(g, it.mat || MAT_PUERTA); m.castShadow = true; m.receiveShadow = true; piv.add(m);
-    // Picaporte (ambas caras) parentado dentro del pivote para que rote con la hoja
+    const piv = new THREE.Object3D(); piv.position.copy(c2g(ax, ay, z0 + 0.04));
+    pool.addBox(piv, len / 2, h / 2, 0, len, h, 0.044, it.mat || MAT_PUERTA);
     const hx = Math.max(0.15, len - 0.11);
-    const eje = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.13), picMat); eje.position.set(hx, 0.96, 0); piv.add(eje);
-    for (const sz of [-0.068, 0.068]) {
-      const man = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.022, 0.018), picMat);
-      man.position.set(hx - 0.045, 0.96, sz); piv.add(man);
-    }
-    add(piv);
+    pool.addBox(piv, hx, 0.96, 0, 0.022, 0.022, 0.13, picMat);
+    pool.addBox(piv, hx - 0.045, 0.96, -0.068, 0.11, 0.022, 0.018, picMat);
+    pool.addBox(piv, hx - 0.045, 0.96, 0.068, 0.11, 0.022, 0.018, picMat);
+    addDin(piv);
     const pu = new PuertaBatiente(piv, th, (ax + d.p1[0]) / 2, (ay + d.p1[1]) / 2, z0);
     pu.px = ax; pu.py = ay; puertas.push(pu);
-    sinCol(piv); bloq(pu, Math.min(ax, d.p1[0]) - 0.06, Math.max(ax, d.p1[0]) + 0.06, Math.min(ay, d.p1[1]) - 0.06, Math.max(ay, d.p1[1]) + 0.06, z0, 0.35);
+    bloq(pu, Math.min(ax, d.p1[0]) - 0.06, Math.max(ax, d.p1[0]) + 0.06, Math.min(ay, d.p1[1]) - 0.06, Math.max(ay, d.p1[1]) + 0.06, z0, 0.35);
   }
 
-  // --- corredizas de cocina -> balcón (hoja móvil con marco perimetral y manija solidaria)
+  // --- corredizas de cocina -> balcón (hoja móvil instanciada con marco perimetral y manija solidaria)
   for (const b of bal) {
     const a = rr[b.base + '_a'].n, bb = rr[b.base + '_b'].n; if (!a || !bb) continue;
     const mG = rr[b.base + '_a'].material, z1 = b.z0 + 0.05, z2 = b.z0 + 2.37;
-    const hojaA = cajaCanon(b.sx0 + 0.04, b.mid + 0.04, b.yg - 0.06, b.yg - 0.02, z1, z2, mG);
-    add(hojaA);
-    // Hoja B móvil en grupo con marco de aluminio y manija solidaria
-    const grB = new THREE.Group();
+    if (!soloDinamicas) {
+      const hojaA = cajaCanon(b.sx0 + 0.04, b.mid + 0.04, b.yg - 0.06, b.yg - 0.02, z1, z2, mG);
+      add(hojaA); sinCol(hojaA);
+    }
+    const grB = new THREE.Object3D();
     const xB0 = b.mid - 0.04, xB1 = b.sx1 - 0.04, yB0 = b.yg - 0.01, yB1 = b.yg + 0.02;
     grB.position.copy(c2g((xB0 + xB1) / 2, (yB0 + yB1) / 2, (z1 + z2) / 2));
-    const addLoc = (xa, xb, ya, yb, za, zb, mt) => { const mm = cajaCanon(xa, xb, ya, yb, za, zb, mt); mm.position.sub(grB.position); grB.add(mm); };
-    addLoc(xB0 + 0.03, xB1 - 0.03, yB0, yB1, z1 + 0.03, z2 - 0.03, mG);
-    addLoc(xB0, xB0 + 0.035, yB0 - 0.015, yB1 + 0.015, z1, z2, MAT_ALU);
-    addLoc(xB1 - 0.035, xB1, yB0 - 0.015, yB1 + 0.015, z1, z2, MAT_ALU);
-    addLoc(xB0, xB1, yB0 - 0.015, yB1 + 0.015, z1, z1 + 0.035, MAT_ALU);
-    addLoc(xB0, xB1, yB0 - 0.015, yB1 + 0.015, z2 - 0.035, z2, MAT_ALU);
-    addLoc(xB0 + 0.04, xB0 + 0.07, yB0 - 0.04, yB1 + 0.04, b.z0 + 0.95, b.z0 + 1.25, picMat);
-    add(grB);
+    pool.addBoxCanonRel(grB, xB0 + 0.03, xB1 - 0.03, yB0, yB1, z1 + 0.03, z2 - 0.03, mG);
+    pool.addBoxCanonRel(grB, xB0, xB0 + 0.035, yB0 - 0.015, yB1 + 0.015, z1, z2, MAT_ALU);
+    pool.addBoxCanonRel(grB, xB1 - 0.035, xB1, yB0 - 0.015, yB1 + 0.015, z1, z2, MAT_ALU);
+    pool.addBoxCanonRel(grB, xB0, xB1, yB0 - 0.015, yB1 + 0.015, z1, z1 + 0.035, MAT_ALU);
+    pool.addBoxCanonRel(grB, xB0, xB1, yB0 - 0.015, yB1 + 0.015, z2 - 0.035, z2, MAT_ALU);
+    pool.addBoxCanonRel(grB, xB0 + 0.04, xB0 + 0.07, yB0 - 0.04, yB1 + 0.04, b.z0 + 0.95, b.z0 + 1.25, picMat);
+    addDin(grB);
     const dist = (b.sx1 - b.sx0) / 2 - 0.01;
     const pu = new PuertaCorrediza([{ obj: grB, base: grB.position.clone(), dir: new THREE.Vector3(-1, 0, 0), dist }], b.mid, b.yg, b.z0, 2.3, 1.5);
     pu.balcon = true; puertas.push(pu);
-    sinCol(grB); bloq(pu, xB0, xB1, b.yg - 0.08, b.yg + 0.08, b.z0, 0.35);
-    sinCol(hojaA); bloq(pu, b.sx0 + 0.04, b.mid - 0.36, b.yg - 0.08, b.yg + 0.08, b.z0, 9);
+    bloq(pu, xB0, xB1, b.yg - 0.08, b.yg + 0.08, b.z0, 0.35);
+    bloq(pu, b.sx0 + 0.04, b.mid - 0.36, b.yg - 0.08, b.yg + 0.08, b.z0, 9);
     bloq(pu, b.mid - 0.36, b.mid + 0.04, b.yg - 0.08, b.yg + 0.08, b.z0, 0.35);
   }
 
-  // --- paños corredizos del estar -> balcón (hojas con marco perimetral + manija solidaria; el montante central ya se retiró!)
+  // --- paños corredizos del estar -> balcón (hojas instanciadas con marco perimetral + manija solidaria)
   for (const q of liv) {
     const r = rr[q.tag]; if (!r.n) continue;
     const mG = r.material, z1 = q.z0 + 0.05, z2 = q.z0 + 2.37;
     q.L.panes.forEach(([a, b], k) => {
       if (!q.L.puertas.includes(k)) {
-        const m = cajaCanon(a, b, 14.33, 14.38, z1, z2, mG); add(m);
+        if (!soloDinamicas) { const m = cajaCanon(a, b, 14.33, 14.38, z1, z2, mG); add(m); }
         return;
       }
       const dirX = (k === q.L.puertas[0]) ? -1 : 1;
-      const gr = new THREE.Group();
+      const gr = new THREE.Object3D();
       gr.position.copy(c2g((a + b) / 2, 14.355, (z1 + z2) / 2));
-      const loc = (xa, xb, ya, yb, za, zb, mt) => { const mm = cajaCanon(xa, xb, ya, yb, za, zb, mt); mm.position.sub(gr.position); gr.add(mm); };
-      loc(a + 0.035, b - 0.035, 14.33, 14.38, z1 + 0.04, z2 - 0.04, mG);
-      loc(a, a + 0.04, 14.31, 14.40, z1, z2, MAT_ALU);
-      loc(b - 0.04, b, 14.31, 14.40, z1, z2, MAT_ALU);
-      loc(a, b, 14.31, 14.40, z1, z1 + 0.045, MAT_ALU);
-      loc(a, b, 14.31, 14.40, z2 - 0.045, z2, MAT_ALU);
+      pool.addBoxCanonRel(gr, a + 0.035, b - 0.035, 14.33, 14.38, z1 + 0.04, z2 - 0.04, mG);
+      pool.addBoxCanonRel(gr, a, a + 0.04, 14.31, 14.40, z1, z2, MAT_ALU);
+      pool.addBoxCanonRel(gr, b - 0.04, b, 14.31, 14.40, z1, z2, MAT_ALU);
+      pool.addBoxCanonRel(gr, a, b, 14.31, 14.40, z1, z1 + 0.045, MAT_ALU);
+      pool.addBoxCanonRel(gr, a, b, 14.31, 14.40, z2 - 0.045, z2, MAT_ALU);
       const hx = dirX < 0 ? b - 0.08 : a + 0.08;
-      loc(hx - 0.015, hx + 0.015, 14.28, 14.43, q.z0 + 0.92, q.z0 + 1.28, picMat);
-      add(gr); sinCol(gr);
+      pool.addBoxCanonRel(gr, hx - 0.015, hx + 0.015, 14.28, 14.43, q.z0 + 0.92, q.z0 + 1.28, picMat);
+      addDin(gr);
       const pu = new PuertaCorrediza([{ obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(dirX, 0, 0), dist: (b - a) - 0.06, sacarZ: -0.06 }], (a + b) / 2, 14.38, q.z0, 2.4, 1.5);
       pu.balcon = true; pu.estar = true; puertas.push(pu);
       bloq(pu, a, b, 14.30, 14.42, q.z0, 0.35);
     });
   }
 
-  // --- portones (V150: rango Y de bloqueo cubre vereda Z=0 y apertura rápida a 6,5 m)
+  // --- portones (V155: barras fusionadas en 1 única malla por portón -> 3 draw calls en vez de 75!)
   for (const { p, xm } of porto) {
     const r = rr['pt_' + p.id]; if (!r.n) continue;
     const g = new THREE.Group(); g.position.copy(c2g(xm, (p.y0 + p.y1) / 2, p.z1 - 0.03));
-    const rel = (y0, y1, z0, z1, x = 0.03, mt = r.material) => { const m = cajaCanon(xm - x, xm + x, y0, y1, z0, z1, mt); m.position.sub(g.position); g.add(m); };
-    for (const zr of [p.z0 + 0.05, p.z1 - 0.10, (p.z0 + p.z1) / 2 - 0.03]) rel(p.y0 + 0.04, p.y1 - 0.04, zr, zr + 0.07);
+    const geos = [];
+    const relG = (y0, y1, z0, z1, x = 0.03) => {
+      const bg = new THREE.BoxGeometry(2 * x, z1 - z0, y1 - y0);
+      bg.translate(xm - g.position.x, (z0 + z1) / 2 - g.position.y, -(y0 + y1) / 2 - g.position.z);
+      geos.push(bg);
+    };
+    for (const zr of [p.z0 + 0.05, p.z1 - 0.10, (p.z0 + p.z1) / 2 - 0.03]) relG(p.y0 + 0.04, p.y1 - 0.04, zr, zr + 0.07);
     const nb = Math.max(6, Math.round((p.y1 - p.y0 - 0.08) / 0.13));
-    for (let k = 0; k <= nb; k++) { const yb = p.y0 + 0.04 + ((p.y1 - p.y0 - 0.08) * k) / nb; rel(yb - 0.014, yb + 0.014, p.z0 + 0.05, p.z1 - 0.03, 0.018); }
-    add(g);
+    for (let k = 0; k <= nb; k++) { const yb = p.y0 + 0.04 + ((p.y1 - p.y0 - 0.08) * k) / nb; relG(yb - 0.014, yb + 0.014, p.z0 + 0.05, p.z1 - 0.03, 0.018); }
+    const mergedP = mergeGeometries(geos, false); geos.forEach((bg) => bg.dispose());
+    const pm = new THREE.Mesh(mergedP, r.material); pm.castShadow = true; pm.receiveShadow = true; g.add(pm);
+    addDin(g);
     const zRef = p.z0;
     const pu = new Porton(g, xm, (p.y0 + p.y1) / 2, zRef, 6.8, 3.0); pu.vel = 1.35; puertas.push(pu);
     sinCol(g);
     bloqueos.push({ x0: xm - 0.06, x1: xm + 0.06, z0: -p.y1, z1: -p.y0, yMin: p.z0 - 0.6, yMax: Math.max(p.z1 + 0.4, 2.0), activo: () => pu.amt < 0.65 });
   }
 
-  // --- hall: puerta doble corrediza + puerta de servicio (todo marco y picaporte móvil viaja en su grupo)
+  // --- hall: puerta doble corrediza + puerta de servicio (instanciadas)
   if (rr.hall_vidrio.n) {
     const mV = rr.hall_vidrio.material, x0 = vp.x0, x1 = vp.x1, zb = 0.04, zt = 2.72;
-    add(cajaCanon(x0, x1, yi0, ydL, zb, zt, mV)); add(cajaCanon(x0, x1, ydR, yi1, zb, zt, mV));
+    if (!soloDinamicas) { add(cajaCanon(x0, x1, yi0, ydL, zb, zt, mV)); add(cajaCanon(x0, x1, ydR, yi1, zb, zt, mV)); }
     const hoja = (y0, y1, dir) => {
-      const gr = new THREE.Group(); gr.position.copy(c2g(0, (y0 + y1) / 2, 0));
-      const loc = (a, b, c, d, e, f, mt) => { const m = cajaCanon(a, b, c, d, e, f, mt); m.position.sub(gr.position); gr.add(m); };
-      loc(x0, x1, y0 + 0.045, y1 - 0.045, zb + 0.11, zt - 0.08, mV);
-      loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 0.04, 0.13, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 2.58, 2.66, MAT_ALU);
-      loc(x0 - 0.04, x1 + 0.04, y0 + 0.04, y0 + 0.09, 0.04, 2.66, MAT_ALU); loc(x0 - 0.04, x1 + 0.04, y1 - 0.09, y1 - 0.04, 0.04, 2.66, MAT_ALU);
-      const ym = dir > 0 ? y0 + 0.14 : y1 - 0.14; loc(x0 - 0.09, x1 + 0.09, ym - 0.02, ym + 0.02, 0.86, 1.86, MAT_ACERO);
-      add(gr); sinCol(gr);
+      const gr = new THREE.Object3D(); gr.position.copy(c2g(0, (y0 + y1) / 2, 0));
+      pool.addBoxCanonRel(gr, x0, x1, y0 + 0.045, y1 - 0.045, zb + 0.11, zt - 0.08, mV);
+      pool.addBoxCanonRel(gr, x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 0.04, 0.13, MAT_ALU);
+      pool.addBoxCanonRel(gr, x0 - 0.04, x1 + 0.04, y0 + 0.04, y1 - 0.04, 2.58, 2.66, MAT_ALU);
+      pool.addBoxCanonRel(gr, x0 - 0.04, x1 + 0.04, y0 + 0.04, y0 + 0.09, 0.04, 2.66, MAT_ALU);
+      pool.addBoxCanonRel(gr, x0 - 0.04, x1 + 0.04, y1 - 0.09, y1 - 0.04, 0.04, 2.66, MAT_ALU);
+      const ym = dir > 0 ? y0 + 0.14 : y1 - 0.14;
+      pool.addBoxCanonRel(gr, x0 - 0.09, x1 + 0.09, ym - 0.02, ym + 0.02, 0.86, 1.86, MAT_ACERO);
+      addDin(gr);
       return { obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, -dir), dist: pw - 0.04, sacar: 0.07 };
     };
     const pu = new PuertaCorrediza([hoja(ydL, ydM, -1), hoja(ydM, ydR, +1)], (x0 + x1) / 2, ydM, 0, 4.2, 1.4); pu.vel = 1.6; puertas.push(pu);
@@ -383,35 +499,39 @@ export function parchearPuertas({ torre, datos, scene }) {
   if (rr.serv_vidrio.n) {
     const mV = rr.serv_vidrio.material, x0 = vs.x0, x1 = vs.x1, zb = 0.04, zt = vs.z1;
     const [d0, d1] = vs.doors_y;
-    add(cajaCanon(x0, x1, vs.y0, d0, zb, zt, mV)); add(cajaCanon(x0, x1, d1, vs.y1, zb, zt, mV));
-    const gr = new THREE.Group(); gr.position.copy(c2g(0, (d0 + d1) / 2, 0));
-    const loc = (a, b, c, d, e, f, mt) => { const m = cajaCanon(a, b, c, d, e, f, mt); m.position.sub(gr.position); gr.add(m); };
-    loc(x0, x1, d0 + 0.02, d1 - 0.02, zb + 0.08, zt - 0.06, mV);
-    loc(x0 - 0.03, x1 + 0.03, d0, d1, zb, zb + 0.08, MAT_ALU); loc(x0 - 0.03, x1 + 0.03, d0, d1, zt - 0.06, zt, MAT_ALU);
-    loc(x0 - 0.03, x1 + 0.03, d0, d0 + 0.05, zb, zt, MAT_ALU); loc(x0 - 0.03, x1 + 0.03, d1 - 0.05, d1, zb, zt, MAT_ALU);
-    loc(x0 - 0.07, x1 + 0.07, dym - 0.02, dym + 0.02, 0.90, 1.75, MAT_ACERO);
-    add(gr); sinCol(gr);
+    if (!soloDinamicas) { add(cajaCanon(x0, x1, vs.y0, d0, zb, zt, mV)); add(cajaCanon(x0, x1, d1, vs.y1, zb, zt, mV)); }
+    const gr = new THREE.Object3D(); gr.position.copy(c2g(0, (d0 + d1) / 2, 0));
+    pool.addBoxCanonRel(gr, x0, x1, d0 + 0.02, d1 - 0.02, zb + 0.08, zt - 0.06, mV);
+    pool.addBoxCanonRel(gr, x0 - 0.03, x1 + 0.03, d0, d1, zb, zb + 0.08, MAT_ALU);
+    pool.addBoxCanonRel(gr, x0 - 0.03, x1 + 0.03, d0, d1, zt - 0.06, zt, MAT_ALU);
+    pool.addBoxCanonRel(gr, x0 - 0.03, x1 + 0.03, d0, d0 + 0.05, zb, zt, MAT_ALU);
+    pool.addBoxCanonRel(gr, x0 - 0.03, x1 + 0.03, d1 - 0.05, d1, zb, zt, MAT_ALU);
+    pool.addBoxCanonRel(gr, x0 - 0.07, x1 + 0.07, dym - 0.02, dym + 0.02, 0.90, 1.75, MAT_ACERO);
+    addDin(gr);
     const pu = new PuertaCorrediza([{ obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, 1), dist: (d1 - d0) - 0.02, sacar: 0.07 }], (x0 + x1) / 2, dym, 0, 3.0, 1.4);
     pu.vel = 1.6; puertas.push(pu);
     bloq(pu, x0 - 0.12, x1 + 0.12, d0, d1, 0, 0.55);
   }
 
-  // --- puerta peatonal del frente (dos hojas corredizas con marcos y picaportes solidarios)
+  // --- puerta peatonal del frente (dos hojas corredizas instanciadas con marcos y picaportes solidarios)
   if (rr.ped_L.n && rr.ped_R.n) {
     const mG = rr.ped_L.material, X0 = 38.47, X1 = 38.53;
     const hojaPed = (y0, y1, dir) => {
-      const gr = new THREE.Group(); gr.position.copy(c2g(0, (y0 + y1) / 2, 0));
-      const loc = (a0, a1, c0, c1, e0, e1, mt) => { const m = cajaCanon(a0, a1, c0, c1, e0, e1, mt); m.position.sub(gr.position); gr.add(m); };
-      loc(X0, X1, y0 + 0.01, y1 - 0.01, -0.02, 2.57, mG);
-      loc(X0 - 0.03, X1 + 0.03, y0, y1, -0.05, 0.0, MAT_ALU); loc(X0 - 0.03, X1 + 0.03, y0, y1, 2.57, 2.61, MAT_ALU);
-      loc(X0 - 0.03, X1 + 0.03, y0, y0 + 0.04, -0.05, 2.61, MAT_ALU); loc(X0 - 0.03, X1 + 0.03, y1 - 0.04, y1, -0.05, 2.61, MAT_ALU);
-      const ym = dir < 0 ? y1 - 0.12 : y0 + 0.12; loc(X0 - 0.08, X1 + 0.08, ym - 0.02, ym + 0.02, 0.85, 1.80, MAT_ACERO);
-      add(gr); sinCol(gr);
+      const gr = new THREE.Object3D(); gr.position.copy(c2g(0, (y0 + y1) / 2, 0));
+      pool.addBoxCanonRel(gr, X0, X1, y0 + 0.01, y1 - 0.01, -0.02, 2.57, mG);
+      pool.addBoxCanonRel(gr, X0 - 0.03, X1 + 0.03, y0, y1, -0.05, 0.0, MAT_ALU);
+      pool.addBoxCanonRel(gr, X0 - 0.03, X1 + 0.03, y0, y1, 2.57, 2.61, MAT_ALU);
+      pool.addBoxCanonRel(gr, X0 - 0.03, X1 + 0.03, y0, y0 + 0.04, -0.05, 2.61, MAT_ALU);
+      pool.addBoxCanonRel(gr, X0 - 0.03, X1 + 0.03, y1 - 0.04, y1, -0.05, 2.61, MAT_ALU);
+      const ym = dir < 0 ? y1 - 0.12 : y0 + 0.12;
+      pool.addBoxCanonRel(gr, X0 - 0.08, X1 + 0.08, ym - 0.02, ym + 0.02, 0.85, 1.80, MAT_ACERO);
+      addDin(gr);
       return { obj: gr, base: gr.position.clone(), dir: new THREE.Vector3(0, 0, -dir), dist: 0.72, sacar: 0.07 };
     };
     const pu = new PuertaCorrediza([hojaPed(12.12, 12.86, -1), hojaPed(12.89, 13.63, +1)], 38.5, 12.9, 0, 3.8, 1.4); pu.vel = 1.6; puertas.push(pu);
     bloq(pu, 38.38, 38.62, 12.12, 13.68, 0, 0.55);
   }
+  pool.finalize(grupo, 'PuertasInst');
 
   // --- cortes de núcleos (devuelve descripciones para el módulo de ascensores)
   const nuevas = [];
@@ -421,24 +541,28 @@ export function parchearPuertas({ torre, datos, scene }) {
     const dw = 1.0, t = 0.22, mHA = r.material || MAT_HA;
     if (c.cara === 'W' || c.cara === 'E') {
       const amy = (c.cy0 + c.cy1) / 2, xa = c.cara === 'W' ? c.cx0 : c.cx1 - t, xb = c.cara === 'W' ? c.cx0 + t : c.cx1;
-      add(cajaCanon(xa, xb, c.cy0, amy - dw / 2, c.zLo, c.zHi, mHA)); add(cajaCanon(xa, xb, amy + dw / 2, c.cy1, c.zLo, c.zHi, mHA));
-      add(cajaCanon(xa, xb, amy - dw / 2, amy + dw / 2, c.zLo + 2.22, c.zHi, mHA));
+      if (!soloDinamicas) {
+        add(cajaCanon(xa, xb, c.cy0, amy - dw / 2, c.zLo, c.zHi, mHA)); add(cajaCanon(xa, xb, amy + dw / 2, c.cy1, c.zLo, c.zHi, mHA));
+        add(cajaCanon(xa, xb, amy - dw / 2, amy + dw / 2, c.zLo + 2.22, c.zHi, mHA));
+      }
       nuevas.push({ ...c, dw, am: amy, plane: c.cara === 'W' ? c.cx0 + 0.10 : c.cx1 - 0.10, outer: c.cara === 'W' ? c.cx0 : c.cx1 });
       continue;
     }
     const am = (c.cx0 + c.cx1) / 2;
     const y0 = c.cara === 'N' ? c.cy1 - t : c.cy0, y1 = c.cara === 'N' ? c.cy1 : c.cy0 + t;
-    add(cajaCanon(c.cx0, am - dw / 2, y0, y1, c.zLo, c.zHi, mHA)); add(cajaCanon(am + dw / 2, c.cx1, y0, y1, c.zLo, c.zHi, mHA));
-    add(cajaCanon(am - dw / 2, am + dw / 2, y0, y1, c.zLo + 2.22, c.zHi, mHA));
+    if (!soloDinamicas) {
+      add(cajaCanon(c.cx0, am - dw / 2, y0, y1, c.zLo, c.zHi, mHA)); add(cajaCanon(am + dw / 2, c.cx1, y0, y1, c.zLo, c.zHi, mHA));
+      add(cajaCanon(am - dw / 2, am + dw / 2, y0, y1, c.zLo + 2.22, c.zHi, mHA));
+    }
     nuevas.push({ ...c, dw, am, plane: c.cara === 'N' ? c.cy1 - 0.10 : c.cy0 + 0.10, outer: c.cara === 'N' ? c.cy1 : c.cy0 });
   }
 
   // --- V150: sellar TODOS los huecos Sur viejos donde la puerta pasó a cara Este (sin aberturas fantasma!)
-  // Ascensor A: PB + P2..P13 (cara Sur sellada)
-  add(cajaCanon(19.50, 20.62, 7.893, 8.14, N.PB, N.PB + 2.24, MAT_HA));
-  for (let i = 2; i <= 13; i++) { const zL = N['P' + i]; add(cajaCanon(19.50, 20.62, 7.893, 8.14, zL, zL + 2.24, MAT_HA)); }
-  // Ascensor B: SS, PB y EP (cara Sur sellada: en SS/EP abre al Este, en PB abre al Este Hall + Norte Cochera)
-  for (const lv of ['SS', 'PB', 'EP']) { const zL = N[lv]; add(cajaCanon(8.28, 9.40, 7.893, 8.14, zL, zL + 2.24, MAT_HA)); }
+  if (!soloDinamicas) {
+    add(cajaCanon(19.50, 20.62, 7.893, 8.14, N.PB, N.PB + 2.24, MAT_HA));
+    for (let i = 2; i <= 13; i++) { const zL = N['P' + i]; add(cajaCanon(19.50, 20.62, 7.893, 8.14, zL, zL + 2.24, MAT_HA)); }
+    for (const lv of ['SS', 'PB', 'EP']) { const zL = N[lv]; add(cajaCanon(8.28, 9.40, 7.893, 8.14, zL, zL + 2.24, MAT_HA)); }
+  }
 
   scene.add(grupo);
   return {

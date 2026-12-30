@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "rol": "Agrimensor RedTeam y Urbanista Forense",
+    "alcance": "Parque Republica del Paraguay, Museo Regional Anibal Cambas, Legislatura y conectividad vial/peatonal inmediata a Torre Edmon (Posadas, Misiones)",
+    "modelo_auditado": "94_construir_blender_canonico_v100.py",
+    "fuentes_contrastadas": [
+      "_ground/relevamiento_v100/osm_topografia_450m.json",
+      "_ground/relevamiento_v100/especificacion_arquitectonica_real.json",
+      "_ground/relevamiento_v100/guia_visual_fotografica_6_zonas.json",
+      "_ground/relevamiento_v100/INFORME_AGRIMENSOR_TOPOGRAFO.md",
+      "_ground/relevamiento_v100/INFORME_ARQUITECTO.md",
+      "_ground/relevamiento_v100/INFORME_FOTOGRAFO.md",
+      "_ground/relevamiento_v100/INFORME_INGENIERO.md",
+      "_ground/corpus_canonico/07_ENTORNO_CIVICO_PARQUE_LEGISLATURA_Y_SKYLINE.md",
+      "ESTUDIO_URBANISTICO_TERRITORIAL_Y_SIGHTLINES.md",
+      "Recursos/04_Fotografia_Dron_y_Renders/Pases_ControlNet_y_ZDepth/passes_maestros_3d/edificio_completo_meshes_uvz_v80_clean.npz",
+      "Renders v100: verif_z5_parque360_N/E/S/W.png, verif_z2_legislatura_parque.png, verif_z6_altura_sobre_edmon.png, verif_z3_roque_gonzalez_pb.png",
+      "Fotos reales locales: EXT-OP02-J, videoframe_10875, streetview_explanada, lindero_sur, barranca",
+      "Verificacion web 2022-2026: posadas.gov.ar, hcdposadas.gob.ar, diputadosmisiones.gov.ar, elterritorio.com.ar, solaribienesraices.com / economis.com.ar (Aura 965)"
+    ],
+    "resumen_ejecutivo": {
+      "total_hallazgos": 14,
+      "p0_criticos": 6,
+      "p1_altos": 5,
+      "p2_medios": 3,
+      "veredicto_v100": "RECHAZADO PARA PRODUCCION v101 hasta corregir P0: Monolito invadido por calzada de Sargento Cabral, circuito terracota 304386940 omitido por bucle muerto, Roque Gonzalez y senderos del parque enterrados bajo terreno verde (hasta 2.59m), Explanada de grava flotando +11.15m sobre la olla del Anfiteatro, 90 triangulos residuales de G237/G240 saliendo bajo Torre Edmon, y escalon -10.62m en borde sur del plateau sintetico."
+    }
+  },
+  "sistema_coordenadas_cad_789": {
+    "origen_geodesico": {
+      "LAT0": -27.35351,
+      "LON0": -55.8940528
+    },
+    "transformacion_latlon_a_uv": "E=(lon-LON0)*98897.8; N=(lat-LAT0)*110806.0; U=E*0.99053 - N*0.13729 + 23.1; V=E*0.13729 + N*0.99053 + 12.0",
+    "ejes_reales": {
+      "+U": "Este-Sureste (~97.89 deg) hacia Calle Beato Roque Gonzalez, Anfiteatro y Av. Alberdi",
+      "-U": "Oeste-Noroeste hacia Pasaje Rocha, Angel Acuna y Rotonda Roca",
+      "+V": "Norte-Noreste (~7.89 deg) perpendicular hacia Av. Costanera y Rio Parana",
+      "-V": "Sur-Suroeste cuesta arriba hacia Parque Paraguayo, Museo Cambas, Legislatura y Villa Sarita",
+      "Z": "Cota local canónica (Rio Parana +83.00 msnm => Z=-3.50m; PB Torre Edmon => Z=15.38m)"
+    },
+    "nota_critica_datum_z": "Copernicus DEM calibrado (z_local_calibrada) marca Z=28.7..31.4m en meseta Parque/Cambas/Legislatura y Z=20.1..27.5m en torno inmediato Edmon, mientras v100 sobrescribe [-120..260, -360..140] con z_plateau=15.38..18.88m. Esto genera -10.6 a -13.9m de subestimacion respecto al DEM y un precipicio vertical de +10.62m en V=-360."
+  },
+  "hallazgos_criticos_priorizados": [
+    {
+      "id": "RT-P0-01",
+      "prioridad": "P0_CRITICO",
+      "sector": "monolito_1929",
+      "titulo": "Monolito de Asperon Rojo (1929) invadido y atravesado por calzada asfaltica de Sargento Cabral",
+      "ubicacion_uvz": {
+        "u": 86.36,
+        "v": -79.77,
+        "z_v100": 16.34,
+        "z_dem": 30.11,
+        "basamento_v100_u": [84.16, 88.56],
+        "basamento_v100_v": [-81.97, -77.57]
+      },
+      "evidencia": [
+        "verif_z5_parque360_N.png muestra el Monolito rosado/salmon liso parado directamente sobre una autopista gris continua sin rotonda, cordon ni cantero.",
+        "verif_z6_altura_sobre_edmon.png confirma continuidad de asfalto cubriendo todo el entorno del basamento.",
+        "OSM way/1021041026 (V~-76.27) y way/255443036 (V~-84.74) separan sus ejes apenas 8.47 m; al asignar w_rd=7.2 m (+/-3.6 m), el asfalto ocupa V=[-79.87,-72.67] y V=[-88.34,-81.14], solapando por completo el basamento V=[-81.97,-77.57] y dejando solo un hilo residual de 1.27 m.",
+        "Foto local EXT-OP02-J y registro web/OSM muestran que el Monolito real (1929, piedra asperon roja de San Ignacio) posee aparejo de sillares escalonados (no cono liso), placas conmemorativas y una plazoleta/isleta verde y piedra partida/granito bordeada por cordon, no asfalto rasante."
+      ],
+      "correccion_obligatoria": "Modelar isleta/plazoleta eliptica-circular centrada en (86.36, -79.77) con radio efectivo ~5.5-6.5 m en V (aprovechando la bifurcacion real de ways 1021041026/255443036), reducir ancho de cada calzada unidireccional de la horquilla Sargento Cabral de 7.2 m a 4.2-4.5 m con cordones elevados (+0.15 m), reconstruir basamento en 3 gradas de mamposteria de sillares + cantero verde curvo + fuste obelisco piramidal truncado con juntas de piedra asperon rojo (#9B4B3A) y 2 placas de bronce oscuras."
+    },
+    {
+      "id": "RT-P0-02",
+      "prioridad": "P0_CRITICO",
+      "sector": "parque_paraguayo",
+      "titulo": "Circuito curvo terracota del Parque/Anfiteatro (way/304386940) nunca se construyo en v100 por iterar lista equivocada",
+      "ubicacion_uvz": {
+        "way_id": 304386940,
+        "u_rango": [42.9, 153.7],
+        "v_rango": [-120.6, -44.3]
+      },
+      "evidencia": [
+        "En 94_construir_blender_canonico_v100.py linea 1150, el if wid == 304386940 vive dentro del bucle sobre topo['street_network']['park_paths_stairs_and_rocha'].",
+        "Auditoría de osm_topografia_450m.json demuestra que way/304386940 NO esta en park_paths_stairs_and_rocha sino en anfiteatro_internal_paths, junto con way/262986397, 262982288 y 327341472.",
+        "En consecuencia, la rama m_plazoleta (4.8 m) nunca corrio y todo el circuito semicircular ocre/terracota (visible en videoframe_10875 con chevrones amarillos conectando Alberdi, la cabecera del Anfiteatro y Roque Gonzalez) esta ausente en verif_z5_parque360_N y verif_z6."
+      ],
+      "correccion_obligatoria": "Incluir anfiteatro_internal_paths en la generacion de calzadas/sendas (especialmente way/304386940 con ancho 5.0-6.0 m, material terracota #E5A172 / polvo de ladrillo consolidado y cordones amarillos/bajos en sectores vehiculares, mas way/262986397 y way/262982288) asegurando continuidad con Alberdi (U=153.7) y Roque Gonzalez/Cabral (U=42.9)."
+    },
+    {
+      "id": "RT-P0-03",
+      "prioridad": "P0_CRITICO",
+      "sector": "parque_paraguayo",
+      "titulo": "Camineria principal del Parque y Calle Beato Roque Gonzalez enterradas bajo el terreno verde",
+      "ubicacion_uvz": {
+        "roque_gonzalez_43573581": {"u": 41.61, "v": -0.24, "max_burial_m": 0.275},
+        "senda_oeste_monolito_642675678": {"u": 80.39, "v": -51.06, "max_burial_m": 2.322},
+        "senda_este_monolito_642675679": {"u": 91.78, "v": -52.11, "max_burial_m": 2.591},
+        "escalera_este_anfi_304457987": {"u": 120.50, "v": -17.35, "max_burial_m": 0.585},
+        "pasaje_rocha_steps_304457986": {"u": 33.25, "v": 18.23, "max_burial_m": 0.144}
+      },
+      "evidencia": [
+        "verif_z3_roque_gonzalez_pb.png y verif_z6_altura_sobre_edmon.png muestran cesped continuo delante de Torre Edmon y sus cocheras: la calzada de Calle Roque Gonzalez (way/43573581) esta 100% oculta bajo el terreno porque tiene solo 4 nodos OSM en 96.4 m y add_road_ribbon interpola linealmente Z entre nodos, quedando 0.275 m por debajo de terrain_z en (41.61, -0.24).",
+        "verif_z5_parque360_N.png muestra los dos senderos diagonales detras del Monolito (642675678 y 642675679) cortados abruptamente apenas cruzan Sargento Cabral: sus tramos medios caen 2.32 m y 2.59 m bajo la barranca porque solo tienen 3 nodos y samples_per_seg=2 es insuficiente sobre pendiente.",
+        "La escalera lateral del Anfiteatro (304457987) queda enterrada 0.585 m."
+      ],
+      "correccion_obligatoria": "En add_road_ribbon, remuestrear TODAS las polilineas (incluidas las de 2 nodos) cada <= 2.0-2.5 m antes de evaluar terrain_z(x,y), y elevar calzadas/sendas +0.12..+0.18 m sobre la malla de cesped (con faldones laterales hasta z-0.30 m) o aplanar la malla del terreno debajo del ancho de calzada/vereda."
+    },
+    {
+      "id": "RT-P0-04",
+      "prioridad": "P0_CRITICO",
+      "sector": "conectividad_roque_gonzalez_rocha_alberdi",
+      "titulo": "Colision geometrica de Roque Gonzalez y Pasaje Rocha sobre Ala Cocheras Este de Torre Edmon + Pasaje Rocha sin escalones reales",
+      "ubicacion_uvz": {
+        "edmon_cocheras_este": {"u": [28.08, 41.47], "v": [-0.06, 20.93]},
+        "roque_gonzalez_43573581": {"u_eje": [41.32, 43.10], "v": [-80.8, 15.6], "ancho_v100_u": [37.72, 46.70]},
+        "rocha_acceso_304457985": {"p0": [33.10, 15.07], "p1": [41.32, 15.59]},
+        "rocha_steps_304457986": {"p0_bajo": [43.80, 63.55], "p1_alto": [33.10, 15.07], "longitud_m": 63.4},
+        "rocha_pie_262982293": {"p0": [43.80, 63.55], "p1": [55.20, 84.32]}
+      },
+      "evidencia": [
+        "Roque Gonzalez way/43573581 corre por U=41.32..43.10 con ancho 7.2 m (borde oeste en U=37.72), invadiendo 3.75 m dentro de Ala_Cocheras_Este (U_max=41.47) y tapando ademas la vereda peatonal este y el ingreso de portones (U=35.14..36.18).",
+        "Pasaje Rocha OSM (ways 304457985 y 304457986) arranca en (33.10, 15.07), coordenada ubicada DENTRO de la caja de Cocheras Este (U=[28.08..41.47], V=[-0.06..20.93]), por desfase georeferencial ~5-6 m hacia el Sur respecto al borde Norte real del lote Edmon (V=20.93 m, donde Escritura 151/2018 y ESTUDIO_URBANISTICO_TERRITORIAL_Y_SIGHTLINES.md ubican el lindero norte / continuacion Calle Rocha = Pasaje La Rivera).",
+        "Way/304457986 (63.4 m, conocida localmente como escalinata norte / '113 escalones' en INFORME_INGENIERO.md) se construyo como cinta plana lisa de 12 cm sin peldanos, descansos ni barandas, y esta tapada por arboles aleatorios de barranca."
+      ],
+      "correccion_obligatoria": "Desplazar eje de Calle Roque Gonzalez en tramo V=[-20..21] a U_eje=45.0..45.5 m (calzada 6.2 m en U=[42.2..48.4] + vereda Oeste U=[41.47..42.2] adosada limpiamente a Cocheras Este sin solape); reanclar cabecera sur de Pasaje Rocha al norte de V=21.2 m (borde norte real del predio Torre Edmon: acceso peatonal desde U=42.2..45.0 en V~21.5 hacia U=33.1, V=22.0 y descenso por barranca hasta (43.80, 63.55)); modelar escalinata real con contrahuellas/huellas, descansos intermedios, muros laterales y pasamanos metalico, limpiando vegetacion dentro de +-2.5 m de su eje."
+    },
+    {
+      "id": "RT-P0-05",
+      "prioridad": "P0_CRITICO",
+      "sector": "parque_paraguayo",
+      "titulo": "Parque_Explanada_Grava es una losa salmon flotante (+11.15 m) que atraviesa muro oeste y talud del Anfiteatro",
+      "ubicacion_uvz": {
+        "v100_box": {"u": [44.0, 68.0], "v": [-48.0, -10.0], "z": [14.2, 15.1]},
+        "z_diff_sw_44_-48": -0.86,
+        "z_diff_ne_68_-10": 11.15
+      },
+      "evidencia": [
+        "verif_z6_altura_sobre_edmon.png muestra una cuña/placa rectangular salmon gigante cruzando diagonalmente entre Roque Gonzalez y la olla del Anfiteatro.",
+        "Medicion sobre terrain_z_v100: en (44,-48) la losa esta -0.86 m enterrada bajo el cesped, mientras en (68,-10) sobresale +11.15 m flotando en el aire sobre la excavacion de la olla (terrain_z=3.95 m) e intersectando anfiteatro_muro_perimetral (way/143286912, U_min=48.42).",
+        "La foto real local streetview_explanada.jpg muestra que el espacio junto al muro de piedra mora/ladrillo del Anfiteatro es una explanada de ripio/tierra gris-marron compactada (NO salmon) que acompaña la rasante natural entre Roque Gonzalez y el portico."
+      ],
+      "correccion_obligatoria": "Eliminar la caja plana Parque_Explanada_Grava y reemplazarla por un poligono conformado al terreno (terrain_z + 0.06 m) recortado estrictamente ENTRE el borde este de Roque Gonzalez (U >= 48.0) y el lado exterior oeste del muro perimetral del Anfiteatro (way/143286912), usando textura/color de ripio gris-pardo (#7E7770) fiel a streetview_explanada.jpg."
+    },
+    {
+      "id": "RT-P0-06",
+      "prioridad": "P0_CRITICO",
+      "sector": "conectividad_roque_gonzalez_rocha_alberdi",
+      "titulo": "90 triangulos residuales de borradores SKP (G237/G238/G239/G240/G15) sobresalen bajo Torre Edmon + precipicio de +10.62 m en V=-360",
+      "ubicacion_uvz": {
+        "npz_spurious_min": [-5.0, -8.33, 12.1],
+        "npz_spurious_max_out": [17.58, 20.75, 20.61],
+        "terrain_cliff_v": -360.0
+      },
+      "evidencia": [
+        "verif_z6_altura_sobre_edmon.png exhibe puas/triangulos blancos saliendo por la esquina SO de Torre Edmon sobre la barranca/lote.",
+        "Auditoría directa sobre edificio_completo_meshes_uvz_v80_clean.npz aplicando exactamente el filtro de 94_construir_blender_canonico_v100.py: aunque el centroide c quede dentro de [0..28.08, 0..17.42], 90 triangulos espurios de MAT_LOSAS_Y_MUROS_BLANCOS (ej. [17.58,14.66,18.18] -> [-5.00,20.75,18.18]) y 16 de MAT_COLUMNAS_Y_HORMIGON sobreviven al filtro porque c se evaluo sobre el promedio y no sobre los 3 vertices.",
+        "Adicionalmente, terrain_z_v100 cambia bruscamente de z_plateau=18.88 m a eval_dem_idw=29.50 m en V=-360.0 (salto vertical de +10.62 m en 1 metro), enterrando Alberdi 5.65 m, Constituyentes 7.87 m y Hernandez 9.00 m."
+      ],
+      "correccion_obligatoria": "1) Cambiar filtro NPZ de centroide a vertices min/max por triangulo: descartar toda cara en MAT_LOSAS_Y_MUROS_BLANCOS (con Z_max <= 23.5 y U_min < 28.08) que tenga CUALQUIER vertice con U < -0.05 o V < -0.05 o V > 17.45 (y recortar/eliminar las caras con U_min < -0.05 en MAT_COLUMNAS_Y_HORMIGON). 2) Reemplazar el escalon booleano abrupto en [-120..260, -360..140] por una mezcla cosenoidal suave (fade 60-90 m) contra el DEM calibrado para que Cambas, Legislatura y las calles sur apoyen sin escalones ni soterramiento."
+    }
+  ],
+  "auditoria_por_sector": {
+    "parque_paraguayo": {
+      "realidad_verificada_2022_2026": [
+        "Inaugurado el 12 de octubre de 1929 tras el ciclon de Encarnacion de 1926; trazado paisajistico, escalinatas y miradores de la barranca proyectados en los anos 30 por Alejandro Bustillo.",
+        "Renovacion integral 2018 (y refacciones de juegos infantiles a fines de 2025): incorporo caminerias nuevas, luminarias LED, riego automatico, sector de juegos, pergolas/areas de descanso, bancos y cestos.",
+        "Suelos reales mixtos: cesped verde mantenido en barranca/parque, explanadas de tierra colorada/polvo de ladrillo y piedra partida/granito, veredas consolidadas y empedrado/asfalto perimetral de Villa Sarita.",
+        "Especies arboreas caracteristicas de Posadas y del parque: lapachos rosados y amarillos (Handroanthus), tipas, palmeras pindo (Syagrus romanzoffiana), gomeros/ficus."
+      ],
+      "defectos_en_v100": [
+        "Ver verif_z5_parque360_E.png: franja blanca vacia en el horizonte Este porque la malla del terreno termina abruptamente en U=+470/+500 m y DEM queda plano en ~27.5-30 m antes de caer al arroyo/cota baja, exponiendo el corte de malla contra el cielo.",
+        "Mobiliario urbano ausente en todo el Parque Paraguayo (0 bancos, 0 farolas LED, 0 pergolas/barandas de mirador Bustillo, 0 cestos ni juegos), a diferencia de Costanera donde si hay farolas y bancos.",
+        "Poligono verde OSM way/639896285 (U=[93.3,130.2], V=[-172.3,-97.2]) y trazado general del parque way/255443035 ignorados en texturizado de suelo (todo es un unico cesped uniforme).",
+        "Vegetacion: 9 arboles OSM sobre calzadas (6 en Constituyentes Provinciales V~-293.5) y 12 sobre senderos/ciclovias (8 en sendero E-W 642675676 V~-182..-184 frente a Cambas, 1 en eje central 642675675 en (88.0,-113.1)). Copas genericas de 4 icospheres sin distinguir siluetas de palmeras pindo ni arboles de copa ancha."
+      ]
+    },
+    "monolito_1929": {
+      "nombre_oficial": "Monolito de la Gratitud Paraguaya a Posadas (Union y Hermandad)",
+      "inauguracion_y_material": "12 de octubre de 1929 (start_date OSM 1927-09-26); obelisco piramidal truncado en piedra asperon roja de San Ignacio sobre basamento escalonado de bloques de piedra (EXT-OP02-J).",
+      "coordenadas_osm_cad789": {"u": 86.36, "v": -79.77},
+      "comparacion_v100_vs_real": {
+        "altura_v100_m": 9.2,
+        "desglose_v100": "Base1 4.4x4.4x1.2m + Base2 3.0x3.0x1.5m + Obelisco r=1.15->0.22 h=7.0m",
+        "errores": [
+          "Invadido por calzada asfaltica de Sargento Cabral (RT-P0-01).",
+          "Material salmon liso sin textura de sillares de asperon rojo ni junturas visibles en EXT-OP02-J.",
+          "Sin placas conmemorativas (bronce/piedra), sin peldanos/cantero verde semicircular ni plazoleta peatonal."
+        ]
+      }
+    },
+    "otros_monumentos": {
+      "inventario": [
+        {
+          "nombre": "El Guitarrista (Monumento al Festival del Litoral / 40a edicion, escultor Geronimo Rodriguez, 2009)",
+          "uv_v100": [58.0, -28.0],
+          "estado_v100": "Basamento 2.4x2.4m + cilindro generico liso de acero inox (r=0.55->0.25, h=3.5m).",
+          "defecto": "Geometria irreconocible (tubo conico); falta silueta figurativa/estilizada de guitarrista + guitarra en acero inoxidable cepillado (~3.5 m) junto al acceso del Anfiteatro."
+        },
+        {
+          "nombre": "Mariscal Francisco Solano Lopez (donacion paraguaya 1974)",
+          "uv_osm_cad789": [77.96, -102.21],
+          "estado_v100": "Caja 2.2x2.2m + cilindro inox de 1.9 m etiquetado como 'Busto'.",
+          "defecto": "En OSM figura correctamente como memorial=statue; es una estatua de cuerpo entero (no busto) en bronce oscuro patinado sobre pedestal alto con placa."
+        },
+        {
+          "nombre": "Domingo Faustino Sarmiento",
+          "uv_osm_cad789": [142.06, -217.63],
+          "estado_v100": "Caja 2.2x2.2m + cilindro inox de 1.9 m.",
+          "defecto": "Segun OSM es busto de hormigon/cemento (material=concrete, artwork_type=bust), no cilindro de acero inox brillante; ubicado al margen de Alberdi/sector sur del parque."
+        },
+        {
+          "nombre": "General Jose de San Martin",
+          "uv_osm_cad789": [15.58, 68.47],
+          "estado_v100": "Caja 2.2x2.2m + cilindro inox a cota terrain_z=-2.35 m (vs DEM +1.55 m).",
+          "defecto": "Se implanta en zona baja de talud Costanera a Z=-2.35 m (por debajo de vereda -1.74 m y en colision potencial con terraplen/franja sur de Costanera a ~25 m de distancia de la baranda). Ademas debe ser busto con cabeza/hombros y basamento vertical, no tubo metalico."
+        },
+        {
+          "nombre": "Misiones en el Bicentenario",
+          "uv_osm_cad789": [135.16, -282.92],
+          "estado_v100": "Caja 2.2x2.2m + cilindro inox de 1.9 m cerca esquina Constituyentes Provinciales y Alberdi.",
+          "defecto": "Escultura vertical artistica reducida a tubo generico; verificar su ubicacion sobre vereda/esquina norte de Constituyentes y Alberdi para no invadir calzada."
+        }
+      ]
+    },
+    "museo_anibal_cambas": {
+      "way_id": 255443034,
+      "bbox_cad789": {"u": [54.0, 95.07], "v": [-223.57, -190.99], "superficie_aprox_m2": 1338},
+      "arquitectura_real_verificada": [
+        "Fundado en 1940 en ex cuarteles de 1883; restauracion historica ladrillo a ladrillo + ampliacion integral 2014-2016 (Arq. Alejandro Rodriguez / Ing. Marelli, reinaugurado 17/03/2016).",
+        "Acceso principal reorientado hacia el Parque Paraguayo (Norte, V~-191) con amplia escalinata frontal, rampas de accesibilidad y portico blanco arqueado (#F0EDE6); direccion postal Alberdi 600.",
+        "Compuesto por el nucleo historico de ladrillo visto (#8C6B57) con cubierta de chapa gris a aguas (#7D848A) MAS dos alas modernas de 3 niveles con grandes paños vidriados hacia el parque, auditorio y Patio de piezas en piedra arenisca."
+      ],
+      "defectos_en_v100": [
+        "Modelado como bloque plano extruido 10.2 m con una caja blanca desconectada (69..80, -193..-189) y tapa plana gris horizontal sin caida de techo a cuatro/dos aguas.",
+        "Omite por completo la escalinata frontal + rampas hacia el Parque, las aberturas arqueadas del portico, los ventanales modernos de los 3 niveles y el Patio exterior.",
+        "Desconexion peatonal: el eje central norte-sur del parque (way/642675675) termina en V=-183.45 y la senda transversal (way/642675676) corre por V=-184.3..-182.4 (con 8 arboles encima!), dejando 7.5 m sin vereda/plaza formal hasta la entrada del Museo en V=-191.0.",
+        "En verif_z5_parque360_S.png queda casi tapado por arboles frontales, perdiendo legibilidad de su frente historico."
+      ]
+    },
+    "legislatura_y_entorno": {
+      "palacio_1948_way_260607554": {"u": [57.64, 118.65], "v": [-269.57, -233.08], "niveles_osm": 3, "height_osm": 15.0},
+      "anexo_torre_way_361792506": {"u": [99.61, 113.62], "v": [-329.60, -294.05], "niveles_osm": 10},
+      "estacionamiento_way_327342023": {"u": [56.10, 132.29], "v": [-287.21, -275.26]},
+      "hallazgos": [
+        "En v100, los 4 pilares monumentales (#B39178) y atrio vidriado (#202726) miran exclusivamente al Sur (Constituyentes Provinciales, V=-271.2..-267.5), dejando el frente Norte hacia Parque Paraguayo (visible en verif_z5_parque360_S.png) como una caja blanca totalmente ciega sin fenestracion ni cornisa.",
+        "Torre Anexo 10P (361792506) y el Anexo retraido son prismas negros monoliticos sin losas de entrepiso ni montantes.",
+        "Estacionamiento (327342023) apoya a cota sintetica zl~18.4 m en lugar de cota real ~30-31 m (y adyacente a Mon_Bicentenario)."
+      ]
+    },
+    "conectividad_roque_gonzalez_rocha_alberdi": {
+      "analisis_vial": [
+        "Calle Beato Roque Gonzalez: way/43573581 (U=[41.3,43.1], V=[-80.8,15.6]) + way/282646944 (V=[-184.3,-80.8]) + way/318677076 (V=[-810.3,-184.3]). Tramo norte esta enterrado 0.275 m frente a Torre Edmon y desplazado ~3.75 m al Oeste invadiendo Ala Cocheras Este; tramo sur se entierra hasta 5.76 m en V=-361.",
+        "Pasaje Rocha / Escalinata Norte (ways 304457985, 304457986, 262982293): conexion peatonal vital entre Roque Gonzalez / borde norte de Torre Edmon y Av. Costanera (43.80,63.55 -> 55.20,84.32). Nota terminologica: en web, '113 escalones' aparece tambien asociado a San Bernardino y 'Cascada Urbana' al mural de calle Frías en Posadas, mientras en Posadas el documento catastral local llama 'continuacion Calle Rocha / Calle 8 / Pasaje La Rivera' al lindero norte de Edmon y OSM mapea way/304457986 como steps de 63.4 m con 11 nodos.",
+        "Calle Sargento Cabral (ways 143890973, 1021041026, 255443036, 1021041027): conecta Roque Gonzalez (U=43.1) con Alberdi (U=125.0) bordeando el Monolito; en v100 tiene ancho excesivo de 7.2 m por rama.",
+        "Calle Juan Bautista Alberdi (ways 340590822, 43573479): borde Este del Parque Paraguayo hasta Costanera/circuito y hacia Villa Sarita sur; enterrada hasta 5.65 m en V=-361.73 por el escalon DEM/v100."
+      ]
+    },
+    "edificios_edifosm_cuadrante": {
+      "total_en_cuadrante_U_m60_240_V_m420_80": 194,
+      "hallazgos_especificos": [
+        {
+          "edificio": "EdifOSM_968805440 (Roque Gonzalez entre Cabral y Hernandez)",
+          "uv": {"u": [19.4, 35.5], "v": [-136.3, -109.9]},
+          "datos_osm": {"levels": 10, "height_tag_m": 45},
+          "estado_v100": "45.0 m de altura en material oscuro liso sin ventanas ni balcones.",
+          "defecto": "En verif_z5_parque360_W.png aparece como un monolito negro gigante desproporcionado: 45 m para 10 pisos implica 4.5 m/piso (altura real tipica 10P en Posadas = 31-34 m). Carece de toda articulacion de fachada."
+        },
+        {
+          "edificio": "Torre Guembe (way/490972491, Roque Gonzalez 698 esq. Constituyentes)",
+          "uv": {"u": [9.9, 37.9], "v": [-269.9, -244.0]},
+          "estado_v100": "58.0 m (PB+18P reales) como prisma gris completamente liso.",
+          "defecto": "Visible prominentemente en verif_z5_parque360_S y W como una losa ciega sin terrazas, balcones ni carpinterias."
+        },
+        {
+          "edificio": "Aura 965 (Alberdi 965 entre Pedernera y Moritan, 9 niveles)",
+          "uv_estimado": {"u": [155, 180], "v": [-580, -550]},
+          "defecto": "Verificado en web (Grupo TMC, 9 niveles, balcones + terraza con SUM/piscina). Queda fuera del recorte 450/520 m de neighbor_buildings_520m (cuyo limite sur sobre Alberdi termina en Edificio Parana way/492885656 en V=-414.2). No impacta tomas cortas del parque, pero falta si se renderizan vistas panoramicas largas hacia el sur de Villa Sarita."
+        },
+        {
+          "edificio": "Edificios sin tag de altura (levels=None) de gran huella (>450 m2) en el cuadrante inmediato",
+          "ways_criticos": [
+            {"way_id": 968813943, "u": [-0.1, 34.6], "v": [-174.9, -139.7], "area_m2": 1225, "nota": "Manzana frentista a Roque Gonzalez / Parque Paraguayo; extruido a apenas 3.4-4.5 m"},
+            {"way_id": 430890967, "u": [-33.5, -9.3], "v": [-55.0, -20.8], "area_m2": 827, "tags": "school", "nota": "Complejo escolar inmediato detras de Edmon; extruido como galpon de 3.4-4.5 m (real 2-3 niveles ~7-10 m)"},
+            {"way_id": 430890970, "u": [-44.9, -26.4], "v": [-63.7, -22.3], "area_m2": 766, "tags": "school"},
+            {"way_id": 430890969, "u": [-44.6, -9.2], "v": [-71.8, -54.5], "area_m2": 614, "tags": "school"},
+            {"way_id": 430891530, "u": [-48.6, -24.1], "v": [-11.7, 13.8], "area_m2": 628, "tags": "chapel", "nota": "Capilla inmediatamente al Oeste de Torre Edmon; modelada a ~3.4-4.5 m"},
+            {"way_id": 490972965, "u": [-54.1, -17.1], "v": [-263.6, -242.6], "area_m2": 776, "nota": "Frente a Guembe"},
+            {"way_id": 490964643, "u": [157.9, 184.5], "v": [-273.4, -245.5], "area_m2": 743, "nota": "Alberdi frente a Legislatura; extruido a 3.4-4.5 m"},
+            {"way_id": 849277068, "u": [161.4, 185.0], "v": [-215.4, -193.0], "area_m2": 530, "nota": "Alberdi frente a Museo Cambas"},
+            {"way_id": 968805443, "u": [-0.1, 15.6], "v": [-101.8, -87.2], "area_m2": 230, "name": "Don Carlos", "nota": "Esquina Roque Gonzalez y Cabral sin levels"}
+          ],
+          "defecto": "En v100 todos reciben h_b = 3.4..4.5 m indiferenciados; los complejos escolares (430890967/970/969) y la capilla (430891530) detras de Edmon, asi como los frentistas de Alberdi y Don Carlos, requieren alturas realistas y cubierta a dos aguas en capilla/escuelas."
+        },
+        {
+          "edificio": "Torre El Faro (419551920, 20P), Juan Pablo 6 (492375878, 11P), Edificio Parana (492885656, 12P), Marwa (492375907, 11P), Malka (492375908, 10P), Los Arandanos (423001661, 9P)",
+          "nota": "Correctamente ubicados en OSM dentro del cuadrante sur (V=-431..-190), pero todos renderizados como cajas completamente ciegas (0 balcones, 0 ventanas)."
+        }
+      ]
+    }
+  },
+  "correcciones_obligatorias_v101": [
+    {
+      "orden": 1,
+      "prioridad": "P0",
+      "objeto_o_modulo": "NPZ_Filtro_Vertices_Torre_Edmon",
+      "accion": "Reemplazar mascara por centroide por mascara sobre vertices min/max en MAT_LOSAS_Y_MUROS_BLANCOS (si Z_max <= 23.5 y U_min < 28.08, exigir U_min >= -0.05, V_min >= -0.05 y V_max <= 17.45) y MAT_COLUMNAS_Y_HORMIGON para purgar los 90+16 triangulos residuales de G237/G238/G239/G240/G15."
+    },
+    {
+      "orden": 2,
+      "prioridad": "P0",
+      "objeto_o_modulo": "Monolito_1929_y_Horquilla_Sargento_Cabral",
+      "accion": "Crear plazoleta/isleta verde-granito en (86.36, -79.77) separando los carriles de ways 1021041026 y 255443036 (ancho 4.2-4.5 m cada uno), rehacer basamento escalonado en piedra asperon roja texturada + 2 placas bronce + fuste con juntas de sillares."
+    },
+    {
+      "orden": 3,
+      "prioridad": "P0",
+      "objeto_o_modulo": "Red_Vial_Interna_y_Remuestreo_Z",
+      "accion": "Incluir topo['street_network']['anfiteatro_internal_paths'] (activando way/304386940 terracota, 262986397 y 262982288) y remuestrear toda via/senda cada <= 2.0 m antes de calcular terrain_z(x,y) + 0.14 m para desenterrar Roque Gonzalez (43573581) y los senderos 642675678/642675679/304457987."
+    },
+    {
+      "orden": 4,
+      "prioridad": "P0",
+      "objeto_o_modulo": "Alineacion_Roque_Gonzalez_y_Escalinata_Pasaje_Rocha",
+      "accion": "Desplazar eje de Roque Gonzalez (V=-20..21) a U=45.0-45.5 m (sin pisar Cocheras Este U<=41.47); mover cabecera sur de Pasaje Rocha al norte de V=21.2 m y modelar way/304457986 con escalones, descansos y baranda reales sobre la barranca, despejando arboles en +-2.5 m."
+    },
+    {
+      "orden": 5,
+      "prioridad": "P0",
+      "objeto_o_modulo": "Parque_Explanada_Grava_y_Transicion_DEM",
+      "accion": "Eliminar caja flotante (44..68,-48..-10); construir solado conforme al terreno entre Roque Gonzalez (U>=48) y muro Anfiteatro (143286912) en ripio gris-marron #7E7770; suavizar transicion terrain_z vs eval_dem_idw en bordes [-120..260, -360..140] para eliminar escalon +10.62 m."
+    },
+    {
+      "orden": 6,
+      "prioridad": "P1",
+      "objeto_o_modulo": "Museo_Regional_Anibal_Cambas_2016",
+      "accion": "Modelar fachada norte hacia el Parque con escalinata central + rampas accesibles, portico blanco arqueado integrado, cuerpo ladrillo visto con cubierta metalica inclinada a 4/2 aguas (#7D848A), dos alas modernas vidriadas de 3 niveles y conectar con senda 642675675/642675676 mediante plaza frontal limpia de arboles."
+    },
+    {
+      "orden": 7,
+      "prioridad": "P1",
+      "objeto_o_modulo": "Monumentos_Diferenciados_y_Cota_San_Martin",
+      "accion": "Reemplazar cilindros identicos por siluetas especificas: El Guitarrista (silueta inox + guitarra), Solano Lopez (estatua cuerpo entero bronce oscuro en pedestal alto), Sarmiento (busto cemento), Bicentenario (escultura vertical), y reubicar/elevar base de San Martin (15.58,68.47) con murete de contencion para no hundirse en cota -2.35 m."
+    },
+    {
+      "orden": 8,
+      "prioridad": "P1",
+      "objeto_o_modulo": "Legislatura_Frente_Parque_y_EdifOSM_Cuadrante",
+      "accion": "Agregar fenestracion/cornisas en cara Norte (Parque) de Legislatura_Nucleo1948_Blanco; corregir altura de way/968805440 de 45 m a 32-34 m (10P); dotar bandeo de pisos/ventanas a Guembe/968805440/El Faro; asignar alturas realistas a school (430890967/970/969 -> 7-9 m) y chapel (430891530 -> 8 m con techo a dos aguas)."
+    },
+    {
+      "orden": 9,
+      "prioridad": "P1",
+      "objeto_o_modulo": "Limpieza_Arboleda_y_Mobiliario_Parque_Paraguayo",
+      "accion": "Eliminar/reubicar 9 arboles OSM sobre calzadas y 12 sobre senderos (incluido el eje del Parque y frente de Cambas); diferenciar especies (lapachos, tipas, palmeras pindo); agregar luminarias LED, bancos, cestos y mirador/pergola de barranca; extender malla de horizonte Este/cota baja con neblina atmosferica para cerrar el hueco blanco de verif_z5_parque360_E."
+    }
+  ]
+}

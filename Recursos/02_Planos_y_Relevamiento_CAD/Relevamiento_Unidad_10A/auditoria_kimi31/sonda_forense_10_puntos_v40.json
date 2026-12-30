@@ -106,7 +106,7 @@
     "access_facade_cardinal_direction": "Este-Sureste (sobre Calle Beato Roque González N° 414, mirando hacia la Explanada y Gradas del Anfiteatro)",
     "orthogonal_angle_between_facades_deg": 90.0,
     "view_from_amphitheater_rule": "Mirando desde el Anfiteatro hacia Torre Edmon (hacia el Oeste -U), se ve de frente la FACHADA LATERAL ESTE (acceso PB, ventanas de dormitorios y ventanal lateral del estar de 3.25x2.28m), mientras que los 13 balcones terraza de 12.24x2.78m apuntan 90° hacia la DERECHA (+V, hacia el Río Paraná), viéndose de perfil/escorzo lateral (exactamente como en 06_ref).",
-    "balcony_lateral_edges_rule": "Los balcones de 12.24 x 2.78 m NO tienen paredes laterales ciegas en sus extremos exteriores: tienen baranda continua de vidrio laminado con esquina curva y retorno lateral de 2.78 m hacia los dormitorios. El único muro sólido en el balcón es el tabique divisorio central entre Unidad A y Unidad B donde apoya la parrilla."
+    "balcony_lateral_edges_rule": "Los balcones de 12.24 x 2.78 m NO tienen paredes laterales ciegas en sus extremos exteriores: tienen baranda continua de vidrio laminado con ESQUINAS RECTAS ORTOGONALES A 90 GRADOS (proyecto final alterado: los extremos exteriores dejaron de ser curvos para pasar a ser 100% rectos) y retorno lateral recto de 2.78 m hacia los dormitorios. El único muro sólido en el balcón es el tabique divisorio central entre Unidad A y Unidad B donde apoya la parrilla."
   },
   "6_cocina_orientacion_horno_y_vinculo_balcon": {
     "dimensions_m": "3.39 x 4.09",

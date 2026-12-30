@@ -1,0 +1,38 @@
+{
+  "schema": "torre_edmon_hitos/1.0",
+  "version": "V155_2026_12_29",
+  "fuente": "OpenStreetMap Overpass API proyectado con ll2xy desde 05_GEO_CANON.json (az=6.85°, origen=-27.35351,-55.8940528)",
+  "hitos": {
+    "monolito_gratitud_paraguaya": {
+      "osm_ref": "node/6028900163",
+      "nombre": "Monolito de la Gratitud Paraguaya a Posadas",
+      "lat": -27.3544087,
+      "lon": -55.8935466,
+      "model_xy": [83.63, -76.09],
+      "z_base": -1.28
+    },
+    "mariscal_solano_lopez": {
+      "osm_ref": "node/3127060700",
+      "nombre": "Monumento al Mariscal Francisco Solano López",
+      "lat": -27.3545989,
+      "lon": -55.8936619,
+      "model_xy": [74.83, -98.41],
+      "z_base": -1.33
+    },
+    "escenario_anfiteatro": {
+      "osm_ref": "way/262982263",
+      "nombre": "Escenario Alcibíades Alarcón (Anfiteatro Manuel Antonio Ramírez)",
+      "lat": -27.3535041,
+      "lon": -55.8932496,
+      "model_xy": [101.29, 26.94],
+      "nota": "Fuente OSM sin ANFI_DX/ANFI_DY en 140_construir_maestro_v135.py"
+    },
+    "parroquia_san_roque": {
+      "osm_ref": "node/10716246698",
+      "nombre": "Parroquia San Roque",
+      "lat": -27.353516,
+      "lon": -55.8946896,
+      "model_xy": [-40.45, 8.64]
+    }
+  }
+}

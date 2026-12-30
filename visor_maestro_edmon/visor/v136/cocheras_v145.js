@@ -103,16 +103,52 @@ function auto(pintura, tipo) {
   return g;
 }
 
+// V155: Atlas único 512×512 para las 55 etiquetas de cocheras (55 draw calls + 55 PNGs -> 1 draw call + 1 textura!)
+const ATLAS_COLS = 8, ATLAS_ROWS = 8;
+function crearAtlasEtiquetas() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 512, 512);
+  const cw = 512 / ATLAS_COLS, ch = 512 / ATLAS_ROWS;
+  const slots = new Map();
+  let idx = 0;
+  for (const lv of ['SS', 'PB', 'EP']) {
+    const cnt = (BAYS[lv] || []).length;
+    for (let n = 1; n <= cnt; n++) {
+      const txt = PREFIJO[lv] + n;
+      const col = idx % ATLAS_COLS, row = Math.floor(idx / ATLAS_COLS);
+      const x = col * cw, y = row * ch;
+      g.fillStyle = 'rgba(16,18,22,0.78)';
+      g.fillRect(x + 4, y + 6, cw - 8, ch - 12);
+      g.strokeStyle = 'rgba(244,239,226,0.62)'; g.lineWidth = 2;
+      g.strokeRect(x + 4, y + 6, cw - 8, ch - 12);
+      g.fillStyle = '#f4efe2'; g.font = 'bold 26px system-ui, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(txt, x + cw / 2, y + ch / 2 + 1);
+      slots.set(txt, [col, row]);
+      idx++;
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.08, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  mat.name = 'M_CocherasEtiquetasAtlas';
+  return { mat, slots };
+}
+let _atlasEtq = null;
 function etiqueta(texto) {
-  const c = document.createElement('canvas'); c.width = 128; c.height = 64; const g = c.getContext('2d');
-  g.clearRect(0, 0, 128, 64);
-  g.fillStyle = 'rgba(16,18,22,0.72)';
-  g.fillRect(10, 8, 108, 48);
-  g.strokeStyle = 'rgba(244,239,226,0.55)'; g.lineWidth = 3; g.strokeRect(10, 8, 108, 48);
-  g.fillStyle = '#f4efe2'; g.font = 'bold 38px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(texto, 64, 33);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(GEO_ETIQUETA, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  if (!_atlasEtq) _atlasEtq = crearAtlasEtiquetas();
+  const [col, row] = _atlasEtq.slots.get(texto) || [0, 0];
+  const geo = GEO_ETIQUETA.clone();
+  const uv = geo.attributes.uv;
+  const u0 = col / ATLAS_COLS, u1 = (col + 1) / ATLAS_COLS;
+  // Canvas row 0 está arriba -> en UV flipY=true corresponde a v = 1 - row/rows
+  const v1 = 1 - row / ATLAS_ROWS, v0 = 1 - (row + 1) / ATLAS_ROWS;
+  for (let i = 0; i < uv.count; i++) {
+    uv.setXY(i, u0 + uv.getX(i) * (u1 - u0), v0 + uv.getY(i) * (v1 - v0));
+  }
+  const m = new THREE.Mesh(geo, _atlasEtq.mat);
   m.userData.sinColision = true;
   return m;
 }
@@ -160,33 +196,29 @@ export function poblarCocheras({ scene }) {
     conteo[lv] = { modulos: n, autos };
   }
 
-  // V152: iluminación LED arquitectónica armonizada e idéntica en los 3 niveles de cochera (SS, PB, EP)
-  // tomando como base canónica PB (±0,00 m), sin interferir con el Hall doble altura ni con el Gym de EP.
-  const geoLed = new THREE.BoxGeometry(1.2, 0.035, 0.12);
+  // V155: luminarias LED emisivas de alta claridad (se eliminan las 12 PointLights estáticas para mantener <= 5 luces en escena;
+  // la iluminación dinámica en caminata la provee luzInterior en ext_v136.js sin sobrecargar shaders WebGL2).
+  MAT_LUMI_COCH.emissiveIntensity = 2.4;
+  const geoLed = new THREE.BoxGeometry(1.35, 0.035, 0.14);
   const grillaLeds = [
     [-0.32, [-2.0, 2.5, 6.5, 11.5, 16.5, 21.5, 26.0], [2.0, 7.2, 12.4, 17.4], () => true],
     [2.53,  [-2.0, 2.5, 6.5, 11.5, 16.5, 21.5, 26.0], [2.0, 7.2, 12.4, 17.4], (x, y) => !(x > 10.2 && x < 26.2 && y > 7.6 && y < 14.4)],
     [5.38,  [-2.0, 2.5, 6.5, 11.5, 16.5, 21.5, 26.0], [2.0, 7.2, 12.4, 17.4], (x, y) => !(x > 10.2 && x < 26.2 && y > 7.6 && y < 14.4) && !(x > 20.0 && y < 8.4)],
   ];
+  const ledPos = [];
   for (const [zCeil, xs, ys, ok] of grillaLeds) {
     for (const xL of xs) for (const yL of ys) {
-      if (!ok(xL, yL)) continue;
-      const l = new THREE.Mesh(geoLed, MAT_LUMI_COCH);
-      l.position.set(xL, zCeil, -yL); l.userData.sinColision = true;
-      raiz.add(l);
+      if (ok(xL, yL)) ledPos.push([xL, zCeil, -yL]);
     }
   }
-  // Relleno lumínico neutro y uniforme en las 3 plantas para que SS, PB y EP tengan exactamente la misma lectura arquitectónica
-  for (const [zLuz, pts] of [
-    [-0.55, [[2.5, 6.0], [2.5, 15.5], [14.5, 14.0], [23.5, 15.5]]],
-    [2.30,  [[2.5, 6.0], [2.5, 15.5], [14.5, 16.8], [23.5, 16.8]]],
-    [5.15,  [[2.5, 6.0], [2.5, 15.5], [14.5, 16.8], [23.5, 16.8]]],
-  ]) {
-    for (const [lx, ly] of pts) {
-      const pl = new THREE.PointLight(0xfff6ea, 1.55, 19, 1.5);
-      pl.position.set(lx, zLuz, -ly);
-      raiz.add(pl);
-    }
+  if (ledPos.length) {
+    const instLed = new THREE.InstancedMesh(geoLed, MAT_LUMI_COCH, ledPos.length);
+    const m4 = new THREE.Matrix4();
+    ledPos.forEach(([x, y, z], i) => { m4.makeTranslation(x, y, z); instLed.setMatrixAt(i, m4); });
+    instLed.instanceMatrix.needsUpdate = true;
+    instLed.userData.sinColision = true;
+    instLed.name = 'Cocheras_LEDs_Instanced';
+    raiz.add(instLed);
   }
 
   scene.add(raiz);

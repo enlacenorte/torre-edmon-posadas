@@ -13,16 +13,22 @@
   "geo_verified": {
     "lat": -27.35351,
     "lon": -55.8940528,
-    "tower_front_plus_y_azimuth_deg": 47.1,
-    "lateral_se_azimuth_deg": 137.1,
-    "lateral_no_azimuth_deg": 317.1,
+    "tower_front_plus_y_azimuth_deg": 6.85,
+    "fachada_calle_plus_x_azimuth_deg": 96.85,
+    "lateral_se_azimuth_deg": 96.85,
+    "lateral_no_azimuth_deg": 276.85,
+    "definiciones": {
+      "fachada_rio": "+Y (balcones principales hacia el río Paraná, 6.85° NNE verdadero)",
+      "fachada_calle": "+X (frente urbano pórtico 414 sobre calle Roque González, 96.85° ESE verdadero)"
+    },
     "bridge_san_roque_center": {
       "lat": -27.373,
       "lon": -55.872
     },
     "bridge_azimuth_from_lot_deg": 134.7,
     "bridge_distance_km": 3.07,
-    "bridge_relative_to_front_deg": 87.6,
+    "bridge_relative_to_front_deg": 127.85,
+    "bridge_relative_to_fachada_calle_deg": 37.85,
     "encarnacion_shore_azimuth_range_deg": [
       15.0,
       80.0

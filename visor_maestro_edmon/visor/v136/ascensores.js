@@ -3,6 +3,7 @@
 // Clima Open-Meteo no bloqueante, teclado sin secuestro de WASD/Flechas y umbrales amplios sin caídas.
 import * as THREE from 'three';
 import { cajaCanon, materialesPorNombre, retirarTriangulos } from './puertas.js';
+import { consolidarGrupo } from './lote.js';
 
 const ascLabel = (lv) => (lv === 'P14' ? 'T' : (lv[0] === 'P' && lv !== 'PB' ? lv.slice(1) : lv));
 const wmoText = (c) => {
@@ -170,6 +171,7 @@ export function crearAscensores(api) {
     const byName = {}; ascRoot.traverse((n) => { if (n.name) byName[n.name] = n; });
     const mats = { ...materialesPorNombre(ascRoot), ...torreMats };
     const decor = new THREE.Group(); decor.name = 'Ascensores_extras_V136'; scene.add(decor);
+    const decorEstatico = new THREE.Group(); decorEstatico.name = 'Ascensores_decor_estatico'; decor.add(decorEstatico);
     cargarClimaBackground();
     const nucleoDe = { A: 'ascensor_a', B: 'ascensor_b', S: 'ascensor_servicio' };
     const nuevas = (parches && parches.nuevasAperturas) || [];
@@ -198,7 +200,7 @@ export function crearAscensores(api) {
         } else {
           const n = s.extra, steel = mats.M_SteelAppliance;
           const L = hojaPiso(`LD_${eid}_${s.key}_L`, n.am - n.dw * 0.245, n.zLo, n.plane, steel, n.cara), R = hojaPiso(`LD_${eid}_${s.key}_R`, n.am + n.dw * 0.245, n.zLo, n.plane, steel, n.cara);
-          decor.add(L, R); decorarPuertaPiso(decor, n, mats, dispMat);
+          decor.add(L, R); decorarPuertaPiso(decorEstatico, n, mats, dispMat);
           const lat = lateral(n.cara);
           E.landing[s.key] = { L, R, bL: L.position.clone(), bR: R.position.clone(), sL: lat ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(-1, 0, 0), sR: lat ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(1, 0, 0), face: n.cara };
         }
@@ -223,8 +225,13 @@ export function crearAscensores(api) {
         E.cabLeaves2.forEach((m) => { m.userData.baseY = m.position.y; });
       }
       E.tL = canvasTex(384, 132); if (M.hasCabDisplay) E.tC = canvasTex(448, 400);
+      // Consolidar marcos estáticos añadidos dentro de cada cabina
+      const cabLat = cab.getObjectByName('CAB_lateral'); if (cabLat) consolidarGrupo(cabLat);
+      const cabBack = cab.getObjectByName('CAB_B_trasera'); if (cabBack) consolidarGrupo(cabBack);
       ASC.el[eid] = E; dibujarPiso(E); dibujarCabina(E);
     }
+    // Consolidar las ~144 piezas estáticas de marcos/displays/botoneras de piso en ~4 draw calls
+    consolidarGrupo(decorEstatico);
 
     // Landings: geometría de proximidad y bloqueos de seguridad en puertas cerradas
     const nuc = api.datos.nucleos;
@@ -492,5 +499,21 @@ export function crearAscensores(api) {
     const m = pop.querySelector('.ap-msg'); if (m && !mov && !dest && E.state.phase !== 'idle') m.textContent = `Piso ${ascLabel(E.curLevel)} · puertas abiertas`;
   }
 
-  return { ASC, iniciar, tick, plataforma, bloqueos: () => ASC.bloqueos, refrescarPopup, ir };
+  // Culling por nivel para puertas de pasillo en el núcleo cerrado (invisibles desde otros pisos / exterior)
+  let _lastVisY = 1e9;
+  function actualizarVisibilidad(refY, forzar = false) {
+    if (!ASC.ready) return;
+    if (!forzar && Math.abs(refY - _lastVisY) < 1.2) return;
+    _lastVisY = refY;
+    for (const E of Object.values(ASC.el)) {
+      for (const s of E.stops) {
+        const ld = E.landing[s.key]; if (!ld) continue;
+        const vis = Math.abs(s.z - refY) <= 5.2;
+        if (ld.L.visible !== vis) ld.L.visible = vis;
+        if (ld.R.visible !== vis) ld.R.visible = vis;
+      }
+    }
+  }
+
+  return { ASC, iniciar, tick, plataforma, bloqueos: () => ASC.bloqueos, refrescarPopup, ir, actualizarVisibilidad };
 }

@@ -1,7 +1,9 @@
 // V151 — Correcciones de Torre Edmón y Rampas de Cocheras pedidas por el usuario (Pines #1, #2, #3, #4, #5, #13, #14, #15, #16).
 // Todo se ejecuta sobre la malla GLB en tiempo real (sin Blender). Coordenadas canon (X, Y, Z=NPT) -> glTF (x=X, y=Z, z=-Y).
 import * as THREE from 'three';
-import { cajaCanon, retirarTriangulos } from './puertas.js';
+import { cajaCanon, retirarTriangulos, InstancedDoorPool, syncInstancedOwner } from './puertas.js';
+import { consolidarGrupo } from './lote.js';
+import { LOGO_TORRE_EDMON_DATA } from './logo_torre_edmon_data.js';
 
 const c2g = (X, Y, Z) => new THREE.Vector3(X, Z, -Y);
 
@@ -207,7 +209,7 @@ function losaRampa(x0, x1, y0, y1, zX0_y0, zX0_y1, zX1_y0, zX1_y1, thick, mat, n
   return m;
 }
 
-export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}, parches }) {
+export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}, parches, soloDinamicas = false }) {
   const G = new THREE.Group();
   G.name = 'Torre_V151';
   const bloqueos = [];
@@ -269,12 +271,13 @@ export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}
   RT('rampa_pb_vieja', 'M_ConcreteHA', [25.40, 36.05, 14.78, 17.72, -1.68, 0.05]);
   RT('rampa_ss_vieja', 'M_ConcreteHA', [28.30, 36.05, 17.80, 20.66, -3.08, -1.35]);
 
-  const rr = retirarTriangulos(torre, reglasTorre);
-  informe.retiradosTorre = Object.fromEntries(Object.entries(rr).filter(([, v]) => v.n).map(([k, v]) => [k, v.n]));
-
-  // Recortar césped invasor (M_BarrancaGrass — incluye fragmentos movidos a v146.grupo) y vereda vieja en el corredor de ambas rampas
-  informe.recorteCespedRampas = recortarPorRects([entorno, torre, v146 && v146.grupo], ['M_BarrancaGrass'], [[25.0, 41.8, 14.55, 21.30]], -3.5, 0.3, G);
-  informe.recorteVeredaRampas = recortarPorRects([entorno], ['M_PromenadeStone'], [[38.45, 41.52, 14.78, 20.68]], -2.2, -0.8, G);
+  if (!soloDinamicas) {
+    const rr = retirarTriangulos(torre, reglasTorre);
+    informe.retiradosTorre = Object.fromEntries(Object.entries(rr).filter(([, v]) => v.n).map(([k, v]) => [k, v.n]));
+    // Recortar césped invasor (M_BarrancaGrass — incluye fragmentos movidos a v146.grupo) y vereda vieja en el corredor de ambas rampas
+    informe.recorteCespedRampas = recortarPorRects([entorno, torre, v146 && v146.grupo], ['M_BarrancaGrass'], [[25.0, 41.8, 14.55, 21.30]], -3.5, 0.3, G);
+    informe.recorteVeredaRampas = recortarPorRects([entorno], ['M_PromenadeStone'], [[38.45, 41.52, 14.78, 20.68]], -2.2, -0.8, G);
+  }
 
   // ===================================================================================================================
   // CONSTRUCCIÓN PIN #1 (Puertas-ventanas P1..P13) & PIN #2 (Balcones técnicos de metal desplegado P1..P13)
@@ -288,31 +291,28 @@ export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}
     return m;
   };
 
+  const poolTec = new InstancedDoorPool();
   for (let i = 1; i <= 13; i++) {
     const z0 = N['P' + i];
     const zTop = z0 + 2.22;
-    // Marco fijo perimetral de puerta-ventana (X=13.30..14.50, Y=4.16..4.28)
-    addBox(13.30, 13.355, 4.16, 4.28, z0 + 0.02, zTop, matAlu, false);
-    addBox(14.445, 14.50, 4.16, 4.28, z0 + 0.02, zTop, matAlu, false);
-    addBox(13.30, 14.50, 4.16, 4.28, zTop - 0.05, zTop, matAlu, false);
-    addBox(13.30, 14.50, 4.16, 4.28, z0 + 0.01, z0 + 0.045, matAlu, false);
-    // Paño fijo Este (X=13.90..14.45)
-    addBox(13.90, 14.445, 4.20, 4.24, z0 + 0.05, zTop - 0.05, matVidrio, false);
-    addBox(13.90, 13.94, 4.18, 4.26, z0 + 0.04, zTop - 0.04, matAlu, false);
-    // Hoja móvil corrediza Oeste (X=13.35..13.92) -> desliza +0.52 m hacia Este al acercarse
-    const piv = new THREE.Group();
+    if (!soloDinamicas) {
+      addBox(13.30, 13.355, 4.16, 4.28, z0 + 0.02, zTop, matAlu, false);
+      addBox(14.445, 14.50, 4.16, 4.28, z0 + 0.02, zTop, matAlu, false);
+      addBox(13.30, 14.50, 4.16, 4.28, zTop - 0.05, zTop, matAlu, false);
+      addBox(13.30, 14.50, 4.16, 4.28, z0 + 0.01, z0 + 0.045, matAlu, false);
+      addBox(13.90, 14.445, 4.20, 4.24, z0 + 0.05, zTop - 0.05, matVidrio, false);
+      addBox(13.90, 13.94, 4.18, 4.26, z0 + 0.04, zTop - 0.04, matAlu, false);
+    }
+    // Hoja móvil corrediza Oeste (instanciada: 3 draw calls para los 13 pisos!) -> desliza +0.50 m hacia Este
+    const piv = new THREE.Object3D();
+    piv.userData.dinamico = true;
     piv.position.copy(c2g(13.635, 4.21, (z0 + 0.04 + zTop - 0.04) / 2));
-    const loc = (xa, xb, ya, yb, za, zb, mt) => {
-      const mm = cajaCanon(xa, xb, ya, yb, za, zb, mt);
-      mm.position.sub(piv.position); mm.userData.sinColision = true; piv.add(mm);
-    };
-    loc(13.355, 13.92, 4.19, 4.23, z0 + 0.08, zTop - 0.08, matVidrio);
-    loc(13.355, 13.395, 4.17, 4.25, z0 + 0.045, zTop - 0.045, matAlu);
-    loc(13.88, 13.92, 4.17, 4.25, z0 + 0.045, zTop - 0.045, matAlu);
-    loc(13.355, 13.92, 4.17, 4.25, z0 + 0.045, z0 + 0.09, matAlu);
-    loc(13.355, 13.92, 4.17, 4.25, zTop - 0.09, zTop - 0.045, matAlu);
-    // Manija vertical solidaria a la hoja
-    loc(13.41, 13.44, 4.14, 4.28, z0 + 0.92, z0 + 1.18, matAcero);
+    poolTec.addBoxCanonRel(piv, 13.355, 13.92, 4.19, 4.23, z0 + 0.08, zTop - 0.08, matVidrio);
+    poolTec.addBoxCanonRel(piv, 13.355, 13.395, 4.17, 4.25, z0 + 0.045, zTop - 0.045, matAlu);
+    poolTec.addBoxCanonRel(piv, 13.88, 13.92, 4.17, 4.25, z0 + 0.045, zTop - 0.045, matAlu);
+    poolTec.addBoxCanonRel(piv, 13.355, 13.92, 4.17, 4.25, z0 + 0.045, z0 + 0.09, matAlu);
+    poolTec.addBoxCanonRel(piv, 13.355, 13.92, 4.17, 4.25, zTop - 0.09, zTop - 0.045, matAlu);
+    poolTec.addBoxCanonRel(piv, 13.41, 13.44, 4.14, 4.28, z0 + 0.92, z0 + 1.18, matAcero);
     G.add(piv);
 
     const doorCtrl = {
@@ -326,36 +326,37 @@ export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}
         if (next === this.amt) return false;
         this.amt = next;
         this.obj.position.set(this.base.x + 0.50 * next, this.base.y, this.base.z + 0.04 * (next > 0.02 ? 1 : 0));
+        syncInstancedOwner(this.obj);
         return true;
       },
     };
     puertasExtra.push(doorCtrl);
     bloqueos.push({ x0: 13.30, x1: 13.95, z0: -4.30, z1: -4.12, yMin: z0 - 0.5, yMax: z0 + 2.2, activo: () => doorCtrl.amt < 0.35 });
 
-    // ---- PIN #2: Balcón técnico de metal desplegado en el piso z0 (X=11.42..17.46, Y=2.34..4.16) ----
-    // Losa transitable en rejilla de metal desplegado (sinColision = false para poder caminar sobre ella!)
-    const deck = cajaCanon(11.42, 17.46, 2.34, 4.16, z0 - 0.04, z0 + 0.025, matMetalDesp);
-    deck.name = `BalconTecnico_P${i}`;
-    deck.receiveShadow = true; deck.castShadow = false;
-    G.add(deck);
-    // Bastidor perimetral y viguetas transversales metálicas (visual)
-    addBox(11.42, 17.46, 2.32, 2.40, z0 - 0.08, z0 + 0.03, matMarcoTec, false);
-    addBox(11.42, 17.46, 4.10, 4.18, z0 - 0.08, z0 + 0.03, matMarcoTec, false);
-    for (const vx of [11.44, 12.92, 14.44, 15.96, 17.44]) {
-      addBox(vx - 0.03, vx + 0.03, 2.34, 4.16, z0 - 0.07, z0 + 0.01, matMarcoTec, false);
+    if (!soloDinamicas) {
+      const deck = cajaCanon(11.42, 17.46, 2.34, 4.16, z0 - 0.04, z0 + 0.025, matMetalDesp);
+      deck.name = `BalconTecnico_P${i}`;
+      deck.receiveShadow = true; deck.castShadow = false;
+      G.add(deck);
+      addBox(11.42, 17.46, 2.32, 2.40, z0 - 0.08, z0 + 0.03, matMarcoTec, false);
+      addBox(11.42, 17.46, 4.10, 4.18, z0 - 0.08, z0 + 0.03, matMarcoTec, false);
+      for (const vx of [11.44, 12.92, 14.44, 15.96, 17.44]) {
+        addBox(vx - 0.03, vx + 0.03, 2.34, 4.16, z0 - 0.07, z0 + 0.01, matMarcoTec, false);
+      }
+      const zRail = z0 + 1.05;
+      addBox(11.42, 17.46, 2.33, 2.38, zRail - 0.04, zRail, matMarcoTec, false);
+      addBox(11.42, 17.46, 2.33, 2.37, z0 + 0.54, z0 + 0.57, matMarcoTec, false);
+      addBox(11.42, 17.46, 2.33, 2.37, z0 + 0.04, z0 + 0.14, matMarcoTec, false);
+      for (const px of [11.46, 12.66, 13.86, 15.06, 16.26, 17.42]) {
+        addBox(px - 0.025, px + 0.025, 2.33, 2.38, z0 + 0.02, zRail, matMarcoTec, false);
+      }
     }
-    // Baranda técnica metálica de protección en el borde Sur del balcón (Y=2.35, h=1.05 m) para seguridad al caminar
-    const zRail = z0 + 1.05;
-    addBox(11.42, 17.46, 2.33, 2.38, zRail - 0.04, zRail, matMarcoTec, false);
-    addBox(11.42, 17.46, 2.33, 2.37, z0 + 0.54, z0 + 0.57, matMarcoTec, false);
-    addBox(11.42, 17.46, 2.33, 2.37, z0 + 0.04, z0 + 0.14, matMarcoTec, false); // zócalo guardapié
-    for (const px of [11.46, 12.66, 13.86, 15.06, 16.26, 17.42]) {
-      addBox(px - 0.025, px + 0.025, 2.33, 2.38, z0 + 0.02, zRail, matMarcoTec, false);
-    }
-    // Colisionador de seguridad para no caer al vacío Sur
     bloqueos.push({ x0: 11.35, x1: 17.52, z0: -2.42, z1: -2.22, yMin: z0 - 0.5, yMax: z0 + 1.8, activo: () => true });
   }
+  poolTec.finalize(G, 'BalconTecInst');
   informe.balconesTecnicos = 13;
+
+  if (!soloDinamicas) {
 
   // ===================================================================================================================
   // CONSTRUCCIÓN PIN #3 & PIN #4: Rampas continuas de cemento empalmadas a la vereda (100% transitables con colisión)
@@ -436,148 +437,94 @@ export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}
   addBox(18.79, 18.87, yF0, yF0 + 0.12, 51.36, 54.44, matAlu, false);
 
   // ===================================================================================================================
-  // V154 PIN #1: Letras metálicas en relieve 3D (dos líneas centradas dentro del marco: "TORRE" / "EDMON")
+  // PIN #1 (Remate / Tanque +50.13..55.67 m): Logo oficial de Torre Edmón en metal 3D esculpido (reemplaza cartel anterior)
   // ===================================================================================================================
-  const crearCartelTorreEdmon = () => {
+  const crearLogoTorreEdmon3D = () => {
     const grp = new THREE.Group();
-    grp.name = 'Cartel_Relieve_TORRE_EDMON';
+    grp.name = 'Logo_Relieve_TORRE_EDMON';
     // Ubicado en la cara Norte (Y=6.85 -> z=-6.85) y rotado Math.PI para mirar al Norte (+Y canon) leyendo izq->der sin espejo
     grp.position.copy(c2g(15.25, 6.85, 52.90));
     grp.rotation.y = Math.PI;
 
     const matMetal = new THREE.MeshStandardMaterial({
-      color: 0x352c25,
-      metalness: 0.84,
-      roughness: 0.28,
-      envMapIntensity: 1.45,
+      color: 0xe6b87a,
+      metalness: 0.82,
+      roughness: 0.22,
+      envMapIntensity: 2.0,
     });
-    matMetal.name = 'M_LetrasRelieveBronce';
+    matMetal.name = 'M_LogoRelieveMetal';
 
-    const extOpts = { depth: 0.14, bevelEnabled: true, bevelThickness: 0.024, bevelSize: 0.018, bevelSegments: 2, curveSegments: 10 };
-    const mkRect = (s, x, y, w, h) => {
-      const r = new THREE.Shape();
-      r.moveTo(x, y); r.lineTo(x + w, y); r.lineTo(x + w, y + h); r.lineTo(x, y + h); r.closePath();
-      return r;
-    };
-    const mkBoxGeo = (x, y, w, h) => {
-      const g = new THREE.ExtrudeGeometry(mkRect(null, x, y, w, h), extOpts);
-      const m = new THREE.Mesh(g, matMetal);
-      m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
-      return m;
-    };
+    // Escala dentro del contramarco interior (7.08 m ancho x 3.08 m alto) -> 2.88 m alto x 2.755 m ancho (10 cm aire sup/inf)
+    const H_LOGO = 2.88;
 
-    // Glifos arquitectónicos geométricos en caja normalizada (ancho w, alto H=1.0, trazo t=0.19)
-    const H = 1.0, t = 0.195;
-    const construirLetra = (ch) => {
-      const lg = new THREE.Group();
-      let w = 0.72;
-      if (ch === 'T') {
-        w = 0.78;
-        lg.add(mkBoxGeo(0, H - t, w, t));
-        lg.add(mkBoxGeo((w - t) / 2, 0, t, H));
-      } else if (ch === 'E') {
-        w = 0.68;
-        lg.add(mkBoxGeo(0, 0, t, H));
-        lg.add(mkBoxGeo(0, H - t, w, t));
-        lg.add(mkBoxGeo(0, (H - t) / 2, w * 0.84, t * 0.92));
-        lg.add(mkBoxGeo(0, 0, w, t));
-      } else if (ch === 'O') {
-        w = 0.84;
+    const construirCapa = (piezas, depth, bevelThickness, bevelSize, zOffset) => {
+      const extOpts = {
+        depth,
+        bevelEnabled: true,
+        bevelThickness,
+        bevelSize,
+        bevelSegments: 2,
+        curveSegments: 6,
+      };
+      for (const p of piezas) {
+        if (!p.o || p.o.length < 3) continue;
         const sh = new THREE.Shape();
-        sh.absellipse(w / 2, H / 2, w / 2, H / 2, 0, Math.PI * 2, false, 0);
-        const hole = new THREE.Path();
-        hole.absellipse(w / 2, H / 2, w / 2 - t, H / 2 - t, 0, Math.PI * 2, true, 0);
-        sh.holes.push(hole);
-        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
-        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
-        lg.add(m);
-      } else if (ch === 'D') {
-        w = 0.80;
-        const sh = new THREE.Shape();
-        sh.moveTo(0, 0); sh.lineTo(w * 0.44, 0);
-        sh.absarc(w * 0.44, H / 2, H / 2, -Math.PI / 2, Math.PI / 2, false);
-        sh.lineTo(0, H); sh.closePath();
-        const hole = new THREE.Path();
-        hole.moveTo(t, t); hole.lineTo(w * 0.44, t);
-        hole.absarc(w * 0.44, H / 2, H / 2 - t, -Math.PI / 2, Math.PI / 2, false);
-        hole.lineTo(t, H - t); hole.closePath();
-        sh.holes.push(hole);
-        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
-        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
-        lg.add(m);
-      } else if (ch === 'R') {
-        w = 0.78;
-        const sh = new THREE.Shape();
-        sh.moveTo(0, 0); sh.lineTo(t, 0); sh.lineTo(t, H * 0.42); sh.lineTo(w * 0.36, H * 0.42);
-        sh.lineTo(w - t * 1.15, 0); sh.lineTo(w, 0); sh.lineTo(w * 0.58, H * 0.45);
-        sh.absarc(w * 0.46, H * 0.71, H * 0.29, -Math.PI * 0.35, Math.PI / 2, false);
-        sh.lineTo(0, H); sh.closePath();
-        const hole = new THREE.Path();
-        hole.moveTo(t, H * 0.56); hole.lineTo(w * 0.46, H * 0.56);
-        hole.absarc(w * 0.46, H * 0.71, H * 0.145, -Math.PI * 0.35, Math.PI / 2, false);
-        hole.lineTo(t, H - t * 0.85); hole.closePath();
-        sh.holes.push(hole);
-        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
-        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
-        lg.add(m);
-      } else if (ch === 'M') {
-        w = 0.96;
-        const sh = new THREE.Shape();
-        sh.moveTo(0, 0); sh.lineTo(t, 0); sh.lineTo(t, H * 0.66);
-        sh.lineTo(w / 2 - t * 0.36, 0.16); sh.lineTo(w / 2 + t * 0.36, 0.16);
-        sh.lineTo(w - t, H * 0.66); sh.lineTo(w - t, 0); sh.lineTo(w, 0);
-        sh.lineTo(w, H); sh.lineTo(w - t * 1.1, H);
-        sh.lineTo(w / 2, 0.40); sh.lineTo(t * 1.1, H); sh.lineTo(0, H); sh.closePath();
-        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
-        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
-        lg.add(m);
-      } else if (ch === 'N') {
-        w = 0.80;
-        const sh = new THREE.Shape();
-        sh.moveTo(0, 0); sh.lineTo(t, 0); sh.lineTo(t, H * 0.66);
-        sh.lineTo(w - t, 0); sh.lineTo(w, 0); sh.lineTo(w, H);
-        sh.lineTo(w - t, H); sh.lineTo(w - t, H * 0.34);
-        sh.lineTo(t, H); sh.lineTo(0, H); sh.closePath();
-        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, extOpts), matMetal);
-        m.castShadow = true; m.receiveShadow = true; m.userData.sinColision = true;
-        lg.add(m);
+        sh.moveTo(p.o[0][0] * H_LOGO, p.o[0][1] * H_LOGO);
+        for (let i = 1; i < p.o.length; i++) {
+          sh.lineTo(p.o[i][0] * H_LOGO, p.o[i][1] * H_LOGO);
+        }
+        sh.closePath();
+        if (p.h) {
+          for (const holePts of p.h) {
+            if (holePts.length < 3) continue;
+            const hole = new THREE.Path();
+            hole.moveTo(holePts[0][0] * H_LOGO, holePts[0][1] * H_LOGO);
+            for (let i = 1; i < holePts.length; i++) {
+              hole.lineTo(holePts[i][0] * H_LOGO, holePts[i][1] * H_LOGO);
+            }
+            hole.closePath();
+            sh.holes.push(hole);
+          }
+        }
+        const geo = new THREE.ExtrudeGeometry(sh, extOpts);
+        geo.translate(0, 0, zOffset);
+        const m = new THREE.Mesh(geo, matMetal);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        m.userData.sinColision = true;
+        grp.add(m);
       }
-      return { grp: lg, w };
     };
 
-    const crearLinea = (texto, yBase, scale, tracking) => {
-      const row = new THREE.Group();
-      let x = 0;
-      const items = [];
-      for (let i = 0; i < texto.length; i++) {
-        const it = construirLetra(texto[i]);
-        items.push({ ...it, x });
-        x += it.w + (i < texto.length - 1 ? tracking : 0);
-      }
-      const totalW = x;
-      for (const it of items) {
-        it.grp.position.set(it.x - totalW / 2, 0, 0);
-        row.add(it.grp);
-      }
-      row.scale.setScalar(scale);
-      row.position.set(0, yBase, 0.01);
-      return row;
-    };
+    // Isotipo TE + agujas arquitectónicas (relieve arquitectónico 6.5 cm + 2.2 cm separación: preserva aire entre agujas en vistas 3/4)
+    construirCapa(LOGO_TORRE_EDMON_DATA.monogram, 0.065, 0.008, 0.0030, 0.022);
+    // Logotipo "TORRE EDMON" inferior (relieve 3.8 cm + bisel 2.2 mm: proporción real de letra corpórea fresada en metal)
+    construirCapa(LOGO_TORRE_EDMON_DATA.wordmark, 0.038, 0.006, 0.0022, 0.018);
 
-    // Dentro del contramarco interior (7.08 m ancho x 3.08 m alto -> 2 líneas holgadas y centradas!)
-    grp.add(crearLinea('TORRE', 0.16, 1.00, 0.18));
-    grp.add(crearLinea('EDMON', -1.14, 1.00, 0.18));
+    // Pernos separadores cilíndricos ocultos detrás de los bastones principales del isotipo (anclaje físico real al muro)
+    const pernoGeo = new THREE.CylinderGeometry(0.016, 0.016, 0.032, 8);
+    pernoGeo.rotateX(Math.PI / 2);
+    for (const [px, py] of [[-0.56, 0.20], [-0.28, 0.45], [-0.28, -0.35], [0.36, 0.24], [0.36, -0.22]]) {
+      const pMesh = new THREE.Mesh(pernoGeo, matMetal);
+      pMesh.position.set(px, py, 0.012);
+      pMesh.castShadow = true;
+      pMesh.userData.sinColision = true;
+      grp.add(pMesh);
+    }
+
     return grp;
   };
-  G.add(crearCartelTorreEdmon());
-  informe.cartelRelieve = 'TORRE / EDMON (2 lineas centradas metalicas en relieve)';
+  G.add(crearLogoTorreEdmon3D());
+  informe.logoRelieve = 'Logo oficial Torre Edmon en metal 3D (isotipo TE + wordmark, bronce dorado cepillado)';
+  } // fin if (!soloDinamicas)
 
   // ===================================================================================================================
-  // V154 PIN #2: Convoy de barcazas surcando el río Paraná (X=461.257, Y=322.178, Z=-17.7)
+  // V154 PIN #2: Convoy de barcazas surcando el río Paraná (X=461.257, Y=322.178, Z=-17.7) — siempre dinámico
   // ===================================================================================================================
   const crearConvoyBarcazas = () => {
     const cv = new THREE.Group();
     cv.name = 'Convoy_Barcazas_Parana';
+    cv.userData.dinamico = true;
     const basePos = c2g(461.257, 322.178, -17.65);
     cv.position.copy(basePos);
     // Rumbo aguas abajo alineado suavemente con el canal del río Paraná (~SO -> NE)
@@ -649,6 +596,8 @@ export function aplicarV151Torre({ scene, torre, entorno, v146, datos, mats = {}
     bowFoam.userData.sinColision = true;
     cv.add(bowFoam);
 
+    // Consolidar las ~76 piezas rígidas del convoy en 7 mallas (1 por material) conservando animación intacta
+    consolidarGrupo(cv);
     G.add(cv);
     const dirVec = new THREE.Vector3(Math.sin(rumbo), 0, Math.cos(rumbo));
     let phase = 0;

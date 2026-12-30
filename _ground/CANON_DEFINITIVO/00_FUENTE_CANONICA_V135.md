@@ -19,7 +19,7 @@
 9. **Niveles NPT:** `SS −2,80 · PB ±0,00 · EP +2,80 · P1 +5,72 · paso 3,06 · P13 +42,44 · techo P13 +45,50 · Terraza +47,01 · remate +50,13 · tanque +55,67`.
 10. **Cocheras: 22 (SS) + 17 (PB) + 16 (EP) = 55.** Gym en **EP** (`+2,80`, sin colisionar con la rampa Sur, gálibo 2,25 m) y "salón o gym" `7,00 × 6,40` en la terraza.
 11. **Terraza:** pileta rectangular `3,50 × 9,00 m` entre 2 soláriums, galería semicubierta con columnas cilíndricas, quincho Oeste con parrilla interior, salón/gym Este, baños y cabina de filtro. Sin pérgola de lamas, sin piscina en T.
-12. **Entorno inmutable (V107):** lindero Sur `10,15 m` a tope en `Y = 0,00`, Manzana 214 (Parroquia San Roque, techo verde), barranca arbolada, anfiteatro de hormigón, costanera de 7 franjas. Puente San Roque González a **`134,7° SE`** (nunca enfrente). Frente `+Y` a `47,1° NE`.
+12. **Entorno inmutable (V107) y Georreferencia única (`05_GEO_CANON.json`):** lindero Sur `10,15 m` a tope en `Y = 0,00`, Manzana 214 (Parroquia San Roque, techo verde), barranca arbolada, anfiteatro de hormigón, costanera de 7 franjas. Origen único `LAT0 = -27.35351`, `LON0 = -55.8940528` (`27°21'12.6"S 55°53'38.6"W`). **Fachada río (`+Y`, balcones al Paraná)** a **`6,85° NNE`** verdadero; **fachada calle (`+X`, pórtico 414 sobre Roque González)** a **`96,85° ESE`** verdadero; Puente San Roque González a **`134,7° SE`** (`127,85°` a la derecha de la fachada río `+Y`, `37,85°` desde fachada calle `+X`, nunca enfrente).
 13. **Video:** "Blender es la verdad" (V2V con control denso, prompt ≤ 60 palabras). **Óptica** rectilínea 18–24 mm, sin fisheye. **Branding:** intro "POSADAS · COSTANERA", nunca "PISO X".
 
 ## 2. Qué se modela y qué no (límites declarados de V135)

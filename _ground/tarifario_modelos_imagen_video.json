@@ -1,0 +1,151 @@
+{
+  "updated_at": "2026-12-20",
+  "currency": "USD",
+  "billing_model": "pay-as-you-go",
+  "image_models": [
+    {
+      "provider": "fal.ai",
+      "model": "FLUX Fast / Schnell / Klein",
+      "unit": "image",
+      "price_usd_min": 0.01,
+      "price_usd_max": 0.015,
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "FLUX Pro / Standard",
+      "unit": "image",
+      "price_usd_min": 0.03,
+      "price_usd_max": 0.05,
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "Nano Banana 2.1",
+      "unit": "image",
+      "price_usd_1k": 0.04,
+      "price_usd_4k": 0.134,
+      "notes": "Token-based (~$35.29 / 1M output tokens)",
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "Nano Banana 2",
+      "unit": "image",
+      "price_usd_1k": 0.08,
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "Nano Banana Pro",
+      "unit": "image",
+      "price_usd_flat": 0.15,
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "Dreamina (log local 1080p)",
+      "unit": "image",
+      "price_usd_flat": 0.0276,
+      "source": "Torre_Edmond_ArchViz/Scripts_Antigravity/fal_spend_log.jsonl",
+      "status": "active"
+    },
+    {
+      "provider": "Google",
+      "model": "Imagen 3 / Imagen 4",
+      "unit": "image",
+      "price_usd_min": 0.02,
+      "price_usd_max": 0.06,
+      "status": "retired"
+    }
+  ],
+  "video_models": [
+    {
+      "provider": "Google",
+      "model": "Veo 3.1 Lite",
+      "usd_per_sec_720p": 0.05,
+      "usd_per_sec_1080p": 0.08,
+      "audio_included": true,
+      "status": "active"
+    },
+    {
+      "provider": "Google",
+      "model": "Veo 3.1 Fast",
+      "usd_per_sec_720p": 0.1,
+      "usd_per_sec_1080p": 0.12,
+      "usd_per_sec_4k": 0.3,
+      "audio_included": true,
+      "status": "active"
+    },
+    {
+      "provider": "Google",
+      "model": "Veo 3.1 Standard",
+      "usd_per_sec_1080p": 0.4,
+      "usd_per_sec_max": 0.6,
+      "audio_included": true,
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "Wan 2.2 / 14B",
+      "usd_per_sec_720p_min": 0.05,
+      "usd_per_sec_720p_max": 0.1,
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "Kling 3 / Kling 4",
+      "usd_per_sec_720p_min": 0.07,
+      "usd_per_sec_720p_max": 0.15,
+      "status": "active"
+    },
+    {
+      "provider": "fal.ai",
+      "model": "Veo Lite / Fast (proxy)",
+      "usd_per_sec_720p": 0.15,
+      "usd_per_sec_max": 0.4,
+      "status": "active"
+    },
+    {
+      "provider": "Runway API",
+      "model": "Gen-4.5",
+      "usd_per_sec_720p": 0.12,
+      "credits_per_sec": 12,
+      "usd_per_credit": 0.01,
+      "audio_included": false,
+      "status": "active"
+    },
+    {
+      "provider": "Luma API",
+      "model": "Ray 3.2 (SDR)",
+      "usd_per_sec_360p_min": 0.012,
+      "usd_per_sec_360p_max": 0.015,
+      "usd_per_sec_540p": 0.03,
+      "usd_per_sec_720p": 0.06,
+      "usd_per_sec_1080p": 0.24,
+      "status": "active"
+    },
+    {
+      "provider": "MiniMax",
+      "model": "Hailuo 2.3 (720p-768p)",
+      "usd_per_sec_720p_min": 0.06,
+      "usd_per_sec_720p_max": 0.12,
+      "status": "active"
+    },
+    {
+      "provider": "MiniMax",
+      "model": "H3 / H3 Max (2K)",
+      "usd_per_sec_2k_min": 0.13,
+      "usd_per_sec_2k_max": 0.26,
+      "status": "active"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "Sora 2 / Sora 2 Pro",
+      "usd_per_sec_720p_min": 0.1,
+      "usd_per_sec_1080p_max": 0.7,
+      "status": "retired",
+      "notes": "App closed April 2026; API retired Sept 24, 2026"
+    }
+  ]
+}

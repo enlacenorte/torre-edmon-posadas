@@ -79,6 +79,23 @@ export class Mundo {
       }
     }
     this.n = n; this.seen = new Int32Array(n);
+    // Ajustar buffers al tamaño real n para serialización compacta
+    if (n < total) {
+      this.v = this.v.subarray(0, n * 9).slice();
+      this.nrm = this.nrm.subarray(0, n * 3).slice();
+      this.fl = this.fl.subarray(0, n).slice();
+      this.ymin = this.ymin.subarray(0, n).slice();
+      this.ymax = this.ymax.subarray(0, n).slice();
+    }
+    return this._indexarGrilla();
+  }
+
+  _indexarGrilla() {
+    this.grid.clear();
+    this.big = [];
+    this.stamp = 0;
+    const n = this.n;
+    this.seen = new Int32Array(n);
     const C = this.cell, K = (ix, iz) => (ix + 4096) * 8192 + (iz + 4096);
     for (let t = 0; t < n; t++) {
       // Conservar también techos (ny <= -0.50) en la grilla para techo()
@@ -94,6 +111,58 @@ export class Mundo {
     }
     this.K = K;
     return { triangulos: n, celdas: this.grid.size, grandes: this.big.length };
+  }
+
+  /** V155: serializa la malla de colisión a formato compacto COL2 (solo vértices Float32; normales/flags se recomputan al cargar). */
+  serializar() {
+    const n = this.n;
+    const totalBytes = 16 + n * 9 * 4;
+    const buf = new ArrayBuffer(totalBytes);
+    const dv = new DataView(buf);
+    dv.setUint32(0, 0x324C4F43, true); // 'COL2'
+    dv.setUint32(4, n, true);
+    dv.setFloat32(8, this.cell, true);
+    dv.setUint32(12, 0, true);
+    new Float32Array(buf, 16, n * 9).set(this.v.subarray(0, n * 9));
+    return buf;
+  }
+
+  /** V155: carga directa desde v155_colision.bin (COL1 o COL2). */
+  cargarBinario(buf) {
+    const dv = new DataView(buf);
+    const magic = dv.getUint32(0, true);
+    if (magic !== 0x314C4F43 && magic !== 0x324C4F43) throw new Error('Cabecera COL inválida');
+    const n = dv.getUint32(4, true);
+    this.cell = dv.getFloat32(8, true) || 2;
+    this.n = n;
+    if (magic === 0x314C4F43) {
+      let off = 16;
+      this.v = new Float32Array(buf, off, n * 9); off += n * 9 * 4;
+      this.nrm = new Float32Array(buf, off, n * 3); off += n * 3 * 4;
+      this.ymin = new Float32Array(buf, off, n); off += n * 4;
+      this.ymax = new Float32Array(buf, off, n); off += n * 4;
+      this.fl = new Uint8Array(buf, off, n);
+      return this._indexarGrilla();
+    }
+    this.v = new Float32Array(buf, 16, n * 9);
+    this.nrm = new Float32Array(n * 3);
+    this.ymin = new Float32Array(n);
+    this.ymax = new Float32Array(n);
+    this.fl = new Uint8Array(n);
+    const v = this.v;
+    for (let t = 0; t < n; t++) {
+      const o = t * 9;
+      const ux = v[o + 3] - v[o], uy = v[o + 4] - v[o + 1], uz = v[o + 5] - v[o + 2];
+      const wx = v[o + 6] - v[o], wy = v[o + 7] - v[o + 1], wz = v[o + 8] - v[o + 2];
+      let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      const L = Math.hypot(nx, ny, nz) || 1;
+      nx /= L; ny /= L; nz /= L;
+      this.nrm[t * 3] = nx; this.nrm[t * 3 + 1] = ny; this.nrm[t * 3 + 2] = nz;
+      this.fl[t] = ny >= 0.50 ? FLOOR : (Math.abs(ny) < 0.50 ? WALL : 0);
+      this.ymin[t] = Math.min(v[o + 1], v[o + 4], v[o + 7]);
+      this.ymax[t] = Math.max(v[o + 1], v[o + 4], v[o + 7]);
+    }
+    return this._indexarGrilla();
   }
 
   _cell(x, z) { return this.grid.get(this.K(Math.floor(x / this.cell), Math.floor(z / this.cell))); }

@@ -1,0 +1,541 @@
+{
+  "documento": "Guia Visual Fotografica de 6 Zonas Obligatorias — Torre Edmon (Posadas, Misiones)",
+  "version": "v100",
+  "fecha_relevamiento": "2026-11-13",
+  "rol": "Fotografo y Documentalista Visual",
+  "ubicacion_referencia": {
+    "proyecto": "Torre Edmon",
+    "direccion": "Beato Roque Gonzalez Nro 414, Villa Sarita / Punta Gomez, Posadas, Misiones, Argentina",
+    "coordenadas_wgs84": {
+      "lat": -27.35351,
+      "lon": -55.8940528
+    },
+    "nomenclatura_catastral": "Sec 001, Ch 0166, Mz 0214, Parc 18-22 (1025.50 m2)",
+    "cotas_igm_m": {
+      "rio_parana_yacyreta": 83.00,
+      "costanera_vereda": 84.50,
+      "planta_baja_calle": "99.50 a 100.70",
+      "museo_anibal_cambas": 104.50,
+      "piso_10": 129.78,
+      "piso_14_azotea_npt": 141.30
+    }
+  },
+  "atmósfera_y_iluminacion_canon": {
+    "estado_climatico": "Primavera soleada con nubes livianas dispersas",
+    "hora_dorada_sol": {
+      "color_hex": "#F2B57A",
+      "nota": "Golden Hour calida recomendada para resaltar hormigon visto marfil-arena #EDE6DB, madera roble #A98F71 y barranca vegetal sin sombras negras aplastantes"
+    },
+    "paleta_base_torre_edmon": {
+      "hormigon_visto_marfil_arena": "#EDE6DB",
+      "cielorraso_roble": "#A98F71",
+      "carpinteria_aluar_a40_negro": "#1C1B19",
+      "muro_cortina_sw_dimensiones_m": "28.68 x 47.88"
+    }
+  },
+  "zonas": [
+    {
+      "zona_id": "Z1_PASEO_COSTERO_ANFITEATRO",
+      "nombre": "Paseo costero tomando como centro la base del Anfiteatro (300 m antes a 300 m despues)",
+      "rango_espacial_m": "Tramo costero de 600 m totales (-300 m NW hacia el Acceso/Curva Costanera hasta +300 m SE pasando Punta Gomez)",
+      "validacion_referencia_krea": {
+        "archivo_referencia": "cmp_06I_Krea3_Edit.jpg / 06I_Costanera_Curva_Krea3_Edit.png",
+        "estado": "VALIDADO CON CORRECCION OBLIGATORIA",
+        "lo_validado": [
+          "Murallon y talud inferior 100% mineral bajo la vereda costera hacia el Rio Parana, sin arboles ni palmeras en la Franja 7",
+          "Tono calido de escollera de piedra marron/basalto iluminado en hora dorada (#7F502F en Krea3 vs #3F4549 basalto seco real y #928169 bloques de hormigon ocre)",
+          "Orden exacto de las 7 franjas transversales de Costanera (vereda barranca, 2 carriles sur, cantero central con pindos y cordon amarillo, 2 carriles norte + estacionamiento, bicisenda verde junto al asfalto + canteros cuadrados, paseo peatonal terracota/crema/gris + farolas bajas verde oscuro + baranda 1.05 m, escollera mineral)",
+          "Curva pronunciada SE >45-60 grados de Punta Gomez y volumen correcto de Torre Edmon (#EDE6DB, 13P+P14, parrillas abiertas centrales)"
+        ],
+        "brecha_critica_detectada_en_krea3": "En fotografia aerea real (kf2_stock.jpg / stock-footage...kf2_35pct.jpg), la torre del ascensor panoramico (#171F27 negro + nucleo vidriado/blanco + lobby inferior vidriado) NO esta aislada ni suelta: su coronamiento conecta estructuralmente mediante un puente horizontal en voladizo directo al balcon/pasarela superior del edificio curvo del escenario Alcibiades Alarcon (#556C8A/#3D4A59), y ademas existen escaleras exteriores escalonadas de hormigon trepando la barranca inmediatamente a la izquierda de la torre del ascensor y junto al extremo izquierdo del mural 'El Pescador de la Ribera'. Krea3 dibujo el ascensor ligeramente separado y omitio las escaleras laterales."
+      },
+      "colores_hex_reales": {
+        "baldosa_terracota_muestreo_sombra": "#A0826E",
+        "baldosa_terracota_canon_sol": "#A8483B",
+        "guarda_crema_muestreo": "#BDAC9B",
+        "guarda_crema_canon": "#E2D8C5",
+        "vereda_gris_oscuro_canon": "#4A4E54",
+        "bicisenda_acrilico_verde_desgastado_muestreo": "#5B6348",
+        "bicisenda_acrilico_verde_fresco_canon": "#3B6E4C",
+        "cordon_amarillo_muestreo": "#9C8950",
+        "cordon_amarillo_canon": "#E5B822",
+        "asfalto_muestreo": "#464641",
+        "asfalto_canon": "#343A44",
+        "farola_baja_verde_oscuro_muestreo": "#374E32",
+        "farola_baja_verde_oscuro_canon": "#1E4628",
+        "banca_listones_negros_canon": "#232325",
+        "banca_patas_cilindricas_blancas_canon": "#ECEEEF",
+        "escollera_basalto_real_muestreo": "#3F4549",
+        "escollera_basalto_canon": "#2C2E33",
+        "talud_bloques_hormigon_ocre_muestreo": "#928169",
+        "talud_bloques_hormigon_ocre_canon": "#9E8462",
+        "escollera_krea3_sol_dorado_muestreo": "#7F502F",
+        "escenario_anfiteatro_gris_pizarra_azulado_muestreo": "#556C8A",
+        "escenario_anfiteatro_canon": "#3D4A59",
+        "torre_ascensor_negro_muestreo": "#171F27"
+      },
+      "materiales_pbr": [
+        {
+          "elemento": "Escollera basaltica inferior (Franja 7)",
+          "albedo_hex": "#3F4549",
+          "albedo_alternativo_sol_dorado": "#7F502F",
+          "roughness": "0.82 - 0.92",
+          "metallic": 0.0,
+          "notas_normal_bump": "Bloques irregulares de basalto oscuro fracturado (~0.5-1.2 m) alternando con sectores de talud de bloques de hormigon ocre (#928169); 0% vegetacion en el enrocado al borde del agua"
+        },
+        {
+          "elemento": "Solado paseo costero (Franja 6)",
+          "albedo_hex": "#A0826E / #A8483B (terracota), #BDAC9B / #E2D8C5 (crema), #4A4E54 (gris)",
+          "roughness": "0.68 - 0.78",
+          "metallic": 0.0,
+          "notas_normal_bump": "Baldosones premoldeados biselados con juntas limpias, modulo lineal siguiendo la curva de Punta Gomez"
+        },
+        {
+          "elemento": "Bicisenda junto a calzada norte (Franja 5)",
+          "albedo_hex": "#5B6348 (existente) / #3B6E4C (canon)",
+          "roughness": "0.58 - 0.65",
+          "metallic": 0.0,
+          "notas_normal_bump": "Pintura acrilica deportiva sobre pavimento asfaltico liso con leve desgaste de rodadura"
+        },
+        {
+          "elemento": "Asfalto calzada doble mano (Franjas 2 y 4)",
+          "albedo_hex": "#464641 / #343A44",
+          "roughness": "0.75 - 0.85",
+          "metallic": 0.0,
+          "notas_normal_bump": "Microtextura de arido grueso con cordon amarillo (#9C8950/#E5B822) en cantero central"
+        },
+        {
+          "elemento": "Mobiliario urbano (farolas, baranda 1.05 m, bancas)",
+          "albedo_hex": "#1E4628 / #374E32 (farolas bajas h~3.2-3.5m), #232325 (listones), #ECEEEF (patas)",
+          "roughness": "0.35 - 0.50",
+          "metallic": 0.65,
+          "notas_normal_bump": "Postes de alumbrado RECTOS de un brazo (Franja 1) y dos brazos (Franja 3) — prohibido postes curvos ornamentales"
+        },
+        {
+          "elemento": "Base Anfiteatro + Torre Ascensor + Escaleras laterales",
+          "albedo_hex": "#556C8A (escenario), #171F27 (torre ascensor), #AAB6C9 (escalera hormigon)",
+          "roughness": "0.55 (hormigon pintado), 0.25 (estructura metalica), 0.05 (vidrio)",
+          "metallic": "0.0 (hormigon) / 0.80 (estructura torre)",
+          "notas_normal_bump": "Mural 'El Pescador de la Ribera' (Fernando Gross) en zocalo curvo bajo el escenario; puente superior conectando torre a pasarela del escenario; escaleras exteriores inmediatas a izquierda de torre y mural"
+        }
+      ],
+      "especies_vegetales": [
+        "Franja 7 (escollera y borde del rio): NINGUNA (0 arboles, 0 palmeras — estrictamente mineral)",
+        "Franja 5 (canteros cuadrados entre paseo y bicisenda) y Franja 3 (cantero central): Palmera Pindo (Syagrus romanzoffiana) y Lapacho Rosado (Handroanthus heptaphyllus, flor #A49294-#D96B98) espaciados sin tapar visual al rio",
+        "Franja 1 (talud de barranca entre Costanera y Anfiteatro/Torre Edmon): Vegetacion subtropical densa (Handroanthus heptaphyllus, Handroanthus chrysotrichus, Delonix regia, Jacaranda mimosifolia, Peltophorum dubium, Syagrus romanzoffiana, Philodendron bipinnatifidum)"
+      ],
+      "hitos_visibles_y_azimuts": [
+        "Base del Anfiteatro Manuel Antonio Ramirez a ~30-45 m a la izquierda desde vereda costera (nunca alejado a 125 m)",
+        "Torre del ascensor panoramico + puente conector superior + escaleras laterales + mural 'El Pescador de la Ribera'",
+        "Torre Edmon elevandose sobre la barranca norte detras de la copa arborea (~55.97 m s/PB, +141.30 m IGM en P14)",
+        "Curva costera de Punta Gomez (>45-60 grados hacia SE)",
+        "Rio Parana (2.5-3.5 km de ancho, cota +83.00 m) y skyline de Encarnacion al otro lado"
+      ],
+      "fuentes_fotograficas_locales": [
+        "cmp_06I_Krea3_Edit.jpg / 06I_Costanera_Curva_Krea3_Edit.png (referencia validada)",
+        "08_LAMINA... / 08_panel2_talud.jpg / 08_panel3_franjas.jpg / 07_LAMINA...",
+        "Costanera_Posadas_Real/caption.jpg, 68ea5dc2884e0__800x800.webp, 2472_1322098044.jpg",
+        "Drone_Anfiteatro_Costanera/stock-footage...kf2_35pct.jpg, videoframe_314.png, videoframe_10875.png",
+        "Tomas_Dron_y_Entorno_Posadas/barranca.JPG"
+      ],
+      "fuentes_wikimedia_web": [
+        "Wikimedia Commons: Costanera_Posadas_2025.jpg, Costanera_Posadas_1.jpg, Anfiteatro_Manuel_Antonio_Ramirez.jpg"
+      ],
+      "encuadres_camara_blender_recomendados": [
+        {
+          "id": "C06I_COSTANERA_CURVA_CANON",
+          "ubicacion_xyz_m": [-62.0, 128.0, 14.5],
+          "objetivo_xyz_m": [24.0, 50.0, 23.0],
+          "focal_mm": 21.5,
+          "sensor_width_mm": 36.0,
+          "nota": "Camara validada de 92_generar_pase_3d_costanera_curva_v90.py; tilt-shift vertical para mantener verticales de Torre Edmon y torre ascensor sin distorsion"
+        },
+        {
+          "id": "C01B_COSTANERA_300M_ANTES_Y_DESPUES",
+          "ubicacion_xyz_m": "Tramo -300 m NW (vereda costera frente a inicio de curva) barriendo hacia +300 m SE pasando Punta Gomez, cota Z = +86.10 m IGM (altura ojo peatonal 1.60 m sobre vereda +84.50 m)",
+          "objetivo_xyz_m": "Base del Anfiteatro (~35 m al W/SW), torre ascensor + escalera lateral y Torre Edmon sobre la barranca",
+          "focal_mm": "24 - 28 mm",
+          "nota": "Asegurar que la Franja 7 (escollera) quede 100% libre de arboles para no bloquear el murallon de piedras ni el plano del rio"
+        }
+      ]
+    },
+    {
+      "zona_id": "Z2_CIRCUITO_LEGISLATURA_Y_CIRCUNVALACION_PARQUE",
+      "nombre": "Calles que van y regresan de la Legislatura con vuelta en la circunvalacion del Parque Paraguayo y Anfiteatro",
+      "rango_espacial_m": "Eje Av. Roque Perez / Ivanowski / Constituyentes Provinciales Nro 1925 (300 m antes) hasta circunvalacion del Parque Paraguayo y empalme superior del Anfiteatro (+300 m)",
+      "hallazgo_critico_fachada_legislatura": {
+        "nota": "CORRECCION ARQUITECTONICA SOBRE 07_ENTORNO_CIVICO: la foto real de Wikimedia Commons de 2025 (Camara-de-Representantes-Misiones-en-2025.jpg) demuestra que la fachada principal actual sobre Constituyentes Provinciales Nro 1925 (remodelada 2012-2013 sobre la sede de 1944) NO es un bloque neoclasico totalmente blanco.",
+        "descripcion_real_observada": "Presenta 4 altos pilares monumentales revestidos en tono ladrillo/piedra rojizo-tostado (#B39178) enmarcando un atrio central vidriado de 4 niveles con carpinteria oscura (#202726), flanqueado por alas laterales de mamposteria de 3 pisos con aventanamientos verticales estrechos, un remate superior vidriado oscuro retranqueado, basamento peatonal de piedra y vereda de baldosas terracota. Detras a la izquierda asoma directamente el Edificio Guembe (~18 pisos). El bloque patrimonial blanco de 1944 permanece integrado como nucleo historico interior/posterior."
+      },
+      "colores_hex_reales": {
+        "legislatura_pilares_mamposteria_piedra_muestreo": "#B39178",
+        "legislatura_atrio_vidriado_oscuro_muestreo": "#202726",
+        "legislatura_nucleo_historico_blanco_1944": "#F2EFE9",
+        "calzada_circunvalacion_asfalto": "#343A44",
+        "rotonda_y_playa_anfiteatro_pavimento_terracota_muestreo": "#E5A172",
+        "demarcacion_vial_amarilla_canon": "#E5B822",
+        "veredas_parque_tierra_colorada_granito": "#A65E44 / #B8B2A8"
+      },
+      "materiales_pbr": [
+        {
+          "elemento": "Fachada Camara de Representantes (2012-2025)",
+          "albedo_hex": "#B39178 (pilares/alas) + #202726 (vidrio/perfiles)",
+          "roughness": "0.65 (mamposteria/piedra) / 0.08 (vidrio oscuro reflectivo)",
+          "metallic": "0.0 / 0.45 (carpinteria)",
+          "notas_normal_bump": "Cuatro pilares verticales continuos en fachada principal; reflejos del arbolado de calle en vidrio oscuro"
+        },
+        {
+          "elemento": "Pavimento circunvalacion y empalme Anfiteatro (observado en videoframe_10875.png)",
+          "albedo_hex": "#343A44 (calzada) / #E5A172 (curva de retorno y acceso superior del Anfiteatro)",
+          "roughness": "0.70 - 0.82",
+          "metallic": 0.0,
+          "notas_normal_bump": "Curva cerrada tipo horquilla / empalme frente a la explanada del Anfiteatro con solado ocre-terracota y flechas amarillas pintadas de circulacion"
+        }
+      ],
+      "especies_vegetales": [
+        "Arbolado urbano continuo en boulevares y veredas hacia Legislatura: Handroanthus heptaphyllus (lapacho rosado), Handroanthus chrysotrichus (lapacho amarillo), Delonix regia (chivato), Jacaranda mimosifolia, Tipuana tipu (tipa), Syagrus romanzoffiana (palmera pindo)"
+      ],
+      "hitos_visibles_y_azimuts": [
+        "Camara de Representantes de Misiones (Constituyentes Provinciales Nro 1925)",
+        "Edificio Guembe (~18 pisos) visible detras-izquierda de la Legislatura",
+        "Museo Regional Anibal Cambas contiguo al parque",
+        "Circunvalacion del Parque Paraguayo y curva/empalme terracota (#E5A172) de acceso al Anfiteatro",
+        "Portal del Anfiteatro y silueta de Torre Edmon asomando al NE sobre la masa arborea"
+      ],
+      "fuentes_fotograficas_locales": [
+        "Drone_Anfiteatro_Costanera/videoframe_10875.png (muestra claramente la curva de circunvalacion y empalme terracota al Anfiteatro)",
+        "08_LAMINA / prev_08_sur_parque.jpg"
+      ],
+      "fuentes_wikimedia_web": [
+        "Wikimedia Commons: Camara-de-Representantes-Misiones-en-2025.jpg, Legislatura_de_Misiones_2012.jpg"
+      ],
+      "encuadres_camara_blender_recomendados": [
+        {
+          "id": "C02A_IDA_VUELTA_LEGISLATURA",
+          "ubicacion_xyz_m": "Eje Constituyentes Provinciales / Alberdi a ~60 m NW y SE de Legislatura, altura ojo 1.65 m (vehicular/peatonal)",
+          "objetivo_xyz_m": "Fachada pilares #B39178 + vidrio #202726 de Camara de Representantes con Edificio Guembe al fondo",
+          "focal_mm": "28 - 35 mm",
+          "nota": "Recorrido ida y vuelta mostrando tunel arboreo real de Villa Sarita"
+        },
+        {
+          "id": "C02B_VUELTA_CIRCUNVALACION_ANFITEATRO",
+          "ubicacion_xyz_m": "Curva de circunvalacion SW/SE del Parque Paraguayo (~35 m al W del portal ANFITEATRO), Z relativa +1.8 m sobre calzada",
+          "objetivo_xyz_m": "Empalme terracota con flechas amarillas, explanada del Anfiteatro y acceso hacia Beato Roque Gonzalez",
+          "focal_mm": "24 mm",
+          "nota": "Ideal para plano secuencia de giro vehicular 180-360 grados"
+        }
+      ]
+    },
+    {
+      "zona_id": "Z3_ACCESO_BEATO_ROQUE_GONZALEZ_414",
+      "nombre": "Por la calle de acceso del edificio (Beato Roque Gonzalez Nro 414)",
+      "rango_espacial_m": "Desde esquina superior/acceso Parque Paraguayo (~300 m antes) bajando pendiente norte hasta cul-de-sac con Pasaje Rocha y retorno subiendo",
+      "colores_hex_reales": {
+        "asfalto_calle_desgastado": "#343A44 / #464641",
+        "muro_piedra_mora_anfiteatro_muestreo": "#4D4E5B",
+        "coronamiento_4_hiladas_ladrillo_anfiteatro_muestreo": "#796854",
+        "lindero_sur_ladrillo_pb_muestreo": "#684E4E",
+        "lindero_sur_losas_verde_oliva_muestreo": "#96978C",
+        "lindero_sur_revoque_pisos_altos": "#EDEAE4",
+        "torre_edmon_fachada_pb_y_cuerpo_canon": "#EDE6DB",
+        "torre_edmon_cielorraso_roble_canon": "#A98F71",
+        "torre_edmon_carpinteria_aluar_a40_canon": "#1C1B19"
+      },
+      "materiales_pbr": [
+        {
+          "elemento": "Muro de contencion del Anfiteatro (vereda oeste de Beato Roque Gonzalez)",
+          "albedo_hex": "#4D4E5B (piedra mora/basalto) + #796854 (4 hiladas superiores de ladrillo visto)",
+          "roughness": "0.85",
+          "metallic": 0.0,
+          "notas_normal_bump": "Mamposteria rustica de bloques irregulares de piedra oscura mora rematada por hiladas de ladrillo rojo, observada en streetview_explanada.jpg"
+        },
+        {
+          "elemento": "Edificio lindero Sur inmediato (3 pisos, ~8.6 m frente)",
+          "albedo_hex": "#684E4E (ladrillo pb), #EDEAE4 (revoque P1-P2), #96978C (bordes de losa verde oliva)",
+          "roughness": "0.72",
+          "metallic": 0.0,
+          "notas_normal_bump": "PB de ladrillo rojizo con porton de madera oscuro de 4 hojas + puerta peatonal; 2 pisos superiores blancos con barandas metalicas y postigones de madera, azotea plana sin construcciones ficticias"
+        },
+        {
+          "elemento": "Frente real Planta Baja Torre Edmon (Nro 414)",
+          "albedo_hex": "#EDE6DB (hormigon visto), #A98F71 (cielorrasos roble), #1C1B19 (Aluar A40)",
+          "roughness": "0.52 (hormigon), 0.40 (madera), 0.06 (vidrio lobby)",
+          "metallic": 0.0,
+          "notas_normal_bump": "Doble altura real de 5.23 m, 5 columnas + 1 pilar esquinero, 3 portones de cocheras con rampas vehiculares descendentes desde linea de calle, plaza peatonal a nivel de vereda con rampa curva y retiro ajardinado de 10 m (Ord. HCD 492/2022) preservando el arbol patrimonial. PROHIBIDO colocar basamentos elevados falsos o puentes peatonales aereos."
+        }
+      ],
+      "especies_vegetales": [
+        "Arbol patrimonial historico del lote conservado dentro del retiro frontal de 10 m (Ord. HCD 492/2022)",
+        "Vereda y fondo Anfiteatro: vegetacion subtropical trepando detras del muro de piedra mora, Santa Rita (Bougainvillea spectabilis) y palmeras pindo"
+      ],
+      "hitos_visibles_y_azimuts": [
+        "Pendiente pronunciada descendente hacia el Norte (+100.70 m a +99.50 m y descenso hacia barranca)",
+        "Muro de piedra mora + ladrillo del Anfiteatro flanqueando el lateral del acceso",
+        "Linderos reales lado oeste: edificio 3 pisos (inmediato sur), chalet de 2 plantas con tejas y muro blanco/reja negra (mas al sur), casa baja de tejas <=8.5-9 m (inmediato norte con servidumbre perpetua Escritura 151/2018)",
+        "Porton metalico y cul-de-sac en Pasaje Rocha (SIN salida vehicular a Costanera)",
+        "Fachada real Torre Edmon: cuerpos laterales 12.55 m + espina central 3.81 m con parrillas abiertas + 5 columnas laterales de ventanas"
+      ],
+      "reglas_anti_alucinacion": [
+        "Descartar terminantemente revestimiento de ladrillo en Torre Edmon y cajas grises genericas de linderos presentes en renders viejos de Kuri EXT-OP02: usar #EDE6DB y linderos reales de foto_real_lindero_sur.jpg y Street View",
+        "No inventar edificacion de gran altura al norte del predio sobre Pasaje Rocha (servidumbre <=8.50-9.00 m)"
+      ],
+      "fuentes_fotograficas_locales": [
+        "foto_real_lindero_sur.jpg",
+        "streetview_explanada.jpg, streetview_bal292.jpg, streetview_exact312.jpg",
+        "01A_Fachada..., 04_LAMINA..., 06_LAMINA..., 09_roque_peatonal",
+        "Renders Kuri EXT-OP02-A/B/C/D/E/H/I/K (solo como referencia de emplazamiento general, corrigiendo materialidad a #EDE6DB)"
+      ],
+      "encuadres_camara_blender_recomendados": [
+        {
+          "id": "C03A_BAJADA_PENDIENTE_ACCESO",
+          "ubicacion_xyz_m": "Eje Beato Roque Gonzalez ~55 m al Sur del frente de Torre Edmon, Z = +1.60 m sobre rasante inclinada",
+          "objetivo_xyz_m": "Ingreso peatonal/vehicular PB de Torre Edmon + edificio lindero 3 pisos a la izquierda + muro piedra mora a la derecha",
+          "focal_mm": "24 mm (tilt-shift vertical)",
+          "nota": "Captura la pendiente real y el arbol patrimonial en retiro frontal"
+        },
+        {
+          "id": "C03B_RETORNO_DESDE_PASAJE_ROCHA",
+          "ubicacion_xyz_m": "Cul-de-sac Pasaje Rocha mirando al Sur/Suroeste, Z = +1.60 m",
+          "objetivo_xyz_m": "Casa baja norte (<=8.5 m), portones cocheras y esbeltez vertical de Torre Edmon",
+          "focal_mm": "21 - 24 mm",
+          "nota": "Verifica ausencia de construcciones falsas elevadas"
+        }
+      ]
+    },
+    {
+      "zona_id": "Z4_INTERIOR_ANFITEATRO_RAMIREZ",
+      "nombre": "Dentro del Anfiteatro Manuel Antonio Ramirez",
+      "rango_espacial_m": "Desde portal superior / explanada de ingreso (-50 m del escenario) bajando por la olla de gradas en abanico hasta el proscenio Alcibiades Alarcon y vista pasante al Rio Parana",
+      "colores_hex_reales": {
+        "gradas_hormigon_claro_muestreo": "#AAB6C9 / #B5C2D4",
+        "gradas_hormigon_canon": "#B8BDC2",
+        "gradas_turquesa_muestreo": "#59A8BB",
+        "gradas_turquesa_canon": "#28A98E",
+        "rampas_y_escaleras_celeste_muestreo": "#627E98 / #3B8EC2",
+        "paseo_superior_terracota_muestreo": "#E5A172",
+        "escenario_gris_pizarra_muestreo": "#556C8A",
+        "escenario_gris_pizarra_canon": "#3D4A59",
+        "escenario_plataforma_hormigon": "#7C8083",
+        "torre_ascensor_estructura_negra_muestreo": "#171F27",
+        "letras_3d_anfiteatro": "#F4F4F2"
+      },
+      "materiales_pbr": [
+        {
+          "elemento": "Olla de gradas en abanico (5 sectores radiales)",
+          "albedo_hex": "#AAB6C9 (hormigon), #59A8BB / #28A98E (franjas turquesa central inferior y borde superior)",
+          "roughness": "0.68 - 0.78",
+          "metallic": 0.0,
+          "notas_normal_bump": "5 sectores divididos por 4 escaleras radiales de circulacion; pintura acrilica mate sobre hormigon llaneado"
+        },
+        {
+          "elemento": "Escenario Alcibiades Alarcon y puente al ascensor",
+          "albedo_hex": "#556C8A / #3D4A59 (fachada curva), #7C8083 (piso escenario), #171F27 (ascensor)",
+          "roughness": "0.58 (hormigon pintado) / 0.28 (baranda metalica perimetral y ascensor)",
+          "metallic": 0.35,
+          "notas_normal_bump": "Estructura en dos niveles con pasarela trasera conectada directamente al cabezal superior del ascensor panoramico y escalera anexa al costado"
+        },
+        {
+          "elemento": "Portal de acceso superior y letras corporeas ANFITEATRO",
+          "albedo_hex": "#284B70 (arco azul oscuro) + #F4F4F2 (letras blancas) + #E5A172 (solado terracota)",
+          "roughness": "0.50",
+          "metallic": 0.1,
+          "notas_normal_bump": "Las letras dicen 'ANFITEATRO' mirando desde Parque Paraguayo; vistas desde atras (desde escenario/Costanera) se leen invertidas ('ORTAETIFNA')"
+        }
+      ],
+      "especies_vegetales": [
+        "Corona arborea densa envolviendo el borde superior y laterales de la olla: lapachos rosados y amarillos, chivatos, jacarandas y pindos formando telon vegetal natural",
+        "Fondo detras del escenario: copas bajas de la barranca costera sin obstruir la linea del Rio Parana"
+      ],
+      "hitos_visibles_y_azimuts": [
+        "5 sectores radiales de gradas + 4 pasillos escalonados + rampas celestes (#3B8EC2) lado NW",
+        "Escenario Alcibiades Alarcon con baranda metalica curva y totem naranja/blanco 'Poeta Ramon Ayala'",
+        "Torre del ascensor panoramico integrada al escenario + escaleras laterales",
+        "Letras corporeas 'ANFITEATRO' sobre el portal sur hacia Parque Paraguayo",
+        "Vista abierta directa hacia los 2.5-3.5 km del Rio Parana y la ribera urbana de Encarnacion (confirmado en foto real Wikimedia Anfiteatro_Manuel_Antonio_Ramirez.jpg)"
+      ],
+      "fuentes_fotograficas_locales": [
+        "Drone_Anfiteatro_Costanera/videoframe_10875.png, videoframe_314.png, stock-footage...kf2_35pct.jpg"
+      ],
+      "fuentes_wikimedia_web": [
+        "Wikimedia Commons: Anfiteatro_Manuel_Antonio_Ramirez.jpg"
+      ],
+      "encuadres_camara_blender_recomendados": [
+        {
+          "id": "C04A_DESDE_PORTAL_SUPERIOR_AL_RIO",
+          "ubicacion_xyz_m": "Portal/grada alta central bajo arco ANFITEATRO, ~4.5 m sobre nivel de escenario",
+          "objetivo_xyz_m": "Centro del escenario Alcibiades Alarcon y linea del horizonte en Encarnacion",
+          "focal_mm": "22 - 24 mm",
+          "nota": "Muestra simetria de los 5 sectores radiales y profundidad hacia el Parana"
+        },
+        {
+          "id": "C04B_DESDE_ESCENARIO_HACIA_GRADAS_Y_TORRE_EDMON",
+          "ubicacion_xyz_m": "Proscenio Alcibiades Alarcon mirando SW/SE hacia arriba",
+          "objetivo_xyz_m": "Olla completa de gradas, arco ANFITEATRO, masa arborea del Parque Paraguayo y Torre Edmon asomando por detras",
+          "focal_mm": "20 - 22 mm",
+          "nota": "Clave para mostrar relacion espacial real entre Anfiteatro y Torre Edmon"
+        }
+      ]
+    },
+    {
+      "zona_id": "Z5_PARQUE_PARAGUAYO_360",
+      "nombre": "Desde el Parque Paraguayo en vista 360 grados",
+      "rango_espacial_m": "Barrido 360 grados con centro en la explanada del Monolito de Asperon Rojo y eje de senderos frente al Museo Cambas y Anfiteatro (radio de interes 300 m)",
+      "colores_hex_reales": {
+        "monolito_asperon_rojo_san_ignacio": "#9B4B3A / #8C4032",
+        "museo_cambas_ladrillo_muestreo": "#8C6B57",
+        "museo_cambas_techo_chapa_gris_muestreo": "#7D848A / #8F8871",
+        "museo_cambas_portico_blanco": "#F0EDE6",
+        "escultura_el_guitarrista_acero_inox": "#C7CCD1",
+        "senderos_granito_y_tierra": "#B8B2A8 / #A65E44",
+        "cesped_primaveral": "#4F7A3E",
+        "flor_lapacho_rosado_muestreo_nublado": "#A49294",
+        "flor_lapacho_rosado_sol_primavera": "#D96B98"
+      },
+      "materiales_pbr": [
+        {
+          "elemento": "Monolito de Asperon Rojo (12 de octubre de 1929)",
+          "albedo_hex": "#9B4B3A",
+          "roughness": "0.84",
+          "metallic": 0.0,
+          "notas_normal_bump": "Arenisca roja natural de San Ignacio en basamento escalonado + obelisco ahusado (validar segun EXT-OP02-J). PROHIBIDO hacerlo de marmol blanco."
+        },
+        {
+          "elemento": "Museo Regional Anibal Cambas (pabellon 2014-2016)",
+          "albedo_hex": "#8C6B57 (ladrillo visto), #7D848A (cubierta chapa cuatro aguas), #F0EDE6 (portico arco blanco)",
+          "roughness": "0.75 (ladrillo) / 0.35 (chapa metalica)",
+          "metallic": "0.0 / 0.60 (techo)",
+          "notas_normal_bump": "Confirmado en fotos Wikimedia 2017 y frente: volumen de ladrillo visto con techo a cuatro aguas gris claro, portico blanco en arco y rampas de hormigon"
+        },
+        {
+          "elemento": "Escultura 'El Guitarrista' (Geronimo Rodriguez, 2009)",
+          "albedo_hex": "#C7CCD1",
+          "roughness": "0.22",
+          "metallic": 0.92,
+          "notas_normal_bump": "Acero inoxidable cepillado cerca del acceso al Anfiteatro"
+        }
+      ],
+      "especies_vegetales": [
+        "Lapacho rosado (Handroanthus heptaphyllus) en plena floracion primaveral",
+        "Lapacho amarillo (Handroanthus chrysotrichus)",
+        "Chivato (Delonix regia)",
+        "Jacaranda (Jacaranda mimosifolia)",
+        "Tipa (Tipuana tipu) e Ibira Pita (Peltophorum dubium)",
+        "Palmera Pindo (Syagrus romanzoffiana) con guembe (Philodendron bipinnatifidum) y orquideas/bromelias epifitas"
+      ],
+      "hitos_visibles_y_azimuts": [
+        "Monolito de Asperon Rojo (1929) en memoria de victimas del ciclon de Encarnacion de 1926",
+        "Museo Regional Anibal Cambas (cota +104.50 m, ~50-110 m SSE del entorno)",
+        "Bustos de Domingo F. Sarmiento y Mcal. Francisco Solano Lopez, y escultura de acero inoxidable El Guitarrista",
+        "Terrazas mirador de Alejandro Bustillo (decada 1930) sobre la barranca",
+        "Vistas cruzadas 360 grados: N/NE hacia Anfiteatro y Rio Parana; E/NE hacia Torre Edmon (#EDE6DB) sobre el follaje; S/SW hacia Camara de Representantes y Edificio Guembe"
+      ],
+      "fuentes_fotograficas_locales": [
+        "EXT-OP02-J (valida basamento escalonado y obelisco de piedra roja)",
+        "08_LAMINA / prev_08_sur_parque.jpg"
+      ],
+      "fuentes_wikimedia_web": [
+        "Wikimedia Commons: Museo_Anibal_Cambas_2017.jpg, Museo_Anibal_Cambas_frente.jpg, Villa_Sarita_Posadas.jpg"
+      ],
+      "encuadres_camara_blender_recomendados": [
+        {
+          "id": "C05_PARQUE_360_EQUIRECTANGULAR_O_4_CARDINALES",
+          "ubicacion_xyz_m": "Centro explanada Monolito de Asperon Rojo en Parque Paraguayo, Z = +1.65 m sobre solado (~+104.50 m IGM)",
+          "objetivo_xyz_m": "Barrido horizontal 360 grados (N/NE Anfiteatro + Torre Edmon, E/SE Museo Cambas, S/SW Legislatura, W arbolado parque)",
+          "focal_mm": "Equirectangular 360 o 4 tomas a 24 mm cada 90 grados",
+          "nota": "En la toma hacia NE debe verse simultaneamente el follaje florido del parque, el portal del Anfiteatro y Torre Edmon elevandose detras"
+        }
+      ]
+    },
+    {
+      "zona_id": "Z6_ALTURA_AZOTEA_P14_Y_DRONE",
+      "nombre": "En altura desde arriba del edificio (Azotea Piso 14 y vistas drone)",
+      "rango_espacial_m": "Desde plataforma Piso 14 de Torre Edmon (NPT +47.00 m sobre PB / +141.30 m IGM, hasta remate +55.97 m) y vuelos drone 70-120 m s/rio barriendo barranca norte, Villa Sarita, 3 km de Rio Parana, Encarnacion (NE 35-55 grados) y Puente San Roque Gonzalez (SE 130-135 grados)",
+      "auditoria_p14_y_descartes": {
+        "referencias_oficiales_validas": [
+          "RELEVAMIENTO_TERRAZA_Y_AMENITIES_TORRE_EDMON.md (SKP-3D exacto)",
+          "Brochure Kuri paginas 30, 31, 32 y 15_T01"
+        ],
+        "regla_canonica_sin_canos": "CRITICO: Los renders oficiales de Kuri p30 y solarium1 todavia mostraban 2 chimeneas/canos negros verticales en el borde hacia el rio, los cuales estan PROHIBIDOS por el canon del cliente (06_CONTRADICCIONES #6 y 15_T01 limpio). La azotea se modela 100% limpia sin esos 2 canos.",
+        "renders_alucinados_descartados": "PROHIBIDO usar 16_T02 (piscina inventada sobre deck de madera con sombrillas y rio angosto) ni 17_T03 (pergola oscura y fogoneros inexistentes) de Galeria_48."
+      },
+      "geometria_real_azotea_p14": {
+        "losa_total_m": "28.91 x 17.29 (deck 412.26 m2, NPT +47.00 m)",
+        "piscina_en_T": "25.00 m de frente, 49.75 m2; tramo central 7.76 x 3.30 m con 2 escaleras romanas + canales laterales 8.80 x 1.40 m (W) y 8.44 x 1.40 m (E); borde blanco atermico, baranda de vidrio hacia el rio, SIN cascada exterior",
+        "solarium": "2 islas de porcelanato gris oscuro (#5E6168 / #626874) con 8 reposeras de madera y colchonetas blancas",
+        "pergola_hormigon": "28.68 x 3.46 m, altura libre 3.18 m, 57 viguetas blancas (#EDE6DB/#D9D5CE) apoyadas en 5 columnas cilindricas de 0.20 m de diametro (en V=10.00 m); 2 mesas comedor exteriores para 6 personas cada una",
+        "sobreelevaciones_y_volumenes": "2 cubos bajos de sobrerrecorrido de ascensores (2.23 x 2.22 x 1.50 m) con 7 luminarias ovales cada uno + canteros rectangulares blancos; Gym al Oeste (56.07 m2), nucleo central (63.88 m2) + sala maquinas hasta +55.97 m, SUM al Este (44.17 m2)"
+      },
+      "colores_hex_reales": {
+        "p14_solarium_porcelanato_gris_oscuro_muestreo": "#5E6168 / #626874",
+        "p14_borde_piscina_sombra_crepuscular_muestreo": "#98A7B8",
+        "p14_borde_piscina_blanco_atermico_sol": "#E8E6E1",
+        "p14_pergola_hormigon_blanco_muestreo": "#B9B5B4 / #EDE6DB",
+        "p14_agua_piscina_azul_cielo": "#4FA6C9",
+        "rio_parana_3km_agua": "#2E4F61 / #4C7080",
+        "encarnacion_playa_san_jose_arena_dorada": "#D8BA8A",
+        "encarnacion_molino_san_jose_ladrillo_muestreo": "#A5422C",
+        "encarnacion_molino_molduras_y_silos": "#EDE8DF",
+        "puente_san_roque_pilonos_hormigon": "#7A7D80"
+      },
+      "materiales_pbr": [
+        {
+          "elemento": "Deck solarium Piso 14",
+          "albedo_hex": "#5E6168 / #626874",
+          "roughness": "0.55 - 0.65",
+          "metallic": 0.0,
+          "notas_normal_bump": "Placas de porcelanato exterior antideslizante gris oscuro en juntas rectas regulares"
+        },
+        {
+          "elemento": "Pergola de 57 viguetas y borde piscina",
+          "albedo_hex": "#EDE6DB / #D9D5CE (pergola), #E8E6E1 (borde atermico)",
+          "roughness": "0.52",
+          "metallic": 0.0,
+          "notas_normal_bump": "Hormigon arquitectonico blanco/marfil limpio sin chorreaduras ni chimeneas metalicas"
+        },
+        {
+          "elemento": "Molino y Silo San Jose (Encarnacion, horizonte NE)",
+          "albedo_hex": "#A5422C (ladrillo rojo molino), #EDE8DF (molduras y silos blancos/plateados)",
+          "roughness": "0.75 (ladrillo) / 0.45 (silos)",
+          "metallic": "0.0 / 0.30",
+          "notas_normal_bump": "Hito historico industrial de 1940s en la ribera de Encarnacion, confirmado en Wikimedia Commons Molino_San_Jose.jpg"
+        }
+      ],
+      "especies_vegetales": [
+        "En P14: Vegetacion cuidada de bajo porte en canteros rectangulares blancos junto a los cubos de ascensor (no arboles de gran copa sobre el solarium)",
+        "En plano medio inferior (barranca norte): masa continua de copas subtropicales primaverales cubriendo el desnivel hacia Costanera"
+      ],
+      "hitos_visibles_y_azimuts": [
+        "Piso 14 completo: Piscina T 25 m + 2 islas solarium + pergola 57 viguetas + Gym W + SUM E",
+        "Primer plano inferior: barranca norte, Anfiteatro Manuel Antonio Ramirez completo (~35-58 m W/NW respecto al borde costero), Parque Paraguayo y trama urbana mixta de Villa Sarita (casas bajas de tejas + torres Guembe 18P, Aura 965 ~9P, Marwa 10+P, Villa Angela)",
+        "Plano medio: 2.5 a 3.5 km de espejo ancho del Rio Parana (cota +83.00 m)",
+        "Horizonte NE (azimut 35-55 grados): Costanera y Playa San Jose (~700 m arena dorada), Molino Harinero San Jose (#A5422C) + Silo San Jose, skyline de torres modernas de Encarnacion",
+        "Horizonte SE (azimut 130-135 grados, A LA DERECHA mirando al rio): Puente Internacional San Roque Gonzalez de Santa Cruz con sus 2 pilonos en A de hormigon gris (#7A7D80) y atirantado"
+      ],
+      "fuentes_fotograficas_locales": [
+        "brochure_arq_p30.png, brochure_arq_p31.png, brochure_arq_p32.png",
+        "27_ref...png, solarium1.png, 10A_terraza, 11A_piscina, 12A_solarium, 13A_pergola, 15_T01",
+        "Tomas_Dron_y_Entorno_Posadas/barranca.JPG",
+        "Drone_Anfiteatro_Costanera/dron_Costanera_de_Posadas_Anfiteatro_Manuel_Antonio_Ramirez.mp4 (frames 15%, 50%, 85%)"
+      ],
+      "fuentes_wikimedia_web": [
+        "Wikimedia Commons: Molino_San_Jose_Encarnacion.jpg, Playa_San_Jose_Encarnacion.jpg, Puente_San_Roque_Gonzalez_de_Santa_Cruz.jpg, Posadas_panoramica_1.jpg"
+      ],
+      "encuadres_camara_blender_recomendados": [
+        {
+          "id": "C06A_P14_OJOS_PEATO_DESDE_PERGOLA_AL_RIO",
+          "ubicacion_xyz_m": "Bajo pergola P14 (borde sur del solarium, NPT +47.00 m + 1.65 m = +48.65 m s/PB), mirando NNE (azimut ~25-40 grados)",
+          "objetivo_xyz_m": "Piscina en T, copa del Anfiteatro abajo, espejo de 3 km del Parana y Molino/Playa San Jose en Encarnacion",
+          "focal_mm": "20 - 24 mm",
+          "nota": "Sin los 2 canos negros de Kuri; mostrar baranda de vidrio limpia"
+        },
+        {
+          "id": "C06B_DRONE_PANORAMICA_360_Y_PUENTE_SE",
+          "ubicacion_xyz_m": "Vuelo drone a 85 m sobre cota Costanera al NW de Torre Edmon mirando SE (azimut ~130 grados)",
+          "objetivo_xyz_m": "Torre Edmon completa en primer/segundo plano + Anfiteatro + Parque Paraguayo + Villa Sarita + Rio Parana + Puente San Roque Gonzalez a la derecha (SE)",
+          "focal_mm": "24 mm",
+          "nota": "Verifica ubicacion exacta del Puente a la derecha (SE 130-135 grados) y Encarnacion al frente-izquierda (NE 35-55 grados)"
+        }
+      ]
+    }
+  ]
+}

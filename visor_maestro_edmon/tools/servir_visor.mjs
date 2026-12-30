@@ -15,7 +15,47 @@ const DESKTOP_DIR = path.resolve(fs.existsSync(ONEDRIVE_DESK) ? ONEDRIVE_DESK : 
 const DESKTOP_PREFIX = DESKTOP_DIR + path.sep;
 const PINS_FILE = path.join(ROOT, "canon", "pines_errores_usuario.json");
 const TAGS_FILE = path.join(ROOT, "canon", "tags_objetos.json");
-const TAGS_CANON_MIRROR = path.resolve(ROOT, "..", "_ground", "CANON_DEFINITIVO", "04_TAGS_OBJETOS_VISOR.json");
+const GEO_CANON_FILE = path.join(ROOT, "canon", "geo_canon.json");
+// V155 (Fase 4.2): el visor nunca sobrescribe _ground/CANON_DEFINITIVO/* (solo lectura).
+// Las propuestas de tags del usuario se guardan en _ground/propuestas/ para promoción manual con compuerta.
+const TAGS_PROPUESTAS_DIR = path.resolve(ROOT, "..", "_ground", "propuestas");
+
+const ALLOWED_ORIGINS = new Set([
+  `http://127.0.0.1:${PORT}`,
+  `http://localhost:${PORT}`,
+]);
+
+function loadGeoCanon() {
+  try {
+    if (fs.existsSync(GEO_CANON_FILE)) {
+      return JSON.parse(fs.readFileSync(GEO_CANON_FILE, "utf-8"));
+    }
+  } catch {}
+  return {
+    origen: { lat0: -27.35351, lon0: -55.8940528 },
+    orientacion: { az_plus_y_deg: 6.85, az_plus_x_deg: 96.85 },
+    proyeccion_local: { dx_anchor_m: 7.57, dy_anchor_m: 8.16 },
+    altimetria: { z_msnm_pb: 100.70 },
+  };
+}
+
+function checkWriteSecurity(req, res, requireJson = true) {
+  const origin = req.headers.origin;
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ ok: false, error: "Origen no autorizado para escritura local" }));
+    return false;
+  }
+  if (requireJson) {
+    const ct = String(req.headers["content-type"] || "").toLowerCase();
+    if (!ct.includes("application/json")) {
+      res.writeHead(415, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ ok: false, error: "Content-Type debe ser application/json" }));
+      return false;
+    }
+  }
+  return true;
+}
 
 function readBody(req, maxBytes = MAX_BODY_BYTES) {
   return new Promise((resolve, reject) => {
@@ -43,20 +83,24 @@ function loadTagsDoc() {
 }
 
 function saveTagsDoc(tags) {
+  const now = new Date();
+  const ymd = now.toISOString().slice(0, 10).replace(/-/g, "");
   const payload = {
-    version: "TAGS_V3_2026_12_24",
-    updated_at: new Date().toISOString(),
-    descripcion: "Tags canónicos del visor 3D. Leer ANTES de generar prompts de imagen o video.",
+    version: "TAGS_V155_2026_12_29",
+    updated_at: now.toISOString(),
+    descripcion: "Propuesta de tags del visor 3D (promover manualmente a _ground/CANON_DEFINITIVO/04_TAGS_OBJETOS_VISOR.json tras compuerta).",
     total: tags.length,
     tags,
   };
   const json = JSON.stringify(payload, null, 2);
   fs.mkdirSync(path.dirname(TAGS_FILE), { recursive: true });
   fs.writeFileSync(TAGS_FILE, json, "utf-8");
+  const propFile = path.join(TAGS_PROPUESTAS_DIR, `tags_visor_${ymd}.json`);
   try {
-    if (fs.existsSync(path.dirname(TAGS_CANON_MIRROR))) fs.writeFileSync(TAGS_CANON_MIRROR, json, "utf-8");
-  } catch (err) { console.log(`[TAGS] No se pudo espejar en la base canónica: ${err}`); }
-  return payload;
+    fs.mkdirSync(TAGS_PROPUESTAS_DIR, { recursive: true });
+    fs.writeFileSync(propFile, json, "utf-8");
+  } catch (err) { console.log(`[TAGS] No se pudo guardar propuesta: ${err}`); }
+  return { payload, propuesta: propFile };
 }
 
 function loadPinsDoc() {
@@ -72,11 +116,21 @@ function loadPinsDoc() {
 
 function savePinsDoc(pins) {
   fs.mkdirSync(path.dirname(PINS_FILE), { recursive: true });
+  const geo = loadGeoCanon();
+  const azY = geo.orientacion?.az_plus_y_deg ?? 6.85;
+  const azX = geo.orientacion?.az_plus_x_deg ?? 96.85;
   const payload = {
-    version: "V150",
+    version: "V155",
     updated_at: new Date().toISOString(),
-    crs_local: "Torre Edmon V150 local_m (+Y = 6.85 deg NNE, +X = 96.85 deg E-ESE, Z = NPT m)",
-    wgs84_ref: { lat0: -27.35351, lon0: -55.8940528, z_msnm_pb: 100.70, az_deg: 6.85, dx_anchor_m: 7.57, dy_anchor_m: 8.16 },
+    crs_local: `Torre Edmon V155 local_m (+Y fachada río = ${azY} deg NNE, +X fachada calle = ${azX} deg ESE, Z = NPT m)`,
+    wgs84_ref: {
+      lat0: geo.origen?.lat0 ?? -27.35351,
+      lon0: geo.origen?.lon0 ?? -55.8940528,
+      z_msnm_pb: geo.altimetria?.z_msnm_pb ?? 100.70,
+      az_deg: azY,
+      dx_anchor_m: geo.proyeccion_local?.dx_anchor_m ?? 7.57,
+      dy_anchor_m: geo.proyeccion_local?.dy_anchor_m ?? 8.16,
+    },
     total: pins.length,
     pins,
   };
@@ -96,6 +150,10 @@ const MIME = {
   ".jpeg": "image/jpeg",
   ".glb": "model/gltf-binary",
   ".gltf": "model/gltf+json",
+  ".bin": "application/octet-stream",
+  ".gz": "application/octet-stream",
+  ".wasm": "application/wasm",
+  ".ktx2": "image/ktx2",
   ".ico": "image/x-icon",
 };
 
@@ -109,6 +167,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && urlPath === "/api/pins") {
+    if (!checkWriteSecurity(req, res, true)) return;
     try {
       const body = JSON.parse((await readBody(req, 5 * 1024 * 1024)).toString("utf-8"));
       const pins = Array.isArray(body.pins) ? body.pins : (Array.isArray(body) ? body : null);
@@ -125,6 +184,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "DELETE" && urlPath === "/api/pins") {
+    if (!checkWriteSecurity(req, res, false)) return;
     savePinsDoc([]);
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ ok: true, count: 0, file: PINS_FILE }));
@@ -138,13 +198,14 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && urlPath === "/api/tags") {
+    if (!checkWriteSecurity(req, res, true)) return;
     try {
       const body = JSON.parse((await readBody(req, 5 * 1024 * 1024)).toString("utf-8"));
       const tags = Array.isArray(body.tags) ? body.tags : (Array.isArray(body) ? body : null);
       if (!tags) { res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" }); res.end(JSON.stringify({ ok: false, error: "Formato de tags inválido" })); return; }
-      const saved = saveTagsDoc(tags);
+      const { payload, propuesta } = saveTagsDoc(tags);
       res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify({ ok: true, count: saved.total, file: TAGS_FILE, canon: TAGS_CANON_MIRROR }));
+      res.end(JSON.stringify({ ok: true, count: payload.total, file: TAGS_FILE, propuesta }));
     } catch (err) {
       res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
       res.end(JSON.stringify({ ok: false, error: String(err) }));
@@ -153,6 +214,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && urlPath === "/api/save-photo") {
+    if (!checkWriteSecurity(req, res, true)) return;
     try {
       const body = JSON.parse((await readBody(req, 25 * 1024 * 1024)).toString("utf-8"));
       const dataUrl = String(body.dataUrl || "");
@@ -176,6 +238,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "POST" && urlPath === "/api/save-clip") {
+    if (!checkWriteSecurity(req, res, false)) return;
     try {
       const q = new URL(req.url, "http://localhost").searchParams;
       // Sanitización estricta: sin ".." ni separadores en name ni dir
@@ -197,6 +260,14 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Rechazar métodos no permitidos en /api/*
+  if (urlPath.startsWith("/api/")) {
+    if (!checkWriteSecurity(req, res, false)) return;
+    res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ ok: false, error: "Endpoint no encontrado" }));
+    return;
+  }
+
   let decoded;
   try { decoded = decodeURIComponent(urlPath); } catch { res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" }); res.end("URL malformada"); return; }
   let rel = decoded.replace(/^\/+/, "");
@@ -210,13 +281,13 @@ const server = http.createServer(async (req, res) => {
   const ext = path.extname(target).toLowerCase();
   res.writeHead(200, {
     "Content-Type": MIME[ext] || "application/octet-stream",
-    "Cache-Control": "no-cache",
+    "Cache-Control": ext === ".glb" || ext === ".bin" ? "public, max-age=3600" : "no-cache",
   });
   fs.createReadStream(target).pipe(res);
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Torre Edmón · Visor Integral V150: http://127.0.0.1:${PORT}/visor/`);
+  console.log(`Torre Edmón · Visor Integral V155: http://127.0.0.1:${PORT}/visor/`);
   console.log(`Raíz servida: ${ROOT}`);
   console.log(`Escritorio: ${DESKTOP_DIR}`);
 });

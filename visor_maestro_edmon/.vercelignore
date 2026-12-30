@@ -6,6 +6,10 @@ canon/*
 !canon/tags_objetos.json
 !canon/puertas_animadas_v136.json
 !canon/rellenos_v137.json
+!canon/geo_canon.json
+!canon/hitos_v155.json
+_backup_v154
+tools/asset_pipeline
 tools
 *.blend
 *.log

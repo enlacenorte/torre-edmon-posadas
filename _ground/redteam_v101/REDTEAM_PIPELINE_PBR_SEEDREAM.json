@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "audit_id": "REDTEAM_PIPELINE_PBR_SEEDREAM_V101",
+    "fecha": "2026-11-13",
+    "autor": "Ingeniero RedTeam Pipeline 3D PBR + IA Generativa",
+    "escena_auditada": "v100 (94_construir_blender_canonico_v100.py + 95_render_seedream5_v100_06J.py)",
+    "blender_version": "4.2.16 LTS",
+    "sin_gasto_creditos_falai": true
+  },
+  "hardware_y_benchmark_medido": {
+    "cpu": "Intel Core i5-14450HX",
+    "gpu_cycles_detectada": false,
+    "cycles_backends_probados": ["OPTIX", "CUDA", "HIP", "ONEAPI", "NONE"],
+    "engines_disponibles": ["BLENDER_EEVEE_NEXT"],
+    "benchmark_1920x1080_v100_blend": {
+      "eevee_next_32_samples_s": 56.72,
+      "cycles_cpu_32_samples_adaptive_003_oidn_s": 169.93,
+      "cycles_peak_mem_mb": 572.56,
+      "cycles_defecto_detectado": "Corrupcion negra en barandas vidriadas (MAT_VIDRIO_BARANDAS) de pisos 2-3 por caras solapadas/dobles del NPZ + alpha=0.42 sin bypass Is Shadow Ray ni Max Bounces=12."
+    }
+  },
+  "metricas_fidelidad_geometrica_medidas": {
+    "metodo": "Edge recall dentro de tolerancia +-4px (Canny 50/150) contra beauty render Blender correspondiente",
+    "resultados": [
+      {
+        "par": "06I_blender_beauty.png vs 06I_Costanera_Curva_Krea3_Edit.png",
+        "global_edge_recall": 0.830,
+        "global_edge_precision": 0.446,
+        "tower_roi_edge_recall": 0.938,
+        "pisos_torre_observados": 13,
+        "veredicto": "PASS_ESTRUCTURAL (preserva losa por losa y encuadre exacto)"
+      },
+      {
+        "par": "06I_blender_beauty.png vs 06I_Costanera_Curva_Seedream5_Pro.png",
+        "global_edge_recall": 0.791,
+        "global_edge_precision": 0.423,
+        "tower_roi_edge_recall": 0.826,
+        "pisos_torre_observados": 13,
+        "veredicto": "MARGINAL (deforma ligeramente escala/curva)"
+      },
+      {
+        "par": "06J_blender_beauty.png vs 06J_Costanera_Curva_v100_Seedream5_Pro.png",
+        "global_edge_recall": 0.740,
+        "global_edge_precision": 0.403,
+        "tower_roi_edge_recall": 0.586,
+        "pisos_torre_observados": 9,
+        "veredicto": "FAIL_CRITICO (-35.2 pp vs Krea 3 en ROI torre; reduce de 13 a ~9 pisos, desplaza encuadre a derecha y alucina torre ascensor gigante al Oeste del escenario)"
+      }
+    ]
+  },
+  "causas_raiz_fallo_seedream5_v100": {
+    "1_input_blender_flat_y_freestyle": {
+      "evidencia": "06J_blender_beauty.png (1920x1080, mean_rgb=[186.7, 198.0, 191.9]) usa Principled BSDF planos sin mapas de ruido/bump/fresnel + Freestyle 1.05px (#171F29) + arboles icosphere subdivisions=2 facetados + cubos blancos vecinos (EdifOSM_*) tapando la base de Torre Edmon.",
+      "efecto": "El render parece un diagrama CAD/toon plano; Seedream no recibe gradientes PBR ni micro-textura real y trata la entrada como boceto conceptual sujeto a re-composicion libre."
+    },
+    "2_prompt_extenso_contradictorio_y_enhance_standard": {
+      "evidencia": "95_render_seedream5_v100_06J.py envia PROMPT_06J de 2235 caracteres (~350 palabras) con enhance_prompt_mode='standard' y ordenes ALL-CAPS de edicion destructiva.",
+      "frases_disparadoras": [
+        "CRITICAL BASE DETAIL: ... ZERO extra large white base buildings or podium blocks protruding in front of the green bluff (al haber cubos blancos reales en 06J_blender_beauty.png, obliga a Seedream a inpaint/reconstruir toda la mitad derecha y reescalar las losas a ~9 pisos + pergola sobredimensionada)",
+        "panoramic elevator tower (with vertical white stripe) PHYSICALLY CONNECTED to the stage wing by an upper cantilevered bridge and adjoining exterior concrete stairs down the slope (en 06J_blender_beauty.png el ascensor real en U=122.4, V=12.5 queda chico/oculto tras el escenario, por lo que Seedream inventa un ascensor gigante visible al Oeste/derecha del escenario entre este y la torre)"
+      ],
+      "efecto_enhance_prompt_mode": "standard reescribe/resume el prompt extenso via LLM interno priorizando objetos salientes (ascensor+puente+anfiteatro), perdiendo el anclaje espacial estricto frente a fast o al slot <image-1> de Krea 3."
+    },
+    "3_single_image_sin_controlnet_ni_multiref": {
+      "evidencia": "bytedance/seedream/v5/pro/edit recibe solo image_urls=[beauty_url] sin pases Depth/Canny ni foto real de referencia (<image-2>).",
+      "efecto": "Al no haber condicionamiento geometrico pixel-locked (Depth/Canny) ni referencia fotografica real de materiales de Posadas, Seedream re-sintetiza perspectiva, altura de entrepisos y masa del anfiteatro."
+    }
+  },
+  "auditoria_3d_v100_por_vista": {
+    "verif_z3_roque_gonzalez_pb": {
+      "camara": "CAM_03_Acceso_Roque_Gonzalez loc=(44.5, -4.0, 17.2) -> target=(18.0, 9.0, 21.5)",
+      "defecto_critico": {
+        "objeto": "Edmon_Sur_Vidrio_HallPB",
+        "origen": "94_construir_blender_canonico_v100.py:795",
+        "bbox_uvz": {"U": [18.20, 35.80], "V": [0.25, 0.45], "Z": [15.40, 20.55]},
+        "diagnostico": "Caja de vidrio inventada (17.60m x 0.20m x 5.15m) que sobresale 6.89m al Este del fuste de torre (U=28.91) y 10.55m mas alla del cerramiento Este real del Hall (U=25.25), cruzando el acceso vehicular de cocheras hasta U=35.80, intersectando perpendicularmente el porton blanco de listones (U=35.14..36.18) y excediendo 2.66m la altura del ala de cocheras (Z=17.89)."
+      },
+      "verdad_arquitectonica_pb_verificada": {
+        "fuentes": [
+          "edificio_completo_meshes_uvz_v80_clean.npz",
+          "_ground/relevamiento_v100/especificacion_arquitectonica_real.json",
+          "_ground/relevamiento_v100/osm_topografia_450m.json",
+          "RELEVAMIENTO_FACHADA_Y_HALL_ENTRADA_TORRE_EDMON.md",
+          "edmon_pipeline_config.json",
+          "08_ref_fachada_posterior_sur_parque_paraguayo.png",
+          "15_ref_lobby_recepcion_marquesina_vidriada.png"
+        ],
+        "orientacion_confirmada": "Calle Beato Roque Gonzalez 414 corre por el borde ESTE del lote (U=41.3..45.0m en OSM way 43573581). Nota: el texto antiguo de RELEVAMIENTO_FACHADA_Y_HALL_ENTRADA_TORRE_EDMON.md §2.4/4.1 mencionaba U=-5.00 Oeste por inversion de ejes, corregida en edmon_pipeline_config.json (ssot_fixes.unit_a_orientation=ESTE_SE) y especificacion_arquitectonica_real.json.",
+        "hall_doble_altura_real_npz": {
+          "frente_norte_retranqueado": {"U": [17.68, 25.05], "V": [14.09, 14.09], "Z": [15.48, 20.51]},
+          "lateral_este_hall": {"U": [25.15, 25.15], "V": [7.06, 13.99], "Z": [15.48, 20.51]},
+          "ventanas_entrepiso_este": {"U": [27.93, 27.93], "V": [0.31, 6.44], "Z": [18.25, 20.54]},
+          "foyer_5_columnas": "V=14.10..17.41m bajo losa P1 (Z=20.61m), altura libre 5.23m"
+        },
+        "ala_cocheras_este_real_npz": {
+          "huella": {"U": [28.08, 41.47], "V": [-0.06, 20.93], "Z": [12.10, 17.89]},
+          "paneles_vidrio_portones": {"U": [35.29, 36.23], "V": [3.30, 14.48], "Z": [15.31, 17.79]}
+        }
+      },
+      "otros_defectos_pb": [
+        "rm_base_fuera_huella (94_v100.py:718) elimino 58 triangulos legitimos del basamento Oeste (U<0, Z=14.58..23.23).",
+        "Solapamiento/clipping entre pavimento de Calle Roque Gonzalez (Via_43573581) / vereda y malla verde Terreno_Posadas_DEM_v100 en borde SE.",
+        "Puntas/contrafuertes triangulares blancos diagonales en esquinas SE/SW de base de torre visibles en verif_z6."
+      ]
+    },
+    "verif_z4_interior_anfiteatro": {
+      "camara": "CAM_04_Interior_Anfiteatro loc=(73.5, -45.5, 20.5) -> target=(103.0, 22.0, 6.0)",
+      "defecto_critico": "Dos triangulos/cunas verdes sobrantes del terreno frente al escenario + monticulo verde que entierra el flanco Este/escalera.",
+      "causa_raiz_matematica": "En 94_construir_blender_canonico_v100.py (L621-636), la excavacion de terrain_z() usa (r_bowl < 48.0 and fwd_b < 14.0) or (10.0 <= fwd_b <= 30.0 and lat_b < 24.0) sobre grilla gruesa de paso 5.5 m (L646/L651). El poligono real del escenario (esc_poly: U=[80.6..124.5], V=[5.3..39.6]) alcanza fwd_b~40m y lat_b~29m (con asc_center=(122.4, 12.53)), excediendo el rectangulo excavado; las celdas de 5.5m que cruzan el corte saltan bruscamente de Z=0.45m a Z=11..14m creando dos picos triangulares verdes frente a los laterales del escenario. Ademas el piso del foso usa material m_cesped sin solado hormigon/terracota."
+    },
+    "verif_z1_paseo_anfi_300m": {
+      "defectos": [
+        "Anfi_EscaleraEste (add_road_ribbon sobre terrain_z) sufre Z-fighting y queda parcialmente enterrada bajo facetas de la grilla de 5.5m.",
+        "Barranca verde completamente lisa sin textura ni arbustos/vegetacion media.",
+        "Anfi_Sanitarios_AnexoE y ascensor como bloques grises sin articulacion arquitectonica."
+      ]
+    },
+    "verif_z2_y_z5_parque_legislatura": {
+      "defectos": [
+        "Z-fighting entre Senda_* (terrain_z + 0.09) y Via_* (terrain_z + 0.08) en cruces de Plaza/Monolito.",
+        "Legislatura y vecinos OSM sin materiales PBR ni carpinteria sugerida (cajas blancas/grises planas).",
+        "Arboles tipo chupetin con copa icosphere simple sin variacion ni suavizado."
+      ]
+    },
+    "verif_z6_altura_sobre_edmon": {
+      "defectos": [
+        "Puntas diagonales blancas en esquinas inferiores de Torre Edmon.",
+        "Explanada salmon plana (Parque_Explanada_Grava) y vecindario blanco sin textura."
+      ]
+    }
+  },
+  "arquitectura_definitiva_v101": {
+    "script_objetivo": "96_construir_blender_canonico_v101.py + 97_render_krea3_seedream_v101.py",
+    "1_motor_blender": {
+      "motor_primario_pbr": "BLENDER_EEVEE_NEXT con use_raytracing=True, use_gtao=True, use_soft_shadows=True, taa_render_samples=24, SIN Freestyle en el pase Beauty (Freestyle solo en pase tecnico opcional).",
+      "justificacion_hardware": "PC sin GPU dedicada para Cycles (solo CPU Intel Core i5-14450HX). Cycles CPU tarda 169.93s/frame a 32 muestras vs 56.72s/frame EEVEE Next, y en Cycles el vidrio del NPZ produce artefactos negros si no se repara la doble cara. Cycles CPU (48 samples + OIDN, transmission/transparent bounces=12) queda opcional solo para close-ups Hero finales tras reparar shader de vidrio.",
+      "pases_exportados": ["beauty_pbr.png (sin outlines)", "depth.png (16-bit/8-bit normalizado)", "canny.png (derivado de pase tecnico o normal+edge)"]
+    },
+    "2_fixes_geometricos_obligatorios": [
+      "PB Torre Edmon: ELIMINAR completamente Edmon_Sur_Vidrio_HallPB (L795). Conservar solo el vidrio real del NPZ (Norte V=14.09, Este U=25.15, Entrepiso U=27.93). Reparar rm_base_fuera_huella para no recortar rampa/patio Oeste valido, y limpiar picos triangulares diagonales en base SE/SW.",
+      "Calle Roque Gonzalez: Recortar/deprimir terrain_z -0.25m bajo huella de calle (U=40.5..46.0) y ala cocheras (U=28..41.5, V=0..21) para 0% clipping cesped-vereda.",
+      "Olla y Escenario Anfiteatro: Subdividir grilla local del anfiteatro a paso 1.75m (U=[45..150], V=[-55..55]), ampliar excavacion hasta cubrir 100% del poligono esc_poly + margen 6m (lat_b < 32.0, fwd_b < 45.0) con transicion coseno suave, agregar losa solada de foso (m_anf_horm) a Z=0.50m, y elevar Anfi_EscaleraEste +0.25m sobre normal del terreno.",
+      "Parque y Red Vial: Separar cotas de Z-offset (Via +0.06m, Senda +0.11m, Explanada grava +0.08m sobre terrain_z) eliminando Z-fighting.",
+      "Vecinos en primer plano de CAM_01: Suavizar altura/color neutro contextual y apantallar base con vegetacion real de barranca para evitar cajas blancas que disparen ordenes destructivas en IA."
+    ],
+    "3_materiales_pbr_procedurales_blender42": {
+      "ENV_Rio_Parana": {
+        "nodos": "TexCoord(Object) -> Mapping(Scale 1.0, 2.2, 1.0) -> 2x TexNoise (Macro Scale=18 Detail=5 + Micro Scale=115 Detail=8) -> Mix -> Bump(Strength=0.16, Distance=0.06) -> Principled.Normal; Fresnel(IOR=1.333) -> MapRange(0.03..0.15) -> Roughness; ColorRamp(#163747 a #2C5C6E) -> Base Color; Specular IOR Level=0.65.",
+        "efecto": "Reflejos Golden Hour realistas sobre ondas direccionales del Parana."
+      },
+      "ENV_Escollera_Basalto": {
+        "geometria": "4 variantes de roca basaltica (subdivisions=2 + Vertex Displacement procedural por Voronoi/Noise + Shade Smooth/Flat mixto), instanciando 900+ rocas densas en F7_PuntaGomez_Basalto.",
+        "nodos": "TexCoord(Object) -> TexVoronoi(F1, Scale=3.5, Randomness=0.88) + TexNoise(Scale=20, Detail=10, Roughness=0.7) -> Bump(Strength=0.75, Distance=0.14); ColorRamp(#222427 carbon, #383A3E basalto, #5C493C oxido ocre) -> Base Color; Roughness 0.78..0.92."
+      },
+      "ENV_Cesped_Parque": {
+        "nodos": "TexCoord(Object) -> Macro Noise(Scale=0.07) + Mid Noise(Scale=5.5, Detail=8) + Micro Noise(Scale=42, Detail=6) -> ColorRamp(#26511F sombra, #3E722E pasto, #667834 puntas doradas); Bump(Strength=0.32, Distance=0.05); Roughness=0.82."
+      },
+      "Arboles_Barranca_y_Parque": {
+        "geometria": "5 prototipos de copa multi-lobulo (8-12 esferas fusionadas con Noise vertex displacement y use_smooth=True) + ramas/troncos bifurcados, distribuidos con variacion aleatoria de escala/rotacion Z y Object Info -> Random para tonalidades verde/lapacho rosa/amarillo."
+      },
+      "ENV_Asfalto": {
+        "nodos": "TexNoise(Scale=95, Detail=12) + TexVoronoi(Scale=190) -> Bump(Strength=0.22, Distance=0.02); ColorRamp(#2E3238 a #434850); MapRange -> Roughness(0.55..0.78); bandas discontinuas blancas/amarillas separadas +0.015m."
+      },
+      "ENV_Paseo_Terracota_y_Crema": {
+        "nodos": "TexBrick(Offset=0.0, Scale=3.8, Mortar Size=0.028, Mortar Smooth=0.15) -> ColorRamp/Noise leve variacion por baldosa (#A8483B terracota / #E2D8C5 crema) y junta (#6B645C); Bump(Strength=0.28); Roughness=0.45..0.58."
+      },
+      "Torre_Edmon_PBR": {
+        "hormigon_EDE6DB": "Noise(Scale=14, Detail=7) -> Bump(Strength=0.07) + Base Color #EDE6DB + Roughness=0.40.",
+        "marcos_A40": "Base Color #181818, Metallic=0.85, Roughness=0.26.",
+        "vidrio_arquitectonico": "Layer Weight(Facing) -> ColorRamp(0.10..0.48) -> Alpha/Transmission mix; Principled IOR=1.52, Roughness=0.04, Coat Weight=0.35; para Cycles agregar Light Path(Is Shadow Ray) -> Transparent BSDF para evitar sombras negras."
+      }
+    },
+    "4_estrategia_falai_v101": {
+      "motor_primario": "krea/v3/edit",
+      "parametros_primarios": {
+        "endpoint": "krea/v3/edit",
+        "image_urls": [
+          "06J_v101_blender_eevee_pbr.png (<image-1> anclaje geometrico estricto)",
+          "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/2472_1322098044.jpg (<image-2> referencia fotografica real Costanera/vegetacion/basalto)"
+        ],
+        "reasoning_level": "high",
+        "image_size": {"width": 1856, "height": 1044},
+        "output_format": "png",
+        "seed": 606101,
+        "enable_safety_checker": true
+      },
+      "motor_secundario_ab": {
+        "endpoint": "bytedance/seedream/v5/pro/edit",
+        "cambios_criticos": [
+          "Usar enhance_prompt_mode='fast' (NUNCA 'standard' que reescribe y re-compone la escena).",
+          "Alimentar pase Blender PBR limpio SIN Freestyle lines y SIN cajas blancas frente a Torre Edmon.",
+          "Eliminar toda instruccion negativa/destructiva ('ZERO ...') y limitar prompt a <=1500 chars descriptivos."
+        ]
+      },
+      "prompt_canonico_v101_validado_rag": {
+        "longitud_chars": 1498,
+        "rag_gate_topic": "costanera",
+        "rag_gate_status": "PASS",
+        "missing_required_groups": [],
+        "forbidden_hits": [],
+        "prompt": "<image-1> Photorealistic late-afternoon Golden Hour aerial photograph of Posadas Costanera curving around Punta Gomez, strictly preserving the exact camera angle, framing, 13-story tower height, and 3D geometry of <image-1> with zero structural edits. Center-right on the dense lush Misiones green bluff with pink lapachos stands Torre Edmon: 13 residential floors plus 14th-floor white coffered bilateral pergola, ivory-sand concrete slabs (#EDE6DB), oak soffits, matte black frames, 90-degree balcony corners, central spine, twin 12.55m glass-balustrade balcony wings with built-in parrilla BBQ niches on every level. Left along the bluff stands the Manuel Antonio Ramirez Amphitheatre: compact stone retaining wall with folkloric mural only at the amphitheatre base, topped by the slate-blue Alcibiades Alarcon stage building, black steel columns, and east anthracite elevator. Foreground divided two-way Avenida Costanera: narrow inner concrete sidewalk, South asphalt carriageway, yellow-curbed central median with Pindo palms and straight lighting poles with double-arm fixtures, North carriageway with straight poles, bike lane next to the road (#3B6E4C) with 3 sparse black slatted benches with white cylindrical legs near the road facing the river, terracotta (#A8483B) and cream (#E2D8C5) tiled promenade, and purely mineral basalt rock revetment embankment into the bronze-blue Parana River. Golden Hour sky with light wispy clouds, realistic reflections, 35mm architectural photography."
+      },
+      "compuerta_post_generacion": {
+        "script": "edmon_rag.py gate --topic costanera (pre-llamada) + verificador Canny ROI post-llamada",
+        "umbrales_bloqueo": {
+          "tower_roi_edge_recall_min": 0.85,
+          "global_edge_recall_min": 0.78,
+          "conteo_losas_horizontales_torre": 13
+        }
+      }
+    }
+  }
+}

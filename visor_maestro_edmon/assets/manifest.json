@@ -1,0 +1,16 @@
+{
+  "version": "V155",
+  "generated_at": "2026-12-29T23:24:02Z",
+  "torre": "v155_torre.4a327eef.glb",
+  "entorno": "v155_entorno.56fe999d.glb",
+  "ascensores": "v155_ascensores.f6ab60c4.glb",
+  "colision": "v155_colision.d82513cf.bin.gz",
+  "meta": "v155_meta.ccea96cb.json",
+  "sizes_mb": {
+    "torre": 2.81,
+    "entorno": 1.6,
+    "ascensores": 0.05,
+    "total_glb": 4.45,
+    "colision": 1.27
+  }
+}

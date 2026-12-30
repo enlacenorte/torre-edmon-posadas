@@ -166,21 +166,42 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   intG.traverse((o) => { if (o.isMesh) o.userData.sinColision = true; });
   G.add(intG);
 
-  // PIN #10 [Terraza P14] — dos camastros solares en solárium Este
+  // PIN #10 [Terraza P14] — dos camastros solares refinados en solárium Este + mesa auxiliar travertino/teca
   const zT = 47.01;
-  for (const dy of [-0.58, 0.58]) {
+  const matTeca = new THREE.MeshStandardMaterial({ color: 0x9b6e42, roughness: 0.56 });
+  const matToalla = new THREE.MeshStandardMaterial({ color: 0xc2b29c, roughness: 0.88 });
+  for (const dy of [-0.62, 0.62]) {
     const cg = new THREE.Group();
     cg.position.copy(c2g(22.4, 12.6 + dy, zT));
-    const base = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.22, 0.72), madera);
-    base.position.y = 0.22; base.castShadow = true;
-    const colchon = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.09, 0.68), tela);
-    colchon.position.y = 0.37;
-    const resp = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.08, 0.68), tela);
-    resp.position.set(-0.68, 0.56, 0); resp.rotation.z = 0.48;
-    cg.add(base, colchon, resp);
+    // Patas estilizadas + bastidor de teca
+    for (const lx of [-0.88, 0.88]) for (const lz of [-0.30, 0.30]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.24, 0.06), matTeca);
+      leg.position.set(lx, 0.12, lz); leg.castShadow = true; cg.add(leg);
+    }
+    const base = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.08, 0.74), matTeca);
+    base.position.y = 0.25; base.castShadow = true; base.receiveShadow = true;
+    const colchon = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.09, 0.68), tela);
+    colchon.position.set(0.28, 0.335, 0); colchon.receiveShadow = true;
+    const resp = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.085, 0.68), tela);
+    resp.position.set(-0.66, 0.52, 0); resp.rotation.z = 0.46; resp.castShadow = true;
+    const alm = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.54, 10), matToalla);
+    alm.rotation.x = Math.PI / 2; alm.position.set(-0.84, 0.69, 0);
+    const toalla = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.025, 0.64), matToalla);
+    toalla.position.set(0.62, 0.39, 0);
+    cg.add(base, colchon, resp, alm, toalla);
     cg.traverse((o) => { if (o.isMesh) o.userData.sinColision = true; });
     G.add(cg);
   }
+  // Mesa auxiliar redonda entre camastros
+  const mAux = new THREE.Group();
+  mAux.position.copy(c2g(22.1, 12.6, zT));
+  const mTop = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.035, 16), new THREE.MeshStandardMaterial({ color: 0xe3ddd3, roughness: 0.32 }));
+  mTop.position.y = 0.42; mTop.castShadow = true;
+  const mPie = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.14, 0.41, 12), matTeca);
+  mPie.position.y = 0.205;
+  mAux.add(mTop, mPie);
+  mAux.traverse((o) => { if (o.isMesh) o.userData.sinColision = true; });
+  G.add(mAux);
 
   // PIN #12 & PIN #14 — tira LED vertical doble en ambas cornisas (Z=5.72..47.01)
   for (const [cx, cy] of [[28.494, 0.292], [0.446, 0.305]]) {
@@ -230,25 +251,50 @@ export function aplicarPinesV139({ scene, hall, entorno, torre, parches, relleno
   terraplen.position.z = -36.5;
   terraplen.receiveShadow = true; terraplen.userData.sinColision = true; G.add(terraplen);
 
-  // PIN #5 [Hall PB]: TODAS las paredes y columnas del hall en mármol negro brillante veteado (Candado 3b)
+  // PIN #5 [Hall PB]: TODAS las paredes y columnas del hall en mármol Nero Marquina brillante veteado (Candado 3b, V155 PBR Physical)
   const texMarmol = texCanvas(1024, 1024, (g, w, h) => {
-    const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#07080a'); bg.addColorStop(0.5, '#101215'); bg.addColorStop(1, '#08090b');
+    const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#0a0b0e'); bg.addColorStop(0.48, '#14161b'); bg.addColorStop(1, '#090a0d');
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    g.lineCap = 'round'; g.lineJoin = 'round';
     let s = 20261221;
     const rndM = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
-    const vena = (x, y, ang, largo, ancho, col) => {
+    // Nubes minerales sutiles de piedra natural
+    for (let i = 0; i < 36; i++) {
+      const rx = rndM() * w, ry = rndM() * h, rad = 90 + rndM() * 190;
+      const gr = g.createRadialGradient(rx, ry, 0, rx, ry, rad);
+      gr.addColorStop(0, rndM() > 0.5 ? 'rgba(38,40,46,0.22)' : 'rgba(6,7,9,0.28)');
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(rx - rad, ry - rad, rad * 2, rad * 2);
+    }
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    const vena = (x, y, ang, largo, ancho, col, blur = 4) => {
+      g.save(); g.shadowColor = col; g.shadowBlur = blur;
       g.strokeStyle = col; g.lineWidth = ancho; g.beginPath(); g.moveTo(x, y);
-      for (let k = 0; k < largo; k++) { ang += (rndM() - 0.5) * 0.5; x += Math.cos(ang) * 22; y += Math.sin(ang) * 22; g.lineTo(x, y); }
-      g.stroke();
+      for (let k = 0; k < largo; k++) {
+        ang += (rndM() - 0.5) * 0.42;
+        x += Math.cos(ang) * 18; y += Math.sin(ang) * 18;
+        g.lineTo(x, y);
+        if (k % 12 === 6 && ancho > 1.1) {
+          g.stroke();
+          // micro-ramificación natural
+          g.beginPath(); g.moveTo(x, y);
+          let bx = x, by = y, ba = ang + (rndM() > 0.5 ? 0.55 : -0.55);
+          g.lineWidth = ancho * 0.45;
+          for (let j = 0; j < 7; j++) { ba += (rndM() - 0.5) * 0.4; bx += Math.cos(ba) * 12; by += Math.sin(ba) * 12; g.lineTo(bx, by); }
+          g.stroke();
+          g.beginPath(); g.lineWidth = ancho; g.moveTo(x, y);
+        }
+      }
+      g.stroke(); g.restore();
     };
-    g.shadowColor = 'rgba(230,205,150,0.55)'; g.shadowBlur = 6;
-    for (let i = 0; i < 14; i++) vena(rndM() * w, rndM() * h, -0.6 + rndM() * 1.2, 40 + rndM() * 30, 1.2 + rndM() * 2.2, 'rgba(214,184,128,0.75)');
-    g.shadowBlur = 3; g.shadowColor = 'rgba(255,255,255,0.35)';
-    for (let i = 0; i < 50; i++) vena(rndM() * w, rndM() * h, -0.9 + rndM() * 1.8, 25 + rndM() * 40, 0.4 + rndM() * 1.0, 'rgba(235,235,235,0.22)');
+    // Vetas principales blancas calcita + acentos dorados cálidos sutiles
+    for (let i = 0; i < 12; i++) vena(rndM() * w, rndM() * h, -0.55 + rndM() * 1.1, 38 + rndM() * 28, 1.3 + rndM() * 1.9, 'rgba(232,226,214,0.44)', 5);
+    for (let i = 0; i < 9; i++) vena(rndM() * w, rndM() * h, -0.65 + rndM() * 1.3, 32 + rndM() * 26, 0.9 + rndM() * 1.4, 'rgba(216,184,126,0.52)', 4);
+    for (let i = 0; i < 42; i++) vena(rndM() * w, rndM() * h, -0.9 + rndM() * 1.8, 20 + rndM() * 32, 0.4 + rndM() * 0.7, 'rgba(220,224,230,0.18)', 2);
   });
-  texMarmol.wrapS = texMarmol.wrapT = THREE.RepeatWrapping;
-  const marmol = new THREE.MeshStandardMaterial({ map: texMarmol, roughness: 0.10, metalness: 0.18, envMapIntensity: 1.5 });
+  texMarmol.wrapS = texMarmol.wrapT = THREE.RepeatWrapping; texMarmol.anisotropy = 8;
+  const marmol = new THREE.MeshPhysicalMaterial({
+    map: texMarmol, roughness: 0.11, metalness: 0.10, clearcoat: 0.85, clearcoatRoughness: 0.08, envMapIntensity: 1.65,
+  });
   marmol.name = 'M_MarmolNegroHall';
   const nHall = revestirHall([torre, parches && parches.grupo, relleno], marmol);
   scene.add(revestirHall.salida);

@@ -2,14 +2,14 @@
   "engine_version": "6.0.0-EXECUTABLE-SPATIAL-SCENE-GRAPH-RAG-16-TWINS-KIMI31",
   "mandatory_default_llm": "moonshotai/kimi-k2.5",
   "mandatory_default_llm_alias": "Kimi 3.1 (moonshotai/kimi-k2.5 via OpenRouter)",
-  "generated_at": "2026-10-26T22:19:49.943523",
+  "generated_at": "2026-10-26T23:09:36.250474",
   "sqlite_db_path": "c:\\Proyecto Antigravity Edmon\\Recursos\\02_Planos_y_Relevamiento_CAD\\Relevamiento_Unidad_10A\\auditoria_kimi31\\edmon_spatial_db.sqlite",
   "v60_passes_directory": "c:\\Proyecto Antigravity Edmon\\Recursos\\04_Fotografia_Dron_y_Renders\\Pases_ControlNet_y_ZDepth\\passes_rag_v60_16vistas_completas",
   "total_dedicated_3d_digital_twins": 16,
   "total_v60_deterministic_passes": 64,
   "zero_shared_passes": true,
-  "total_atomic_3d_segments": 28,
-  "total_canonical_cameras_compiled": 16,
+  "total_atomic_3d_segments": 31,
+  "total_canonical_cameras_compiled": 20,
   "total_video_trajectories_compiled": 3,
   "overall_validation_status": "GREEN_PASS",
   "post_render_validations": [
@@ -42,7 +42,7 @@
         1600,
         900
       ],
-      "vertical_plumb_dominance_ratio": 0.853,
+      "vertical_plumb_dominance_ratio": 0.85,
       "token_leakage_detected": [],
       "status": "GREEN_PASS"
     },
@@ -186,6 +186,50 @@
         900
       ],
       "vertical_plumb_dominance_ratio": 1.021,
+      "token_leakage_detected": [],
+      "status": "GREEN_PASS"
+    },
+    {
+      "camera_id": "16_palier_privado_acceso_directo",
+      "verified_image": "16_palier_privado_acceso_directo_semantic_hud.png",
+      "resolution": [
+        1600,
+        1000
+      ],
+      "vertical_plumb_dominance_ratio": 0.861,
+      "token_leakage_detected": [],
+      "status": "GREEN_PASS"
+    },
+    {
+      "camera_id": "17_bano_suite_principal_porcelanato",
+      "verified_image": "17_bano_suite_principal_porcelanato_semantic_hud.png",
+      "resolution": [
+        1600,
+        1000
+      ],
+      "vertical_plumb_dominance_ratio": 1.02,
+      "token_leakage_detected": [],
+      "status": "GREEN_PASS"
+    },
+    {
+      "camera_id": "18_cocheras_ev_ready_subsuelo",
+      "verified_image": "18_cocheras_ev_ready_subsuelo_semantic_hud.png",
+      "resolution": [
+        1600,
+        1000
+      ],
+      "vertical_plumb_dominance_ratio": 0.93,
+      "token_leakage_detected": [],
+      "status": "GREEN_PASS"
+    },
+    {
+      "camera_id": "19_fachada_crepuscular_blue_hour_rio",
+      "verified_image": "19_fachada_crepuscular_blue_hour_rio_semantic_hud.png",
+      "resolution": [
+        1600,
+        900
+      ],
+      "vertical_plumb_dominance_ratio": 0.836,
       "token_leakage_detected": [],
       "status": "GREEN_PASS"
     }
@@ -622,7 +666,7 @@
           "id": "INT_25_ESTAR_COMEDOR_INTEGRADO_10A",
           "name": "Área Social Integrada Unidad 10A (Ancho Comedor 6,18 m × Largo Social 10,14 m / 13,60 m Integrado con Cocina)",
           "color_hex": "#DBCAB8",
-          "visibility_ratio": 1.0,
+          "visibility_ratio": 0.95,
           "viewing_angle_deg": 60.5,
           "apparent_orientation": "ESCORZO_OBLICUO_45",
           "metrics": {
@@ -674,8 +718,8 @@
         "sloped balconies",
         "waterfall cascading down facade"
       ],
-      "compiled_zero_leak_prompt": "[RAG_V60_STRICT_LOCK | LLM_LOCK=moonshotai/kimi-k2.5 | CAM=03_area_social_departamento | LENS=24.0mm | TWO_POINT_VERTICAL_0_00_DEG=True]\nESCENA: 03. Área Social Integrada de un Departamento (Ancho 6,18 m × 13,60 m Integrado).\n• [INT_25_ESTAR_COMEDOR_INTEGRADO_10A | vis=100% | ESCORZO_OBLICUO_45 (60.5°)]: Amplio Estar-Comedor de semipiso (6,18 m de profundidad en sector comedor y 13,60 m de desarrollo longitudinal integrado con la cocina, h=2,65 m), con gran ventanal corredizo de piso a techo hacia el balcón Norte del río y ventanal lateral de 3,25 × 2,28 m al Este.\n• [INT_26_COCINA_10A_HORNO_INTERIOR_Y_MACHON_T | vis=95% | ESCORZO_OBLICUO_45 (61.9°)]: Cocina de 3,39 × 4,09 m vista desde el comedor: adelante la isla de mármol Calacatta en cascada (2,55 × 1,05 m) con 4 banquetas desayunador; al fondo sobre la medianera central la mesada con bacha doble y alacena de Nogal DE PUNTA A PUNTA sin huecos; a la izquierda el nicho de heladera; a la derecha la columna de horno y microondas orientada hacia la IZQUIERDA (-X, mirando hacia el interior de la cocina, perpendicular al comedor) y el grueso machón estructural en 'T' que separa la cocina del balcón.\n• [INT_27_BALCON_TERRAZA_Y_PARRILLA_10A | vis=95% | CONTRAFRENTE_OCULTO (113.8°)]: Balcón terraza de 12,24 × 2,78 m mirando al Río Paraná (47,1° NE), con baranda perimetral continua de vidrio laminado y esquina curva libre (sin paredes laterales ciegas en el extremo exterior), y parrilla con frente de acero inoxidable y mesada de granito apoyada sobre el tabique divisorio central entre Unidad A y B.",
-      "packet_sha256_short": "953824d3f40579bf"
+      "compiled_zero_leak_prompt": "[RAG_V60_STRICT_LOCK | LLM_LOCK=moonshotai/kimi-k2.5 | CAM=03_area_social_departamento | LENS=24.0mm | TWO_POINT_VERTICAL_0_00_DEG=True]\nESCENA: 03. Área Social Integrada de un Departamento (Ancho 6,18 m × 13,60 m Integrado).\n• [INT_25_ESTAR_COMEDOR_INTEGRADO_10A | vis=95% | ESCORZO_OBLICUO_45 (60.5°)]: Amplio Estar-Comedor de semipiso (6,18 m de profundidad en sector comedor y 13,60 m de desarrollo longitudinal integrado con la cocina, h=2,65 m), con gran ventanal corredizo de piso a techo hacia el balcón Norte del río y ventanal lateral de 3,25 × 2,28 m al Este.\n• [INT_26_COCINA_10A_HORNO_INTERIOR_Y_MACHON_T | vis=95% | ESCORZO_OBLICUO_45 (61.9°)]: Cocina de 3,39 × 4,09 m vista desde el comedor: adelante la isla de mármol Calacatta en cascada (2,55 × 1,05 m) con 4 banquetas desayunador; al fondo sobre la medianera central la mesada con bacha doble y alacena de Nogal DE PUNTA A PUNTA sin huecos; a la izquierda el nicho de heladera; a la derecha la columna de horno y microondas orientada hacia la IZQUIERDA (-X, mirando hacia el interior de la cocina, perpendicular al comedor) y el grueso machón estructural en 'T' que separa la cocina del balcón.\n• [INT_27_BALCON_TERRAZA_Y_PARRILLA_10A | vis=95% | CONTRAFRENTE_OCULTO (113.8°)]: Balcón terraza de 12,24 × 2,78 m mirando al Río Paraná (47,1° NE), con baranda perimetral continua de vidrio laminado y esquina curva libre (sin paredes laterales ciegas en el extremo exterior), y parrilla con frente de acero inoxidable y mesada de granito apoyada sobre el tabique divisorio central entre Unidad A y B.",
+      "packet_sha256_short": "8552fae402b212bc"
     },
     "04a_vista_balcon_hacia_rio": {
       "camera_id": "04a_vista_balcon_hacia_rio",
@@ -3539,6 +3583,516 @@
       ],
       "compiled_zero_leak_prompt": "[RAG_V60_STRICT_LOCK | LLM_LOCK=moonshotai/kimi-k2.5 | CAM=15_vista_master_bedroom | LENS=21.0mm | TWO_POINT_VERTICAL_0_00_DEG=True]\nESCENA: 15. Vista de la Master Bedroom (6,24 × 3,33 m: Ventana Parcial 1,80 × 1,50 m [54%] Sin Balcón, Cama King c/Tabique Suite).\n• [INT_28_MASTER_BEDROOM_10A_VENTANA_PARCIAL_180M | vis=95% | FRONTAL_DIRECTA (19.4°)]: Dormitorio Principal en Suite (6,24 × 3,33 m según plano A-05 y render oficial 23_ref): en la pared exterior de fondo (3,33 m de ancho) posee mochetas de mampostería de 0,765 m a cada lado y una VENTANA CORREDIZA CENTRADA CON ANTEPECHO DE 1,80 × 1,50 m (cubre el 54% de la pared; NO tiene balcón ni ventanal de piso a techo). A la derecha la cama King con respaldar tapizado y listones verticales de madera apoya contra el tabique del baño en suite; a la izquierda el panel y mueble de TV; en primer plano el vestidor pasante de 2,29 m.",
       "packet_sha256_short": "6988485f1ae157c9"
+    },
+    "16_palier_privado_acceso_directo": {
+      "camera_id": "16_palier_privado_acceso_directo",
+      "title": "16. Vista del Palier Privado / Foyer de Acceso Directo de Ascensor (RootG93) a la Unidad 10A (6,18 m hacia el Río)",
+      "domain": "INTERIOR_FOYER",
+      "mandatory_llm_lock": "moonshotai/kimi-k2.5",
+      "camera_extrinsics_uvz_m": {
+        "position": [
+          0.35,
+          -2.75,
+          1.45
+        ],
+        "target": [
+          0.0,
+          3.8,
+          1.45
+        ],
+        "lens_mm": 21.0,
+        "two_point_vertical_plumb_0_00_deg": true
+      },
+      "v60_dedicated_3d_passes": {
+        "rgb_3d": "16_palier_privado_acceso_directo_rgb_3d.png",
+        "semantic_id": "16_palier_privado_acceso_directo_semantic_id.png",
+        "zdepth": "16_palier_privado_acceso_directo_zdepth.png",
+        "canny_edges": "16_palier_privado_acceso_directo_canny_edges.png"
+      },
+      "blender_3d_source_pass": "16_palier_privado_acceso_directo_rgb_3d.png",
+      "visible_segments_count": 2,
+      "occluded_and_purged_segments_count": 0,
+      "visible_segments": [
+        {
+          "id": "INT_25_ESTAR_COMEDOR_INTEGRADO_10A",
+          "name": "Área Social Integrada Unidad 10A (Ancho Comedor 6,18 m × Largo Social 10,14 m / 13,60 m Integrado con Cocina)",
+          "color_hex": "#DBCAB8",
+          "visibility_ratio": 0.95,
+          "viewing_angle_deg": 93.6,
+          "apparent_orientation": "PERFIL_LATERAL_90_GRADOS",
+          "metrics": {
+            "ancho_comedor_foyer_m": 6.18,
+            "ancho_estar_m": 4.05,
+            "largo_estar_comedor_m": 10.14,
+            "largo_total_con_cocina_m": 13.6,
+            "altura_libre_m": 2.65
+          },
+          "desc_injected": "Amplio Estar-Comedor de semipiso (6,18 m de profundidad en sector comedor y 13,60 m de desarrollo longitudinal integrado con la cocina, h=2,65 m), con gran ventanal corredizo de piso a techo hacia el balcón Norte del río y ventanal lateral de 3,25 × 2,28 m al Este."
+        },
+        {
+          "id": "INT_29_PALIER_PRIVADO_FOYER_10A",
+          "name": "Palier Privado / Foyer de Acceso Directo de Ascensor Principal (RootG93) a la Unidad 10A (Profundidad 6,18 m hacia Comedor y Río)",
+          "color_hex": "#C2A077",
+          "visibility_ratio": 0.95,
+          "viewing_angle_deg": 175.3,
+          "apparent_orientation": "CONTRAFRENTE_OCULTO",
+          "metrics": {
+            "foyer_profundidad_m": 6.18,
+            "acceso": "Desembarque directo del ascensor privado (RootG93) al interior del semipiso sin palier común compartido"
+          },
+          "desc_injected": "Foyer / Palier Privado de la Unidad 10A con desembarque directo del ascensor principal (RootG93) a la izquierda con puertas en acero inoxidable cepillado y revestimiento de madera de Nogal, consola de recibidor a la derecha y apertura directa al gran comedor (6,18 m de profundidad) con el ventanal al Río Paraná al fondo. Cero pasillo común compartido."
+        }
+      ],
+      "occluded_and_purged_segments": [],
+      "banned_tokens_enforced": [
+        "180220-p 11 a 13",
+        "balcones inclinados",
+        "catarata cayendo por el edificio",
+        "inclined balconies",
+        "sloped balconies",
+        "waterfall cascading down facade"
+      ],
+      "compiled_zero_leak_prompt": "[RAG_V60_STRICT_LOCK | LLM_LOCK=moonshotai/kimi-k2.5 | CAM=16_palier_privado_acceso_directo | LENS=21.0mm | TWO_POINT_VERTICAL_0_00_DEG=True]\nESCENA: 16. Vista del Palier Privado / Foyer de Acceso Directo de Ascensor (RootG93) a la Unidad 10A (6,18 m hacia el Río).\n• [INT_25_ESTAR_COMEDOR_INTEGRADO_10A | vis=95% | PERFIL_LATERAL_90_GRADOS (93.6°)]: Amplio Estar-Comedor de semipiso (6,18 m de profundidad en sector comedor y 13,60 m de desarrollo longitudinal integrado con la cocina, h=2,65 m), con gran ventanal corredizo de piso a techo hacia el balcón Norte del río y ventanal lateral de 3,25 × 2,28 m al Este.\n• [INT_29_PALIER_PRIVADO_FOYER_10A | vis=95% | CONTRAFRENTE_OCULTO (175.3°)]: Foyer / Palier Privado de la Unidad 10A con desembarque directo del ascensor principal (RootG93) a la izquierda con puertas en acero inoxidable cepillado y revestimiento de madera de Nogal, consola de recibidor a la derecha y apertura directa al gran comedor (6,18 m de profundidad) con el ventanal al Río Paraná al fondo. Cero pasillo común compartido.",
+      "packet_sha256_short": "cf503a8aa5052ed1"
+    },
+    "17_bano_suite_principal_porcelanato": {
+      "camera_id": "17_bano_suite_principal_porcelanato",
+      "title": "17. Vista del Baño Principal en Suite (4,46 × 1,44 m según Plano A-05: Porcelanato Calacatta, Vanitory Nogal y Ducha)",
+      "domain": "INTERIOR_SUITE_BATH",
+      "mandatory_llm_lock": "moonshotai/kimi-k2.5",
+      "camera_extrinsics_uvz_m": {
+        "position": [
+          0.52,
+          0.25,
+          1.38
+        ],
+        "target": [
+          0.95,
+          4.2,
+          1.38
+        ],
+        "lens_mm": 20.0,
+        "two_point_vertical_plumb_0_00_deg": true
+      },
+      "v60_dedicated_3d_passes": {
+        "rgb_3d": "17_bano_suite_principal_porcelanato_rgb_3d.png",
+        "semantic_id": "17_bano_suite_principal_porcelanato_semantic_id.png",
+        "zdepth": "17_bano_suite_principal_porcelanato_zdepth.png",
+        "canny_edges": "17_bano_suite_principal_porcelanato_canny_edges.png"
+      },
+      "blender_3d_source_pass": "17_bano_suite_principal_porcelanato_rgb_3d.png",
+      "visible_segments_count": 1,
+      "occluded_and_purged_segments_count": 0,
+      "visible_segments": [
+        {
+          "id": "INT_30_BANO_SUITE_PRINCIPAL_10A",
+          "name": "Baño en Suite Principal Unidad 10A (4,46 × 1,44 m según Plano A-05): Vanitory Nogal + Mesada Cuarzo, Espejo LED y Ducha de Piso a Techo",
+          "color_hex": "#D8D4CC",
+          "visibility_ratio": 0.95,
+          "viewing_angle_deg": 5.8,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "dimension_m": "4.46 x 1.44 m (6.42 m2)",
+            "altura_libre_m": 2.65
+          },
+          "desc_injected": "Baño Principal en Suite de 4,46 m de largo × 1,44 m de ancho (plano A-05), revestido íntegramente en porcelanato símil mármol Calacatta de gran formato: a la derecha el mueble vanitory suspendido en madera de Nogal con mesada blanca, espejo retroiluminado LED cálido 2700K, grifería monocomando negra mate, sanitarios suspendidos y al fondo el box de ducha con mampara fija de vidrio laminado de piso a techo y flor de ducha cenital."
+        }
+      ],
+      "occluded_and_purged_segments": [],
+      "banned_tokens_enforced": [
+        "180220-p 11 a 13",
+        "balcones inclinados",
+        "catarata cayendo por el edificio",
+        "inclined balconies",
+        "sloped balconies",
+        "waterfall cascading down facade"
+      ],
+      "compiled_zero_leak_prompt": "[RAG_V60_STRICT_LOCK | LLM_LOCK=moonshotai/kimi-k2.5 | CAM=17_bano_suite_principal_porcelanato | LENS=20.0mm | TWO_POINT_VERTICAL_0_00_DEG=True]\nESCENA: 17. Vista del Baño Principal en Suite (4,46 × 1,44 m según Plano A-05: Porcelanato Calacatta, Vanitory Nogal y Ducha).\n• [INT_30_BANO_SUITE_PRINCIPAL_10A | vis=95% | FRONTAL_DIRECTA (5.8°)]: Baño Principal en Suite de 4,46 m de largo × 1,44 m de ancho (plano A-05), revestido íntegramente en porcelanato símil mármol Calacatta de gran formato: a la derecha el mueble vanitory suspendido en madera de Nogal con mesada blanca, espejo retroiluminado LED cálido 2700K, grifería monocomando negra mate, sanitarios suspendidos y al fondo el box de ducha con mampara fija de vidrio laminado de piso a techo y flor de ducha cenital.",
+      "packet_sha256_short": "385ffa4a509b2c67"
+    },
+    "18_cocheras_ev_ready_subsuelo": {
+      "camera_id": "18_cocheras_ev_ready_subsuelo",
+      "title": "18. Vista de las 55 Cocheras Cubiertas EV Ready (Estación de Carga para Vehículos Eléctricos e Híbridos)",
+      "domain": "INTERIOR_PARKING_EV",
+      "mandatory_llm_lock": "moonshotai/kimi-k2.5",
+      "camera_extrinsics_uvz_m": {
+        "position": [
+          -2.4,
+          0.4,
+          1.45
+        ],
+        "target": [
+          0.8,
+          9.5,
+          1.35
+        ],
+        "lens_mm": 21.0,
+        "two_point_vertical_plumb_0_00_deg": true
+      },
+      "v60_dedicated_3d_passes": {
+        "rgb_3d": "18_cocheras_ev_ready_subsuelo_rgb_3d.png",
+        "semantic_id": "18_cocheras_ev_ready_subsuelo_semantic_id.png",
+        "zdepth": "18_cocheras_ev_ready_subsuelo_zdepth.png",
+        "canny_edges": "18_cocheras_ev_ready_subsuelo_canny_edges.png"
+      },
+      "blender_3d_source_pass": "18_cocheras_ev_ready_subsuelo_rgb_3d.png",
+      "visible_segments_count": 1,
+      "occluded_and_purged_segments_count": 0,
+      "visible_segments": [
+        {
+          "id": "INT_31_COCHERAS_EV_READY_55_PLAZAS",
+          "name": "Nivel de Cocheras Cubiertas EV Ready (55 Plazas con Ductos y Estación de Carga para Vehículos Eléctricos e Híbridos)",
+          "color_hex": "#3B424C",
+          "visibility_ratio": 0.95,
+          "viewing_angle_deg": 17.5,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "total_cocheras": 55,
+            "infraestructura": "EV Ready con cargadores murales Wallbox e iluminación lineal LED en casetonado de hormigón visto"
+          },
+          "desc_injected": "Nivel de estacionamiento cubierto de categoría superior (55 cocheras EV Ready): piso de hormigón alisado epóxico gris oscuro con demarcación dorada de dársenas, losa casetonada de hormigón visto con artefactos lineales LED, columnas estructurales con cargadores murales de vehículos eléctricos (Wallbox negro con indicador LED verde) y un SUV eléctrico/híbrido conectado cargando."
+        }
+      ],
+      "occluded_and_purged_segments": [],
+      "banned_tokens_enforced": [
+        "180220-p 11 a 13",
+        "balcones inclinados",
+        "catarata cayendo por el edificio",
+        "inclined balconies",
+        "sloped balconies",
+        "waterfall cascading down facade"
+      ],
+      "compiled_zero_leak_prompt": "[RAG_V60_STRICT_LOCK | LLM_LOCK=moonshotai/kimi-k2.5 | CAM=18_cocheras_ev_ready_subsuelo | LENS=21.0mm | TWO_POINT_VERTICAL_0_00_DEG=True]\nESCENA: 18. Vista de las 55 Cocheras Cubiertas EV Ready (Estación de Carga para Vehículos Eléctricos e Híbridos).\n• [INT_31_COCHERAS_EV_READY_55_PLAZAS | vis=95% | FRONTAL_DIRECTA (17.5°)]: Nivel de estacionamiento cubierto de categoría superior (55 cocheras EV Ready): piso de hormigón alisado epóxico gris oscuro con demarcación dorada de dársenas, losa casetonada de hormigón visto con artefactos lineales LED, columnas estructurales con cargadores murales de vehículos eléctricos (Wallbox negro con indicador LED verde) y un SUV eléctrico/híbrido conectado cargando.",
+      "packet_sha256_short": "e1a5bcef842b316a"
+    },
+    "19_fachada_crepuscular_blue_hour_rio": {
+      "camera_id": "19_fachada_crepuscular_blue_hour_rio",
+      "title": "19. Vista Heroica Crepuscular (Blue Hour) 3/4 Noreste (47,1° NE: +55,97 m s/PB | +73,20 m s/Río, 13 Pisos a Plomo 0,00° y Pérgola Iluminada)",
+      "domain": "EXTERIOR_BLUE_HOUR",
+      "mandatory_llm_lock": "moonshotai/kimi-k2.5",
+      "camera_extrinsics_uvz_m": {
+        "position": [
+          38.0,
+          68.0,
+          23.880000000000003
+        ],
+        "target": [
+          16.5,
+          8.5,
+          39.88
+        ],
+        "lens_mm": 22.0,
+        "two_point_vertical_plumb_0_00_deg": true
+      },
+      "v60_dedicated_3d_passes": {
+        "rgb_3d": "19_fachada_crepuscular_blue_hour_rio_rgb_3d.png",
+        "semantic_id": "19_fachada_crepuscular_blue_hour_rio_semantic_id.png",
+        "zdepth": "19_fachada_crepuscular_blue_hour_rio_zdepth.png",
+        "canny_edges": "19_fachada_crepuscular_blue_hour_rio_canny_edges.png"
+      },
+      "blender_3d_source_pass": "19_fachada_crepuscular_blue_hour_rio_rgb_3d.png",
+      "visible_segments_count": 13,
+      "occluded_and_purged_segments_count": 10,
+      "visible_segments": [
+        {
+          "id": "URB_03_AV_COSTANERA_7_FRANJAS",
+          "name": "Av. Costanera de Posadas (7 Franjas: Damero Terracota/Crema, Bicisenda Verde, 2 Calzadas y Boulevard de Palmeras)",
+          "color_hex": "#C2755C",
+          "visibility_ratio": 0.167,
+          "viewing_angle_deg": 0.0,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "cota_rel_pb_m": -17.23,
+            "ancho_total_m": 48.0,
+            "solado": "Baldosas calcáreas rojo terracota #A8483B con guardas crema #E2D8C5 y bicisenda verde #3B6E4C"
+          },
+          "desc_injected": "Av. Costanera de Posadas con sus 7 franjas reales: vereda paseo costero en damero rojo terracota y crema con baranda metálica y farolas verdes, bicisenda verde, calzada Norte, boulevard central con palmeras Pindó y luminarias doble brazo en V, calzada Sur y vereda interna con sendas 'PARE'."
+        },
+        {
+          "id": "URB_04_BARRANCA_NATURAL_VEGETADA",
+          "name": "Barranca Natural Subtropical Continua (Desnivel 17,23 m — Cero Bajada Vehicular)",
+          "color_hex": "#246626",
+          "visibility_ratio": 0.833,
+          "viewing_angle_deg": 60.2,
+          "apparent_orientation": "ESCORZO_OBLICUO_45",
+          "metrics": {
+            "desnivel_total_m": 17.23,
+            "regla_vial": "PROHIBIDO dibujar bajada vehicular de Calle Beato Roque González a la Costanera"
+          },
+          "desc_injected": "Barranca natural continua de 17,23 m de altura cubierta de densa vegetación subtropical misionera (Lapachos, Chivatos, Jacarandás y afloramientos de basalto), SIN ninguna bajada vehicular desde la calle superior."
+        },
+        {
+          "id": "URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA",
+          "name": "Pasaje Peatonal Rocha + Edificaciones Bajas + Cortina Arbórea Superior (Ocluyen PB de Torre Edmon desde Costanera)",
+          "color_hex": "#1A571F",
+          "visibility_ratio": 1.0,
+          "viewing_angle_deg": 32.5,
+          "apparent_orientation": "ESCORZO_OBLICUO_45",
+          "metrics": {
+            "cota_z_oclusion_m": "14.00 a 26.50 m (cubre desde PB hasta el Piso 2°/3° de Torre Edmon mirando desde Costanera abajo)"
+          },
+          "desc_injected": "Borde superior de la barranca sobre el Pasaje Peatonal Rocha con viviendas bajas de tejado/mampostería y una densa cortina de árboles añosos que TAPAN Y OCLUYEN TOTALMENTE la Planta Baja y los primeros niveles de Torre Edmon cuando se mira desde la Costanera o el Río."
+        },
+        {
+          "id": "URB_12_ANFITEATRO_OLLA_GRADAS_SUPERIORES",
+          "name": "Olla Semicircular de 5 Sectores de Gradas del Anfiteatro Manuel Antonio Ramírez (Oculta desde Costanera por el Paredón del Escenario)",
+          "color_hex": "#D6CEBF",
+          "visibility_ratio": 0.25,
+          "viewing_angle_deg": 67.8,
+          "apparent_orientation": "ESCORZO_OBLICUO_45",
+          "metrics": {
+            "sectores_radiales": 5,
+            "visibilidad_desde_costanera": "0% (100% tapada desde abajo por URB_11_ANFITEATRO_PAREDON_ESCENARIO_Y_MURAL)"
+          },
+          "desc_injected": "Olla semicircular de 5 sectores de gradas de hormigón con pasillos turquesa/celeste del Anfiteatro Manuel Antonio Ramírez (visible únicamente desde arriba en la Explanada Superior, Parque Paraguayo o tomas aéreas de dron)."
+        },
+        {
+          "id": "URB_13_EXPLANADA_SUPERIOR_Y_PARQUE_PARAGUAYO",
+          "name": "Explanada Superior del Anfiteatro (Portón frente a N° 414) y Parque República del Paraguay",
+          "color_hex": "#337A2E",
+          "visibility_ratio": 0.833,
+          "viewing_angle_deg": 0.0,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "gps_explanada": [
+              -27.3538357,
+              -55.8935637
+            ],
+            "distancia_porton_a_torre_m": 25.0
+          },
+          "desc_injected": "Explanada superior del Anfiteatro con muro bajo de piedra mora/ladrillo y portón de rejas hacia Calle Beato Roque González, continuando hacia el Sur con la arboleda del Parque República del Paraguay."
+        },
+        {
+          "id": "ARQ_16_FUSTE_13_PLANTAS_TIPO_PLOMO_VERTICAL",
+          "name": "Fuste de 13 Plantas Iguales de Departamentos (Pisos 1° al 13° = 13 × 3,06 m = 39,78 m, NPT +5,62 a +44,97 m, Plomo 0,00°)",
+          "color_hex": "#E3DCD0",
+          "visibility_ratio": 1.0,
+          "viewing_angle_deg": 21.3,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "pisos_iguales": 13,
+            "paso_losas_m": 3.06,
+            "altura_libre_m": 2.65,
+            "altura_13_plantas_m": 39.78,
+            "npt_tope_p13_m": 44.97,
+            "inclinacion_deg": 0.0
+          },
+          "desc_injected": "Fuste arquitectónico de 13 plantas tipo 100% idénticas (Pisos 1° al 13°, 39,78 m de desarrollo vertical entre +5,62 m y +44,97 m) apiladas a PLOMO VERTICAL PERFECTO (0,00° de inclinación, sin retiros ni escalonamientos)."
+        },
+        {
+          "id": "ARQ_17_BALCONES_NORTE_AL_RIO_SIN_MUROS_LATERALES",
+          "name": "13 Niveles de Balcones Aterrazados al Río Paraná (12,24 × 2,78 m por Semipiso, Azimut 47,1° NE, Baranda Vidrio Curvo)",
+          "color_hex": "#8AC9E6",
+          "visibility_ratio": 0.65,
+          "viewing_angle_deg": 23.4,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "dimension_semipiso_m": "12.24 x 2.78 m (34.03 m2)",
+            "azimut_deg": 47.1,
+            "orientacion": "Norte-Noreste mirando al Río Paraná (y a 90° hacia la derecha visto desde el Anfiteatro)",
+            "bordes_exteriores": "Baranda continua de vidrio laminado con esquina curva y retorno lateral de 2,78 m (CERO paredes laterales ciegas exteriores)"
+          },
+          "desc_injected": "13 niveles idénticos de amplios balcones corridos de 12,24 × 2,78 m orientados hacia el Norte/Noreste (47,1° NE mirando al Río Paraná), con baranda continua de vidrio laminado, esquinas curvas sin paredes laterales ciegas en los extremos y tabique divisorio central con parrillas."
+        },
+        {
+          "id": "ARQ_18_FACHADA_LATERAL_ESTE_HACIA_ANFITEATRO",
+          "name": "Fachada Lateral Este sobre Calle Beato Roque González (Azimut 137,1° SE hacia el Anfiteatro: Ventanas Suite y Ventanal Lateral Living)",
+          "color_hex": "#D9D2C5",
+          "visibility_ratio": 1.0,
+          "viewing_angle_deg": 79.3,
+          "apparent_orientation": "PERFIL_LATERAL_90_GRADOS",
+          "metrics": {
+            "azimut_deg": 137.1,
+            "orientacion": "Mira de frente a la Calle Beato Roque González y al Anfiteatro (perpendicular a los balcones del río)"
+          },
+          "desc_injected": "Fachada lateral Este de mampostería blanca/crema que mira de frente hacia la Calle Beato Roque González y el Anfiteatro (con las ventanas centradas de 1,80 × 1,50 m de los dormitorios y el ventanal lateral de 3,25 × 2,28 m del estar), mientras los balcones salen perpendicularmente a 90° hacia la derecha (Norte/Río)."
+        },
+        {
+          "id": "ARQ_19_P14_LOSA_Y_DECK_COMPLETO",
+          "name": "Planta Completa de Terraza Piso 14° (28,91 × 17,29 m en NPT +47,00 m s/PB | +48,40 m s/calle inf.)",
+          "color_hex": "#754A26",
+          "visibility_ratio": 1.0,
+          "viewing_angle_deg": 0.0,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "huella_total_m": "28.91 x 17.29 m",
+            "npt_deck_s_pb_m": 47.0,
+            "npt_deck_s_calle_inf_m": 48.4
+          },
+          "desc_injected": "Planta completa de la Terraza del Piso 14° (28,91 × 17,29 m en NPT +47,00 m) con solárium en deck de madera WPC e islas de reposeras."
+        },
+        {
+          "id": "ARQ_20_P14_PISCINA_INFINITA_EN_T_SIN_CATARATA",
+          "name": "Piscina Panorámica en 'T' de 25,00 m en Piso 14° (Desborde Infinito Silencioso al Ras — Cero Catarata)",
+          "color_hex": "#0ABDE3",
+          "visibility_ratio": 0.9,
+          "viewing_angle_deg": 79.4,
+          "apparent_orientation": "PERFIL_LATERAL_90_GRADOS",
+          "metrics": {
+            "canal_frontal_m": "25.00 x 1.16 m",
+            "cuenco_central_m": "7.76 x 1.90 m",
+            "regla_hidraulica": "Espejo de agua laminar al ras del borde con canaleta oculta; PROHIBIDO dibujar agua cayendo como catarata por la fachada"
+          },
+          "desc_injected": "Piscina panorámica en forma de 'T' de 25,00 m de frente hacia el Río Paraná con espejo de agua turquesa tranquilo AL RAS del borde infinito (sin agua cayendo ni chorreando por la fachada exterior)."
+        },
+        {
+          "id": "ARQ_21_P14_PABELLONES_GYM_NUCLEO_SUM_Y_PERGOLA",
+          "name": "Edificado en Terraza Piso 14°: Gym Oeste (56,07 m²), Núcleo Central (63,88 m²), SUM Este (44,17 m²) y Pérgola 57 Viguetas (+50,58 m s/PB)",
+          "color_hex": "#EDE8DF",
+          "visibility_ratio": 1.0,
+          "viewing_angle_deg": 20.5,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "cota_cubierta_s_pb_m": 50.58,
+            "cota_cubierta_s_calle_inf_m": 51.98,
+            "gym_m2": 56.07,
+            "nucleo_m2": 63.88,
+            "sum_m2": 44.17,
+            "viguetas_pergola": 57
+          },
+          "desc_injected": "Volúmenes edificados de la Terraza Piso 14° (coronamiento de losa en +50,58 m s/PB): Gimnasio vidriado al Oeste (56,07 m²), Núcleo Central (63,88 m²), SUM climatizado al Este (44,17 m²) y pérgola casetonada blanca de 57 viguetas sobre 5 columnas cilíndricas."
+        },
+        {
+          "id": "ARQ_22_P14_CONDUCTOS_PARRILLAS_EN_SECO",
+          "name": "2 Conductos Metálicos Negros de Ventilación de Parrillas (RootG229 y RootG230 en Seco, +51,12 m s/PB)",
+          "color_hex": "#17171C",
+          "visibility_ratio": 1.0,
+          "viewing_angle_deg": 23.2,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "cota_remate_s_pb_m": 51.12,
+            "ubicacion": "En seco detrás de los dos soláriums laterales, fuera del agua de la piscina"
+          },
+          "desc_injected": "Dos esbeltos conductos verticales metálicos negros de extracción de parrillas (RootG229 y RootG230, cota +51,12 m) emplazados en seco detrás de las islas de solárium."
+        },
+        {
+          "id": "ARQ_23_P14_CORONAMIENTO_SALA_MAQUINAS_Y_TANQUES",
+          "name": "Coronamiento Máximo: Sobrerrecorrido de Ascensores, Sala de Máquinas y Tanques (G26: +55,97 m s/PB | +57,37 m s/calle inf. | +73,20 m s/Río)",
+          "color_hex": "#CFC9BE",
+          "visibility_ratio": 1.0,
+          "viewing_angle_deg": 21.3,
+          "apparent_orientation": "FRONTAL_DIRECTA",
+          "metrics": {
+            "dimension_m": "9.11 x 3.90 x 5.39 m (8.98 m sobre el deck P14)",
+            "cota_maxima_s_pb_m": 55.97,
+            "cota_maxima_s_calle_inf_m": 57.37,
+            "cota_maxima_s_rio_m": 73.2
+          },
+          "desc_injected": "Volumen superior de coronamiento sobre el núcleo central (Sala de Máquinas de Ascensores y Tanques de Reserva G26, 9,11 × 3,90 m) que alcanza la altura máxima oficial de +55,97 m sobre PB (+57,37 m desde cota vehicular inferior y +73,20 m sobre el Río Paraná)."
+        }
+      ],
+      "occluded_and_purged_segments": [
+        {
+          "id": "URB_01_RIO_PARANA",
+          "name": "Cauce del Río Paraná",
+          "occluded_by": [],
+          "purged_tokens": []
+        },
+        {
+          "id": "URB_02_TALUD_PIEDRA_BASALTICA",
+          "name": "Talud Costero de Piedra Basáltica / Escollera (1,50 a 2,50 m)",
+          "occluded_by": [],
+          "purged_tokens": []
+        },
+        {
+          "id": "URB_05_ESCALERA_ZIGZAG_CONTINUACION_ROQUE_GONZALEZ",
+          "name": "Escalera Peatonal en Zig-Zag (Continuación de Calle Beato Roque González, ~85% Oculta por Vegetación)",
+          "occluded_by": [
+            "URB_04_BARRANCA_NATURAL_VEGETADA"
+          ],
+          "purged_tokens": [
+            "visible concrete staircase across the bluff",
+            "escalera descubierta en la barranca"
+          ]
+        },
+        {
+          "id": "URB_07_CALLE_BEATO_ROQUE_GONZALEZ_CUL_DE_SAC",
+          "name": "Calle Beato Roque González N° 414 (Pendiente Descendente Sur->Norte, Muere en Cul-de-Sac Superior)",
+          "occluded_by": [
+            "URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA"
+          ],
+          "purged_tokens": [
+            "street ramp descending to costanera",
+            "bajada vehicular al río"
+          ]
+        },
+        {
+          "id": "URB_08_LINDERO_SUR_3_PLANTAS",
+          "name": "Edificio Vecino Lindero Izquierdo Sur (PB Ladrillo Visto + 3 Niveles Balcones Verde Oliva, 1/3 Ancho Lote)",
+          "occluded_by": [
+            "URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA"
+          ],
+          "purged_tokens": []
+        },
+        {
+          "id": "URB_09_ARBOL_PATRIMONIAL_JUNTO_MEDIANERA_SUR",
+          "name": "Árbol Patrimonial Existente en Vereda (Desplazado a la Izquierda, Cercano a Medianera Sur)",
+          "occluded_by": [
+            "URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA"
+          ],
+          "purged_tokens": []
+        },
+        {
+          "id": "URB_10_LINDERO_NORTE_VIVIENDA_BAJA",
+          "name": "Vivienda Baja Lindero Derecho Norte (Separada 5-6 m por Entrada Vehicular y Muy por Debajo del Piso 1°)",
+          "occluded_by": [
+            "URB_04_BARRANCA_NATURAL_VEGETADA",
+            "URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA"
+          ],
+          "purged_tokens": [
+            "tall building blocking right balconies",
+            "medianera alta tapando balcones"
+          ]
+        },
+        {
+          "id": "URB_11_ANFITEATRO_PAREDON_ESCENARIO_Y_MURAL",
+          "name": "Gran Paredón Estructural del Escenario del Anfiteatro + Mural Multicolor Basal + Torre Ascensor (Tapa las Gradas desde Costanera)",
+          "occluded_by": [],
+          "purged_tokens": []
+        },
+        {
+          "id": "ARQ_14_SUBSUELO_Y_ACCESO_VEHICULAR_INFERIOR",
+          "name": "Subsuelo de Cocheras (NPT -2,80 m) y Rampa Vehicular Derecha Norte (Calle Inf. -1,40 m, Fuelle de 5-6 m)",
+          "occluded_by": [
+            "URB_04_BARRANCA_NATURAL_VEGETADA",
+            "URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA"
+          ],
+          "purged_tokens": []
+        },
+        {
+          "id": "ARQ_15_BASAMENTO_PB_DOBLE_ALTURA_PORTICO_414",
+          "name": "Basamento Planta Baja Doble Altura + Entrepiso (NPT ±0,00 a +5,62 m s/PB | +7,02 m s/calle inf., Pórtico N° 414)",
+          "occluded_by": [
+            "URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA"
+          ],
+          "purged_tokens": [
+            "ground floor entrance portal",
+            "street level lobby entrance",
+            "pórtico de entrada en planta baja",
+            "puerta de calle del edificio"
+          ]
+        }
+      ],
+      "banned_tokens_enforced": [
+        "180220-p 11 a 13",
+        "bajada vehicular al río",
+        "balcones inclinados",
+        "catarata cayendo por el edificio",
+        "escalera descubierta en la barranca",
+        "ground floor entrance portal",
+        "inclined balconies",
+        "medianera alta tapando balcones",
+        "puerta de calle del edificio",
+        "pórtico de entrada en planta baja",
+        "sloped balconies",
+        "street level lobby entrance",
+        "street ramp descending to costanera",
+        "tall building blocking right balconies",
+        "visible concrete staircase across the bluff",
+        "waterfall cascading down facade"
+      ],
+      "compiled_zero_leak_prompt": "[RAG_V60_STRICT_LOCK | LLM_LOCK=moonshotai/kimi-k2.5 | CAM=19_fachada_crepuscular_blue_hour_rio | LENS=22.0mm | TWO_POINT_VERTICAL_0_00_DEG=True]\nESCENA: 19. Vista Heroica Crepuscular (Blue Hour) 3/4 Noreste (47,1° NE: +55,97 m s/PB | +73,20 m s/Río, 13 Pisos a Plomo 0,00° y Pérgola Iluminada).\n• [URB_03_AV_COSTANERA_7_FRANJAS | vis=16% | FRONTAL_DIRECTA (0.0°)]: Av. Costanera de Posadas con sus 7 franjas reales: vereda paseo costero en damero rojo terracota y crema con baranda metálica y farolas verdes, bicisenda verde, calzada Norte, boulevard central con palmeras Pindó y luminarias doble brazo en V, calzada Sur y vereda interna con sendas 'PARE'.\n• [URB_04_BARRANCA_NATURAL_VEGETADA | vis=83% | ESCORZO_OBLICUO_45 (60.2°)]: Barranca natural continua de 17,23 m de altura cubierta de densa vegetación subtropical misionera (Lapachos, Chivatos, Jacarandás y afloramientos de basalto), SIN ninguna bajada vehicular desde la calle superior.\n• [URB_06_PASAJE_ROCHA_CASAS_BAJAS_Y_ARBOLEDA_OCLUSORA | vis=100% | ESCORZO_OBLICUO_45 (32.5°)]: Borde superior de la barranca sobre el Pasaje Peatonal Rocha con viviendas bajas de tejado/mampostería y una densa cortina de árboles añosos que TAPAN Y OCLUYEN TOTALMENTE la Planta Baja y los primeros niveles de Torre Edmon cuando se mira desde la Costanera o el Río.\n• [URB_12_ANFITEATRO_OLLA_GRADAS_SUPERIORES | vis=25% | ESCORZO_OBLICUO_45 (67.8°)]: Olla semicircular de 5 sectores de gradas de hormigón con pasillos turquesa/celeste del Anfiteatro Manuel Antonio Ramírez (visible únicamente desde arriba en la Explanada Superior, Parque Paraguayo o tomas aéreas de dron).\n• [URB_13_EXPLANADA_SUPERIOR_Y_PARQUE_PARAGUAYO | vis=83% | FRONTAL_DIRECTA (0.0°)]: Explanada superior del Anfiteatro con muro bajo de piedra mora/ladrillo y portón de rejas hacia Calle Beato Roque González, continuando hacia el Sur con la arboleda del Parque República del Paraguay.\n• [ARQ_16_FUSTE_13_PLANTAS_TIPO_PLOMO_VERTICAL | vis=100% | FRONTAL_DIRECTA (21.3°)]: Fuste arquitectónico de 13 plantas tipo 100% idénticas (Pisos 1° al 13°, 39,78 m de desarrollo vertical entre +5,62 m y +44,97 m) apiladas a PLOMO VERTICAL PERFECTO (0,00° de inclinación, sin retiros ni escalonamientos).\n• [ARQ_17_BALCONES_NORTE_AL_RIO_SIN_MUROS_LATERALES | vis=65% | FRONTAL_DIRECTA (23.4°)]: 13 niveles idénticos de amplios balcones corridos de 12,24 × 2,78 m orientados hacia el Norte/Noreste (47,1° NE mirando al Río Paraná), con baranda continua de vidrio laminado, esquinas curvas sin paredes laterales ciegas en los extremos y tabique divisorio central con parrillas.\n• [ARQ_18_FACHADA_LATERAL_ESTE_HACIA_ANFITEATRO | vis=100% | PERFIL_LATERAL_90_GRADOS (79.3°)]: Fachada lateral Este de mampostería blanca/crema que mira de frente hacia la Calle Beato Roque González y el Anfiteatro (con las ventanas centradas de 1,80 × 1,50 m de los dormitorios y el ventanal lateral de 3,25 × 2,28 m del estar), mientras los balcones salen perpendicularmente a 90° hacia la derecha (Norte/Río).\n• [ARQ_19_P14_LOSA_Y_DECK_COMPLETO | vis=100% | FRONTAL_DIRECTA (0.0°)]: Planta completa de la Terraza del Piso 14° (28,91 × 17,29 m en NPT +47,00 m) con solárium en deck de madera WPC e islas de reposeras.\n• [ARQ_20_P14_PISCINA_INFINITA_EN_T_SIN_CATARATA | vis=90% | PERFIL_LATERAL_90_GRADOS (79.4°)]: Piscina panorámica en forma de 'T' de 25,00 m de frente hacia el Río Paraná con espejo de agua turquesa tranquilo AL RAS del borde infinito (sin agua cayendo ni chorreando por la fachada exterior).\n• [ARQ_21_P14_PABELLONES_GYM_NUCLEO_SUM_Y_PERGOLA | vis=100% | FRONTAL_DIRECTA (20.5°)]: Volúmenes edificados de la Terraza Piso 14° (coronamiento de losa en +50,58 m s/PB): Gimnasio vidriado al Oeste (56,07 m²), Núcleo Central (63,88 m²), SUM climatizado al Este (44,17 m²) y pérgola casetonada blanca de 57 viguetas sobre 5 columnas cilíndricas.\n• [ARQ_22_P14_CONDUCTOS_PARRILLAS_EN_SECO | vis=100% | FRONTAL_DIRECTA (23.2°)]: Dos esbeltos conductos verticales metálicos negros de extracción de parrillas (RootG229 y RootG230, cota +51,12 m) emplazados en seco detrás de las islas de solárium.\n• [ARQ_23_P14_CORONAMIENTO_SALA_MAQUINAS_Y_TANQUES | vis=100% | FRONTAL_DIRECTA (21.3°)]: Volumen superior de coronamiento sobre el núcleo central (Sala de Máquinas de Ascensores y Tanques de Reserva G26, 9,11 × 3,90 m) que alcanza la altura máxima oficial de +55,97 m sobre PB (+57,37 m desde cota vehicular inferior y +73,20 m sobre el Río Paraná).",
+      "packet_sha256_short": "f6b78c0a9ee457e4"
     }
   },
   "compiled_video_trajectories": {

@@ -1,0 +1,25 @@
+{
+  "version": "V155",
+  "descripcion": "Presets declarativos de cámara (coordenadas glTF Y-up: x=X_m, y=Z_m, z=-Y_m). Editables sin tocar JS.",
+  "externas": [
+    { "id": "aerea_barranca", "name": "Aérea · Barranca, Costanera y Río", "pos": [-60, 56, -102], "target": [14.455, 14, -10], "mode": "orbit" },
+    { "id": "acceso_414", "name": "Fachada Este · Frente, Pórtico 414 y Portones", "pos": [47.5, 2.8, -12.0], "target": [34.0, 1.8, -10.8], "mode": "orbit" },
+    { "id": "fachada_norte", "name": "Fachada Norte (Balcones y Parrillas)", "pos": [14.455, 28, -68], "target": [14.455, 24, -14], "mode": "orbit" },
+    { "id": "terraza_p14", "name": "Terraza P14 · Pileta 3,5×9 m, Solárium y Remate Curvo", "pos": [40, 62, -26], "target": [16, 49, -7], "mode": "orbit" },
+    { "id": "parque_paraguayo", "name": "Parque Paraguayo · Monolito y Mariscal Solano López", "pos": [62, 6.2, 114], "target": [76, 1.5, 92], "mode": "orbit" },
+    { "id": "encarnacion_ne", "name": "Desde la torre · Encarnación y Playa San José (NE)", "pos": [14.5, 50, -15], "target": [1820, 12, -2090], "mode": "orbit" },
+    { "id": "isla_medio_nw", "name": "Desde la torre · Isla del Medio y Río Paraná (NW)", "pos": [14.5, 50, -15], "target": [-5720, -6, -780], "mode": "orbit" }
+  ],
+  "internas": [
+    { "id": "caja_muneca_p1", "name": "Casa de muñeca · 2° Piso (P1, 3 unidades)", "pos": [14.455, 27.9, -27.5], "target": [14.455, 6.4, -8.65], "mode": "orbit", "casaZ": 5.72 },
+    { "id": "caja_muneca_p10", "name": "Casa de muñeca · Planta tipo (P10)", "pos": [14.455, 55.5, -27.5], "target": [14.455, 34.0, -8.65], "mode": "orbit", "casaZ": 33.26 },
+    { "id": "hall_recepcion_led", "name": "PB · Hall Recepción (Y 7,90–14,06 m)", "pos": [24.2, 1.75, -10.2], "target": [20.4, 1.45, -13.8], "mode": "walk" },
+    { "id": "hall_servicio_pb", "name": "PB · Palier Servicio, Ascensores y Salida", "pos": [13.9, 1.72, -7.4], "target": [13.9, 1.35, -4.4], "mode": "walk" },
+    { "id": "p10_living_balcon", "name": "P10 · Living, Comedor e Isla Balcón", "pos": [25.8, 34.91, -11.4], "target": [18.0, 34.5, -14.2], "mode": "walk" },
+    { "id": "p10_cocina_barra", "name": "P10 · Cocina lineal, Heladera 2 puertas y Barra", "pos": [17.0, 34.91, -10.8], "target": [15.5, 34.3, -13.6], "mode": "walk" },
+    { "id": "p10_master_suite", "name": "P10 · Dormitorio Master Suite", "pos": [24.2, 34.91, -3.5], "target": [27.5, 34.6, -3.5], "mode": "walk" },
+    { "id": "p14_gym_interior", "name": "P14 · Gym Interior (Vista Río)", "pos": [21.5, 48.66, -2.5], "target": [24.8, 48.3, -6.2], "mode": "walk" },
+    { "id": "ss_cocheras", "name": "SS −2,80 · 22 Cocheras, Salas e Incendio", "pos": [4.2, -1.05, -18.2], "target": [16.0, -1.65, -12.2], "mode": "walk" },
+    { "id": "basamento_cocheras", "name": "PB 0,00 · 17 Cocheras, Señalética y BIE", "pos": [3.2, 1.65, -17.5], "target": [3.5, 0.95, -4.5], "mode": "walk" }
+  ]
+}

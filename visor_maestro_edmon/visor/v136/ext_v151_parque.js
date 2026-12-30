@@ -158,12 +158,12 @@ function crearMonolito(cx, cy, zBase, bloqueos) {
 // ---------------------------------------------------------------------------------------------------------------------
 // PIN #11: Estatua del Mariscal Francisco Solano López (fiel a fotos 2 y 3: pedestal troncocónico + placas + uniforme + 2 mástiles)
 // ---------------------------------------------------------------------------------------------------------------------
-function crearSolanoLopez(cx, cy, zBase, bloqueos) {
+function crearSolanoLopez(cx, cy, zBase, bloqueos, monXY = [83.63, -76.09]) {
   const S = new THREE.Group();
   S.name = 'Monumento_Solano_Lopez';
   S.position.copy(c2g(cx, cy, zBase));
   // Orientación fiel a Foto 2 y Foto 3: frente (+Z local) mirando hacia el Noreste / Monolito del Parque Paraguayo
-  S.rotation.y = Math.atan2(7.6, -25.7);
+  S.rotation.y = Math.atan2(monXY[0] - cx, -(monXY[1] - cy));
 
   // Plazoleta de baldosas terracota cuadriculadas (8.6 x 8.6 m, transitable)
   const texTerr = texBaldosaTerracota(); texTerr.repeat.set(4.5, 4.5);
@@ -700,11 +700,17 @@ function repararCostaneraAnfiteatro({ entorno, mats, G }) {
   };
 }
 
-export function aplicarV151Parque({ scene, entorno, mats = {} }) {
+export function aplicarV151Parque({ scene, entorno, mats = {}, hitos = null }) {
   const G = new THREE.Group();
   G.name = 'Parque_Paraguayo_V151';
   const bloqueos = [];
   const informe = {};
+  const hMon = hitos && hitos.monolito_gratitud_paraguaya;
+  const hSol = hitos && hitos.mariscal_solano_lopez;
+  const [monX, monY] = (hMon && hMon.model_xy) || [83.63, -76.09];
+  const monZ = (hMon && hMon.z_base) ?? -1.28;
+  const [solX, solY] = (hSol && hSol.model_xy) || [74.83, -98.41];
+  const solZ = (hSol && hSol.z_base) ?? -1.33;
 
   // ===================================================================================================================
   // 1) LIMPIEZA EN ENTORNO: PIN #7 (mancha blanca calle), PIN #8 (sendero), PIN #10 (monolito viejo), PIN #9 (bancos viejos)
@@ -750,17 +756,18 @@ export function aplicarV151Parque({ scene, entorno, mats = {} }) {
   addVereda(48.2, 121.8, -85.7, -81.5, -1.23, 'Vereda_Parque_Norte');
   addVereda(117.6, 121.8, -164.0, -81.5, -1.23, 'Vereda_Parque_Este');
   addVereda(48.2, 121.8, -164.0, -159.8, -1.23, 'Vereda_Parque_Sur');
-  // Paseos interiores limpios hacia Solano López (71.5, -102.25) y la fuente central (89.8, -124.3)
-  addVereda(52.4, 67.5, -104.2, -100.3, -1.24, 'Paseo_Solano_Oeste');
-  addVereda(69.6, 73.4, -98.2, -85.7, -1.24, 'Paseo_Solano_Norte');
+  // Paseos interiores limpios hacia Solano López (OSM) y la fuente central (89.8, -124.3)
+  addVereda(52.4, solX - 4.0, solY - 1.95, solY + 1.95, -1.24, 'Paseo_Solano_Oeste');
+  addVereda(solX - 1.9, solX + 1.9, solY + 4.05, -85.7, -1.24, 'Paseo_Solano_Norte');
   addVereda(75.5, 86.2, -126.0, -122.6, -1.24, 'Paseo_Fuente_Oeste');
   addVereda(93.4, 117.6, -126.0, -122.6, -1.24, 'Paseo_Fuente_Este');
 
   // ===================================================================================================================
-  // 3) PIN #10 (MONOLITO) & PIN #11 (ESTATUA MARISCAL SOLANO LÓPEZ)
+  // 3) PIN #10 (MONOLITO) & PIN #11 (ESTATUA MARISCAL SOLANO LÓPEZ — coordenadas OSM canon/hitos_v155.json)
   // ===================================================================================================================
-  G.add(crearMonolito(79.13, -76.59, -1.28, bloqueos));
-  G.add(crearSolanoLopez(71.50, -102.25, -1.33, bloqueos));
+  G.add(crearMonolito(monX, monY, monZ, bloqueos));
+  G.add(crearSolanoLopez(solX, solY, solZ, bloqueos, [monX, monY]));
+  informe.hitosOSM = { monolito: [monX, monY], solanoLopez: [solX, solY] };
 
   // ===================================================================================================================
   // 4) PIN #9: BANQUETAS ALINEADAS PARALELAMENTE A TODAS LAS VEREDAS Y PLAZOLETAS
@@ -778,8 +785,8 @@ export function aplicarV151Parque({ scene, entorno, mats = {} }) {
     [60, -159.4, Math.PI], [78, -159.4, Math.PI], [96, -159.4, Math.PI], [110, -159.4, Math.PI],
     // Entorno fuente central (89.8, -124.3)
     [89.8, -118.2, 0], [89.8, -130.4, Math.PI], [83.6, -124.3, Math.PI / 2], [96.0, -124.3, -Math.PI / 2],
-    // Plazoleta Solano López (71.5, -102.25)
-    [66.2, -105.5, Math.PI / 2], [76.8, -105.5, -Math.PI / 2], [71.5, -107.6, Math.PI],
+    // Plazoleta Solano López (OSM)
+    [solX - 5.3, solY - 3.25, Math.PI / 2], [solX + 5.3, solY - 3.25, -Math.PI / 2], [solX, solY - 5.35, Math.PI],
   ];
   for (const [bx, by, br] of bancos) G.add(crearBanco(bx, by, -1.32, br, matMadBanco, matHierroBanco));
   informe.banquetas = bancos.length;
@@ -800,18 +807,18 @@ export function aplicarV151Parque({ scene, entorno, mats = {} }) {
   const matLapachoAmar = new THREE.MeshStandardMaterial({ color: 0xdfb842, roughness: 0.82 });
   const matArbusto = new THREE.MeshStandardMaterial({ color: 0x33692c, roughness: 0.90 });
 
-  // Palmeras Pindó icónicas enmarcando el Monolito estrictamente sobre el cantero central (Y=-78.2..-75.4)
-  for (const [px, py, ph] of [[74.2, -76.8, 5.4], [75.9, -76.6, 4.6], [82.4, -76.6, 5.8], [84.3, -76.9, 6.4]]) {
-    G.add(crearPalmeraPindo(px, py, -1.24, ph, R, matTroncoPalma, matPalma));
+  // Palmeras Pindó icónicas enmarcando el Monolito (relativas a su posición OSM)
+  for (const [dx, dy, ph] of [[-4.9, -0.2, 5.4], [-3.2, 0.0, 4.6], [3.3, 0.0, 5.8], [5.2, -0.3, 6.4]]) {
+    G.add(crearPalmeraPindo(monX + dx, monY + dy, -1.24, ph, R, matTroncoPalma, matPalma));
   }
 
   // Zonas despejadas del parque donde NO se plantan árboles (veredas, Solano López, fuente central, caminos)
   const libreArbol = (x, y) => {
     if (x < 54.0 || x > 116.0 || y > -87.5 || y < -158.0) return false;
-    if (Math.hypot(x - 71.5, y - (-102.25)) < 7.2) return false; // Solano López plaza
+    if (Math.hypot(x - solX, y - solY) < 7.2) return false; // Solano López plaza
     if (Math.hypot(x - 89.8, y - (-124.3)) < 8.5) return false;   // Fuente central
-    if (Math.abs(y - (-102.25)) < 3.4 && x < 72.0) return false;  // Paseo Solano Oeste
-    if (Math.abs(x - 71.5) < 3.4 && y > -102.25) return false;    // Paseo Solano Norte
+    if (Math.abs(y - solY) < 3.4 && x < solX + 0.5) return false;  // Paseo Solano Oeste
+    if (Math.abs(x - solX) < 3.4 && y > solY) return false;    // Paseo Solano Norte
     if (Math.abs(y - (-124.3)) < 3.4 && x > 74.0) return false;   // Paseos Fuente
     return true;
   };
@@ -842,7 +849,7 @@ export function aplicarV151Parque({ scene, entorno, mats = {} }) {
   const arbPts = [
     [54.2, -88.0], [55.4, -88.5], [115.6, -88.0], [114.2, -88.5],
     [54.2, -157.5], [55.6, -157.0], [115.6, -157.5], [114.2, -157.0],
-    [66.2, -97.6], [76.8, -97.6], [85.0, -119.5], [94.5, -119.5], [85.0, -129.0], [94.5, -129.0],
+    [solX - 5.3, solY + 4.65], [solX + 5.3, solY + 4.65], [85.0, -119.5], [94.5, -119.5], [85.0, -129.0], [94.5, -129.0],
     [98.0, -148.0], [103.5, -149.0], [108.0, -146.5], [101.0, -153.0],
   ];
   for (const [ax, ay] of arbPts) {

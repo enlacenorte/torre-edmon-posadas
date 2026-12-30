@@ -1,0 +1,194 @@
+{
+  "project": "Torre Edmon — Fideicomiso Costa Posadas",
+  "updated": "2026-11-13",
+  "tiers": {
+    "CANON_VIGENTE": [
+      {
+        "file": "_ground/CANON_DEFINITIVO/00_FUENTE_CANONICA_INDISCUTIBLE_TORRE_EDMON.md",
+        "status": "INDEXED",
+        "sha256_12": "4f5cb5b68717",
+        "chunks": 21
+      },
+      {
+        "file": "_ground/CANON_DEFINITIVO/00_CATALOGO_VERIFICADO_REFERENCIAS.json",
+        "status": "INDEXED",
+        "sha256_12": "872300da25e2",
+        "chunks": 22
+      },
+      {
+        "file": "_ground/corpus_canonico/01_ARQUITECTURA_TORRE_EDMON_CANON.md",
+        "status": "INDEXED",
+        "sha256_12": "63f5cd188838",
+        "chunks": 10
+      },
+      {
+        "file": "_ground/corpus_canonico/02_COSTANERA_LUMINARIAS_BARRANCA_Y_ENTORNO.md",
+        "status": "INDEXED",
+        "sha256_12": "1b91b4dfdc40",
+        "chunks": 8
+      },
+      {
+        "file": "_ground/corpus_canonico/03_UNIDAD_10A_E_INTERIORISMO.md",
+        "status": "INDEXED",
+        "sha256_12": "4649e02d4135",
+        "chunks": 2
+      },
+      {
+        "file": "_ground/corpus_canonico/04_ESTILO_GOLDEN_HOUR_MATERIALES_Y_BRANDING.md",
+        "status": "INDEXED",
+        "sha256_12": "869164df1928",
+        "chunks": 3
+      },
+      {
+        "file": "_ground/corpus_canonico/05_VISUAL_GROUNDING_MANIFEST.json",
+        "status": "INDEXED",
+        "sha256_12": "4b57ac2e0bc6",
+        "chunks": 17
+      },
+      {
+        "file": "_ground/corpus_canonico/06_CONTRADICCIONES_RESUELTAS_Y_PROHIBICIONES.md",
+        "status": "INDEXED",
+        "sha256_12": "6fba9e33ff94",
+        "chunks": 4
+      },
+      {
+        "file": "_ground/corpus_canonico/07_ENTORNO_CIVICO_PARQUE_LEGISLATURA_Y_SKYLINE.md",
+        "status": "INDEXED",
+        "sha256_12": "54928d15f581",
+        "chunks": 12
+      },
+      {
+        "file": "_ground/redteam_v101/REDTEAM_ANFITEATRO.json",
+        "status": "INDEXED",
+        "sha256_12": "5f5ab37a0260",
+        "chunks": 27
+      },
+      {
+        "file": "_ground/redteam_v101/REDTEAM_LEGISLATURA.json",
+        "status": "INDEXED",
+        "sha256_12": "017973569750",
+        "chunks": 32
+      },
+      {
+        "file": "_ground/redteam_v101/REDTEAM_PARQUE_PARAGUAYO.json",
+        "status": "INDEXED",
+        "sha256_12": "0198d23feeb0",
+        "chunks": 36
+      },
+      {
+        "file": "_ground/redteam_v101/REDTEAM_PIPELINE_PBR_SEEDREAM.json",
+        "status": "INDEXED",
+        "sha256_12": "6fb5de92fcb3",
+        "chunks": 25
+      },
+      {
+        "file": "canon_torre_edmon.json",
+        "status": "INDEXED",
+        "sha256_12": "35f2c48315e8",
+        "chunks": 50
+      }
+    ],
+    "CANON_COMPLEMENTARIO": [
+      {
+        "file": "BASE_CONOCIMIENTO_BRANDING_Y_ESTILO.md",
+        "status": "INDEXED",
+        "sha256_12": "ce99577c5fa1",
+        "chunks": 27
+      },
+      {
+        "file": "SISTEMA_CONOCIMIENTO_MAESTRO_TORRE_EDMON.json",
+        "status": "INDEXED",
+        "sha256_12": "abd20fdf842a",
+        "chunks": 66
+      },
+      {
+        "file": "ESTUDIO_URBANISTICO_TERRITORIAL_Y_SIGHTLINES.md",
+        "status": "INDEXED",
+        "sha256_12": "567ae63b39c5",
+        "chunks": 7
+      },
+      {
+        "file": "ESTUDIO_BOTANICO_PAISAJISMO_Y_NATURALEZA_PRIMAVERAL.md",
+        "status": "INDEXED",
+        "sha256_12": "7a3f2b0f08e3",
+        "chunks": 17
+      },
+      {
+        "file": "ESTUDIO_VISTAS_EXTERIORES_PISO10_Y_HORARIOS_SOLARES.md",
+        "status": "INDEXED",
+        "sha256_12": "9487edbf7267",
+        "chunks": 22
+      },
+      {
+        "file": "RELEVAMIENTO_FACHADA_Y_HALL_ENTRADA_TORRE_EDMON.md",
+        "status": "INDEXED",
+        "sha256_12": "d4e93e16f698",
+        "chunks": 28
+      },
+      {
+        "file": "RELEVAMIENTO_INTEGRAL_UNIDAD_10A.md",
+        "status": "INDEXED",
+        "sha256_12": "1c4b45835d2d",
+        "chunks": 33
+      },
+      {
+        "file": "RELEVAMIENTO_TERRAZA_Y_AMENITIES_TORRE_EDMON.md",
+        "status": "INDEXED",
+        "sha256_12": "2a6067681403",
+        "chunks": 29
+      },
+      {
+        "file": "CURADURIA_REDTEAM_V5_BASE_CANONICA_TORRE_EDMON.md",
+        "status": "INDEXED",
+        "sha256_12": "64abe77449c2",
+        "chunks": 10
+      },
+      {
+        "file": "edmon_pipeline_config.json",
+        "status": "INDEXED",
+        "sha256_12": "e6a7a1eb1653",
+        "chunks": 9
+      },
+      {
+        "file": "Recursos/04_Fotografia_Dron_y_Renders/Costanera_Posadas_Real/catalogo_costanera_posadas.json",
+        "status": "INDEXED",
+        "sha256_12": "e15cec903f2b",
+        "chunks": 1
+      }
+    ],
+    "LEGACY_DEPRECATED_DO_NOT_CITE": [
+      {
+        "file": "Recursos/06_Dossiers_y_Base_de_Conocimiento/Grounding_RAG_Arquitectonico_Edificio_Edmond.md",
+        "status": "INDEXED",
+        "sha256_12": "39ebfceaeab4",
+        "chunks": 14
+      },
+      {
+        "file": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/CANON_UNIFICADO_TORRE_EDMON_V80.json",
+        "status": "INDEXED",
+        "sha256_12": "94a2b1bc16a0",
+        "chunks": 37
+      },
+      {
+        "file": "Recursos/02_Planos_y_Relevamiento_CAD/Relevamiento_Unidad_10A/auditoria_kimi31/kimi31_seccion12_morfologia_materiales_costanera_posadas.md",
+        "status": "INDEXED",
+        "sha256_12": "ed19461ee2ac",
+        "chunks": 3
+      },
+      {
+        "file": "Recursos/02_Planos_y_Relevamiento_CAD/Planos_Kuri_Oficiales_PDF/KURI_180220-Superficies.pdf",
+        "status": "BINARY_REF_QUARANTINE",
+        "chunks": 0
+      },
+      {
+        "file": "Recursos/02_Planos_y_Relevamiento_CAD/Planos_Kuri_Oficiales_PDF/KURI_180220-p TIPO 11 13.pdf",
+        "status": "BINARY_REF_QUARANTINE",
+        "chunks": 0
+      }
+    ]
+  },
+  "total_chunks": 572,
+  "active_canon_chunks": 518,
+  "turbovec_vectors": 518,
+  "elapsed_sec": 10.93
+}
